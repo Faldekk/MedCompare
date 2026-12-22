@@ -163,11 +163,11 @@ public sealed class OllamaServiceTests
     }
 
     [TestMethod]
-    public async Task Generate_RejectsQuoteOutsideFragmentActuallySent()
+    public async Task Generate_RejectsUnknownEvidenceId()
     {
         var sources = Sources(1);
-        sources[0].ChunkText = new string('x', 950) + " pełny tekst źródła do testowania cytatu.";
-        using var client = Client(_ => Answer(1));
+        using var client = Client(_ => Json(JsonSerializer.Serialize(new
+        { message = new { content = """{"findings":[{"claim":"Wniosek","sourceIds":[1],"evidenceId":999}],"insufficientEvidence":false}""" } })));
         var error = await Assert.ThrowsExceptionAsync<RagServiceException>(() =>
             new OllamaRagAnswerService(client, Config(), new RagAnswerValidator()).GenerateAsync("Pytanie", sources));
         Assert.AreEqual(RagFailureKind.InvalidAnswer, error.Kind);
@@ -184,6 +184,103 @@ public sealed class OllamaServiceTests
         }, Sources(1)).IsValid);
     }
 
+    [TestMethod]
+    public async Task WorkingPolicy_AllowsNeedsReview_WithoutChangingStatusOrQuoteValidation()
+    {
+        var config = Config();
+        config["Rag:AllowNeedsReview"] = "true";
+        var sources = Sources(1);
+        sources[0].ReviewStatus = "needs_review";
+        using var client = Client(_ => Answer(1));
+        var validator = new RagAnswerValidator(config);
+        var answer = await new OllamaRagAnswerService(client, config, validator).GenerateAsync("Pytanie", sources);
+        Assert.AreEqual(1, answer.Findings.Count);
+        Assert.AreEqual("needs_review", sources[0].ReviewStatus);
+        answer.Findings[0].EvidenceQuote = "Zmyślony cytat, którego nie ma w źródle.";
+        Assert.IsFalse(validator.Validate(answer, sources).IsValid);
+        sources[0].ReviewStatus = "rejected";
+        Assert.IsFalse(validator.Validate(answer, sources).IsValid);
+        Assert.IsFalse(RagSourcePolicy.IsAllowed("rejected", true));
+    }
+
+    [TestMethod]
+    public async Task PairAnswer_DoesNotTreatChunkBoundaryFragmentsAsCompleteEvidence()
+    {
+        var sources = Sources(1);
+        sources[0].ChunkText = "ego stosowania ibuprofenu i diklofenaku ze względu na ryzyko";
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
+        using var client = Client(_ => throw new AssertFailedException("Clipped evidence must not be sent."));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
+        Assert.IsTrue(answer.InsufficientEvidence);
+        Assert.IsFalse(answer.ModelWasCalled);
+    }
+
+    [TestMethod]
+    public async Task PairAnswer_DoesNotExposeUnsupportedParaphrase()
+    {
+        var sources = Sources(1);
+        sources[0].ChunkText = "Jednoczesne stosowanie ibuprofenu i diklofenaku wymaga oceny lekarza.";
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
+        using var client = Client(_ => Answer(1));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć Ibuprom z Diclofenac?", sources);
+        Assert.IsTrue(answer.ExtractiveEvidence);
+        Assert.AreEqual(sources[0].ChunkText, answer.Findings.Single().Claim);
+    }
+
+    [TestMethod]
+    public async Task PairAnswer_RejectsEvidenceAboutDifferentMedication()
+    {
+        var sources = Sources(1);
+        sources[0].ChunkText = "Ibuprofen może wpływać na działanie kwasu acetylosalicylowego.";
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
+        using var client = Client(_ => throw new AssertFailedException("No evidence about this pair."));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
+        Assert.IsTrue(answer.InsufficientEvidence);
+    }
+
+    [TestMethod]
+    public async Task InteractionQuestion_DoesNotSendIndicationsToModel()
+    {
+        var sources = Sources(1);
+        sources[0].SectionNumber = "5.1";
+        using var client = Client(_ => throw new AssertFailedException("Indications must not replace interaction evidence."));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć amlodipine z clarithromycin?", sources);
+        Assert.IsTrue(answer.InsufficientEvidence);
+        Assert.AreEqual(0, answer.Findings.Count);
+    }
+
+    [TestMethod]
+    public async Task Generate_ObtainsVerbatimQuoteFromCatalog_NotModelText()
+    {
+        using var client = Client(_ => Answer(1));
+        var sources = Sources(1);
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Pytanie", sources);
+        Assert.AreEqual(sources[0].ChunkText, answer.Findings.Single().EvidenceQuote);
+    }
+
+    [TestMethod]
+    public async Task Generate_SendsBoundedJsonSchema_NotOnlyJsonMode()
+    {
+        using var client = Client(request =>
+        {
+            using var body = JsonDocument.Parse(request.Content!.ReadAsStringAsync().GetAwaiter().GetResult());
+            var format = body.RootElement.GetProperty("format");
+            Assert.AreEqual(JsonValueKind.Object, format.ValueKind);
+            Assert.AreEqual(4, format.GetProperty("properties").GetProperty("findings").GetProperty("maxItems").GetInt32());
+            return Answer(1);
+        });
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator()).GenerateAsync("Pytanie", Sources(1));
+        Assert.AreEqual(1, answer.Findings.Count);
+    }
+
     private static IConfiguration Config() => new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
     {
         ["Rag:Ollama:Enabled"] = "true", ["Rag:Ollama:Model"] = "qwen3:8b",
@@ -195,7 +292,7 @@ public sealed class OllamaServiceTests
     {
         message = new { content = JsonSerializer.Serialize(new
         {
-            summary = "Odpowiedź modelu.", findings = new[] { new { claim = "Wniosek", sourceIds = new[] { id }, evidenceQuote = "pełny tekst źródła do testowania cytatu." } },
+            summary = "Odpowiedź modelu.", findings = new[] { new { claim = "Wniosek", sourceIds = new[] { id }, evidenceId = 1 } },
             insufficientEvidence = false
         }) }
     }));

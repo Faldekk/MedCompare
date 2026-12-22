@@ -1,0 +1,1061 @@
+[
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 ibuprofen z ketorolac?",
+    "seconds": 1.6541084,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nIbuprofen \u2192 Ibuprofen\nKetorolac \u2192 Ketorolac\n\nIbuprofen \u002B Ketorolac: Major. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Ollama nie zosta\u0142a wywo\u0142ana: brak wystarczaj\u0105cego fragmentu ChPL dotycz\u0105cego tego pytania i obu substancji (dla pary lek\u00F3w). Brak takiego dowodu nie oznacza bezpiecze\u0144stwa; sprawd\u017A r\u0119cznie ChPL i osobny wynik checkera.",
+    "StatusMessage": "Brak dowodu odpowiadaj\u0105cego na pytanie. Ollama nie zosta\u0142a wywo\u0142ana.",
+    "retrievalMode": "Hybrydowe FTS \u002B embeddinggemma: FTS 4, wektorowe 50; aktualne filtry i statusy zachowane.",
+    "indexStatus": "Indeks embeddinggemma gotowy: 3954 unikalnych fragment\u00F3w, 4679 \u017Ar\u00F3de\u0142; sekcja 4.5.",
+    "suggestionChecks": {
+      "ibu": [
+        {
+          "Name": "Ibu",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibu \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibuprofen",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibuprofen \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibutilide",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibutilide \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibum",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibum \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibux",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibux \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibubel",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibubel \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudol",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudol \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "nuro": [
+        {
+          "Name": "Nurodur",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurodur \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nuroflex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nuroflex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurosmal",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurosmal \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofenxs",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofenxs \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen Sr",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen Sr \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 200",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 200 \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 400",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 400 \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "amlo": [
+        {
+          "Name": "Amlodipine",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Amlodipine \u2014 substancja czynna"
+        },
+        {
+          "Name": "Amlor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlobe",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlobe \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlode",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlode \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlober",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlober \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlocor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlocor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlodno",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlodno \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlonor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlonor \u2014 nazwa handlowa; Amlodipine"
+        }
+      ],
+      "clar": [
+        {
+          "Name": "Clarithromycin",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Clarithromycin \u2014 substancja czynna"
+        },
+        {
+          "Name": "Clarem",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarem \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarus",
+          "Kind": "nazwa handlowa",
+          "Composition": "Desloratadine",
+          "Label": "Clarus \u2014 nazwa handlowa; Desloratadine"
+        },
+        {
+          "Name": "Clarmac",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarmac \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarimex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarimex \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Claripen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Claripen \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarityn",
+          "Kind": "nazwa handlowa",
+          "Composition": "Loratadine",
+          "Label": "Clarityn \u2014 nazwa handlowa; Loratadine"
+        },
+        {
+          "Name": "Clarzole",
+          "Kind": "nazwa handlowa",
+          "Composition": "Letrozole",
+          "Label": "Clarzole \u2014 nazwa handlowa; Letrozole"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "Id": 6122,
+        "SourceTitle": "ChPL Metafen Ibuprofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ibuprofenu, podobnie jak innych lek\u00F3w z grupy NLPZ, nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z poni\u017Cej wymienionymi lekami: - kwasem acetylosalicylowym: jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1). - innymi lekami z grupy NLPZ: zwi\u0119ksza si\u0119 ryzyko wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych; - lekami przeciwnadci\u015Bnieniowymi: leki z grupy NLPZ mog\u0105 zmniejszy\u0107 skuteczno\u015B\u0107 dzia\u0142ania lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi; - lekami moczop\u0119dnymi: istniej\u0105 nieliczne dowody na zmniejszenie skuteczno\u015Bci dzia\u0142ania lek\u00F3w moczop\u0119dnych; - lekami"
+      },
+      {
+        "Id": 11898,
+        "SourceTitle": "ChPL Ketonal forte, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "andyn rozszerzaj\u0105cych naczynia krwiono\u015Bne).   Leki trombolityczne  Zwi\u0119kszone ryzyko krwawienia (w tym z przewodu pokarmowego).  Selektywne inhibitory\r\n\r\nwychwytu zwrotnego serotoniny (SSRI)  Zwi\u0119kszone ryzyko krwawienia z przewodu pokarmowego (patrz punkt 4.4).  Probenecyd  Jednoczesne stosowanie probenecydu mo\u017Ce znacz\u0105co zmniejszy\u0107 klirens ketoprofenu z osocza.  Cyklosporyna, takrolimus  Ryzyko dodatkowego dzia\u0142ania nefrotoksycznego, zw\u0142aszcza u pacjent\u00F3w w podesz\u0142ym wieku.  Inne  NLPZ nasilaj\u0105 dzia\u0142anie doustnych lek\u00F3w przeciwcukrzycowych i niekt\u00F3rych lek\u00F3w przeciwpadaczkowych (np. fenytoiny).  Ketoprofen wi\u0105\u017Ce si\u0119 w du\u017Cym stopniu z bia\u0142kami. W przypadku jednoczesnego stosowania z innymi lekami wi\u0105\u017C\u0105cymi si\u0119 z bia\u0142kami osocza (takimi jak leki przeciwzakrzepowe, sulfonamidy, hydantoina) mo\u017Ce by\u0107 konieczne dostosowanie dawkowania w celu unikni\u0119cia zwi\u0119kszonego st\u0119\u017Cenia tych lek\u00F3w w osoczu na skutek wypierania ich z miejsc wi\u0105\u017C\u0105cych z bia\u0142kami.   Antybiotyki z grupy chinolon\u00F3w: jednoczesne stosowanie z NLPZ zwi\u0119ksza ryzyko drgawek.  Leki beta-adrenolityczne: zmniejszenie skuteczno\u015Bci dzia\u0142ania ketoprofenu."
+      },
+      {
+        "Id": 43807,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "wykaza\u0142y interakcj\u0119 pomi\u0119dzy niesteroidowymi lekami przeciwzapalnymi a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Cho\u0107 dotychczas nie\r\n\r\nopisano interakcji pomi\u0119dzy ibuprofenem a pochodnymi sulfonylomocznika, zapobiegawczo zaleca si\u0119 kontrol\u0119 st\u0119\u017Cenia glukozy we krwi w przypadku jednoczesnego stosowania tych lek\u00F3w.  Antybiotyki z grupy chinolon\u00F3w: Dane uzyskane w badaniach na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w z grupy chinolon\u00F3w. Pacjenci przyjmuj\u0105cy NLPZ  i chinolony mog\u0105 by\u0107 nara\u017Ceni na zwi\u0119kszone ryzyko wyst\u0105pienia drgawek.  Mifepryston: Nie nale\u017Cy stosowa\u0107 NLPZ w okresie 8-12 dni po podaniu mifeprystonu, poniewa\u017C mog\u0105 one os\u0142abia\u0107 dzia\u0142anie mifepristonu.  Inhibitory CYP2C9: Jednoczesne stosowanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniach z worykonazolem oraz flukonazolem (inhibitory CYP2C9), wykazano zwi\u0119kszon\u0105 o oko\u0142o 80 do 100% ekspozycj\u0119 S (\u002B)-ibuprofenu. Nale\u017Cy rozwa\u017Cy\u0107 zmniejszenie dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie gdy ibuprofen w du\u017Cych dawkach jest podawany z worykonazolem lub"
+      },
+      {
+        "Id": 17422,
+        "SourceTitle": "ChPL Polfilin prolongatum, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Wykazano, \u017Ce du\u017Ce dawki pentoksyfiliny podawane we wstrzykni\u0119ciach w rzadkich przypadkach nasila\u0142y hipoglikemiczne dzia\u0142anie insuliny i doustnych lek\u00F3w przeciwcukrzycowych. Jednak\u017Ce nie wykazano wp\u0142ywu na uwalnianie insuliny po podaniu doustnym pentoksyfiliny. Dlatego zaleca si\u0119, aby pacjenci poddani leczeniu cukrzycy byli uwa\u017Cnie obserwowani.\r\n\r\n3  Pentoksyfilina mo\u017Ce nasila\u0107 dzia\u0142anie lek\u00F3w hipotensyjnych i innych lek\u00F3w mog\u0105cych obni\u017Ca\u0107 ci\u015Bnienie t\u0119tnicze.  Odnotowano przypadki nasilenia dzia\u0142ania przeciwzakrzepowego u pacjent\u00F3w leczonych jednocze\u015Bnie pentoksyfilin\u0105 i lekami z grupy antagonist\u00F3w witaminy K. Zaleca si\u0119 obserwacj\u0119 dzia\u0142ania przeciwzakrzepowego u tych pacjent\u00F3w podczas rozpoczynania stosowania pentoksyfiliny oraz zmiany dawki. Szczeg\u00F3lnie uwa\u017Cnie nale\u017Cy obserwowa\u0107 pacjent\u00F3w stosuj\u0105cych leki mog\u0105ce powodowa\u0107 krwawienia, takie jak leki przeciwzakrzepowe i leki przeciwagregacyjne, jak aspiryna. Pentoksyfiliny nie nale\u017Cy podawa\u0107 jednocze\u015Bnie z ketorolakiem, poniewa\u017C zwi\u0119ksza si\u0119 ryzyko krwawienia i (lub) wyd\u0142u\u017Cenia czasu protrombinowego.  U niekt\u00F3rych pacjent\u00F3w podczas jednoczesnego stosowania pentoksyfiliny i teofiliny mo\u017Ce wyst\u0105pi\u0107 zwi\u0119kszenie"
+      },
+      {
+        "Id": 11235,
+        "SourceTitle": "ChPL Ibufen dla dzieci o smaku malinowym, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ibuprofenu nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z poni\u017Cej wymienionymi lekami:  Kwas acetylosalicylowy: jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  Inne niesteroidowe leki przeciwzapalne, w tym selektywne inhibitory COX-2: nale\u017Cy unika\u0107 jednoczesnego przyjmowania dw\u00F3ch lub wi\u0119cej niesteroidowych lek\u00F3w przeciwzapalnych ze wzgl\u0119du na zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144 niepo\u017C\u0105danych (patrz punkt 4.4).\r\n\r\n6 Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas jednoczesnego stosowania ibuprofenu z poni\u017Cej wymienionymi lekami:  Kortykosteroidy: zwi\u0119ksza"
+      },
+      {
+        "Id": 11827,
+        "SourceTitle": "ChPL Ketonal, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "y\u0107 ryzyko powa\u017Cnych powik\u0142a\u0144, takich jak owrzodzenie przewodu pokarmowego, perforacja i krwotok (patrz punkt 4.4).  Glikozydy naparstnicy Nie wykazano\r\n\r\ninterakcji farmakokinetycznej mi\u0119dzy ketoprofenem a digoksyn\u0105. Jednak zaleca si\u0119 ostro\u017Cno\u015B\u0107, zw\u0142aszcza u pacjent\u00F3w z zaburzeniami czynno\u015Bci nerek, gdy\u017C NLPZ mog\u0105 zmniejsza\u0107 czynno\u015B\u0107 nerek oraz klirens nerkowy glikozyd\u00F3w naparstnicy.  Skojarzone leczenie do rozwa\u017Cenia:  Leki przeciwnadci\u015Bnieniowe (beta-adrenolityki, inhibitory konwertazy angiotensyny, leki moczop\u0119dne)\r\n\r\n7  CMDh Zmniejszenie skuteczno\u015Bci dzia\u0142ania ketoprofenu (beta-adrednolityki). Ryzyko s\u0142abszego dzia\u0142ania przeciwnadci\u015Bnieniowego (hamowanie przez NLPZ prostaglandyn rozszerzaj\u0105cych naczynia krwiono\u015Bne).   Leki trombolityczne Zwi\u0119kszone ryzyko krwawienia (w tym z przewodu pokarmowego).  Selektywne inhibitory wychwytu zwrotnego serotoniny (SSRI) Zwi\u0119kszone ryzyko krwawienia z przewodu pokarmowego (patrz punkt 4.4).  Cyklosporyna, takrolimus  Ryzyko dodatkowego dzia\u0142ania nefrotoksycznego, zw\u0142aszcza u pacjent\u00F3w w podesz\u0142ym wieku.  Ryzyko zwi\u0105zane z hiperkaliemi\u0105 Niekt\u00F3re produkty lecznicze lub klasy lek\u00F3w mog\u0105 wywo\u0142ywa\u0107 hiperkaliemi\u0119, np. sole potasu, leki moczop\u0119dne"
+      },
+      {
+        "Id": 11239,
+        "SourceTitle": "ChPL Ibufen dla dzieci o smaku malinowym, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "cznicze zawieraj\u0105ce probenecyd lub sulfinpirazon mog\u0105 op\u00F3\u017Ania\u0107 wydalanie ibuprofenu.  Cholestyramina: w przypadku jednoczesnego podawania ibuprofenu i\r\n\r\ncholestyraminy, absorpcja ibuprofenu jest op\u00F3\u017Aniona i zmniejszona (25%). Ibuprofen nale\u017Cy podawa\u0107 z zachowaniem kilkugodzinnego odst\u0119pu.  Worykonazol lub flukonazol: zwi\u0119kszenie o oko\u0142o 80 do 100% dost\u0119pno\u015Bci ibuprofenu S(\u002B) ujawniono w badaniach z flukonazolem i worykonazolem (inhibitory enzym\u00F3w CYP2C9). Nale\u017Cy rozwa\u017Cy\u0107 zmniejszenie dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie w przypadku podawania du\u017Cej dawki ibuprofenu z worykonazolem lub flukonazolem."
+      },
+      {
+        "Id": 31940,
+        "SourceTitle": "ChPL Clexane, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Niezalecane jednoczesne stosowanie: \u2022 Inne produkty lecznicze wp\u0142ywaj\u0105ce na hemostaz\u0119 (patrz punkt 4.4) Przed rozpocz\u0119ciem leczenia enoksaparyn\u0105 sodow\u0105 nale\u017Cy odstawi\u0107 produkty lecznicze, kt\u00F3re zaburzaj\u0105 hemostaz\u0119, chyba \u017Ce ich stosowanie jest wyra\u017Anie wskazane. Je\u015Bli dana kombinacja jest wskazana, stosowanie enoksaparyny sodowej wymaga uwa\u017Cnego monitorowania parametr\u00F3w klinicznych i laboratoryjnych. S\u0105 to m.in. nast\u0119puj\u0105ce produkty lecznicze: - salicylany o dzia\u0142aniu og\u00F3lnoustrojowym, kwas acetylosalicylowy stosowany w dawkach przeciwzapalnych oraz niesteroidowe leki przeciwzapalne, w tym ketorolak,\r\n\r\n13 - Inne leki trombolityczne (np. alteplaza, reteplaza, streptokinaza, tenekteplaza, urokinaza) oraz leki przeciwzakrzepowe (patrz punkt 4.2).  Jednoczesne stosowanie z zachowaniem ostro\u017Cno\u015Bci: Nast\u0119puj\u0105ce produkty lecznicze mo\u017Cna stosowa\u0107 jednocze\u015Bnie z enoksaparyn\u0105 sodow\u0105 z zachowaniem ostro\u017Cno\u015Bci: \u2022 Inne produkty lecznicze maj\u0105ce wp\u0142yw na hemostaz\u0119, takie jak: - Inhibitory agregacji p\u0142ytek krwi, w tym kwas acetylosalicylowy stosowany w dawce antyagregacyjnej (w celu ochrony serca), klopidogrel, tyklopidyna i leki z klasy antagonist\u00F3w glikoproteiny"
+      },
+      {
+        "Id": 15966,
+        "SourceTitle": "ChPL Kidofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "onych jednocze\u015Bnie    ibuprofenem i zydowudyn\u0105; - glikozydy nasercowe: NLPZ mog\u0105 nasila\u0107 objawy niewydolno\u015Bci serca i zwi\u0119ksza\u0107 st\u0119\u017Cenie    glikozyd\u00F3w\r\n\r\nnasercowych w osoczu; - mifepryston: NLPZ stosowane w okresie 8-12 dni po podaniu mifeprystonu mog\u0105 zmniejsza\u0107 jego    skuteczno\u015B\u0107; - cyklosporyna: r\u00F3wnoczesne stosowanie NLPZ i cyklosporyny zwi\u0119ksza ryzyko dzia\u0142ania    nefrotoksycznego; - antybiotyki chinolonowe: jednoczesne stosowanie NLPZ z antybiotykami chinolonowymi zwi\u0119ksza    ryzyko wyst\u0105pienia drgawek; -  takrolimus: istnieje zwi\u0119kszone ryzyko uszkodzenia nerek;  - leki antyagregacyjne i selektywne inhibitory wychwytu zwrotnego serotoniny: zwi\u0119kszone ryzyko    krwawienia z przewodu pokarmowego; - probenecyd i sulfinpyrazon: mog\u0105 op\u00F3\u017Ania\u0107 wydalanie ibuprofenu; - pochodne sulfonylomocznika: badania kliniczne wykaza\u0142y interakcje pomi\u0119dzy niesteroidowymi    lekami przeciwzapalnymi, a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Cho\u0107    dotychczas nie opisano interakcji pomi\u0119dzy ibuprofenem, a pochodnymi sulfonylomocznika,    zapobiegawczo zaleca si\u0119 kontrole st\u0119\u017Cenia glukozy we krwi w przypadku jednoczesnego stosowania    tych lek\u00F3w.  Z danych klinicznych wynika,"
+      },
+      {
+        "Id": 5743,
+        "SourceTitle": "ChPL Clexane, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Niezalecane jednoczesne stosowanie: \u2022 Inne produkty lecznicze wp\u0142ywaj\u0105ce na hemostaz\u0119 (patrz punkt 4.4) Przed rozpocz\u0119ciem leczenia enoksaparyn\u0105 sodow\u0105 nale\u017Cy odstawi\u0107 produkty lecznicze, kt\u00F3re zaburzaj\u0105 hemostaz\u0119, chyba \u017Ce ich stosowanie jest wyra\u017Anie wskazane. Je\u015Bli dana kombinacja jest wskazana, stosowanie enoksaparyny sodowej wymaga uwa\u017Cnego monitorowania parametr\u00F3w klinicznych i laboratoryjnych. S\u0105 to m.in. nast\u0119puj\u0105ce produkty lecznicze: - salicylany o dzia\u0142aniu og\u00F3lnoustrojowym, kwas acetylosalicylowy stosowany w dawkach przeciwzapalnych oraz niesteroidowe leki przeciwzapalne, w tym ketorolak, - Inne leki trombolityczne (np. alteplaza, reteplaza, streptokinaza, tenekteplaza, urokinaza) oraz leki przeciwzakrzepowe (patrz punkt 4.2).  Jednoczesne stosowanie z zachowaniem ostro\u017Cno\u015Bci: Nast\u0119puj\u0105ce produkty lecznicze mo\u017Cna stosowa\u0107 jednocze\u015Bnie z enoksaparyn\u0105 sodow\u0105 z zachowaniem ostro\u017Cno\u015Bci: \u2022 Inne produkty lecznicze maj\u0105ce wp\u0142yw na hemostaz\u0119, takie jak: - Inhibitory agregacji p\u0142ytek krwi, w tym kwas acetylosalicylowy stosowany w dawce antyagregacyjnej (w celu ochrony serca), klopidogrel, tyklopidyna i leki z klasy antagonist\u00F3w glikoproteiny IIb/IIIa"
+      },
+      {
+        "Id": 43501,
+        "SourceTitle": "ChPL Ibuprom RR MAX, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Nie nale\u017Cy stosowa\u0107 ibuprofenu jednocze\u015Bnie z nast\u0119puj\u0105cymi lekami: \u00AD innymi niesteroidowymi lekami przeciwzapalnymi (NLPZ) ze wzgl\u0119du na zwi\u0119kszone ryzyko wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych; \u00AD lekami przeciwnadci\u015Bnieniowymi, np. moczop\u0119dnymi, gdy\u017C NLPZ mog\u0105 powodowa\u0107 zmniejszenie skuteczno\u015Bci dzia\u0142ania tych lek\u00F3w; \u00AD lekami przeciwzakrzepowymi, gdy\u017C NLPZ mog\u0105 nasila\u0107 dzia\u0142anie lek\u00F3w zmniejszaj\u0105cych krzepliwo\u015B\u0107 krwi; \u00AD litem i metotreksatem \u2013 NLPZ mog\u0105 zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu litu i metotreksatu; \u00AD kortykosteroidami \u2013 NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko krwawie\u0144 z przewodu pokarmowego; \u00AD zydowudyn\u0105 \u2013 mo\u017Ce wyd\u0142u\u017Ca\u0107 czas krwawienia; \u00AD kwasem acetylosalicylowym \u2013 jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te\r\n\r\n4/9  s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107"
+      },
+      {
+        "Id": 11894,
+        "SourceTitle": "ChPL Ketonal forte, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Leczenie skojarzone nie jest zalecane  Inne NLPZ (w tym z selektywne inhibitory cyklooksygenazy-2) i du\u017Ce dawki salicylan\u00F3w: zwi\u0119kszone ryzyko owrzodzenia w obr\u0119bie przewodu pokarmowego i krwawienia.\r\n\r\n5              CMDh  Leki przeciwzakrzepowe  Zwi\u0119kszone ryzyko krwawienia - heparyna - antagoni\u015Bci witaminy K (takie jak warfaryna) - inhibitory agregacji p\u0142ytek (takie jak tyklopidyna, klopidogrel) - inhibitory trombiny (takie jak dabigatran) - bezpo\u015Brednie inhibitory czynnika Xa (takie jak apiksaban, rywaroksaban, edoksaban) Je\u015Bli jednoczesne podawanie jest konieczne, nale\u017Cy uwa\u017Cnie kontrolowa\u0107 stan pacjenta.  Lit  Ryzyko zwi\u0119kszenia st\u0119\u017Cenia litu w osoczu (niekiedy do warto\u015Bci toksycznych) na skutek zmniejszenia jego wydalania nerkowego. U pacjent\u00F3w przyjmuj\u0105cych produkty litu zaleca si\u0119 kontrolowanie st\u0119\u017Cenia litu w osoczu oraz \u015Bcis\u0142\u0105 obserwacj\u0119 pod k\u0105tem wyst\u0105pienia objaw\u00F3w przedmiotowych i podmiotowych zatrucia litem na pocz\u0105tku leczenia ketoprofenem, podczas dostosowywania jego dawki lub odstawiania.  Metotreksat w dawkach \u003E15 mg/tydzie\u0144  Ci\u0119\u017Ckie, czasami zako\u0144czone zgonem zatrucie i zwi\u0119kszone ryzyko toksyczno\u015Bci hematologicznej metotreksatu,"
+      },
+      {
+        "Id": 43803,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Kwas acetylosalicylowy (ma\u0142e dawki): Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  Inne NLPZ, w tym selektywne inhibitory cyklooksygenazy-2: Jednoczesne stosowanie kilku NLPZ mo\u017Ce zwi\u0119ksza\u0107 ryzyko owrzodzenia przewodu pokarmowego oraz krwawienia ze wzgl\u0119du na dzia\u0142anie synergistyczne. Z tego wzgl\u0119du nale\u017Cy unika\u0107\r\n\r\njednoczesnego stosowania ibuprofenu z innymi NLPZ (patrz punkt 4.4).  Digoksyna, fenytoina, lit: Jednoczesne stosowanie produktu leczniczego z produktami leczniczymi zawieraj\u0105cymi digoksyn\u0119, fenytoin\u0119 lub lit mo\u017Ce"
+      },
+      {
+        "Id": 11824,
+        "SourceTitle": "ChPL Ketonal, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ketoprofen wi\u0105\u017Ce si\u0119 w du\u017Cym stopniu z bia\u0142kami osocza. Mo\u017Ce wypiera\u0107 z miejsc wi\u0105\u017C\u0105cych inne stosowane jednocze\u015Bnie leki, kt\u00F3re wi\u0105\u017C\u0105 si\u0119 z bia\u0142kami (np. leki przeciwzakrzepowe, sulfonamidy, hydantoin\u0119). Mo\u017Ce by\u0107 konieczne dostosowanie dawek tych lek\u00F3w, aby unikn\u0105\u0107 zwi\u0119kszonego st\u0119\u017Cenia w osoczu.   Leczenie skojarzone nie jest zalecane:  Inne NLPZ (w tym z selektywne inhibitory cyklooksygenazy-2) i du\u017Ce dawki salicylan\u00F3w Zwi\u0119kszone ryzyko owrzodzenia w obr\u0119bie przewodu pokarmowego i krwawienia.  Leki przeciwzakrzepowe  Zwi\u0119kszone ryzyko krwawienia - heparyna - antagoni\u015Bci witaminy K (takie jak warfaryna) - inhibitory agregacji p\u0142ytek (takie jak tyklopidyna, klopidogrel)\r\n\r\n6  CMDh - inhibitory trombiny (takie jak dabigatran) - bezpo\u015Brednie inhibitory czynnika Xa (takie jak apiksaban, rywaroksaban, edoksaban)  Je\u015Bli jednoczesne podawanie jest konieczne, nale\u017Cy uwa\u017Cnie kontrolowa\u0107 stan pacjenta.  Lit Ryzyko zwi\u0119kszenia st\u0119\u017Cenia litu w osoczu, niekiedy do warto\u015Bci toksycznych, na skutek zmniejszenia jego wydalania nerkowego. W razie konieczno\u015Bci nale\u017Cy uwa\u017Cnie kontrolowa\u0107 st\u0119\u017Cenie litu w osoczu i dostosowywa\u0107 jego dawk\u0119 w trakcie i po zako\u0144czeniu leczenia"
+      },
+      {
+        "Id": 43149,
+        "SourceTitle": "ChPL Modafen Extra Grip, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ego podawania obu produkt\u00F3w leczniczych. Zydowudyna: Istniej\u0105 dowody na zwi\u0119kszone ryzyko powstawania krwiak\u00F3w i krwiak\u00F3w u pacjent\u00F3w  z hemofili\u0105 HIV\r\n\r\n(\u002B) leczonych jednocze\u015Bnie zydowudyn\u0105 i ibuprofenem. Sulfonylomoczniki: Badania kliniczne wykaza\u0142y interakcje mi\u0119dzy niesteroidowymi lekami przeciwzapalnymi  a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Chocia\u017C interakcje mi\u0119dzy\r\n\r\n9 ibuprofenem i pochodnymi sulfonylomocznika nie zosta\u0142y dotychczas opisane, zaleca si\u0119 sprawdzenie warto\u015Bci st\u0119\u017Cenia glukozy we krwi jako \u015Brodek ostro\u017Cno\u015Bci przy jednoczesnym przyjmowaniu. Antybiotyki chinolonowe: Dane z bada\u0144 na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko wyst\u0105pienia drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w chinolonowych. U pacjent\u00F3w przyjmuj\u0105cych NLPZ i chinolony mo\u017Ce wyst\u0119powa\u0107 zwi\u0119kszone ryzyko wyst\u0105pienia drgawek. Heparyny; Gingko biloba: Zwi\u0119kszone ryzyko krwawienia. Inhibitory CYP2C9: Jednoczesne podawanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniu  z worykonazolem i flukonazolem (inhibitory CYP2C9) wykazano zwi\u0119kszon\u0105 ekspozycj\u0119 na  S (\u002B)-ibuprofen o oko\u0142o 80 do 100%. Nale\u017Cy rozwa\u017Cy\u0107"
+      },
+      {
+        "Id": 38632,
+        "SourceTitle": "ChPL Clexane forte, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Niezalecane jednoczesne stosowanie: \u2022 Inne produkty lecznicze wp\u0142ywaj\u0105ce na hemostaz\u0119 (patrz punkt 4.4) Przed rozpocz\u0119ciem leczenia enoksaparyn\u0105 sodow\u0105 nale\u017Cy odstawi\u0107 produkty lecznicze, kt\u00F3re zaburzaj\u0105 hemostaz\u0119, chyba \u017Ce ich stosowanie jest wyra\u017Anie wskazane. Je\u015Bli dana kombinacja jest wskazana, stosowanie enoksaparyny sodowej wymaga uwa\u017Cnego monitorowania parametr\u00F3w klinicznych i laboratoryjnych. S\u0105 to m.in. nast\u0119puj\u0105ce produkty lecznicze: - salicylany o dzia\u0142aniu og\u00F3lnoustrojowym, kwas acetylosalicylowy stosowany w dawkach przeciwzapalnych oraz niesteroidowe leki przeciwzapalne, w tym ketorolak, - Inne leki trombolityczne (np. alteplaza, reteplaza, streptokinaza, tenekteplaza, urokinaza) oraz leki przeciwzakrzepowe (patrz punkt 4.2).  Jednoczesne stosowanie z zachowaniem ostro\u017Cno\u015Bci: Nast\u0119puj\u0105ce produkty lecznicze mo\u017Cna stosowa\u0107 jednocze\u015Bnie z enoksaparyn\u0105 sodow\u0105 z zachowaniem ostro\u017Cno\u015Bci: \u2022 Inne produkty lecznicze maj\u0105ce wp\u0142yw na hemostaz\u0119, takie jak: - Inhibitory agregacji p\u0142ytek krwi, w tym kwas acetylosalicylowy stosowany w dawce antyagregacyjnej (w celu ochrony serca), klopidogrel, tyklopidyna i leki z klasy antagonist\u00F3w glikoproteiny IIb/IIIa"
+      },
+      {
+        "Id": 34454,
+        "SourceTitle": "ChPL Nurofen Forte, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Nale\u017Cy unika\u0107 stosowania ibuprofenu jednocze\u015Bnie z lekami wymienionymi poni\u017Cej:  \u2022 Kwas acetylosalicylowy, o ile lekarz nie zaleci\u0142 stosowania ma\u0142ych dawek kwasu acetylosalicylowego (nie wi\u0119cej ni\u017C 75 mg na dob\u0119), ze wzgl\u0119du na mo\u017Cliwe zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144 niepo\u017C\u0105danych (patrz punkt 4.4). Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  \u2022 Inne NLPZ, w tym selektywne inhibitory cyklooksygenazy-2. Nale\u017Cy unika\u0107 r\u00F3wnoczesnego stosowania dw\u00F3ch lub wi\u0119cej NLPZ, ze wzgl\u0119du na mo\u017Cliwe zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144"
+      },
+      {
+        "Id": 11863,
+        "SourceTitle": "ChPL Ketonal Active, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "niowego (hamowanie przez NLPZ prostaglandyn rozszerzaj\u0105cych naczynia krwiono\u015Bne).   Leki trombolityczne  Zwi\u0119kszone ryzyko krwawienia(w tym z przewodu\r\n\r\npokarmowego).  Selektywne inhibitory wychwytu zwrotnego serotoniny (SSRI)  Zwi\u0119kszone ryzyko krwawienia z przewodu pokarmowego (patrz punkt 4.4).  Probenecyd  Jednoczesne stosowanie probenecydu mo\u017Ce znacz\u0105co zmniejszy\u0107 klirens ketoprofenu z osocza.  Cyklosporyna, takrolimus  Ryzyko dodatkowego dzia\u0142ania nefrotoksycznego, zw\u0142aszcza u pacjent\u00F3w w podesz\u0142ym wieku.  Inne NLPZ nasilaj\u0105 dzia\u0142anie doustnych lek\u00F3w przeciwcukrzycowych i niekt\u00F3rych lek\u00F3w przeciwpadaczkowych (np. fenytoiny).  Ketoprofen wi\u0105\u017Ce si\u0119 w du\u017Cym stopniu z bia\u0142kami. W przypadku jednoczesnego stosowania z innymi lekami wi\u0105\u017C\u0105cymi si\u0119 z bia\u0142kami osocza (takimi jak leki przeciwzakrzepowe, sulfonamidy, hydantoina) mo\u017Ce by\u0107 konieczne dostosowanie dawkowania w celu unikni\u0119cia zwi\u0119kszonego st\u0119\u017Cenia tych lek\u00F3w w osoczu na skutek wypierania ich z miejsc wi\u0105\u017C\u0105cych z bia\u0142kami.   Antybiotyki z grupy chinolon\u00F3w: jednoczesne stosowanie z NLPZ zwi\u0119ksza ryzyko drgawek.  Leki beta-adrenolityczne: zmniejszenie skuteczno\u015Bci dzia\u0142ania ketoprofenu."
+      },
+      {
+        "Id": 42293,
+        "SourceTitle": "ChPL Ibum Sprint, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "zaleca si\u0119 kontrol\u0119 litu i metotreksatu w surowicy, \u2212 zydowudyna - istniej\u0105 dowody na wyd\u0142u\u017Cenie okresu krwawienia u pacjent\u00F3w leczonych jednocze\u015Bnie\r\n\r\nibuprofenem i zydowudyn\u0105, \u2212 kortykosteroidy - r\u00F3wnoczesne stosowanie kortykosteroid\u00F3w i ibuprofenu zwi\u0119ksza ryzyko dzia\u0142a\u0144 niepo\u017C\u0105danych, zw\u0142aszcza w obr\u0119bie przewodu pokarmowego.  Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek  kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1)."
+      },
+      {
+        "Id": 11859,
+        "SourceTitle": "ChPL Ketonal Active, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Leczenie skojarzone nie jest zalecane  Inne NLPZ (w tym z selektywne inhibitory cyklooksygenazy-2) i du\u017Ce dawki salicylan\u00F3w: zwi\u0119kszone ryzyko owrzodzenia w obr\u0119bie przewodu pokarmowego oraz krwawienia.\r\n\r\n5              HR/H/xxxx/WS/112  Leki przeciwzakrzepowe  Zwi\u0119kszone ryzyko krwawienia - heparyna - antagoni\u015Bci witaminy K (takie jak warfaryna) - inhibitory agregacji p\u0142ytek (takie jak tyklopidyna, klopidogrel) - inhibitory trombiny (takie jak dabigatran) - bezpo\u015Brednie inhibitory czynnika Xa (takie jak apiksaban, rywaroksaban, edoksaban) Je\u015Bli jednoczesne podawanie jest konieczne, nale\u017Cy uwa\u017Cnie kontrolowa\u0107 stan pacjenta.  Lit  Ryzyko zwi\u0119kszenia st\u0119\u017Cenia litu w osoczu (niekiedy do warto\u015Bci toksycznych) na skutek zmniejszenia jego wydalania nerkowego. U pacjent\u00F3w przyjmuj\u0105cych produkty litu zaleca si\u0119 kontrolowanie st\u0119\u017Cenia litu w osoczu oraz \u015Bcis\u0142\u0105 obserwacj\u0119 pod k\u0105tem wyst\u0105pienia objaw\u00F3w przedmiotowych i podmiotowych zatrucia litem na pocz\u0105tku leczenia ketoprofenem, podczas dostosowywania jego dawki lub odstawiania.  Metotreksat w dawkach \u003E15 mg na tydzie\u0144  Ci\u0119\u017Ckie, czasami zako\u0144czone zgonem zatrucie i zwi\u0119kszone ryzyko toksyczno\u015Bci hematologicznej"
+      }
+    ]
+  },
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 amlodipine z clarithromycin?",
+    "seconds": 9.2741271,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nAmlodipine \u2192 Amlodipine\nClarithromycin \u2192 Clarithromycin\n\nClarithromycin \u002B Amlodipine: Moderate. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "UWAGA: odpowied\u017A oparta r\u00F3wnie\u017C na \u017Ar\u00F3d\u0142ach needs_review \u2014 tre\u015B\u0107 niezweryfikowana.\n\nOryginalne fragmenty ChPL wybrane przez model dla tej pary (bez automatycznej interpretacji):\r\n\r\n\u2022 Istnieje zwi\u0119kszone ryzyko niedoci\u015Bnienia u pacjent\u00F3w otrzymuj\u0105cych klarytromycyn\u0119 i amlodypin\u0119. [\u017Ar\u00F3d\u0142a: 43316]\r\n\r\n\u2022 Je\u015Bli amlodypina jest podawana jednocze\u015Bnie z klarytromycyn\u0105, zalecana jest \u015Bcis\u0142a obserwacja pacjenta. [\u017Ar\u00F3d\u0142a: 43316]",
+    "StatusMessage": "Odpowied\u017A modelu ze \u017Ar\u00F3de\u0142 roboczych. Cytaty sprawdzone technicznie; tre\u015B\u0107 i interpretacja wymagaj\u0105 weryfikacji.",
+    "retrievalMode": "Hybrydowe FTS \u002B embeddinggemma: FTS 20, wektorowe 50; aktualne filtry i statusy zachowane.",
+    "indexStatus": "Indeks embeddinggemma gotowy: 3954 unikalnych fragment\u00F3w, 4679 \u017Ar\u00F3de\u0142; sekcja 4.5.",
+    "suggestionChecks": {
+      "ibu": [
+        {
+          "Name": "Ibu",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibu \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibuprofen",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibuprofen \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibutilide",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibutilide \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibum",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibum \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibux",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibux \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibubel",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibubel \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudol",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudol \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "nuro": [
+        {
+          "Name": "Nurodur",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurodur \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nuroflex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nuroflex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurosmal",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurosmal \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofenxs",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofenxs \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen Sr",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen Sr \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 200",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 200 \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 400",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 400 \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "amlo": [
+        {
+          "Name": "Amlodipine",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Amlodipine \u2014 substancja czynna"
+        },
+        {
+          "Name": "Amlor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlobe",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlobe \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlode",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlode \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlober",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlober \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlocor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlocor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlodno",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlodno \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlonor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlonor \u2014 nazwa handlowa; Amlodipine"
+        }
+      ],
+      "clar": [
+        {
+          "Name": "Clarithromycin",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Clarithromycin \u2014 substancja czynna"
+        },
+        {
+          "Name": "Clarem",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarem \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarus",
+          "Kind": "nazwa handlowa",
+          "Composition": "Desloratadine",
+          "Label": "Clarus \u2014 nazwa handlowa; Desloratadine"
+        },
+        {
+          "Name": "Clarmac",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarmac \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarimex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarimex \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Claripen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Claripen \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarityn",
+          "Kind": "nazwa handlowa",
+          "Composition": "Loratadine",
+          "Label": "Clarityn \u2014 nazwa handlowa; Loratadine"
+        },
+        {
+          "Name": "Clarzole",
+          "Kind": "nazwa handlowa",
+          "Composition": "Letrozole",
+          "Label": "Clarzole \u2014 nazwa handlowa; Letrozole"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "Id": 43316,
+        "SourceTitle": "ChPL Tenox, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Wp\u0142yw innych produkt\u00F3w leczniczych na amlodypin\u0119  Inhibitory CYP3A4 Jednoczesne stosowanie z silnym lub umiarkowanym inhibitorem CYP3A4 (inhibitory proteazy, azole przeciwgrzybicze, makrolidy, takie jak erytromycyna, klarytromycyna; werapamil lub diltiazem) mog\u0142o powodowa\u0107 znaczne zwi\u0119kszenie wp\u0142ywu amlodypiny na organizm. Znaczenie kliniczne tych zmian w farmakokinetyce mo\u017Ce by\u0107 wi\u0119ksze u pacjent\u00F3w w podesz\u0142ym wieku, dlatego mo\u017Ce by\u0107 konieczna odpowiednia kontrola kliniczna oraz odpowiednie dostosowanie dawki.  Klarytromycyna jest inhibitorem CYP3A4. Istnieje zwi\u0119kszone ryzyko niedoci\u015Bnienia u pacjent\u00F3w otrzymuj\u0105cych klarytromycyn\u0119 i amlodypin\u0119. Je\u015Bli amlodypina jest podawana jednocze\u015Bnie z klarytromycyn\u0105, zalecana jest \u015Bcis\u0142a obserwacja pacjenta.  Induktory CYP3A4 Stosowanie amlodypiny jednocze\u015Bnie ze znanymi induktorami CYP3A4 mo\u017Ce zmienia\u0107 jej st\u0119\u017Cenie w osoczu. Dlatego te\u017C, zar\u00F3wno podczas stosowania amlodypiny razem z induktorami CYP3A4, a szczeg\u00F3lnie z silnymi induktorami CYP3A4 (np. ryfampicyna, ziele dziurawca), jak i po jego zako\u0144czeniu, nale\u017Cy kontrolowa\u0107 ci\u015Bnienie krwi i rozwa\u017Cy\u0107 konieczno\u015B\u0107 modyfikacji dawki.   Nie nale\u017Cy stosowa\u0107 amlodypiny"
+      },
+      {
+        "Id": 28862,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "daniem ka\u017Cdego z tych lek\u00F3w. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119 w postaci zawiesiny oraz zydowudyn\u0119 lub\r\n\r\ndydanozyn\u0119. Wyst\u0105pienie tej interakcji nie jest prawdopodobne, gdy klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami b\u0119d\u0105cymi inhibitorami CYP3A, w tym klarytromycyn\u0105, a lekami, kt\u00F3re przypuszczalnie nie s\u0105 metabolizowane z udzia\u0142em izoenzymu CYP3A (np. fenytoina i walproinian). Podczas jednoczesnego podawania z klarytromycyn\u0105 zaleca si\u0119 oznaczanie st\u0119\u017Ce\u0144 tych lek\u00F3w w surowicy. Notowano bowiem zwi\u0119kszone ich st\u0119\u017Cenia w surowicy.  Hydroksychlorochina i chlorochina Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania klarytromycyny u pacjent\u00F3w przyjmuj\u0105cych te leki, o kt\u00F3rych wiadomo, \u017Ce wyd\u0142u\u017Caj\u0105 odst\u0119p QT, ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 wywo\u0142ywania zaburze\u0144 rytmu serca i ci\u0119\u017Ckich zdarze\u0144 niepo\u017C\u0105danych ze strony uk\u0142adu sercowo-naczyniowego.  Wzajemne oddzia\u0142ywanie klarytromycyny i innych lek\u00F3w Atazanawir Zar\u00F3wno klarytromycyna, jak i atazanawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody na wzajemn\u0105 interakcj\u0119 mi\u0119dzy tymi lekami."
+      },
+      {
+        "Id": 161,
+        "SourceTitle": "ChPL Amlozek, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Wp\u0142yw innych produkt\u00F3w leczniczych na amlodypin\u0119  Inhibitory CYP3A4 Jednoczesne stosowanie z silnym lub umiarkowanym inhibitorem CYP3A4 (inhibitory proteazy, azole przeciwgrzybiczne, makrolidy, takie jak erytromycyna, klarytromycyna, werapamil lub diltiazem) mo\u017Ce powodowa\u0107 znaczne zwi\u0119kszenie wp\u0142ywu amlodypiny na organizm skutkuj\u0105ce zwi\u0119kszonym ryzykiem zmniejszenia ci\u015Bnienia t\u0119tniczego. Znaczenie kliniczne tych zmian farmakokinetycznych mo\u017Ce by\u0107 bardziej widoczne u pacjent\u00F3w w podesz\u0142ym wieku, dlatego mo\u017Ce by\u0107 konieczna odpowiednia kontrola kliniczna oraz odpowiednie dostosowanie dawki.   Induktory CYP3A4 Stosowanie amlodypiny jednocze\u015Bnie ze znanymi induktorami CYP3A4 mo\u017Ce zmienia\u0107 jej st\u0119\u017Cenie w osoczu. Dlatego te\u017C, zar\u00F3wno podczas stosowania amlodypiny razem z induktorami CYP3A4, a szczeg\u00F3lnie z silnymi induktorami CYP3A4 (np. ryfampicyna, ziele dziurawca), jak i po jego zako\u0144czeniu, nale\u017Cy kontrolowa\u0107 ci\u015Bnienie krwi i rozwa\u017Cy\u0107 konieczno\u015B\u0107 modyfikacji dawki.  Stosowanie amlodypiny z grejpfrutem lub sokiem grejpfrutowym nie jest wskazane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 zwi\u0119kszenia biodost\u0119pno\u015Bci, co u niekt\u00F3rych pacjent\u00F3w mo\u017Ce nasila\u0107 obni\u017Cenie ci\u015Bnienia"
+      },
+      {
+        "Id": 27189,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "dst\u0119p mi\u0119dzy podaniem ka\u017Cdego z tych lek\u00F3w. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119 w postaci zawiesiny oraz\r\n\r\nzydowudyn\u0119 lub dydanozyn\u0119. Wyst\u0105pienie tej interakcji nie jest prawdopodobne, gdy klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami b\u0119d\u0105cymi inhibitorami CYP3A, w tym klarytromycyn\u0105, a lekami, kt\u00F3re przypuszczalnie nie s\u0105 metabolizowane z udzia\u0142em izoenzymu CYP3A (np. fenytoina i walproinian). Podczas jednoczesnego podawania z klarytromycyn\u0105 zaleca si\u0119 oznaczanie st\u0119\u017Ce\u0144 tych lek\u00F3w w surowicy. Notowano bowiem zwi\u0119kszone ich st\u0119\u017Cenia w surowicy.  Hydroksychlorochina i chlorochina Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania klarytromycyny u pacjent\u00F3w przyjmuj\u0105cych te leki, o kt\u00F3rych wiadomo, \u017Ce wyd\u0142u\u017Caj\u0105 odst\u0119p QT, ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 wywo\u0142ywania zaburze\u0144 rytmu serca i ci\u0119\u017Ckich zdarze\u0144 niepo\u017C\u0105danych ze strony uk\u0142adu sercowo-naczyniowego.  Wzajemne oddzia\u0142ywanie klarytromycyny i innych lek\u00F3w Atazanawir Zar\u00F3wno klarytromycyna, jak i atazanawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody na wzajemn\u0105 interakcj\u0119 mi\u0119dzy"
+      },
+      {
+        "Id": 162,
+        "SourceTitle": "ChPL Amlozek, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "sokiem grejpfrutowym nie jest wskazane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 zwi\u0119kszenia biodost\u0119pno\u015Bci, co u niekt\u00F3rych pacjent\u00F3w mo\u017Ce nasila\u0107 obni\u017Cenie ci\u015Bnienia\r\n\r\nt\u0119tniczego.  Dantrolen (wlew) U zwierz\u0105t po podaniu werapamilu i do\u017Cylnym podaniu dantrolenu obserwowano prowadz\u0105ce do \u015Bmierci migotanie kom\u00F3r i zapa\u015B\u0107 kr\u0105\u017Ceniow\u0105 powi\u0105zan\u0105 z hiperkaliemi\u0105. Ze wzgl\u0119du na ryzyko hiperkalemii zaleca si\u0119 unikanie jednoczesnego podania antagonist\u00F3w wapnia, takich jak amlodypina u pacjent\u00F3w podatnych na hipertermi\u0119 z\u0142o\u015Bliw\u0105 i w leczeniu hipertermii z\u0142o\u015Bliwej.  Wp\u0142yw amlodypiny na inne produkty lecznicze Dzia\u0142anie amlodypiny obni\u017Caj\u0105ce ci\u015Bnienia t\u0119tnicze sumuje si\u0119 z dzia\u0142aniem obni\u017Caj\u0105cym ci\u015Bnienie krwi innych produkt\u00F3w leczniczych o w\u0142a\u015Bciwo\u015Bciach przeciwnadci\u015Bnieniowych.  Takrolimus  W przypadku jednoczesnego podawania amlodypiny istnieje ryzyko zwi\u0119kszenia st\u0119\u017Cenia takrolimusu we krwi, jednak mechanizm farmakokinetyczny tej interakcji nie jest w pe\u0142ni zrozumia\u0142y. Aby unikn\u0105\u0107 toksycznego dzia\u0142ania takrolimusu, podawanie amlodypiny pacjentom leczonym takrolimusem wymaga monitorowania st\u0119\u017Cenia takrolimusu we krwi i, w razie konieczno\u015Bci, dostosowania dawki takrolimusu.\r\n\r\n5Inhibitory kinazy mTOR (ssaczy"
+      },
+      {
+        "Id": 23856,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "k\u00F3w. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119 w postaci zawiesiny oraz zydowudyn\u0119 lub dydanozyn\u0119. Wyst\u0105pienie\r\n\r\ntej interakcji nie jest prawdopodobne, gdy klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami b\u0119d\u0105cymi inhibitorami CYP3A, w tym klarytromycyn\u0105, a lekami, kt\u00F3re przypuszczalnie nie s\u0105 metabolizowane z udzia\u0142em izoenzymu CYP3A (np. fenytoina i walproinian). Podczas jednoczesnego podawania z klarytromycyn\u0105 zaleca si\u0119 oznaczanie st\u0119\u017Ce\u0144 tych lek\u00F3w w surowicy. Notowano bowiem zwi\u0119kszone ich st\u0119\u017Cenia w surowicy.  Hydroksychlorochina i chlorochina Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania klarytromycyny u pacjent\u00F3w przyjmuj\u0105cych te leki, o kt\u00F3rych wiadomo, \u017Ce wyd\u0142u\u017Caj\u0105 odst\u0119p QT, ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 wywo\u0142ywania zaburze\u0144 rytmu serca i ci\u0119\u017Ckich zdarze\u0144 niepo\u017C\u0105danych ze strony uk\u0142adu sercowo-naczyniowego.  Wzajemne oddzia\u0142ywanie klarytromycyny i innych lek\u00F3w Atazanawir Zar\u00F3wno klarytromycyna, jak i atazanawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody na wzajemn\u0105 interakcj\u0119 mi\u0119dzy tymi lekami. Podawanie w skojarzeniu"
+      },
+      {
+        "Id": 45332,
+        "SourceTitle": "ChPL Quadrixam, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "czas stosowania amlodypiny u pacjenta leczonego takrolimusem nale\u017Cy kontrolowa\u0107 st\u0119\u017Cenie takrolimusu we krwi oraz dostosowa\u0107 jego dawk\u0119, je\u015Bli jest to\r\n\r\nkonieczne. Inhibitory mTOR Inhibitory mTOR, takie jak syrolimus, temsyrolimus i ewerolimus, s\u0105 substratami CYP3A. Amlodypina jest s\u0142abym inhibitorem CYP3A. Podczas jednoczesnego stosowania inhibitor\u00F3w mTOR, amlodypina mo\u017Ce zwi\u0119kszy\u0107 nara\u017Cenie na inhibitory mTOR. Cyklosporyna Nie przeprowadzono bada\u0144 interakcji dotycz\u0105cych cyklosporyny i amlodypiny u zdrowych ochotnik\u00F3w lub w innych populacjach, z wyj\u0105tkiem pacjent\u00F3w po przeszczepieniu nerki, u kt\u00F3rych obserwowano zmienne zwi\u0119kszenie st\u0119\u017Ce\u0144 minimalnych cyklosporyny (\u015Brednio o 0%-40%). Nale\u017Cy rozwa\u017Cy\u0107 kontrol\u0119 st\u0119\u017Cenia\r\n\r\n19  cyklosporyny u pacjent\u00F3w po przeszczepieniu nerki, przyjmuj\u0105cych amlodypin\u0119, a w razie konieczno\u015Bci nale\u017Cy zmniejszy\u0107 dawk\u0119 cyklosporyny. Symwastatyna Wielokrotne, jednoczesne podawanie amlodypiny w dawce 10 mg i symwastatyny w dawce 80 mg powodowa\u0142o zwi\u0119kszenie o 77% nara\u017Cenia na symwastatyn\u0119, w por\u00F3wnaniu do podawania symwastatyny w monoterapii. U pacjent\u00F3w przyjmuj\u0105cych amlodypin\u0119 nale\u017Cy ograniczy\u0107 dawk\u0119 symwastatyny do 20 mg na dob\u0119. Bisoprolol Meflochina"
+      },
+      {
+        "Id": 12046,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami\r\n\r\nb\u0119d\u0105cymi inhibitorami CYP3A, w tym klarytromycyn\u0105, a lekami, kt\u00F3re przypuszczalnie nie s\u0105 metabolizowane z udzia\u0142em izoenzymu CYP3A (np. fenytoina i walproinian). Podczas jednoczesnego podawania z klarytromycyn\u0105 zaleca si\u0119 oznaczanie st\u0119\u017Ce\u0144 tych lek\u00F3w w surowicy. Notowano bowiem zwi\u0119kszone ich st\u0119\u017Cenia w surowicy.  Hydroksychlorochina i chlorochina Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania klarytromycyny u pacjent\u00F3w przyjmuj\u0105cych te leki, o kt\u00F3rych wiadomo, \u017Ce wyd\u0142u\u017Caj\u0105 odst\u0119p QT, ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 wywo\u0142ywania zaburze\u0144 rytmu serca i ci\u0119\u017Ckich zdarze\u0144 niepo\u017C\u0105danych ze strony uk\u0142adu sercowo-naczyniowego.  Wzajemne oddzia\u0142ywanie klarytromycyny i innych lek\u00F3w Atazanawir Zar\u00F3wno klarytromycyna, jak i atazanawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody na wzajemn\u0105 interakcj\u0119 mi\u0119dzy tymi lekami. Podawanie w skojarzeniu klarytromycyny (500 mg dwa razy na dob\u0119) i atazanawiru (400 mg raz na dob\u0119) spowodowa\u0142o dwukrotny wzrost nara\u017Cenia na klarytromycyn\u0119 i zmniejszenie nara\u017Cenia na 14-OH-klarytromycyn\u0119 o 70% oraz"
+      },
+      {
+        "Id": 45211,
+        "SourceTitle": "ChPL Quadrixam, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "amlodypiny u pacjenta leczonego takrolimusem nale\u017Cy kontrolowa\u0107 st\u0119\u017Cenie takrolimusu we krwi oraz dostosowa\u0107 jego dawk\u0119, je\u015Bli jest to konieczne.\r\n\r\n1\r\n\r\n9  Inhibitory mTOR Inhibitory mTOR, takie jak syrolimus, temsyrolimus i ewerolimus, s\u0105 substratami CYP3A. Amlodypina jest s\u0142abym inhibitorem CYP3A. Podczas jednoczesnego stosowania inhibitor\u00F3w mTOR, amlodypina mo\u017Ce zwi\u0119kszy\u0107 nara\u017Cenie na inhibitory mTOR. Cyklosporyna Nie przeprowadzono bada\u0144 interakcji dotycz\u0105cych cyklosporyny i amlodypiny u zdrowych ochotnik\u00F3w lub w innych populacjach, z wyj\u0105tkiem pacjent\u00F3w po przeszczepieniu nerki, u kt\u00F3rych obserwowano zmienne zwi\u0119kszenie st\u0119\u017Ce\u0144 minimalnych cyklosporyny (\u015Brednio o 0%-40%). Nale\u017Cy rozwa\u017Cy\u0107 kontrol\u0119 st\u0119\u017Cenia cyklosporyny u pacjent\u00F3w po przeszczepieniu nerki, przyjmuj\u0105cych amlodypin\u0119, a w razie konieczno\u015Bci nale\u017Cy zmniejszy\u0107 dawk\u0119 cyklosporyny. Symwastatyna Wielokrotne, jednoczesne podawanie amlodypiny w dawce 10 mg i symwastatyny w dawce 80 mg powodowa\u0142o zwi\u0119kszenie o 77% nara\u017Cenia na symwastatyn\u0119, w por\u00F3wnaniu do podawania symwastatyny w monoterapii. U pacjent\u00F3w przyjmuj\u0105cych amlodypin\u0119 nale\u017Cy ograniczy\u0107 dawk\u0119 symwastatyny do 20 mg na dob\u0119. Bisoprolol Meflochina Zwi\u0119ksza si\u0119"
+      },
+      {
+        "Id": 23855,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "stratem glikoproteiny P (P-gp). Wiadomo, \u017Ce klarytromycyna dzia\u0142a hamuj\u0105co na P-gp. Gdy klarytromycyna podawana jest z digoksyn\u0105, hamowanie P-gp przez\r\n\r\nklarytromycyn\u0119 mo\u017Ce doprowadzi\u0107 do zwi\u0119kszenia nara\u017Cenia na digoksyn\u0119. Po wprowadzeniu klarytromycyny do obrotu, u pacjent\u00F3w otrzymuj\u0105cych jednocze\u015Bnie klarytromycyn\u0119 i digoksyn\u0119 stwierdzano r\u00F3wnie\u017C zwi\u0119kszone st\u0119\u017Cenia digoksyny w surowicy. U niekt\u00F3rych pacjent\u00F3w wyst\u0119powa\u0142y kliniczne objawy zatrucia digoksyn\u0105, w tym zaburzenia rytmu serca mog\u0105ce zagra\u017Ca\u0107 \u017Cyciu. Nale\u017Cy dok\u0142adnie monitorowa\u0107 st\u0119\u017Cenia digoksyny w surowicy, gdy pacjenci otrzymuj\u0105 jednocze\u015Bnie digoksyn\u0119 i klarytromycyn\u0119.  Zydowudyna Jednoczesne doustne podawanie klarytromycyny w postaci tabletek i zydowudyny doros\u0142ym pacjentom zaka\u017Conym HIV mo\u017Ce spowodowa\u0107 zmniejszenie st\u0119\u017Cenia zydowudyny w stanie stacjonarnym. Poniewa\u017C, jak si\u0119 wydaje, klarytromycyna wp\u0142ywa na wch\u0142anianie jednocze\u015Bnie podanej doustnie zydowudyny, interakcji tej mo\u017Cna w znacznym stopniu unikn\u0105\u0107 zachowuj\u0105c 4-godzinny odst\u0119p mi\u0119dzy podaniem ka\u017Cdego z tych lek\u00F3w. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119 w postaci zawiesiny oraz zydowudyn\u0119 lub dydanozyn\u0119. Wyst\u0105pienie"
+      },
+      {
+        "Id": 15793,
+        "SourceTitle": "ChPL Norvasc, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Wp\u0142yw innych produkt\u00F3w leczniczych na amlodypin\u0119   Inhibitory CYP3A4 Jednoczesne stosowanie z silnym lub umiarkowanym inhibitorem CYP3A4 (inhibitory proteazy, azole przeciwgrzybicze, makrolidy, takie jak erytromycyna, klarytromycyna, werapamil lub diltiazem) mog\u0142o powodowa\u0107 znaczne zwi\u0119kszenie wp\u0142ywu amlodypiny na organizm skutkuj\u0105ce zwi\u0119kszonym ryzykiem zmniejszenia ci\u015Bnienia t\u0119tniczego.  Znaczenie kliniczne niniejszej zmiany mo\u017Ce by\u0107 bardziej widoczne u pacjent\u00F3w w podesz\u0142ym wieku, dlatego mo\u017Ce by\u0107 konieczna odpowiednia kontrola kliniczna oraz odpowiednie dostosowanie dawki.   Induktory CYP3A4 Stosowanie amlodypiny jednocze\u015Bnie ze znanymi induktorami CYP3A4 mo\u017Ce zmienia\u0107 jej st\u0119\u017Cenie w osoczu. Dlatego te\u017C, zar\u00F3wno podczas stosowania amlodypiny razem z induktorami CYP3A4, a szczeg\u00F3lnie z silnymi induktorami CYP3A4 (np. ryfampicyna, ziele dziurawca), jak i po jego zako\u0144czeniu, nale\u017Cy kontrolowa\u0107 ci\u015Bnienie krwi i rozwa\u017Cy\u0107 konieczno\u015B\u0107 modyfikacji dawki.  Stosowanie amlodypiny z grejpfrutem lub z sokiem grejpfrutowym nie jest wskazane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 zwi\u0119kszenia biodost\u0119pno\u015Bci, co u niekt\u00F3rych pacjent\u00F3w mo\u017Ce nasila\u0107 obni\u017Cenie ci\u015Bnienia t\u0119tniczego.\r\n\r\n4"
+      },
+      {
+        "Id": 11980,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "\u0107 zachowuj\u0105c 4-godzinny odst\u0119p mi\u0119dzy podaniem ka\u017Cdego z tych lek\u00F3w. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119\r\n\r\nw postaci zawiesiny oraz zydowudyn\u0119 lub dydanozyn\u0119. Wyst\u0105pienie tej interakcji nie jest prawdopodobne, gdy klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami b\u0119d\u0105cymi inhibitorami CYP3A, w tym klarytromycyn\u0105, a lekami, kt\u00F3re przypuszczalnie nie s\u0105 metabolizowane z udzia\u0142em izoenzymu CYP3A (np. fenytoina i walproinian). Podczas jednoczesnego podawania z klarytromycyn\u0105 zaleca si\u0119 oznaczanie st\u0119\u017Ce\u0144 tych lek\u00F3w w surowicy. Notowano bowiem zwi\u0119kszone ich st\u0119\u017Cenia w surowicy.  Hydroksychlorochina i chlorochina Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania klarytromycyny u pacjent\u00F3w przyjmuj\u0105cych te leki, o kt\u00F3rych wiadomo, \u017Ce wyd\u0142u\u017Caj\u0105 odst\u0119p QT, ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 wywo\u0142ywania zaburze\u0144 rytmu serca i ci\u0119\u017Ckich zdarze\u0144 niepo\u017C\u0105danych ze strony uk\u0142adu sercowo-naczyniowego.\r\n\r\n10   Wzajemne oddzia\u0142ywanie klarytromycyny i innych lek\u00F3w Atazanawir Zar\u00F3wno klarytromycyna, jak i atazanawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody"
+      },
+      {
+        "Id": 45440,
+        "SourceTitle": "ChPL Quadrixam, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ania amlodypiny u pacjenta leczonego takrolimusem nale\u017Cy kontrolowa\u0107 st\u0119\u017Cenie takrolimusu we krwi oraz dostosowa\u0107 jego dawk\u0119, je\u015Bli jest to konieczne.\r\n\r\nInhibitory mTOR Inhibitory mTOR, takie jak syrolimus, temsyrolimus i ewerolimus, s\u0105 substratami CYP3A. Amlodypina jest s\u0142abym inhibitorem CYP3A. Podczas jednoczesnego stosowania inhibitor\u00F3w mTOR, amlodypina mo\u017Ce zwi\u0119kszy\u0107 nara\u017Cenie na inhibitory mTOR. Cyklosporyna Nie przeprowadzono bada\u0144 interakcji dotycz\u0105cych cyklosporyny i amlodypiny u zdrowych ochotnik\u00F3w lub w innych populacjach, z wyj\u0105tkiem pacjent\u00F3w po\r\n\r\n19  przeszczepieniu nerki, u kt\u00F3rych obserwowano zmienne zwi\u0119kszenie st\u0119\u017Ce\u0144 minimalnych cyklosporyny (\u015Brednio o 0%-40%). Nale\u017Cy rozwa\u017Cy\u0107 kontrol\u0119 st\u0119\u017Cenia cyklosporyny u pacjent\u00F3w po przeszczepieniu nerki, przyjmuj\u0105cych amlodypin\u0119, a w razie konieczno\u015Bci nale\u017Cy zmniejszy\u0107 dawk\u0119 cyklosporyny. Symwastatyna Wielokrotne, jednoczesne podawanie amlodypiny w dawce 10 mg i symwastatyny w dawce 80 mg powodowa\u0142o zwi\u0119kszenie o 77% nara\u017Cenia na symwastatyn\u0119, w por\u00F3wnaniu do podawania symwastatyny w monoterapii. U pacjent\u00F3w przyjmuj\u0105cych amlodypin\u0119 nale\u017Cy ograniczy\u0107 dawk\u0119 symwastatyny do 20 mg na dob\u0119. Bisoprolol Meflochina Zwi\u0119ksza si\u0119"
+      },
+      {
+        "Id": 11982,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ego stosowania klarytromycyny i antagonist\u00F3w wapnia metabolizowanych przez izoenzym CYP3A4 (np. werapamil, amlodypina, diltiazem) ze wzgl\u0119du na ryzyko\r\n\r\nniedoci\u015Bnienia. St\u0119\u017Cenie we krwi klarytromycyny i antagonist\u00F3w wapnia mo\u017Ce si\u0119 zwi\u0119kszy\u0107 ze wzgl\u0119du na wzajemne oddzia\u0142ywanie. U pacjent\u00F3w stosuj\u0105cych jednocze\u015Bnie klarytromycyn\u0119 i werapamil obserwowano niedoci\u015Bnienie, bradyarytmi\u0119 i kwasic\u0119 mleczanow\u0105.  Itrakonazol Zar\u00F3wno klarytromycyna, jak i itrakonazol s\u0105 substratami oraz inhibitorami CYP3A, co prowadzi do wzajemnego oddzia\u0142ywania mi\u0119dzy tymi lekami. Klarytromycyna mo\u017Ce powodowa\u0107 zwi\u0119kszenie st\u0119\u017Cenia itrakonazolu w osoczu, a itrakonazol mo\u017Ce powodowa\u0107 zwi\u0119kszenie st\u0119\u017Cenia klarytromycyny w osoczu. Nale\u017Cy uwa\u017Cnie obserwowa\u0107, czy u pacjent\u00F3w przyjmuj\u0105cych jednocze\u015Bnie itrakonazol i klarytromycyn\u0119 nie wyst\u0119puj\u0105 przedmiotowe lub podmiotowe objawy nasilenia lub wyd\u0142u\u017Cenia dzia\u0142ania farmakologicznego.  Sakwinawir Zar\u00F3wno klarytromycyna, jak i sakwinawir s\u0105 substratami oraz inhibitorami CYP3A i istniej\u0105 dowody na wzajemn\u0105 interakcj\u0119 mi\u0119dzy tymi lekami. Podczas jednoczesnego podawania 12 zdrowym ochotnikom klarytromycyny (500 mg dwa razy na dob\u0119) i sakwinawiru (kapsu\u0142ki mi\u0119kkie, 1200 mg"
+      },
+      {
+        "Id": 15827,
+        "SourceTitle": "ChPL Norvasc, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Wp\u0142yw innych produkt\u00F3w leczniczych na amlodypin\u0119   Inhibitory CYP3A4 Jednoczesne stosowanie z silnym lub umiarkowanym inhibitorem CYP3A4 (inhibitory proteazy, azole przeciwgrzybicze, makrolidy, takie jak erytromycyna, klarytromycyna, werapamil lub diltiazem) mog\u0142o powodowa\u0107 znaczne zwi\u0119kszenie wp\u0142ywu amlodypiny na organizm skutkuj\u0105ce zwi\u0119kszonym ryzykiem zmniejszenia ci\u015Bnienia t\u0119tniczego.  Znaczenie kliniczne niniejszej zmiany mo\u017Ce by\u0107 bardziej widoczne u pacjent\u00F3w w podesz\u0142ym wieku, dlatego mo\u017Ce by\u0107 konieczna odpowiednia kontrola kliniczna oraz odpowiednie dostosowanie dawki.   Induktory CYP3A4 Stosowanie amlodypiny jednocze\u015Bnie ze znanymi induktorami CYP3A4 mo\u017Ce zmienia\u0107 jej st\u0119\u017Cenie w osoczu. Dlatego te\u017C, zar\u00F3wno podczas stosowania amlodypiny razem z induktorami CYP3A4, a szczeg\u00F3lnie z silnymi induktorami CYP3A4 (np. ryfampicyna, ziele dziurawca), jak i po jego zako\u0144czeniu, nale\u017Cy kontrolowa\u0107 ci\u015Bnienie krwi i rozwa\u017Cy\u0107 konieczno\u015B\u0107 modyfikacji dawki.  Stosowanie amlodypiny z grejpfrutem lub z sokiem grejpfrutowym nie jest wskazane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 zwi\u0119kszenia biodost\u0119pno\u015Bci, co u niekt\u00F3rych pacjent\u00F3w mo\u017Ce nasila\u0107 obni\u017Cenie ci\u015Bnienia t\u0119tniczego.\r\n\r\n4"
+      },
+      {
+        "Id": 12045,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "\u017Ce digoksyna jest substratem glikoproteiny P (P-gp). Wiadomo, \u017Ce klarytromycyna dzia\u0142a hamuj\u0105co na P-gp. Gdy klarytromycyna podawana jest z digoksyn\u0105,\r\n\r\nhamowanie P-gp przez klarytromycyn\u0119 mo\u017Ce doprowadzi\u0107 do zwi\u0119kszenia nara\u017Cenia na digoksyn\u0119. Po wprowadzeniu klarytromycyny do obrotu, u pacjent\u00F3w otrzymuj\u0105cych jednocze\u015Bnie klarytromycyn\u0119 i digoksyn\u0119 stwierdzano r\u00F3wnie\u017C zwi\u0119kszone st\u0119\u017Cenia digoksyny w surowicy. U niekt\u00F3rych pacjent\u00F3w wyst\u0119powa\u0142y kliniczne objawy zatrucia digoksyn\u0105, w tym zaburzenia rytmu serca mog\u0105ce zagra\u017Ca\u0107 \u017Cyciu. Nale\u017Cy dok\u0142adnie monitorowa\u0107 st\u0119\u017Cenia digoksyny w surowicy, gdy pacjenci otrzymuj\u0105 jednocze\u015Bnie digoksyn\u0119 i klarytromycyn\u0119.  Zydowudyna Jednoczesne doustne podawanie klarytromycyny w postaci tabletek i zydowudyny doros\u0142ym pacjentom zaka\u017Conym HIV mo\u017Ce spowodowa\u0107 zmniejszenie st\u0119\u017Cenia zydowudyny w stanie stacjonarnym. Interakcja ta nie wyst\u0119puje u dzieci zaka\u017Conych HIV, przyjmuj\u0105cych klarytromycyn\u0119 w postaci zawiesiny oraz zydowudyn\u0119 lub dydanozyn\u0119. Wyst\u0105pienie tej interakcji nie jest prawdopodobne, gdy klarytromycyn\u0119 podaje si\u0119 w infuzji do\u017Cylnej.  Fenytoina i walproinian Istniej\u0105 spontaniczne lub opublikowane doniesienia o interakcjach mi\u0119dzy lekami"
+      },
+      {
+        "Id": 164,
+        "SourceTitle": "ChPL Amlozek, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "osowanej w monoterapii. U pacjent\u00F3w stosuj\u0105cych amlodypin\u0119 nale\u017Cy zmniejszy\u0107 dawk\u0119 symwastatyny do 20 mg na dob\u0119.  W badaniach klinicznych dotycz\u0105cych\r\n\r\ninterakcji, amlodypina nie wp\u0142ywa\u0142a na w\u0142a\u015Bciwo\u015Bci farmakokinetyczne atorwastatyny, digoksyny lub warfaryny."
+      },
+      {
+        "Id": 39046,
+        "SourceTitle": "ChPL Taclar, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ci nale\u017Cy zastosowa\u0107 w przypadku innych pochodnych benzodiazepiny metabolizowanych przez CYP3A, w tym triazolamu i alprazolamu. W przypadku pochodnych\r\n\r\nbenzodiazepiny, kt\u00F3rych eliminacja nie zale\u017Cy od CYP3A (temazepam, nitrazepam, lorazepam) klinicznie istotna interakcja z klarytromycyn\u0105 nie jest prawdopodobna.Podczas jednoczesnego stosowania klarytromycyny i triazolamu informowano o interakcjach lek\u00F3w i dzia\u0142aniu na o\u015Brodkowy uk\u0142ad nerwowy (np. senno\u015B\u0107 i zaburzenia \u015Bwiadomo\u015Bci). Wskazane jest kontrolowanie, czy u pacjenta nie wyst\u0119puje nasilone dzia\u0142anie farmakologiczne na OUN.Inne interakcje produkt\u00F3w leczniczychAminoglikozydyNale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas jednoczesnego stosowania klarytromycyny z innymi lekami ototoksycznymi, szczeg\u00F3lnie z aminoglikozydami (patrz punkt 4.4).Kolchicyna8\r\n\r\nKolchicyna jest substratem zar\u00F3wno CYP3A, jak i glikoproteiny P (Pgp), kt\u00F3ra bierze udzia\u0142 w transporcie na zewn\u0105trz kom\u00F3rki. Klarytromycyna i inne antybiotyki makrolidowe s\u0105 znanymi inhibitorami CYP3A i Pgp. Kiedy klarytromycyna i kolchicyna s\u0105 podawane jednocze\u015Bnie, hamowanie Pgp i (lub) CYP3A przez klarytromycyn\u0119 mo\u017Ce powodowa\u0107 zwi\u0119kszenie nara\u017Cenia na kolchicyn\u0119. Nale\u017Cy kontrolowa\u0107, czy"
+      },
+      {
+        "Id": 45205,
+        "SourceTitle": "ChPL Quadrixam, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "nale\u017Cy ponownie rozwa\u017Cy\u0107 spos\u00F3b leczenia. Allopurynol Jednoczesne leczenie indapamidem mo\u017Ce zwi\u0119kszy\u0107 cz\u0119sto\u015B\u0107 reakcji nadwra\u017Cliwo\u015Bci na allopurynol.\r\n\r\nAmlodypina Induktory CYP3A4 W przypadku r\u00F3wnoczesnego podawania znanych induktor\u00F3w CYP3A4, st\u0119\u017Cenie amlodypiny w osoczu mo\u017Ce si\u0119 zmienia\u0107. Dlatego nale\u017Cy monitorowa\u0107 ci\u015Bnienie krwi i rozwa\u017Cy\u0107 konieczno\u015B\u0107 modyfikacji dawki zar\u00F3wno w trakcie, jak i po jednoczesnym leczeniu, w szczeg\u00F3lno\u015Bci silnymi induktorami CYP3A4 (np. ryfampicyna, ziele dziurawca zwyczajnego). Inhibitory CYP3A4 Jednoczesne stosowanie amlodypiny z silnymi lub umiarkowanymi inhibitorami CYP3A4 (inhibitory proteazy, azole przeciwgrzybicze, makrolidy, takie jak erytromycyna lub klarytromycyna, werapamil lub diltiazem) mo\u017Ce powodowa\u0107 znaczne zwi\u0119kszenie st\u0119\u017Cenia amlodypiny. Znaczenie kliniczne tych zmian farmakokinetycznych mo\u017Ce by\u0107 bardziej widoczne u pacjent\u00F3w w podesz\u0142ym wieku. Mo\u017Ce by\u0107 konieczny nadz\u00F3r kliniczny oraz dostosowanie dawki. U pacjent\u00F3w przyjmuj\u0105cych klarytromycyn\u0119 i amlodypin\u0119 istnieje zwi\u0119kszone ryzyko niedoci\u015Bnienia t\u0119tniczego. Podczas jednoczesnego stosowania amlodypiny i klarytromycyny zaleca si\u0119 \u015Bcis\u0142\u0105 obserwacj\u0119 pacjent\u00F3w. Bisoprolol Leki"
+      },
+      {
+        "Id": 28860,
+        "SourceTitle": "ChPL Klacid, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ci nale\u017Cy zastosowa\u0107 w przypadku innych pochodnych benzodiazepiny metabolizowanych przez CYP3A, w tym triazolamu i alprazolamu. W przypadku pochodnych\r\n\r\nbenzodiazepiny, kt\u00F3rych eliminacja nie zale\u017Cy od CYP3A (temazepam, nitrazepam, lorazepam), klinicznie istotna interakcja z klarytromycyn\u0105 nie jest prawdopodobna. Podczas jednoczesnego stosowania klarytromycyny i triazolamu informowano o interakcjach lek\u00F3w i dzia\u0142aniu na o\u015Brodkowy uk\u0142ad nerwowy (np. senno\u015B\u0107 i zaburzenia \u015Bwiadomo\u015Bci). Wskazane jest kontrolowanie, czy u pacjenta nie wyst\u0119puje nasilone dzia\u0142anie farmakologiczne na OUN.  Inne interakcje lek\u00F3w Kolchicyna Kolchicyna jest substratem zar\u00F3wno CYP3A, jak i glikoproteiny P (P-gp), kt\u00F3ra bierze udzia\u0142 w transporcie na zewn\u0105trz kom\u00F3rki. Klarytromycyna i inne antybiotyki makrolidowe s\u0105 znanymi inhibitorami CYP3A i P-gp. Kiedy klarytromycyna i kolchicyna s\u0105 podawane jednocze\u015Bnie, hamowanie P-gp i (lub) CYP3A przez klarytromycyn\u0119 mo\u017Ce powodowa\u0107 zwi\u0119kszenie nara\u017Cenia na kolchicyn\u0119 (patrz punkt 4.3 i 4.4).  Digoksyna Uwa\u017Ca si\u0119, \u017Ce digoksyna jest substratem glikoproteiny P (P-gp). Wiadomo, \u017Ce klarytromycyna dzia\u0142a hamuj\u0105co na P-gp. Gdy klarytromycyna podawana jest z digoksyn\u0105,"
+      }
+    ]
+  },
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 Ibuprom z Diclofenac?",
+    "seconds": 1.246449,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nIbuprom \u2192 Ibuprofen\nDiclofenac \u2192 Diclofenac\n\nDiclofenac \u002B Ibuprofen: Moderate. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Ollama nie zosta\u0142a wywo\u0142ana: brak wystarczaj\u0105cego fragmentu ChPL dotycz\u0105cego tego pytania i obu substancji (dla pary lek\u00F3w). Brak takiego dowodu nie oznacza bezpiecze\u0144stwa; sprawd\u017A r\u0119cznie ChPL i osobny wynik checkera.",
+    "StatusMessage": "Brak dowodu odpowiadaj\u0105cego na pytanie. Ollama nie zosta\u0142a wywo\u0142ana.",
+    "retrievalMode": "Hybrydowe FTS \u002B embeddinggemma: FTS 20, wektorowe 50; aktualne filtry i statusy zachowane.",
+    "indexStatus": "Indeks embeddinggemma gotowy: 3954 unikalnych fragment\u00F3w, 4679 \u017Ar\u00F3de\u0142; sekcja 4.5.",
+    "suggestionChecks": {
+      "ibu": [
+        {
+          "Name": "Ibu",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibu \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibuprofen",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibuprofen \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibutilide",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Ibutilide \u2014 substancja czynna"
+        },
+        {
+          "Name": "Ibum",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibum \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibux",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibux \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibubel",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibubel \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Ibudol",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Ibudol \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "nuro": [
+        {
+          "Name": "Nurodur",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurodur \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nuroflex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nuroflex \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurosmal",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurosmal \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofenxs",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofenxs \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen Sr",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen Sr \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 200",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 200 \u2014 nazwa handlowa; Ibuprofen"
+        },
+        {
+          "Name": "Nurofen 400",
+          "Kind": "nazwa handlowa",
+          "Composition": "Ibuprofen",
+          "Label": "Nurofen 400 \u2014 nazwa handlowa; Ibuprofen"
+        }
+      ],
+      "amlo": [
+        {
+          "Name": "Amlodipine",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Amlodipine \u2014 substancja czynna"
+        },
+        {
+          "Name": "Amlor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlobe",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlobe \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlode",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlode \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlober",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlober \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlocor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlocor \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlodno",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlodno \u2014 nazwa handlowa; Amlodipine"
+        },
+        {
+          "Name": "Amlonor",
+          "Kind": "nazwa handlowa",
+          "Composition": "Amlodipine",
+          "Label": "Amlonor \u2014 nazwa handlowa; Amlodipine"
+        }
+      ],
+      "clar": [
+        {
+          "Name": "Clarithromycin",
+          "Kind": "substancja czynna",
+          "Composition": "",
+          "Label": "Clarithromycin \u2014 substancja czynna"
+        },
+        {
+          "Name": "Clarem",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarem \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarus",
+          "Kind": "nazwa handlowa",
+          "Composition": "Desloratadine",
+          "Label": "Clarus \u2014 nazwa handlowa; Desloratadine"
+        },
+        {
+          "Name": "Clarmac",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarmac \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarimex",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Clarimex \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Claripen",
+          "Kind": "nazwa handlowa",
+          "Composition": "Clarithromycin",
+          "Label": "Claripen \u2014 nazwa handlowa; Clarithromycin"
+        },
+        {
+          "Name": "Clarityn",
+          "Kind": "nazwa handlowa",
+          "Composition": "Loratadine",
+          "Label": "Clarityn \u2014 nazwa handlowa; Loratadine"
+        },
+        {
+          "Name": "Clarzole",
+          "Kind": "nazwa handlowa",
+          "Composition": "Letrozole",
+          "Label": "Clarzole \u2014 nazwa handlowa; Letrozole"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "Id": 6122,
+        "SourceTitle": "ChPL Metafen Ibuprofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ibuprofenu, podobnie jak innych lek\u00F3w z grupy NLPZ, nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z poni\u017Cej wymienionymi lekami: - kwasem acetylosalicylowym: jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1). - innymi lekami z grupy NLPZ: zwi\u0119ksza si\u0119 ryzyko wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych; - lekami przeciwnadci\u015Bnieniowymi: leki z grupy NLPZ mog\u0105 zmniejszy\u0107 skuteczno\u015B\u0107 dzia\u0142ania lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi; - lekami moczop\u0119dnymi: istniej\u0105 nieliczne dowody na zmniejszenie skuteczno\u015Bci dzia\u0142ania lek\u00F3w moczop\u0119dnych; - lekami"
+      },
+      {
+        "Id": 25365,
+        "SourceTitle": "ChPL Diclac, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 tak\u017Ce te zaobserwowane po zastosowaniu innych postaci farmaceutycznych zawieraj\u0105cych diklofenak.  Zaobserwowane interakcje  Silne inhibitory CYP2C9 Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), poniewa\u017C w wyniku zahamowania metabolizmu diklofenaku, jego st\u0119\u017Cenie w osoczu oraz ekspozycja na produkt leczniczy mo\u017Ce znacznie wzrosn\u0105\u0107.  Lit Diklofenak podawany jednocze\u015Bnie z produktami leczniczymi zawieraj\u0105cymi lit mo\u017Ce zwi\u0119ksza\u0107 jego st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna Diklofenak podawany jednocze\u015Bnie z produktami leczniczymi zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi Podobnie jak w przypadku innych NLPZ jednoczesne stosowanie diklofenaku z lekami moczop\u0119dnymi lub lekami zmniejszaj\u0105cymi ci\u015Bnienie t\u0119tnicze krwi (np. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE) mo\u017Ce spowodowa\u0107 zmniejszenie ich dzia\u0142ania przeciwnadci\u015Bnieniowego. Z tego wzgl\u0119du nale\u017Cy ostro\u017Cnie stosowa\u0107 diklofenak jednocze\u015Bnie"
+      },
+      {
+        "Id": 43807,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "wykaza\u0142y interakcj\u0119 pomi\u0119dzy niesteroidowymi lekami przeciwzapalnymi a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Cho\u0107 dotychczas nie\r\n\r\nopisano interakcji pomi\u0119dzy ibuprofenem a pochodnymi sulfonylomocznika, zapobiegawczo zaleca si\u0119 kontrol\u0119 st\u0119\u017Cenia glukozy we krwi w przypadku jednoczesnego stosowania tych lek\u00F3w.  Antybiotyki z grupy chinolon\u00F3w: Dane uzyskane w badaniach na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w z grupy chinolon\u00F3w. Pacjenci przyjmuj\u0105cy NLPZ  i chinolony mog\u0105 by\u0107 nara\u017Ceni na zwi\u0119kszone ryzyko wyst\u0105pienia drgawek.  Mifepryston: Nie nale\u017Cy stosowa\u0107 NLPZ w okresie 8-12 dni po podaniu mifeprystonu, poniewa\u017C mog\u0105 one os\u0142abia\u0107 dzia\u0142anie mifepristonu.  Inhibitory CYP2C9: Jednoczesne stosowanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniach z worykonazolem oraz flukonazolem (inhibitory CYP2C9), wykazano zwi\u0119kszon\u0105 o oko\u0142o 80 do 100% ekspozycj\u0119 S (\u002B)-ibuprofenu. Nale\u017Cy rozwa\u017Cy\u0107 zmniejszenie dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie gdy ibuprofen w du\u017Cych dawkach jest podawany z worykonazolem lub"
+      },
+      {
+        "Id": 29816,
+        "SourceTitle": "ChPL Diclac 100, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 obserwacje dotycz\u0105ce stosowania diklofenaku w czopkach i (lub) w innych postaciach farmaceutycznych.  Silne inhibitory CYP2C9  Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), gdy\u017C w wyniku zahamowania metabolizmu diklofenaku jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.  Lit  Diklofenak mo\u017Ce zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu jednocze\u015Bnie podawanego litu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna  Diklofenak podawany jednocze\u015Bnie z lekami zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi Tak jak inne NLPZ, diklofenak mo\u017Ce os\u0142abia\u0107 dzia\u0142anie przeciwnadci\u015Bnieniowe jednocze\u015Bnie stosowanych lek\u00F3w moczop\u0119dnych lub lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi (tj. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE). Z powodu zwi\u0119kszonego ryzyka dzia\u0142ania nefrotoksycznego, pacjent\u00F3w nale\u017Cy odpowiednio nawadnia\u0107 i okresowo kontrolowa\u0107 czynno\u015B\u0107 nerek po rozpocz\u0119ciu leczenia skojarzonego oraz w trakcie jego trwania,"
+      },
+      {
+        "Id": 11235,
+        "SourceTitle": "ChPL Ibufen dla dzieci o smaku malinowym, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ibuprofenu nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z poni\u017Cej wymienionymi lekami:  Kwas acetylosalicylowy: jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  Inne niesteroidowe leki przeciwzapalne, w tym selektywne inhibitory COX-2: nale\u017Cy unika\u0107 jednoczesnego przyjmowania dw\u00F3ch lub wi\u0119cej niesteroidowych lek\u00F3w przeciwzapalnych ze wzgl\u0119du na zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144 niepo\u017C\u0105danych (patrz punkt 4.4).\r\n\r\n6 Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas jednoczesnego stosowania ibuprofenu z poni\u017Cej wymienionymi lekami:  Kortykosteroidy: zwi\u0119ksza"
+      },
+      {
+        "Id": 29776,
+        "SourceTitle": "ChPL Diclac 50, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 obserwacje dotycz\u0105ce stosowania diklofenaku w czopkach i (lub) w innych postaciach farmaceutycznych.  Silne inhibitory CYP2C9  Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), gdy\u017C w wyniku zahamowania metabolizmu diklofenaku jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.  Lit  Diklofenak mo\u017Ce zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu jednocze\u015Bnie podawanego litu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna  Diklofenak podawany jednocze\u015Bnie z lekami zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi Tak jak inne NLPZ, diklofenak mo\u017Ce os\u0142abia\u0107 dzia\u0142anie przeciwnadci\u015Bnieniowe jednocze\u015Bnie stosowanych lek\u00F3w moczop\u0119dnych lub lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi (tj. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE). Z powodu zwi\u0119kszonego ryzyka dzia\u0142ania nefrotoksycznego, pacjent\u00F3w nale\u017Cy odpowiednio nawadnia\u0107 i okresowo kontrolowa\u0107 czynno\u015B\u0107 nerek po rozpocz\u0119ciu leczenia skojarzonego oraz w trakcie jego trwania,"
+      },
+      {
+        "Id": 11239,
+        "SourceTitle": "ChPL Ibufen dla dzieci o smaku malinowym, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "cznicze zawieraj\u0105ce probenecyd lub sulfinpirazon mog\u0105 op\u00F3\u017Ania\u0107 wydalanie ibuprofenu.  Cholestyramina: w przypadku jednoczesnego podawania ibuprofenu i\r\n\r\ncholestyraminy, absorpcja ibuprofenu jest op\u00F3\u017Aniona i zmniejszona (25%). Ibuprofen nale\u017Cy podawa\u0107 z zachowaniem kilkugodzinnego odst\u0119pu.  Worykonazol lub flukonazol: zwi\u0119kszenie o oko\u0142o 80 do 100% dost\u0119pno\u015Bci ibuprofenu S(\u002B) ujawniono w badaniach z flukonazolem i worykonazolem (inhibitory enzym\u00F3w CYP2C9). Nale\u017Cy rozwa\u017Cy\u0107 zmniejszenie dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie w przypadku podawania du\u017Cej dawki ibuprofenu z worykonazolem lub flukonazolem."
+      },
+      {
+        "Id": 23559,
+        "SourceTitle": "ChPL Diclac 50, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 obserwacje dotycz\u0105ce stosowania diklofenaku w tabletkach dojelitowych i (lub) w innych postaciach farmaceutycznych.  Silne inhibitory CYP2C9  Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), poniewa\u017C w wyniku zahamowania metabolizmu diklofenaku, jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.  Lit Diklofenak mo\u017Ce zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu jednocze\u015Bnie podawanego litu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna  Diklofenak podawany jednocze\u015Bnie z lekami zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi  Tak jak inne NLPZ, diklofenak mo\u017Ce os\u0142abia\u0107 dzia\u0142anie przeciwnadci\u015Bnieniowe jednocze\u015Bnie stosowanych lek\u00F3w moczop\u0119dnych lub lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze (tj. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE). Dlatego podczas leczenia skojarzonego nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107. Z powodu zwi\u0119kszonego ryzyka dzia\u0142ania nefrotoksycznego, pacjent\u00F3w nale\u017Cy odpowiednio nawadnia\u0107 i okresowo kontrolowa\u0107"
+      },
+      {
+        "Id": 15966,
+        "SourceTitle": "ChPL Kidofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "onych jednocze\u015Bnie    ibuprofenem i zydowudyn\u0105; - glikozydy nasercowe: NLPZ mog\u0105 nasila\u0107 objawy niewydolno\u015Bci serca i zwi\u0119ksza\u0107 st\u0119\u017Cenie    glikozyd\u00F3w\r\n\r\nnasercowych w osoczu; - mifepryston: NLPZ stosowane w okresie 8-12 dni po podaniu mifeprystonu mog\u0105 zmniejsza\u0107 jego    skuteczno\u015B\u0107; - cyklosporyna: r\u00F3wnoczesne stosowanie NLPZ i cyklosporyny zwi\u0119ksza ryzyko dzia\u0142ania    nefrotoksycznego; - antybiotyki chinolonowe: jednoczesne stosowanie NLPZ z antybiotykami chinolonowymi zwi\u0119ksza    ryzyko wyst\u0105pienia drgawek; -  takrolimus: istnieje zwi\u0119kszone ryzyko uszkodzenia nerek;  - leki antyagregacyjne i selektywne inhibitory wychwytu zwrotnego serotoniny: zwi\u0119kszone ryzyko    krwawienia z przewodu pokarmowego; - probenecyd i sulfinpyrazon: mog\u0105 op\u00F3\u017Ania\u0107 wydalanie ibuprofenu; - pochodne sulfonylomocznika: badania kliniczne wykaza\u0142y interakcje pomi\u0119dzy niesteroidowymi    lekami przeciwzapalnymi, a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Cho\u0107    dotychczas nie opisano interakcji pomi\u0119dzy ibuprofenem, a pochodnymi sulfonylomocznika,    zapobiegawczo zaleca si\u0119 kontrole st\u0119\u017Cenia glukozy we krwi w przypadku jednoczesnego stosowania    tych lek\u00F3w.  Z danych klinicznych wynika,"
+      },
+      {
+        "Id": 42603,
+        "SourceTitle": "ChPL Diclac 150 Duo, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 obserwacje dotycz\u0105ce stosowania diklofenaku w tabletkach o zmodyfikowanym uwalnianiu i (lub) w innych postaciach farmaceutycznych.  Silne inhibitory CYP2C9  Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), gdy\u017C w wyniku zahamowania metabolizmu diklofenaku jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.\r\n\r\n6  PSUSA 1048/201809\u002BPSUSA/00001048/202409  Lit  Diklofenak mo\u017Ce zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu jednocze\u015Bnie podawanego litu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna  Diklofenak podawany jednocze\u015Bnie z lekami zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi Tak jak inne NLPZ, diklofenak mo\u017Ce os\u0142abia\u0107 dzia\u0142anie przeciwnadci\u015Bnieniowe jednocze\u015Bnie stosowanych lek\u00F3w moczop\u0119dnych lub lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi (tj. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE). Z powodu zwi\u0119kszonego ryzyka dzia\u0142ania nefrotoksycznego, pacjent\u00F3w nale\u017Cy odpowiednio nawadnia\u0107 i okresowo kontrolowa\u0107 czynno\u015B\u0107"
+      },
+      {
+        "Id": 43501,
+        "SourceTitle": "ChPL Ibuprom RR MAX, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Nie nale\u017Cy stosowa\u0107 ibuprofenu jednocze\u015Bnie z nast\u0119puj\u0105cymi lekami: \u00AD innymi niesteroidowymi lekami przeciwzapalnymi (NLPZ) ze wzgl\u0119du na zwi\u0119kszone ryzyko wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych; \u00AD lekami przeciwnadci\u015Bnieniowymi, np. moczop\u0119dnymi, gdy\u017C NLPZ mog\u0105 powodowa\u0107 zmniejszenie skuteczno\u015Bci dzia\u0142ania tych lek\u00F3w; \u00AD lekami przeciwzakrzepowymi, gdy\u017C NLPZ mog\u0105 nasila\u0107 dzia\u0142anie lek\u00F3w zmniejszaj\u0105cych krzepliwo\u015B\u0107 krwi; \u00AD litem i metotreksatem \u2013 NLPZ mog\u0105 zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu litu i metotreksatu; \u00AD kortykosteroidami \u2013 NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko krwawie\u0144 z przewodu pokarmowego; \u00AD zydowudyn\u0105 \u2013 mo\u017Ce wyd\u0142u\u017Ca\u0107 czas krwawienia; \u00AD kwasem acetylosalicylowym \u2013 jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te\r\n\r\n4/9  s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107"
+      },
+      {
+        "Id": 42562,
+        "SourceTitle": "ChPL Diclac 75 Duo, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 obserwacje dotycz\u0105ce stosowania diklofenaku w tabletkach o zmodyfikowanym uwalnianiu i (lub) w innych postaciach farmaceutycznych.  Silne inhibitory CYP2C9  Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas przepisywania diklofenaku wraz z silnymi inhibitorami CYP2C9 (takimi jak worykonazol), gdy\u017C w wyniku zahamowania metabolizmu diklofenaku jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.\r\n\r\n6  PSUSA 1048/201809\u002BPSUSA/00001048/202409  Lit  Diklofenak mo\u017Ce zwi\u0119ksza\u0107 st\u0119\u017Cenie w osoczu jednocze\u015Bnie podawanego litu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu.  Digoksyna  Diklofenak podawany jednocze\u015Bnie z lekami zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi Tak jak inne NLPZ, diklofenak mo\u017Ce os\u0142abia\u0107 dzia\u0142anie przeciwnadci\u015Bnieniowe jednocze\u015Bnie stosowanych lek\u00F3w moczop\u0119dnych lub lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi (tj. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory ACE). Z powodu zwi\u0119kszonego ryzyka dzia\u0142ania nefrotoksycznego, pacjent\u00F3w nale\u017Cy odpowiednio nawadnia\u0107 i okresowo kontrolowa\u0107 czynno\u015B\u0107"
+      },
+      {
+        "Id": 43803,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Kwas acetylosalicylowy (ma\u0142e dawki): Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  Inne NLPZ, w tym selektywne inhibitory cyklooksygenazy-2: Jednoczesne stosowanie kilku NLPZ mo\u017Ce zwi\u0119ksza\u0107 ryzyko owrzodzenia przewodu pokarmowego oraz krwawienia ze wzgl\u0119du na dzia\u0142anie synergistyczne. Z tego wzgl\u0119du nale\u017Cy unika\u0107\r\n\r\njednoczesnego stosowania ibuprofenu z innymi NLPZ (patrz punkt 4.4).  Digoksyna, fenytoina, lit: Jednoczesne stosowanie produktu leczniczego z produktami leczniczymi zawieraj\u0105cymi digoksyn\u0119, fenytoin\u0119 lub lit mo\u017Ce"
+      },
+      {
+        "Id": 26094,
+        "SourceTitle": "ChPL Felogel neo, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Po zastosowaniu \u017Celu na sk\u00F3r\u0119, ryzyko wyst\u0105pienia interakcji z innymi lekami jest niewielkie ze wzgl\u0119du na niewielk\u0105 ilo\u015B\u0107 diklofenaku, kt\u00F3ra ulega wch\u0142oni\u0119ciu do kr\u0105\u017Cenia og\u00F3lnego. - Nale\u017Cy unika\u0107 r\u00F3wnoczesnego podawania diklofenaku wraz z innymi NLPZ, w tym selektywnymi inhibitorami COX-2, z powodu wy\u017Cszego ryzyka wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych, chocia\u017C wyst\u0105pienie takich interakcji jest ma\u0142o prawdopodobne po miejscowym stosowaniu diklofenaku. - R\u00F3wnoczesne podawanie diklofenaku i kwasu acetylosalicylowego lub kortykosteroid\u00F3w zwi\u0119ksza ryzyko dolegliwo\u015Bci ze strony przewodu pokarmowego, chocia\u017C wyst\u0105pienie takich interakcji jest ma\u0142o prawdopodobne po miejscowym stosowaniu diklofenaku. - Niesteroidowe leki przeciwzapalne mog\u0105 wchodzi\u0107 w interakcje z lekami obni\u017Caj\u0105cymi ci\u015Bnienie krwi, os\u0142abiaj\u0105c ich dzia\u0142anie, ale mo\u017Cliwo\u015B\u0107 wyst\u0105pienia tego zjawiska po miejscowym podawaniu diklofenaku jest bardzo ma\u0142a."
+      },
+      {
+        "Id": 43149,
+        "SourceTitle": "ChPL Modafen Extra Grip, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ego podawania obu produkt\u00F3w leczniczych. Zydowudyna: Istniej\u0105 dowody na zwi\u0119kszone ryzyko powstawania krwiak\u00F3w i krwiak\u00F3w u pacjent\u00F3w  z hemofili\u0105 HIV\r\n\r\n(\u002B) leczonych jednocze\u015Bnie zydowudyn\u0105 i ibuprofenem. Sulfonylomoczniki: Badania kliniczne wykaza\u0142y interakcje mi\u0119dzy niesteroidowymi lekami przeciwzapalnymi  a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Chocia\u017C interakcje mi\u0119dzy\r\n\r\n9 ibuprofenem i pochodnymi sulfonylomocznika nie zosta\u0142y dotychczas opisane, zaleca si\u0119 sprawdzenie warto\u015Bci st\u0119\u017Cenia glukozy we krwi jako \u015Brodek ostro\u017Cno\u015Bci przy jednoczesnym przyjmowaniu. Antybiotyki chinolonowe: Dane z bada\u0144 na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko wyst\u0105pienia drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w chinolonowych. U pacjent\u00F3w przyjmuj\u0105cych NLPZ i chinolony mo\u017Ce wyst\u0119powa\u0107 zwi\u0119kszone ryzyko wyst\u0105pienia drgawek. Heparyny; Gingko biloba: Zwi\u0119kszone ryzyko krwawienia. Inhibitory CYP2C9: Jednoczesne podawanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniu  z worykonazolem i flukonazolem (inhibitory CYP2C9) wykazano zwi\u0119kszon\u0105 ekspozycj\u0119 na  S (\u002B)-ibuprofen o oko\u0142o 80 do 100%. Nale\u017Cy rozwa\u017Cy\u0107"
+      },
+      {
+        "Id": 16105,
+        "SourceTitle": "ChPL Olfen 100 SR, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Opisane interakcje uwzgl\u0119dniaj\u0105 tak\u017Ce te, kt\u00F3re zosta\u0142y zaobserwowane po zastosowaniu innych postaci farmaceutycznych zawieraj\u0105cych diklofenak.  Zaobserwowane interakcje Silne inhibitory CYP2C9: Nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas podawania diklofenaku wraz  z silnymi inhibitorami CYP2C9 (takimi jak sulfinpirazon i worykonazol), poniewa\u017C w wyniku zahamowania metabolizmu diklofenaku jego st\u0119\u017Cenie w osoczu oraz ekspozycja na lek mo\u017Ce znacznie wzrosn\u0105\u0107.  Lit: Diklofenak podawany jednocze\u015Bnie z produktami leczniczymi zawieraj\u0105cymi lit mo\u017Ce zwi\u0119ksza\u0107 jego st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia litu w surowicy.  Digoksyna: Diklofenak podawany jednocze\u015Bnie z produktami leczniczymi zawieraj\u0105cymi digoksyn\u0119 mo\u017Ce zwi\u0119ksza\u0107 jej st\u0119\u017Cenie w osoczu. Zaleca si\u0119 monitorowanie st\u0119\u017Cenia digoksyny w surowicy.  Leki moczop\u0119dne i leki zmniejszaj\u0105ce ci\u015Bnienie krwi: Podobnie jak w przypadku innych NLPZ jednoczesne stosowanie diklofenaku z lekami moczop\u0119dnymi lub lekami zmniejszaj\u0105cymi ci\u015Bnienie t\u0119tnicze krwi (np. leki blokuj\u0105ce receptory beta-adrenergiczne, inhibitory konwertazy angiotensyny (ACE)) mo\u017Ce spowodowa\u0107 zmniejszenie ich dzia\u0142ania przeciwnadci\u015Bnieniowego."
+      },
+      {
+        "Id": 34454,
+        "SourceTitle": "ChPL Nurofen Forte, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Nale\u017Cy unika\u0107 stosowania ibuprofenu jednocze\u015Bnie z lekami wymienionymi poni\u017Cej:  \u2022 Kwas acetylosalicylowy, o ile lekarz nie zaleci\u0142 stosowania ma\u0142ych dawek kwasu acetylosalicylowego (nie wi\u0119cej ni\u017C 75 mg na dob\u0119), ze wzgl\u0119du na mo\u017Cliwe zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144 niepo\u017C\u0105danych (patrz punkt 4.4). Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1).  \u2022 Inne NLPZ, w tym selektywne inhibitory cyklooksygenazy-2. Nale\u017Cy unika\u0107 r\u00F3wnoczesnego stosowania dw\u00F3ch lub wi\u0119cej NLPZ, ze wzgl\u0119du na mo\u017Cliwe zwi\u0119kszenie ryzyka wyst\u0119powania dzia\u0142a\u0144"
+      },
+      {
+        "Id": 23563,
+        "SourceTitle": "ChPL Diclac 50, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "szenie st\u0119\u017Cenia metotreksatu we krwi i zwi\u0119kszenie jego dzia\u0142ania toksycznego.  Kolestypol i kolestyramina:  Zwi\u0105zki te mog\u0105 spowodowa\u0107 op\u00F3\u017Anienie lub\r\n\r\nzmniejszenie wch\u0142aniania diklofenaku. W zwi\u0105zku z tym, zalecane jest stosowanie diklofenaku przynajmniej 1 godzin\u0119 przed lub od 4 do 6 godzin po przyj\u0119ciu kolestypolu lub kolestyraminy."
+      },
+      {
+        "Id": 42293,
+        "SourceTitle": "ChPL Ibum Sprint, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "zaleca si\u0119 kontrol\u0119 litu i metotreksatu w surowicy, \u2212 zydowudyna - istniej\u0105 dowody na wyd\u0142u\u017Cenie okresu krwawienia u pacjent\u00F3w leczonych jednocze\u015Bnie\r\n\r\nibuprofenem i zydowudyn\u0105, \u2212 kortykosteroidy - r\u00F3wnoczesne stosowanie kortykosteroid\u00F3w i ibuprofenu zwi\u0119ksza ryzyko dzia\u0142a\u0144 niepo\u017C\u0105danych, zw\u0142aszcza w obr\u0119bie przewodu pokarmowego.  Jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek  kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1)."
+      },
+      {
+        "Id": 31535,
+        "SourceTitle": "ChPL DicloDuo gel, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Po podaniu na sk\u00F3r\u0119, ilo\u015B\u0107 diklofenaku, kt\u00F3ra ulega wch\u0142oni\u0119ciu do kr\u0105\u017Cenia og\u00F3lnego jest nieznaczna. Z tego powodu prawdopodobie\u0144stwo wyst\u0105pienia interakcji z innymi lekami jest niskie."
+      }
+    ]
+  }
+]

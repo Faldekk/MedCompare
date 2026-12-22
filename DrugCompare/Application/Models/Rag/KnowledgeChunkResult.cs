@@ -2,6 +2,8 @@
 
 public sealed class KnowledgeChunkResult
 {
+    // Per-request context, never persisted in the clinical database.
+    public IReadOnlyList<string> RequiredInteractionSubstances { get; set; } = [];
     public long Id { get; set; }
 
     public string SourceType { get; set; } = string.Empty;

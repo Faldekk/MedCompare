@@ -1,0 +1,443 @@
+{
+  "Imported": 1,
+  "Skipped": 12,
+  "Cancelled": false,
+  "BackupPath": "C:\\Users\\jmiku\\AppData\\Local\\ClinicDaddy\\backups\\medcompare-before-chpl-20261014-113131-1d447c06b44743d3b33026e0e75ccc96.db",
+  "Failures": [
+    {
+      "ProductId": 15,
+      "ProductName": "Bronchicum T",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 21,
+      "ProductName": "Lacipil",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 25,
+      "ProductName": "Imovane",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 29,
+      "ProductName": "Pelogel",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 38,
+      "ProductName": "Coffepirine Tabletki od b\u00F3lu g\u0142owy",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 44,
+      "ProductName": "Zyrtec",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 67,
+      "ProductName": "Addiphos",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 68,
+      "ProductName": "Ascorvita",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 74,
+      "ProductName": "Aethylum chloratum Filofarm",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 77,
+      "ProductName": "Akineton",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 78,
+      "ProductName": "Akineton",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 83,
+      "ProductName": "Aksoderm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 85,
+      "ProductName": "Alantan-Plus",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 86,
+      "ProductName": "Alantavit",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 99,
+      "ProductName": "Alfadiol",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 100,
+      "ProductName": "Alfadiol",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 116,
+      "ProductName": "Acatar Acti Form",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 129,
+      "ProductName": "Parvoerysin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 133,
+      "ProductName": "Rennie Antacidum",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 138,
+      "ProductName": "AviPro Salmonella Duo",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 139,
+      "ProductName": "Antypot",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 140,
+      "ProductName": "Carboplatin Pfizer",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 142,
+      "ProductName": "Apap",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 146,
+      "ProductName": "Aphtin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 152,
+      "ProductName": "Argol Essenza Balsamica",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 155,
+      "ProductName": "Artemisol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 157,
+      "ProductName": "Asmag",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 158,
+      "ProductName": "Asmag forte",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 176,
+      "ProductName": "Azucalen",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 178,
+      "ProductName": "Azulan",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 185,
+      "ProductName": "Bals Sulphur \u017Cel",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 189,
+      "ProductName": "Bellapan",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 190,
+      "ProductName": "Bellergot",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 191,
+      "ProductName": "Bengay Ma\u015B\u0107 Przeciwb\u00F3lowa",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 192,
+      "ProductName": "Benalapril 5",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 199,
+      "ProductName": "Beta-Karoten Amara",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 201,
+      "ProductName": "Betadine",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 205,
+      "ProductName": "Betoptic 0,5%",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 208,
+      "ProductName": "Isoptin 40",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 211,
+      "ProductName": "Biofuroksym",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 219,
+      "ProductName": "Biotrakson",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 222,
+      "ProductName": "Bioxetin",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 231,
+      "ProductName": "Braunovidon",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 247,
+      "ProductName": "Calcium gluconicum Farmapol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 256,
+      "ProductName": "Capsigel N",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 268,
+      "ProductName": "Cebion",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 273,
+      "ProductName": "Longamox",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 277,
+      "ProductName": "Cefalgin Migraplus",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 288,
+      "ProductName": "Chloropernazinum",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 289,
+      "ProductName": "Chlorprothixen Zentiva",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 293,
+      "ProductName": "Cholitol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 302,
+      "ProductName": "Doxar",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 307,
+      "ProductName": "Clonazepamum TZF",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 319,
+      "ProductName": "Coffecorn forte",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 320,
+      "ProductName": "Coffecorn mite",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 323,
+      "ProductName": "Colistin TZF",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 335,
+      "ProductName": "Cordarone",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 336,
+      "ProductName": "Cordarone",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 338,
+      "ProductName": "Deca-Durabolin",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 339,
+      "ProductName": "Cortineff",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 344,
+      "ProductName": "Crotamiton Farmapol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 345,
+      "ProductName": "Crotamiton Farmapol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 353,
+      "ProductName": "Cyclonamine 12,5%",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 365,
+      "ProductName": "Dalacin C",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 373,
+      "ProductName": "Davercin",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 377,
+      "ProductName": "Decaldol",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 379,
+      "ProductName": "Deflegmin Baby",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 380,
+      "ProductName": "Deflegmin EFFECT",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 382,
+      "ProductName": "Delacet",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 383,
+      "ProductName": "Fortiven Gel",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 393,
+      "ProductName": "Puder P\u0142ynny Dermopur",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 394,
+      "ProductName": "Dermosavit",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 398,
+      "ProductName": "Dermovit F",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 404,
+      "ProductName": "Dexamethason WZF 0,1%",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 405,
+      "ProductName": "Pabi-Dexamethason",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 406,
+      "ProductName": "Pabi-Dexamethason",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 407,
+      "ProductName": "Dexamytrex",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 417,
+      "ProductName": "Dicortineff",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 419,
+      "ProductName": "Digestonic",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 429,
+      "ProductName": "Diprogenta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 430,
+      "ProductName": "Diprogenta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 436,
+      "ProductName": "DISTREPTAZA",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 437,
+      "ProductName": "Biostrepta",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 440,
+      "ProductName": "Eltroxin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 441,
+      "ProductName": "Ditropan",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 447,
+      "ProductName": "Eltroxin",
+      "Message": "Link nie zwr\u00F3ci\u0142 pliku PDF ChPL. Wklej bezpo\u015Bredni link do PDF, a nie stron\u0119 internetow\u0105."
+    },
+    {
+      "ProductId": 448,
+      "ProductName": "Dolomit VIS",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    }
+  ]
+}

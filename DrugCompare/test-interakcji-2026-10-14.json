@@ -1,0 +1,265 @@
+{
+  "database": "C:\\Users\\jmiku\\AppData\\Local\\ClinicDaddy\\data\\medcompare.db",
+  "databaseMode": "ReadOnly",
+  "actualHistoryWritten": false,
+  "cases": [
+    {
+      "input": [
+        "ibuprofen",
+        "diclofenac"
+      ],
+      "rationale": "NSAIDs: propionic acid vs phenylacetic acid",
+      "resolved": [
+        {
+          "DatabaseId": 532,
+          "Name": "Ibuprofen",
+          "NormalizedName": "ibuprofen",
+          "DDInterId": "DDInter900",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Ibuprofen (DDInter900)"
+        },
+        {
+          "DatabaseId": 297,
+          "Name": "Diclofenac",
+          "NormalizedName": "diclofenac",
+          "DDInterId": "DDInter537",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Diclofenac (DDInter537)"
+        }
+      ],
+      "results": [
+        {
+          "SubstanceA": "Diclofenac",
+          "SubstanceB": "Ibuprofen",
+          "Severity": "Moderate",
+          "Message": "Interaction found between Diclofenac and Ibuprofen. Severity: Moderate. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "ResultSummaryMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Moderate.",
+      "StatusMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Moderate. Zapisano w historii.",
+      "reverseResults": [
+        {
+          "SubstanceA": "Diclofenac",
+          "SubstanceB": "Ibuprofen",
+          "Severity": "Moderate",
+          "Message": "Interaction found between Diclofenac and Ibuprofen. Severity: Moderate. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "nameOnlyResults": [
+        {
+          "SubstanceA": "Ibuprofen",
+          "SubstanceB": "Diclofenac",
+          "Severity": "Moderate",
+          "Message": "Interaction found between Ibuprofen and Diclofenac. Severity: Moderate. Match: name fallback. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "historyWritesIntercepted": 1
+    },
+    {
+      "input": [
+        "ibuprofen",
+        "ketorolac"
+      ],
+      "rationale": "NSAIDs: propionic acid vs pyrrolizine carboxylic acid",
+      "resolved": [
+        {
+          "DatabaseId": 532,
+          "Name": "Ibuprofen",
+          "NormalizedName": "ibuprofen",
+          "DDInterId": "DDInter900",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Ibuprofen (DDInter900)"
+        },
+        {
+          "DatabaseId": 538,
+          "Name": "Ketorolac",
+          "NormalizedName": "ketorolac",
+          "DDInterId": "DDInter1010",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Ketorolac (DDInter1010)"
+        }
+      ],
+      "results": [
+        {
+          "SubstanceA": "Ibuprofen",
+          "SubstanceB": "Ketorolac",
+          "Severity": "Major",
+          "Message": "Interaction found between Ibuprofen and Ketorolac. Severity: Major. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "ResultSummaryMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Major.",
+      "StatusMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Major. Zapisano w historii.",
+      "reverseResults": [
+        {
+          "SubstanceA": "Ibuprofen",
+          "SubstanceB": "Ketorolac",
+          "Severity": "Major",
+          "Message": "Interaction found between Ibuprofen and Ketorolac. Severity: Major. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "nameOnlyResults": [
+        {
+          "SubstanceA": "Ibuprofen",
+          "SubstanceB": "Ketorolac",
+          "Severity": "Major",
+          "Message": "Interaction found between Ibuprofen and Ketorolac. Severity: Major. Match: name fallback. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "historyWritesIntercepted": 1
+    },
+    {
+      "input": [
+        "sertraline",
+        "fluoxetine"
+      ],
+      "rationale": "SSRIs: structurally distinct antidepressants",
+      "resolved": [
+        {
+          "DatabaseId": 412,
+          "Name": "Sertraline",
+          "NormalizedName": "sertraline",
+          "DDInterId": "DDInter1662",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Sertraline (DDInter1662)"
+        },
+        {
+          "DatabaseId": 316,
+          "Name": "Fluoxetine",
+          "NormalizedName": "fluoxetine",
+          "DDInterId": "DDInter758",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Fluoxetine (DDInter758)"
+        }
+      ],
+      "results": [],
+      "ResultSummaryMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne.",
+      "StatusMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne. Zapisano w historii.",
+      "reverseResults": [],
+      "nameOnlyResults": [],
+      "historyWritesIntercepted": 1
+    },
+    {
+      "input": [
+        "sildenafil",
+        "tadalafil"
+      ],
+      "rationale": "PDE5 inhibitors: distinct heterocyclic scaffolds",
+      "resolved": [
+        {
+          "DatabaseId": 884,
+          "Name": "Sildenafil",
+          "NormalizedName": "sildenafil",
+          "DDInterId": "DDInter1666",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Sildenafil (DDInter1666)"
+        },
+        {
+          "DatabaseId": 1008,
+          "Name": "Tadalafil",
+          "NormalizedName": "tadalafil",
+          "DDInterId": "DDInter1736",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Tadalafil (DDInter1736)"
+        }
+      ],
+      "results": [],
+      "ResultSummaryMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne.",
+      "StatusMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne. Zapisano w historii.",
+      "reverseResults": [],
+      "nameOnlyResults": [],
+      "historyWritesIntercepted": 1
+    },
+    {
+      "input": [
+        "warfarin",
+        "apixaban"
+      ],
+      "rationale": "Anticoagulants: coumarin vitamin K antagonist vs direct factor Xa inhibitor",
+      "resolved": [
+        {
+          "DatabaseId": 592,
+          "Name": "Warfarin",
+          "NormalizedName": "warfarin",
+          "DDInterId": "DDInter1951",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Warfarin (DDInter1951)"
+        },
+        {
+          "DatabaseId": 487,
+          "Name": "Apixaban",
+          "NormalizedName": "apixaban",
+          "DDInterId": "DDInter108",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Apixaban (DDInter108)"
+        }
+      ],
+      "results": [
+        {
+          "SubstanceA": "Apixaban",
+          "SubstanceB": "Warfarin",
+          "Severity": "Major",
+          "Message": "Interaction found between Apixaban and Warfarin. Severity: Major. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "ResultSummaryMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Major.",
+      "StatusMessage": "Znalezione interakcje: 1. Najwy\u017Csze ryzyko: Major. Zapisano w historii.",
+      "reverseResults": [
+        {
+          "SubstanceA": "Apixaban",
+          "SubstanceB": "Warfarin",
+          "Severity": "Major",
+          "Message": "Interaction found between Apixaban and Warfarin. Severity: Major. Match: ID match. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "nameOnlyResults": [
+        {
+          "SubstanceA": "Warfarin",
+          "SubstanceB": "Apixaban",
+          "Severity": "Major",
+          "Message": "Interaction found between Warfarin and Apixaban. Severity: Major. Match: name fallback. Verify clinically.",
+          "Source": "DDInter 2.0"
+        }
+      ],
+      "historyWritesIntercepted": 1
+    },
+    {
+      "input": [
+        "sertraline",
+        "phenelzine"
+      ],
+      "rationale": "Antidepressants: SSRI vs MAOI; contraindication control",
+      "resolved": [
+        {
+          "DatabaseId": 412,
+          "Name": "Sertraline",
+          "NormalizedName": "sertraline",
+          "DDInterId": "DDInter1662",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Sertraline (DDInter1662)"
+        },
+        {
+          "DatabaseId": 1361,
+          "Name": "Phenelzine",
+          "NormalizedName": "phenelzine",
+          "DDInterId": "DDInter1440",
+          "Source": "DDInter 2.0",
+          "DisplayName": "Phenelzine (DDInter1440)"
+        }
+      ],
+      "results": [],
+      "ResultSummaryMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne.",
+      "StatusMessage": "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, \u017Ce po\u0142\u0105czenie jest bezpieczne. Zapisano w historii.",
+      "reverseResults": [],
+      "nameOnlyResults": [],
+      "historyWritesIntercepted": 1
+    }
+  ]
+}

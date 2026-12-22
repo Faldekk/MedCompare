@@ -50,6 +50,49 @@ public sealed class ViewLoadingTests
                     view.UpdateLayout();
                 }
 
+                var evidenceView = (EvidenceAssistantView)views[0];
+                var feedbackFixture = new EvidenceAnswerFixture();
+                evidenceView.DataContext = feedbackFixture;
+                evidenceView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                evidenceView.UpdateLayout();
+                var answerBox = (TextBox)evidenceView.FindName("RagAnswerTextBox");
+                answerBox.GetBindingExpression(TextBox.TextProperty)!.UpdateTarget();
+                Assert.AreEqual("Test widoczności odpowiedzi RAG", answerBox.Text);
+                Assert.IsTrue(answerBox.ActualHeight > 0, "Pole odpowiedzi musi mieć niezerową wysokość.");
+                feedbackFixture.GeneratedAnswer = string.Join(" ", Enumerable.Repeat("Długi wynik operacji RAG.", 250));
+                feedbackFixture.StatusMessage = string.Join(" ", Enumerable.Repeat("Brak zatwierdzonych źródeł.", 30));
+                evidenceView.DataContext = null;
+                evidenceView.DataContext = feedbackFixture;
+                evidenceView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                foreach (var size in new[] { new Size(620, 480), new Size(800, 600), new Size(1100, 760) })
+                {
+                    evidenceView.Measure(size);
+                    evidenceView.Arrange(new Rect(new Point(), size));
+                    evidenceView.UpdateLayout();
+                    answerBox.ApplyTemplate();
+                    answerBox.UpdateLayout();
+                    Assert.AreEqual(feedbackFixture.GeneratedAnswer, answerBox.Text,
+                        "Widok musi zachować pełny tekst odpowiedzi.");
+                    Assert.AreEqual(ScrollBarVisibility.Visible, answerBox.VerticalScrollBarVisibility);
+                    var answerScroll = (ScrollViewer)answerBox.Template.FindName("PART_ContentHost", answerBox);
+                    Assert.IsTrue(answerScroll.ScrollableHeight > 0,
+                        "Długa odpowiedź musi mieć przewijalną zawartość, a nie być ucięta.");
+                    Assert.AreEqual(Visibility.Visible, answerScroll.ComputedVerticalScrollBarVisibility);
+                    answerBox.ScrollToEnd();
+                    answerBox.UpdateLayout();
+                    Assert.IsTrue(answerScroll.VerticalOffset > 0,
+                        "Użytkownik musi móc przewinąć odpowiedź do końca.");
+                    answerBox.ScrollToHome();
+                    var queryPanel = (FrameworkElement)evidenceView.FindName("RagQueryPanel");
+                    var responsePanel = (FrameworkElement)evidenceView.FindName("RagResponsePanel");
+                    var sourcesPanel = (FrameworkElement)evidenceView.FindName("RagSourcesPanel");
+                    var queryTop = queryPanel.TranslatePoint(new Point(), evidenceView).Y;
+                    var responseTop = responsePanel.TranslatePoint(new Point(), evidenceView).Y;
+                    var sourcesTop = sourcesPanel.TranslatePoint(new Point(), evidenceView).Y;
+                    Assert.IsTrue(responseTop >= queryTop + queryPanel.ActualHeight, "Formularz i odpowiedź nie mogą na siebie nachodzić.");
+                    Assert.IsTrue(sourcesTop >= responseTop + responsePanel.ActualHeight, "Tabela źródeł i odpowiedź nie mogą na siebie nachodzić.");
+                }
+
                 var searchCalls = 0;
                 var clearCalls = 0;
                 var search = new RelayCommand(() => searchCalls++);
@@ -157,5 +200,11 @@ public sealed class ViewLoadingTests
         public ICommand FindDrugCommand => command;
         public string SearchText { get; set; } = string.Empty;
         public string DrugNameInput { get; set; } = string.Empty;
+    }
+
+    public sealed class EvidenceAnswerFixture
+    {
+        public string GeneratedAnswer { get; set; } = "Test widoczności odpowiedzi RAG";
+        public string StatusMessage { get; set; } = "Gotowe.";
     }
 }

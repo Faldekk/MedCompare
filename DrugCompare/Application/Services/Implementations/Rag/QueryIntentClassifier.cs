@@ -7,7 +7,7 @@ public static class QueryIntentClassifier
     public static QueryIntent Classify(string query)
     {
         var text = query.ToLowerInvariant();
-        if (Contains(text, "interakc", "łączyć", "poląc", "polącz", "razem z")) return QueryIntent.Interaction;
+        if (Contains(text, "interakc", "interacje", "łączyć", "poląc", "polącz", "razem z")) return QueryIntent.Interaction;
         if (Contains(text, "przeciwwskaz", "nie stosować", "zakaz")) return QueryIntent.Contraindication;
         if (Contains(text, "ciąża", "ciaża", "karmien", "laktac", "płodno", "plodno")) return QueryIntent.PregnancyLactation;
         if (Contains(text, "działani", "dzialani", "skutki uboczne", "niepożądan", "niepozadan")) return QueryIntent.AdverseReaction;

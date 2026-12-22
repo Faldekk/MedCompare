@@ -33,7 +33,7 @@ public sealed class EvidenceAssistantTests
         await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
         Assert.AreEqual(0, generator.SourceIds.Length);
         Assert.AreEqual(1, vm.Results.Count);
-        Assert.AreEqual("", vm.GeneratedAnswer);
+        Assert.AreEqual("Nie uzyskano odpowiedzi modelu. Brak modelu", vm.GeneratedAnswer);
         StringAssert.Contains(vm.StatusMessage, "Brak modelu");
     }
 

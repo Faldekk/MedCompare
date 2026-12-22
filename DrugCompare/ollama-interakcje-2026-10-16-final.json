@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 ibuprofen z ketorolac?",
+    "seconds": 0.5724465,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nIbuprofen \u2192 Ibuprofen\nKetorolac \u2192 Ketorolac\n\nIbuprofen \u002B Ketorolac: Major. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "StatusMessage": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "sources": []
+  },
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 amlodipine z clarithromycin?",
+    "seconds": 0.0760883,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nAmlodipine \u2192 Amlodipine\nClarithromycin \u2192 Clarithromycin\n\nClarithromycin \u002B Amlodipine: Moderate. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "StatusMessage": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "sources": []
+  },
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 Ibuprom z Diclofenac?",
+    "seconds": 0.0764253,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nIbuprom \u2192 Ibuprofen\nDiclofenac \u2192 Diclofenac\n\nDiclofenac \u002B Ibuprofen: Moderate. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "StatusMessage": "Lokalny RAG nie jest dost\u0119pny: SQLite Error 1: \u0027fts5: syntax error near \u0022(\u0022\u0027.",
+    "sources": []
+  }
+]

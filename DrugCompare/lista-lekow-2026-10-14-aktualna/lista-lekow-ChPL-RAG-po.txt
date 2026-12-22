@@ -1,0 +1,1676 @@
+﻿ID dokumentu | Produkt | Status | ID produktu RPL
+285 | 10% Dekstran 40 000 Fresenius | needs_review | 381
+1198 | 5-Fluorouracil-Ebewe | needs_review | 1766
+32 | ABE | needs_review | 46
+1496 | ACC | needs_review | 2288
+34 | ACC mini | needs_review | 49
+121 | ACC optima | needs_review | 50
+1026 | APAP dla dzieci FORTE | needs_review | 1495
+1601 | APAP migrena | needs_review | 16470
+33 | Acard | needs_review | 48
+935 | Accupro 5 | needs_review | 1350
+767 | Acebutolol Gedeon Richter | needs_review | 1106
+768 | Acebutolol Gedeon Richter | needs_review | 1107
+35 | Acecor | needs_review | 51
+36 | Acenocumarol WZF | needs_review | 52
+37 | Acerin | needs_review | 53
+38 | Acesan | needs_review | 54
+39 | Acesan | needs_review | 55
+1067 | Acetylcysteine Sandoz | needs_review | 1560
+1103 | Aciclovir Jelfa | needs_review | 1614
+40 | Acidum folicum Richter | needs_review | 56
+41 | Acidum folicum Richter | needs_review | 57
+1408 | Acix 500 | needs_review | 2108
+42 | Aclotin | needs_review | 58
+1096 | Acodin | needs_review | 1605
+43 | Acodin 150 Junior | needs_review | 59
+44 | Acodin Duo | needs_review | 60
+45 | Actilyse 10 | needs_review | 61
+46 | Actilyse 20 | needs_review | 62
+49 | Actilyse 50 | needs_review | 65
+50 | Addamel N | needs_review | 66
+51 | Adenocor | needs_review | 69
+1629 | Adrenalina Noridem | needs_review | 21612
+453 | Adrenalina WZF 0,1% | needs_review | 634
+936 | Advantan | needs_review | 1353
+937 | Advantan | needs_review | 1354
+938 | Advantan | needs_review | 1355
+1588 | Aerrane | needs_review | 2423
+53 | Aescin | needs_review | 71
+54 | Aescin | needs_review | 72
+55 | Aesculan | needs_review | 73
+603 | Aesculan żel | needs_review | 872
+1514 | Aethoxysklerol 1% | needs_review | 2309
+1515 | Aethoxysklerol 2% | needs_review | 2310
+56 | Aflegan | needs_review | 75
+1469 | Afobam | needs_review | 2235
+52 | Afronis | needs_review | 70
+57 | Agapurin | needs_review | 76
+58 | Aknemycin | needs_review | 79
+59 | Aknemycin | needs_review | 80
+1297 | Aknemycin Plus | needs_review | 1941
+60 | Akneroxid 10 | needs_review | 81
+61 | Akneroxid 5 | needs_review | 82
+62 | Alantan-Plus | needs_review | 84
+63 | Alcaine | needs_review | 87
+65 | Aldactone | needs_review | 89
+1051 | Aleve | needs_review | 1538
+66 | Alexan | needs_review | 90
+67 | Alexan | needs_review | 91
+68 | Alka-Seltzer | needs_review | 92
+69 | Alkeran | needs_review | 93
+1136 | Allegra Telfast 180 | needs_review | 1671
+1454 | Allergocrom | needs_review | 2196
+1024 | Allergodil | needs_review | 1493
+70 | Allergovit | needs_review | 95
+1177 | Allertec | needs_review | 1735
+1374 | Allertec Kids | needs_review | 2047
+72 | Alliofil | needs_review | 97
+73 | Allupol | needs_review | 98
+1404 | Alphagan | needs_review | 2101
+75 | Alpicort | needs_review | 102
+74 | Alpicort E | needs_review | 101
+1480 | Alpragen | needs_review | 2251
+77 | Altacet | needs_review | 104
+78 | Alugastrin | needs_review | 105
+79 | Alugastrin | needs_review | 106
+1337 | Alutard SQ | needs_review | 1995
+1338 | Alutard SQ | needs_review | 1996
+8 | AmBisome liposomal | needs_review | 9
+985 | Amaryl 1 | needs_review | 1425
+81 | Ambroksol Orifarm | needs_review | 108
+1586 | Ambrosan | needs_review | 2415
+82 | Ambrosol Teva | needs_review | 109
+1119 | Amertil | needs_review | 1646
+83 | Aminomel 10 E | needs_review | 110
+84 | Aminomel Nephro | needs_review | 112
+85 | Aminoplasmal Hepa 10% | needs_review | 113
+86 | Aminosteril N-Hepa 8% | needs_review | 114
+1254 | Aminoven Infant 10% | needs_review | 1861
+253 | Amiokordin | needs_review | 334
+87 | Amizepin | needs_review | 115
+6 | Amlozek | needs_review | 5
+88 | Amoksiklav | needs_review | 118
+89 | Amoksiklav | needs_review | 119
+1121 | Amoksiklav | needs_review | 1648
+1444 | Amoksiklav | needs_review | 2185
+90 | Amol | needs_review | 120
+91 | Amotaks | needs_review | 121
+92 | Amotaks | needs_review | 122
+863 | Ampicillin Sulbactam TZF | needs_review | 1246
+864 | Ampicillin Sulbactam TZF | needs_review | 1247
+93 | Ampicillin TZF | needs_review | 123
+94 | Ampicillin TZF | needs_review | 124
+95 | Ampicillin TZF | needs_review | 125
+96 | Anafranil | needs_review | 126
+97 | Anafranil | needs_review | 127
+98 | Anafranil SR 75 | needs_review | 128
+99 | Anapran | needs_review | 130
+100 | Anapran | needs_review | 131
+1535 | Anbinex | needs_review | 2340
+80 | Androcur | needs_review | 107
+102 | Anticol | needs_review | 134
+103 | Antidral | needs_review | 135
+1461 | Antinervinum | needs_review | 2223
+1458 | Antiprost | needs_review | 2207
+104 | Antithrombin III NF Takeda | needs_review | 136
+435 | Aperisan | needs_review | 604
+1002 | Apetiherb | needs_review | 1457
+108 | Aphtin | needs_review | 144
+109 | Aphtin | needs_review | 145
+110 | Aphtin | needs_review | 147
+107 | Aphtin Aflofarm | needs_review | 143
+1305 | Apipulmol | needs_review | 1951
+111 | Apitussic | needs_review | 148
+1442 | Apo-Pentox 400 SR | needs_review | 2176
+112 | Aqua pro injectione Polpharma | needs_review | 149
+113 | Arduan | needs_review | 150
+114 | Arechin | needs_review | 151
+115 | Argosulfan | needs_review | 153
+1003 | Aricept | needs_review | 1458
+1022 | Arimidex | needs_review | 1481
+76 | Aroma-Activ | needs_review | 103
+116 | Aromatol | needs_review | 154
+26 | Arthrotec | needs_review | 36
+1144 | Arthrotec Forte | needs_review | 1681
+11 | Arthryl Fast | needs_review | 16
+1312 | Artilla | needs_review | 1959
+117 | Ascofer | needs_review | 156
+1589 | Asentra | needs_review | 2427
+1591 | Asentra | needs_review | 2430
+118 | Aspargin | needs_review | 159
+119 | Aspimag | needs_review | 161
+120 | Aspirin | needs_review | 162
+122 | Aspirin C | needs_review | 163
+123 | Aspirin Cardio | needs_review | 164
+971 | Aspirin musująca | needs_review | 1407
+1158 | Atacand | needs_review | 1704
+1159 | Atacand | needs_review | 1705
+125 | Atarax | needs_review | 166
+126 | Atecortin | needs_review | 168
+986 | Atossa | needs_review | 1429
+1398 | Atropinum sulfuricum WZF | needs_review | 2087
+127 | Atropinum sulfuricum WZF 1% | needs_review | 169
+128 | Atrovent | needs_review | 170
+129 | Augmentin | needs_review | 171
+130 | Augmentin | needs_review | 172
+939 | Augmentin | needs_review | 1356
+1118 | Aulin | needs_review | 1644
+1122 | Aulin | needs_review | 1649
+131 | Aurorix | needs_review | 173
+1636 | Aurospira | needs_review | 21704
+1637 | Aurospira | needs_review | 21705
+1638 | Aurospira | needs_review | 21706
+132 | Aviomarin | needs_review | 174
+134 | Azulan | needs_review | 177
+135 | Baclofen Polpharma | needs_review | 179
+333 | Baclofen Polpharma | needs_review | 446
+136 | Bactrim | needs_review | 180
+137 | Bactrim | needs_review | 181
+138 | Bactrim Forte | needs_review | 182
+139 | Bactroban | needs_review | 183
+140 | Bactroban | needs_review | 184
+1346 | Bactroban | needs_review | 2009
+1436 | Baikadent | needs_review | 2166
+1154 | Baladex | needs_review | 1695
+141 | Balsolan | needs_review | 186
+142 | Barium sulfuricum Medana | needs_review | 187
+1430 | Bedicort G | needs_review | 2147
+1401 | Benfogamma | needs_review | 2093
+144 | Benzacne | needs_review | 193
+145 | Benzacne | needs_review | 194
+147 | Bepanthen Plus | needs_review | 196
+148 | Berodual | needs_review | 197
+1488 | Berodual N | needs_review | 2273
+149 | Berotec N 100 | needs_review | 198
+151 | Betadine | needs_review | 202
+150 | Betadine VAG | needs_review | 200
+152 | Betadrin | needs_review | 203
+153 | Betaloc | needs_review | 204
+975 | Betaloc ZOK 100 | needs_review | 1413
+1487 | Betaloc ZOK 25 | needs_review | 2269
+976 | Betaloc ZOK 50 | needs_review | 1414
+1147 | Betnovate | needs_review | 1684
+1149 | Betnovate | needs_review | 1686
+1151 | Betnovate C | needs_review | 1688
+1148 | Betnovate N | needs_review | 1685
+1150 | Betnovate N | needs_review | 1687
+154 | Betoptic S | needs_review | 206
+1125 | Bi-Profenid | needs_review | 1653
+155 | Bioaron SYSTEM | needs_review | 207
+156 | Biodacyna | needs_review | 209
+157 | Biodacyna | needs_review | 210
+940 | Biodribin | needs_review | 1357
+1240 | Biofazolin | needs_review | 1839
+158 | Bioracef | needs_review | 212
+159 | Biosotal 40 | needs_review | 215
+160 | Biosotal 80 | needs_review | 216
+1572 | Biosteron | needs_review | 2400
+327 | Biostrepta | needs_review | 438
+161 | Biostymina | needs_review | 217
+162 | Biotaksym | needs_review | 218
+163 | Biotum | needs_review | 220
+164 | Biotum | needs_review | 221
+165 | Bisacodyl VP | needs_review | 223
+167 | Biseptol | needs_review | 225
+168 | Biseptol 120 | needs_review | 226
+169 | Biseptol 480 | needs_review | 227
+170 | Biseptol 960 | needs_review | 228
+27 | Bisocard | needs_review | 37
+1269 | Bisopromerck 5 | needs_review | 1886
+1183 | Bobotic | needs_review | 1743
+1616 | Brazier | needs_review | 21534
+1617 | Brazier | needs_review | 21535
+1618 | Brazier | needs_review | 21536
+173 | Brodacid | needs_review | 233
+31 | Bromocorn | needs_review | 45
+174 | Broncho-Vaxom | needs_review | 234
+176 | Bunondol | needs_review | 236
+177 | Bunondol | needs_review | 237
+178 | Bunondol | needs_review | 238
+1419 | Bupivacaine WZF Spinal 0,5% Heavy | needs_review | 2123
+179 | Bupivacainum hydrochloricum WZF 0,5% | needs_review | 239
+180 | Buscolysin | needs_review | 240
+181 | Buscopan | needs_review | 241
+182 | Butapirazol | needs_review | 242
+184 | Calcium Aflofarm (o smaku bananowym) | needs_review | 244
+189 | Calcium Hasco | needs_review | 250
+183 | Calcium Polfarmex | needs_review | 243
+1238 | Calcium Polfarmex (o smaku bananowym) | needs_review | 1837
+1239 | Calcium Polfarmex (o smaku truskawkowym) | needs_review | 1838
+188 | Calcium Resonium | needs_review | 249
+191 | Calcium Sandoz + Vitamin C | needs_review | 252
+1250 | Calcium chloratum WZF | needs_review | 1856
+186 | Calcium dobesilate Galena | needs_review | 246
+187 | Calcium pantothenicum Jelfa | needs_review | 248
+190 | Calcium-Sandoz Forte | needs_review | 251
+956 | Calpol 6 Plus | needs_review | 1387
+1004 | Campto | needs_review | 1461
+1287 | Captopril Polfarmex | needs_review | 1917
+194 | Carbo Medicinalis VP | needs_review | 257
+1197 | Carboplatin-Ebewe | needs_review | 1763
+195 | Cardiobonisol | needs_review | 258
+196 | Cardiol C | needs_review | 259
+468 | Cardiopirin | needs_review | 662
+197 | Cardioxane | needs_review | 260
+198 | Cardura | needs_review | 261
+199 | Cardura | needs_review | 262
+200 | Cardura | needs_review | 263
+1162 | Cardura XL | needs_review | 1709
+1163 | Cardura XL | needs_review | 1710
+1055 | Carzap | needs_review | 1543
+1204 | Carzap | needs_review | 1782
+1596 | Carzap | needs_review | 2437
+1410 | Carzap HCT | needs_review | 2110
+1311 | Castagnus | needs_review | 1958
+201 | Cataflam 50 | needs_review | 264
+202 | Catalin | needs_review | 265
+203 | Cavinton | needs_review | 266
+204 | Cavinton | needs_review | 267
+205 | Ceclor | needs_review | 270
+206 | Ceclor MR | needs_review | 272
+207 | Cefaleksyna TZF | needs_review | 276
+1170 | Cefazolin Sandoz | needs_review | 1720
+208 | Cefobid | needs_review | 278
+1242 | Celebrex | needs_review | 1841
+209 | Celestone | needs_review | 279
+1573 | Celipres 100 | needs_review | 2401
+1574 | Celipres 200 | needs_review | 2402
+211 | Cepan | needs_review | 281
+1333 | Cepasmel | needs_review | 1991
+1334 | Cepastil | needs_review | 1992
+1502 | Cerazette | needs_review | 2294
+1294 | Cerebrolysin | needs_review | 1931
+212 | Cernevit | needs_review | 283
+1432 | Cerutin | needs_review | 2152
+193 | Cezarius | needs_review | 255
+1063 | Cezarius | needs_review | 1556
+1093 | Cezarius | needs_review | 1602
+1095 | Cezarius | needs_review | 1604
+1005 | Chibroxin | needs_review | 1462
+213 | Chlorchinaldin | needs_review | 284
+215 | Chlorchinaldin H | needs_review | 286
+214 | Chlorchinaldin VP | needs_review | 285
+804 | Chlorek strontu 89SrCl2 POLATOM | needs_review | 1161
+216 | Chlorocyclinum 3% | needs_review | 287
+217 | Chlorsuccillin | needs_review | 290
+218 | Cholestil | needs_review | 291
+219 | Cholinex | needs_review | 292
+1425 | Cholinex | needs_review | 2135
+1286 | Cholinex Intense | needs_review | 1916
+1478 | Ciloxan | needs_review | 2247
+1597 | Cinnarizinum Hasco | needs_review | 2438
+220 | Cinnarizinum WZF | needs_review | 294
+1293 | Ciphin 500 | needs_review | 1930
+22 | Cipramil | needs_review | 31
+221 | Ciprinol | needs_review | 295
+222 | Ciprinol | needs_review | 296
+223 | Cipronex | needs_review | 297
+224 | Cipronex | needs_review | 298
+1583 | Cipronex | needs_review | 2411
+965 | Cipropol | needs_review | 1401
+1446 | Cital | needs_review | 2187
+14 | Citocartin 100 | needs_review | 20
+225 | Citrolyt | needs_review | 299
+226 | Claritine | needs_review | 300
+227 | Claritine | needs_review | 301
+1423 | Claritine Allergy | needs_review | 2131
+1563 | Clemastinum Aflofarm | needs_review | 2391
+228 | Clemastinum WZF | needs_review | 303
+229 | Clemastinum WZF | needs_review | 304
+230 | Clexane | needs_review | 305
+1203 | Clexane | needs_review | 1781
+1441 | Clexane forte | needs_review | 2174
+1581 | ClinOleic 20% | needs_review | 2409
+1498 | Clindacne | needs_review | 2290
+1407 | Clobederm | needs_review | 2107
+23 | Clodivac | needs_review | 32
+231 | Clonazepamum TZF | needs_review | 308
+232 | Clonazepamum TZF | needs_review | 309
+233 | Clopamid VP | needs_review | 310
+234 | Clopixol | needs_review | 311
+235 | Clopixol-Acuphase | needs_review | 312
+236 | Clopixol-Depot | needs_review | 313
+1019 | Cloranxen | needs_review | 1478
+1020 | Cloranxen | needs_review | 1479
+237 | Clostilbegyt | needs_review | 314
+1462 | Clotrimazolum Aflofarm | needs_review | 2224
+238 | Clotrimazolum GSK | needs_review | 315
+240 | Clotrimazolum GSK | needs_review | 317
+239 | Clotrimazolum Medana | needs_review | 316
+1115 | Clotrimazolum Promedo | needs_review | 1634
+1304 | Clotrimazolum Ziaja | needs_review | 1950
+241 | Coaxil | needs_review | 318
+1568 | Coldrex MaxGrip | needs_review | 2396
+242 | Coldrex MaxGrip C | needs_review | 321
+243 | Coldrex o smaku cytrynowym | needs_review | 322
+1609 | Colistimethate Accord | needs_review | 21521
+1610 | Colistimethate Accord | needs_review | 21523
+245 | Concor 10 | needs_review | 325
+1394 | Concor Cor 1,25 | needs_review | 2079
+1395 | Concor Cor 5 | needs_review | 2082
+247 | Condyline | needs_review | 328
+248 | Contractubex | needs_review | 329
+1331 | Controloc | needs_review | 1988
+1253 | Controloc 20 | needs_review | 1860
+249 | Controloc 40 | needs_review | 330
+252 | Convulex | needs_review | 333
+251 | Convulex 300 | needs_review | 332
+254 | Corneregel | needs_review | 337
+1232 | Corotrope | needs_review | 1828
+255 | Cortineff ophtalm. 0,1% | needs_review | 340
+1180 | Cosopt | needs_review | 1738
+256 | Cozaar | needs_review | 341
+257 | Cravisol | needs_review | 342
+258 | CromoHexal | needs_review | 343
+972 | Curatoderm | needs_review | 1408
+635 | Cusi Erythromycin 0,5% | needs_review | 919
+259 | Cusicrom 4% | needs_review | 347
+261 | Cutivate | needs_review | 349
+262 | Cutivate | needs_review | 350
+263 | Cyclo-Progynova | needs_review | 351
+264 | Cyclonamine | needs_review | 352
+1676 | Cycloreg | needs_review | 22414
+265 | Cymevene | needs_review | 354
+591 | Cynacholin | needs_review | 855
+260 | Cynarex | needs_review | 348
+994 | Cyprodiol | needs_review | 1441
+266 | Cytosar | needs_review | 355
+267 | Cytosar | needs_review | 356
+268 | Cytosar | needs_review | 357
+269 | Cytotec | needs_review | 358
+818 | D-Szczepionka błonicza adsorbowana | needs_review | 1176
+1657 | DALZIOR Plus | needs_review | 21939
+1485 | DHC Ennogen | needs_review | 2267
+1486 | DHC Ennogen | needs_review | 2268
+271 | Dafnegin | needs_review | 361
+272 | Dafnegin | needs_review | 362
+273 | Daktarin | needs_review | 363
+1058 | Daktarin | needs_review | 1546
+941 | Dalacin | needs_review | 1360
+275 | Dalacin C | needs_review | 366
+276 | Dalacin C | needs_review | 367
+277 | Dalacin C | needs_review | 368
+278 | Dalacin C | needs_review | 369
+279 | Dalacin T | needs_review | 370
+995 | Dalacin T | needs_review | 1442
+1499 | Danazol Polfarmex | needs_review | 2291
+1622 | Dapheria | needs_review | 21544
+1623 | Dapheria | needs_review | 21545
+281 | Davercin | needs_review | 372
+1023 | Davercin | needs_review | 1483
+282 | Debecylina | needs_review | 374
+283 | Debelizyna | needs_review | 375
+1505 | Debretin | needs_review | 2298
+143 | Debridat | needs_review | 188
+1386 | Debridat | needs_review | 2067
+284 | Decapeptyl Depot | needs_review | 378
+286 | Dentinox N | needs_review | 384
+287 | Dentosept | needs_review | 385
+288 | Dentosept A | needs_review | 386
+289 | Depakine | needs_review | 387
+942 | Depakine | needs_review | 1361
+291 | Depakine Chrono 300 | needs_review | 389
+293 | Depo-Medrol z Lidokainą | needs_review | 391
+294 | Depo-Provera | needs_review | 392
+1038 | Depo-Provera | needs_review | 1516
+1074 | Depulol | needs_review | 1571
+1405 | Dermopanten | needs_review | 2102
+296 | Dermovate | needs_review | 396
+297 | Dermovate | needs_review | 397
+298 | Dernilan | needs_review | 399
+299 | Desferal | needs_review | 400
+28 | Detimedac 100 mg | needs_review | 39
+300 | Detreomycyna 1% | needs_review | 401
+301 | Detreomycyna 2% | needs_review | 402
+302 | Devisol-25 | needs_review | 403
+303 | Dexamytrex | needs_review | 408
+304 | Dexapolcort | needs_review | 409
+305 | Dexapolcort N | needs_review | 410
+306 | Dexaven | needs_review | 411
+307 | Diabrezide | needs_review | 412
+308 | Diane - 35 | needs_review | 413
+1182 | Diaprel MR | needs_review | 1741
+1006 | Diclac | needs_review | 1463
+1138 | Diclac 100 | needs_review | 1673
+1571 | Diclac 150 Duo | needs_review | 2399
+943 | Diclac 50 | needs_review | 1362
+1137 | Diclac 50 | needs_review | 1672
+1570 | Diclac 75 Duo | needs_review | 2398
+1007 | DicloDuo | needs_review | 1464
+1193 | DicloDuo gel | needs_review | 1759
+1279 | Dicloberl retard | needs_review | 1907
+309 | Dicloreum | needs_review | 414
+310 | Dicloreum | needs_review | 415
+311 | Dicloreum retard | needs_review | 416
+1355 | Differin | needs_review | 2022
+312 | Diflucan | needs_review | 418
+315 | Digoxin Teva | needs_review | 422
+316 | Digoxin Teva | needs_review | 423
+314 | Digoxin WZF | needs_review | 421
+317 | Dihydroergotaminum Filofarm | needs_review | 424
+944 | Dilatrend | needs_review | 1363
+945 | Dilatrend | needs_review | 1364
+946 | Dilatrend | needs_review | 1366
+1259 | Dilzem 120 retard | needs_review | 1870
+1260 | Dilzem 180 retard | needs_review | 1871
+318 | Dilzem retard | needs_review | 425
+1511 | Diovan | needs_review | 2305
+1512 | Diovan | needs_review | 2306
+1166 | Dip Rilif | needs_review | 1715
+1437 | Diphereline 0,1 mg | needs_review | 2167
+1443 | Diphereline SR 11,25 mg | needs_review | 2184
+1271 | Diphereline SR 3,75 | needs_review | 1892
+319 | Diphergan | needs_review | 426
+320 | Diphergan | needs_review | 427
+321 | Diprivan | needs_review | 428
+322 | Diprolene | needs_review | 431
+323 | Diprophos | needs_review | 432
+324 | Diprosalic | needs_review | 433
+325 | Diprosalic | needs_review | 434
+326 | Dissenten | needs_review | 435
+328 | Disulfiram WZF | needs_review | 439
+329 | Diuramid | needs_review | 442
+330 | Divascan | needs_review | 443
+1190 | Divigel 0,1% | needs_review | 1754
+1191 | Divigel 0,1% | needs_review | 1755
+331 | Dobutamin Sandoz | needs_review | 444
+332 | Dobutamine TZF | needs_review | 445
+334 | Dopaminum hydrochloricum WZF 1% | needs_review | 451
+335 | Dopegyt | needs_review | 453
+336 | Dormicum | needs_review | 454
+337 | Dormicum | needs_review | 455
+1265 | Dostinex | needs_review | 1879
+338 | Doxepin Teva | needs_review | 456
+1156 | Doxorubicin-Ebewe | needs_review | 1701
+339 | Doxycyclinum TZF | needs_review | 458
+340 | Duomox | needs_review | 460
+341 | Duomox | needs_review | 461
+342 | Duomox | needs_review | 462
+343 | Duomox | needs_review | 463
+344 | Duomox | needs_review | 464
+1409 | Duphaston | needs_review | 2109
+345 | Duracef | needs_review | 465
+346 | Duracef | needs_review | 466
+347 | Duracef | needs_review | 467
+1034 | Durogesic | needs_review | 1508
+1035 | Durogesic | needs_review | 1509
+1036 | Durogesic | needs_review | 1510
+1037 | Durogesic | needs_review | 1511
+1256 | Durogesic | needs_review | 1865
+1626 | Dycoxan | needs_review | 21607
+348 | Ebrantil 25 | needs_review | 469
+349 | Echinapur | needs_review | 471
+3 | Edelan | needs_review | 2
+350 | Edicin | needs_review | 473
+947 | Edicin | needs_review | 1367
+1354 | Edronax | needs_review | 2021
+1283 | Efectin ER 150 | needs_review | 1913
+1282 | Efectin ER 75 | needs_review | 1912
+356 | Effortil | needs_review | 479
+357 | Effox long 50 | needs_review | 481
+358 | Efrinol 1% | needs_review | 482
+359 | Elenium | needs_review | 484
+360 | Elenium | needs_review | 485
+361 | Elenium | needs_review | 486
+996 | Elmetacin | needs_review | 1443
+244 | Elocom | needs_review | 324
+290 | Elocom | needs_review | 388
+295 | Elocom | needs_review | 395
+1553 | Elosone | needs_review | 2374
+1613 | Eltrombopag TZF | needs_review | 21528
+1614 | Eltrombopag TZF | needs_review | 21529
+1615 | Eltrombopag TZF | needs_review | 21530
+1065 | Emla Plaster | needs_review | 1558
+362 | Enarenal | needs_review | 489
+363 | Enarenal | needs_review | 490
+1587 | Encepur K | needs_review | 2422
+365 | Encortolon | needs_review | 493
+270 | Encorton | needs_review | 360
+366 | Encorton | needs_review | 494
+1102 | Encorton | needs_review | 1613
+368 | Endoxan | needs_review | 496
+369 | Endoxan | needs_review | 497
+370 | Enema | needs_review | 499
+997 | Enterol | needs_review | 1445
+998 | Enterol | needs_review | 1446
+951 | Envil kaszel | needs_review | 1378
+582 | Envil kaszel junior | needs_review | 837
+373 | Epanutin Parenteral | needs_review | 502
+372 | Epitoram | needs_review | 501
+1548 | Equoral | needs_review | 2369
+1549 | Equoral | needs_review | 2370
+1550 | Equoral | needs_review | 2371
+48 | Erdomed | needs_review | 64
+1211 | Erdomed | needs_review | 1789
+374 | Ergotaminum Filofarm | needs_review | 503
+1659 | Eronavis | needs_review | 21984
+1660 | Eronavis | needs_review | 21985
+1661 | Eronavis | needs_review | 21986
+1662 | Eronavis | needs_review | 21987
+1663 | Eronavis | needs_review | 21988
+375 | Esceven | needs_review | 507
+1081 | Esmeron | needs_review | 1585
+1083 | Esmeron | needs_review | 1587
+376 | Espumisan | needs_review | 508
+377 | Esputicon | needs_review | 509
+757 | Esputicon | needs_review | 1093
+1530 | Esseliv forte | needs_review | 2332
+378 | Essentiale forte | needs_review | 511
+379 | Estazolam TZF | needs_review | 512
+1202 | Etomidate-Lipuro | needs_review | 1773
+380 | Etopiryna | needs_review | 514
+821 | Etopiryna Kontrol | needs_review | 1180
+454 | Euvax B | needs_review | 635
+1348 | Euvax B | needs_review | 2014
+381 | Exacyl | needs_review | 515
+382 | Exacyl | needs_review | 516
+383 | Exacyl | needs_review | 517
+661 | Excedrin Extra | needs_review | 953
+1146 | Exoderil | needs_review | 1683
+1414 | Eziclen | needs_review | 2118
+25 | FANHDI | needs_review | 35
+385 | Famogast | needs_review | 519
+384 | Famotydyna Ranigast | needs_review | 518
+1008 | Farmorubicin PFS | needs_review | 1465
+987 | Fastum | needs_review | 1431
+1129 | Febrofen | needs_review | 1658
+386 | Feldene | needs_review | 520
+1030 | Felogel neo | needs_review | 1502
+1664 | Femimeno | needs_review | 21990
+387 | Fenactil | needs_review | 521
+867 | Fenbenat | needs_review | 1252
+1220 | Feroplex | needs_review | 1806
+388 | Ferrum-Lek | needs_review | 526
+1369 | Fervex Junior | needs_review | 2037
+1373 | Fervex bez cukru | needs_review | 2046
+354 | Fervex ból i gorączka | needs_review | 477
+355 | Fervex ból i gorączka C Plus | needs_review | 478
+351 | Fervex ból i gorączka baby | needs_review | 474
+352 | Fervex ból i gorączka baby | needs_review | 475
+353 | Fervex ból i gorączka kids | needs_review | 476
+529 | Filomag Uno | needs_review | 762
+1133 | Fitoprost | needs_review | 1667
+1241 | Flarex | needs_review | 1840
+1226 | Flavamed | needs_review | 1813
+389 | Flegamina Classic | needs_review | 530
+12 | Flegamina Classic Junior o smaku truskawkowym | needs_review | 18
+390 | Flixonase | needs_review | 531
+1376 | Flixotide | needs_review | 2049
+1377 | Flixotide | needs_review | 2050
+1378 | Flixotide | needs_review | 2051
+1566 | Flixotide | needs_review | 2394
+1263 | Flixotide Dysk | needs_review | 1874
+1264 | Flixotide Dysk | needs_review | 1875
+977 | Flonidan | needs_review | 1415
+978 | Flonidan | needs_review | 1416
+1123 | Floxal | needs_review | 1651
+1541 | FluControl Symptom | needs_review | 2351
+391 | Fluanxol Depot | needs_review | 532
+392 | Flucinar | needs_review | 533
+393 | Flucinar N | needs_review | 535
+1274 | Flucofast | needs_review | 1896
+1275 | Flucofast | needs_review | 1897
+394 | Flucon | needs_review | 536
+1396 | Fluconazole Polfarmex | needs_review | 2085
+1397 | Fluconazole Polfarmex | needs_review | 2086
+959 | Fluimucil Muko | needs_review | 1390
+958 | Fluimucil Muko Junior | needs_review | 1389
+960 | Fluimucil forte | needs_review | 1391
+395 | Flunarizinum WZF | needs_review | 537
+396 | Fluormex | needs_review | 539
+397 | Fluormex | needs_review | 540
+1251 | Fluorouracil medac | needs_review | 1857
+1639 | Flurbiprofen Naiax | needs_review | 21707
+398 | Flutamid Egis | needs_review | 541
+1110 | Folik | needs_review | 1626
+1089 | Foradil | needs_review | 1596
+948 | Fortrans | needs_review | 1368
+1141 | Fostimon | needs_review | 1676
+1052 | Fragmin | needs_review | 1540
+1053 | Fragmin | needs_review | 1541
+1577 | Fragmin | needs_review | 2405
+1578 | Fragmin | needs_review | 2406
+1579 | Fragmin | needs_review | 2407
+1580 | Fragmin | needs_review | 2408
+399 | Frisium 10 | needs_review | 545
+949 | Fucidin | needs_review | 1370
+400 | Furaginum Adamed | needs_review | 546
+1495 | Furosemidum Polfarmex | needs_review | 2286
+401 | Furosemidum Polpharma | needs_review | 547
+402 | Furosemidum Polpharma | needs_review | 548
+1358 | GYNOXIN OPTIMA | needs_review | 2025
+1032 | Gabitril | needs_review | 1504
+1033 | Gabitril | needs_review | 1505
+1456 | Gadovist 1,0 | needs_review | 2198
+1406 | Galpent | needs_review | 2104
+403 | Gargarin | needs_review | 554
+1142 | Gasec-20 Gastrocaps | needs_review | 1678
+973 | Gasprid | needs_review | 1410
+404 | Gastrobonisol | needs_review | 556
+405 | Gastrografin | needs_review | 557
+406 | Gastrolit | needs_review | 558
+407 | Gastrosan fix | needs_review | 559
+371 | Gastrovit TraviComplex | needs_review | 500
+409 | Gelatum Aluminii phosphorici | needs_review | 561
+408 | Gelatum Aluminii phosphorici Aflofarm | needs_review | 560
+1076 | Gemiderma | needs_review | 1575
+686 | Gencjana 1% roztwór spirytusowy | needs_review | 990
+1046 | Genotropin 12 | needs_review | 1525
+410 | Genotropin 5,3 | needs_review | 562
+1383 | Gensulin M30 (30/70) | needs_review | 2061
+1384 | Gensulin M30 (30/70) | needs_review | 2062
+1382 | Gensulin N | needs_review | 2060
+1380 | Gensulin R | needs_review | 2058
+1381 | Gensulin R | needs_review | 2059
+1087 | Glibenese GITS | needs_review | 1593
+1088 | Glipizide BP | needs_review | 1594
+412 | Glucosum 10% Fresenius | needs_review | 573
+124 | Glucosum 20% Fresenius | needs_review | 165
+413 | Glucosum 5% Fresenius | needs_review | 574
+411 | Glucosum Teva | needs_review | 572
+1531 | Glukoza 20 Braun | needs_review | 2334
+414 | Glurenorm | needs_review | 575
+415 | Gopten 2,0 | needs_review | 576
+970 | Grafalon | needs_review | 1406
+416 | Grinazole | needs_review | 579
+1365 | Gripex Hot Zatoki | needs_review | 2033
+1584 | Gripex Noc | needs_review | 2413
+417 | Grofibrat | needs_review | 580
+1222 | Groprinosin | needs_review | 1808
+1175 | Grypolek | needs_review | 1731
+1364 | Grypostop | needs_review | 2032
+418 | Guajazyl | needs_review | 581
+419 | Gutron | needs_review | 583
+420 | Gynalgin | needs_review | 584
+421 | Gyno-Femidazol | needs_review | 585
+1356 | Gynoxin Optima | needs_review | 2023
+1357 | Gynoxin Uno | needs_review | 2024
+780 | HERBAPini | needs_review | 1122
+1650 | Haixa | needs_review | 21908
+423 | Haloperidol UNIA | needs_review | 592
+424 | Haloperidol WZF | needs_review | 593
+425 | Halset | needs_review | 594
+1267 | Harmonet | needs_review | 1883
+1270 | Hasceral | needs_review | 1891
+1412 | Hascovir pro | needs_review | 2113
+1060 | Hedelix | needs_review | 1551
+1417 | Hederasal | needs_review | 2121
+1457 | Hederoin | needs_review | 2203
+1143 | Helicid 20 | needs_review | 1679
+1273 | Helicid Control | needs_review | 1894
+1280 | Helicid Forte | needs_review | 1910
+428 | Heminevrin | needs_review | 597
+426 | Hemkortin-HC | needs_review | 595
+427 | Hemkortin-HC | needs_review | 596
+429 | Hemorol | needs_review | 598
+430 | Hepa-Merz | needs_review | 599
+1116 | Hepa-Merz 3000 | needs_review | 1638
+431 | Heparegen | needs_review | 600
+433 | Heparinum GSK | needs_review | 602
+432 | Heparinum WZF | needs_review | 601
+1114 | Hepatosan fix | needs_review | 1633
+434 | Herbapect | needs_review | 603
+1347 | Heviran | needs_review | 2010
+436 | Hiconcil | needs_review | 605
+633 | Hipuran - 131^I do wstrzykiwań | needs_review | 916
+437 | Hirudoid | needs_review | 608
+1463 | Histigen | needs_review | 2225
+1464 | Histigen | needs_review | 2226
+438 | Holoxan | needs_review | 609
+439 | Holoxan | needs_review | 610
+1229 | Human Albumin Grifols 20% | needs_review | 1821
+1223 | Humulin N | needs_review | 1809
+440 | Humulin R | needs_review | 613
+441 | Hyalgan | needs_review | 614
+442 | Hydrochlorothiazidum Polpharma | needs_review | 615
+1217 | Hydrocortison VUAB | needs_review | 1799
+1556 | Hydrocortisonum Aflofarm | needs_review | 2377
+443 | Hydrocortisonum Jelfa | needs_review | 616
+1545 | Hydroxyurea medac | needs_review | 2361
+444 | Hydroxyzinum Teva | needs_review | 619
+1500 | Hypnogen | needs_review | 2292
+1168 | Hyzaar | needs_review | 1718
+445 | Ibufen dla dzieci o smaku malinowym | needs_review | 622
+1557 | Ibum Sprint | needs_review | 2379
+1602 | Ibuprom Max Express | needs_review | 19428
+1593 | Ibuprom RR MAX | needs_review | 2433
+1519 | Ibuvit C | needs_review | 2315
+20 | Ifapidin | needs_review | 28
+446 | Imigran | needs_review | 624
+979 | Imigran | needs_review | 1417
+1418 | Imigran | needs_review | 2122
+1630 | Imipenem + Cilastatin Noridem | needs_review | 21613
+1523 | Immunine 1200 IU | needs_review | 2321
+447 | Immunofort | needs_review | 626
+1473 | Imodium Instant | needs_review | 2239
+448 | Imuran | needs_review | 627
+449 | Imuran | needs_review | 628
+1399 | Indapen | needs_review | 2091
+9 | Indapen SR | needs_review | 10
+451 | Inhalol | needs_review | 631
+452 | Inhibace | needs_review | 632
+1301 | Inhibace Plus | needs_review | 1947
+455 | Inj. Magnesii Sulfurici 20% Polpharma | needs_review | 636
+456 | Inj. Natrii chlorati 10% Polpharma | needs_review | 637
+1619 | Inovox Ultra bez cukru smak pomarańczowy | needs_review | 21537
+457 | Intractum Hippocastani PhytoPharm | needs_review | 644
+458 | Intractum Hyperici Phytopharm | needs_review | 645
+459 | Intractum Visci PhytoPharm | needs_review | 646
+460 | Intralipid 10% | needs_review | 647
+461 | Intralipid 20% | needs_review | 648
+462 | Iruxol Mono | needs_review | 649
+787 | Jodek sodu Na 131I, roztwór do wstrzykiwań | needs_review | 1132
+463 | Jodek sodu, Na 131 I Polatom do terapii | needs_review | 652
+1165 | Juvit C | needs_review | 1713
+1306 | Kaldyum | needs_review | 1952
+464 | Kalipoz prolongatum | needs_review | 655
+465 | Kalium Polfarmex | needs_review | 656
+466 | Kalium chloratum WZF 15% | needs_review | 657
+1276 | Kamiren | needs_review | 1903
+691 | Karbis | needs_review | 998
+467 | Ketalar 10 | needs_review | 661
+469 | Ketalar 50 | needs_review | 663
+470 | Ketonal | needs_review | 664
+471 | Ketonal Active | needs_review | 665
+472 | Ketonal forte | needs_review | 666
+1612 | Ketoprex FORTE | needs_review | 21525
+1611 | Ketoprex MAX | needs_review | 21524
+473 | Ketosteril | needs_review | 667
+1213 | Ketotifen Hasco | needs_review | 1791
+474 | Ketotifen WZF | needs_review | 668
+634 | Kidofen | needs_review | 918
+475 | Klacid | needs_review | 669
+476 | Klacid | needs_review | 670
+950 | Klacid | needs_review | 1376
+1059 | Klacid | needs_review | 1548
+1105 | Klacid | needs_review | 1617
+1073 | Klacid Uno | needs_review | 1569
+477 | Klimicin | needs_review | 671
+1018 | Klimicin | needs_review | 1477
+1564 | Klindacin T | needs_review | 2392
+478 | Klozapol | needs_review | 673
+479 | Klozapol | needs_review | 674
+482 | Kodan Tinktur Forte barwiony | needs_review | 677
+1261 | Kornam | needs_review | 1872
+1262 | Kornam | needs_review | 1873
+1642 | Kreon 10 000 | needs_review | 21739
+1604 | Kreon 25 000 | needs_review | 683
+486 | Krople żołądkowe Aflofarm | needs_review | 684
+487 | Krople żołądkowe T | needs_review | 686
+1284 | Krople żołądkowe forte | needs_review | 1914
+1009 | Kybernin P | needs_review | 1467
+665 | Laboratoria PolfaŁódź Paracetamol | needs_review | 960
+1379 | Laboratoria PolfaŁódź Przeziębienie i Grypa | needs_review | 2052
+1595 | Lactulose-MIP | needs_review | 2436
+1546 | Lactulosum Aflofarm | needs_review | 2364
+488 | Lactulosum Orifarm | needs_review | 692
+1215 | Lactulosum Polfarmex | needs_review | 1796
+489 | Lakcid | needs_review | 693
+1335 | Lakcid forte | needs_review | 1993
+493 | Lamisil | needs_review | 697
+492 | Lamisilatt | needs_review | 696
+490 | Lamitrin | needs_review | 694
+491 | Lamitrin | needs_review | 695
+21 | Lamitrin S | needs_review | 30
+1064 | Lamitrin S | needs_review | 1557
+1090 | Lamitrin S | needs_review | 1597
+1592 | Lamitrin S | needs_review | 2431
+494 | Lanvis | needs_review | 699
+1632 | Lappoxo | needs_review | 21700
+1633 | Lappoxo | needs_review | 21701
+1624 | Larida | needs_review | 21546
+495 | Laticort 0,1% | needs_review | 700
+496 | Laticort 0,1% | needs_review | 701
+497 | Laticort 0,1% | needs_review | 702
+292 | Lavistina | needs_review | 390
+498 | Lerivon | needs_review | 704
+499 | Lerivon | needs_review | 705
+1413 | Letizen | needs_review | 2116
+1258 | Levamol injectio 7,5% | needs_review | 1867
+1641 | Levetiracetam Kalceks | needs_review | 21724
+500 | Levonor | needs_review | 708
+1477 | Levopront | needs_review | 2245
+1527 | Lidocain-Egis | needs_review | 2327
+501 | Lignocain 2% | needs_review | 710
+504 | Lignocainum Jelfa | needs_review | 716
+502 | Lignocainum hydrochloricum WZF 1% | needs_review | 711
+503 | Lignocainum hydrochloricum WZF 2% | needs_review | 713
+1640 | Linagliptin Olpha | needs_review | 21723
+480 | Lincocin | needs_review | 675
+505 | Linola | needs_review | 719
+506 | Linomag | needs_review | 720
+507 | Linomag | needs_review | 721
+1031 | Lioton 1000 | needs_review | 1503
+961 | Lipancrea 16 000 | needs_review | 1393
+1411 | Lipancrea 8000 | needs_review | 2111
+508 | Lipanor | needs_review | 722
+509 | Lipofundin MCT/LCT 20% | needs_review | 724
+1532 | Lisinoratio 5 | needs_review | 2335
+511 | Lithium Carbonicum GSK | needs_review | 735
+1218 | Liv 52 | needs_review | 1801
+512 | Livial | needs_review | 736
+510 | Liść Pokrzywy | needs_review | 731
+1452 | Locatop | needs_review | 2194
+513 | Locoid | needs_review | 737
+514 | Locoid Crelo | needs_review | 738
+515 | Locoid Lipocream | needs_review | 739
+1134 | Logest | needs_review | 1669
+516 | Lokren 20 | needs_review | 740
+517 | Loperamid WZF | needs_review | 741
+518 | Lorafen | needs_review | 742
+15 | Loratadyna Galena | needs_review | 22
+1072 | Loratadyna Pylox | needs_review | 1568
+1345 | Loratan | needs_review | 2007
+1472 | Loratan | needs_review | 2238
+519 | Lorinden A | needs_review | 744
+520 | Lorinden C | needs_review | 745
+521 | Lorinden N | needs_review | 746
+1300 | Lorista | needs_review | 1945
+1098 | Lotriderm | needs_review | 1608
+1318 | Lovasterol | needs_review | 1971
+1021 | Lovastin | needs_review | 1480
+522 | Loxon 2% | needs_review | 750
+1307 | Loxon Max | needs_review | 1953
+523 | Ludiomil | needs_review | 751
+525 | Luminalum | needs_review | 753
+1094 | Luminalum Unia | needs_review | 1603
+1117 | Luminalum Unia | needs_review | 1642
+1558 | Luteina | needs_review | 2382
+712 | Luteina 50 | needs_review | 1023
+1243 | MIGTAN | needs_review | 1842
+1244 | MIGTAN | needs_review | 1845
+550 | MINGAST | needs_review | 791
+1245 | MST Continus | needs_review | 1850
+1246 | MST Continus | needs_review | 1851
+1247 | MST Continus | needs_review | 1852
+1248 | MST Continus | needs_review | 1853
+1249 | MST Continus | needs_review | 1854
+526 | Macmiror | needs_review | 754
+527 | Macmiror complex | needs_review | 755
+528 | Macmiror complex 500 | needs_review | 756
+1375 | Magne-Balans Plus | needs_review | 2048
+530 | Majamil prolongatum | needs_review | 766
+531 | Marcaine - Adrenaline 0,5% | needs_review | 767
+532 | Marcaine Spinal 0,5% Heavy | needs_review | 768
+533 | Marvelon | needs_review | 769
+1308 | Maxibiotic | needs_review | 1954
+544 | Maxitrol | needs_review | 781
+1010 | Maxitrol | needs_review | 1468
+536 | Maść na odciski | needs_review | 773
+535 | Maść na odciski Gemi | needs_review | 772
+537 | Maść nagietkowa | needs_review | 774
+538 | Maść nagietkowa Ziaja | needs_review | 775
+539 | Maść ochronna z witaminą A | needs_review | 776
+542 | Maść szałwiowa | needs_review | 779
+543 | Maść z witaminą A LGO | needs_review | 780
+545 | Medazepam TZF | needs_review | 783
+957 | Medelmex Duraphat | needs_review | 1388
+1192 | Medispirant stepspray | needs_review | 1758
+546 | Medrol | needs_review | 784
+547 | Medrol | needs_review | 785
+1171 | Megace | needs_review | 1724
+548 | Melisana Klosterfrau | needs_review | 788
+783 | Melissed | needs_review | 1125
+1421 | Memotropil | needs_review | 2129
+1422 | Memotropil | needs_review | 2130
+1448 | Memotropil 20% | needs_review | 2189
+551 | Mentho-Paraffinol Hasco | needs_review | 793
+552 | Mepivastesin | needs_review | 796
+553 | Mercaptopurinum VIS | needs_review | 797
+554 | Mercilon | needs_review | 798
+555 | Meronem | needs_review | 799
+556 | Meronem | needs_review | 800
+246 | Metafen Ibuprofen | needs_review | 327
+1504 | Metafen rozkurczowy | needs_review | 2297
+1416 | Metajodobenzyloguanidyna 131 I (MIBG- 131 I) do terapii | needs_review | 2120
+1415 | Metajodobenzyloguanidyna- 123 I (MIBG-123 I) | needs_review | 2119
+1400 | Metazydyna | needs_review | 2092
+1433 | Meteospasmyl | needs_review | 2154
+313 | Methadone Hydrochloride Molteni | needs_review | 420
+557 | Methocarbamol Espefa | needs_review | 802
+558 | Methotrexat-Ebewe | needs_review | 803
+559 | Methotrexat-Ebewe | needs_review | 804
+1199 | Methotrexat-Ebewe | needs_review | 1770
+1200 | Methotrexat-Ebewe | needs_review | 1771
+1201 | Methotrexat-Ebewe | needs_review | 1772
+560 | Metindol Retard | needs_review | 805
+561 | Metizol | needs_review | 806
+562 | Metocard | needs_review | 807
+563 | Metocard | needs_review | 808
+564 | Metoclopramidum 0,5% Polpharma | needs_review | 809
+565 | Metoclopramidum Polpharma | needs_review | 810
+566 | Metoprolol VP | needs_review | 811
+1130 | Metronidazol 0,5% Fresenius | needs_review | 1664
+570 | Metronidazol 0,5% Polpharma | needs_review | 815
+569 | Metronidazol Jelfa | needs_review | 814
+567 | Metronidazol Polpharma | needs_review | 812
+568 | Metronidazol Polpharma | needs_review | 813
+571 | Metypred | needs_review | 816
+572 | Metypred | needs_review | 817
+1092 | Miansec | needs_review | 1599
+1555 | Miconal | needs_review | 2376
+573 | Microgynon 21 | needs_review | 818
+1503 | Miflonide Breezhaler | needs_review | 2295
+1560 | Migea | needs_review | 2384
+1631 | Milbetab | needs_review | 21658
+1666 | Mindetra | needs_review | 22026
+1667 | Mindetra | needs_review | 22027
+1668 | Mindetra | needs_review | 22028
+1669 | Mindetra | needs_review | 22029
+1302 | Minirin | needs_review | 1948
+1317 | Minirin | needs_review | 1970
+574 | Miostat | needs_review | 820
+575 | Mivacron | needs_review | 822
+576 | Mizodin | needs_review | 823
+577 | Mobilat | needs_review | 824
+1585 | Modafen Extra Grip | needs_review | 2414
+1559 | Moklar | needs_review | 2383
+578 | Molsidomina WZF | needs_review | 825
+1605 | Molsidomina WZF | needs_review | 826
+579 | Monural | needs_review | 831
+580 | Monural | needs_review | 832
+1100 | Morphini sulfas | needs_review | 1611
+1101 | Morphini sulfas WZF | needs_review | 1612
+974 | Movalis | needs_review | 1411
+1219 | Movalis | needs_review | 1804
+581 | Mucodent | needs_review | 833
+1363 | Mucofalk O | needs_review | 2031
+583 | Mukolina | needs_review | 838
+1471 | Multibiotic | needs_review | 2237
+1445 | Mupirox | needs_review | 2186
+450 | Myconolak | needs_review | 630
+584 | Mycosolon | needs_review | 840
+585 | Mydocalm | needs_review | 843
+586 | Mydocalm forte | needs_review | 844
+587 | Myleran | needs_review | 847
+619 | NO-SPA ampułki | needs_review | 899
+588 | Naclof | needs_review | 848
+192 | Nagietek fix | needs_review | 253
+589 | Naklofen | needs_review | 849
+1272 | Naklofen Duo | needs_review | 1893
+4 | Nalgesin | needs_review | 3
+5 | Nalgesin Forte | needs_review | 4
+595 | Naloxonum hydrochloricum WZF | needs_review | 860
+1567 | Naproxen Aflofarm | needs_review | 2395
+1483 | Naproxen Hasco | needs_review | 2256
+1484 | Naproxen Hasco | needs_review | 2257
+1225 | Naproxen Polfarmex | needs_review | 1811
+1474 | Nasivin Vicks Baby | needs_review | 2241
+1489 | Nasivin Vicks Classic | needs_review | 2276
+1475 | Nasivin Vicks Kids | needs_review | 2242
+1027 | Nasonex | needs_review | 1496
+597 | Natrium bicarbonicum 8,4% Polpharma | needs_review | 863
+598 | Natrium chloratum 0,9% Fresenius | needs_review | 864
+1476 | Naxii | needs_review | 2244
+1508 | Nefopam Jelfa | needs_review | 2301
+599 | Nefrobonisol | needs_review | 866
+600 | Neo-Angin Spray | needs_review | 869
+601 | Neo-Angin bez cukru | needs_review | 870
+602 | Neo-Capsiderm | needs_review | 871
+133 | Neoazarina | needs_review | 175
+13 | Neomycinum Jelfa | needs_review | 19
+604 | Neomycinum TZF | needs_review | 875
+735 | Neorelium | needs_review | 1060
+963 | Neorelium | needs_review | 1399
+666 | Neospasmina noc | needs_review | 961
+605 | Neotigason | needs_review | 876
+606 | Neotigason | needs_review | 877
+1157 | Nephrotect | needs_review | 1702
+1178 | Nervosan fix | needs_review | 1736
+608 | Nervosol | needs_review | 881
+607 | Nerwobonisol | needs_review | 880
+1099 | Neurol 0,25 | needs_review | 1609
+1104 | Neurol 1,0 | needs_review | 1615
+1041 | Neurontin 100 | needs_review | 1519
+534 | Neurontin 300 | needs_review | 770
+1042 | Neurontin 400 | needs_review | 1520
+30 | Nicergolin | needs_review | 41
+609 | Nicorette Classic Gum | needs_review | 883
+610 | Nicorette Classic Gum | needs_review | 884
+611 | Nifuroksazyd Gedeon Richter | needs_review | 885
+612 | Nifuroksazyd Gedeon Richter | needs_review | 886
+1336 | Nifuroksazyd Hasco | needs_review | 1994
+1127 | Nimbex | needs_review | 1655
+613 | Nimotop S | needs_review | 889
+1634 | Nintedanib Onkogen | needs_review | 21702
+1635 | Nintedanib Onkogen | needs_review | 21703
+614 | Nipas | needs_review | 890
+1575 | Niquitin | needs_review | 2403
+615 | Nitrendypina Egis | needs_review | 892
+616 | Nitrofurazon | needs_review | 894
+617 | Nivalin | needs_review | 895
+618 | Nizoral | needs_review | 898
+620 | Noctofer | needs_review | 900
+621 | Nolicin | needs_review | 902
+622 | Nootropil | needs_review | 903
+623 | Nootropil | needs_review | 904
+624 | Nootropil 20% | needs_review | 905
+952 | Normalac | needs_review | 1379
+625 | Normatens | needs_review | 906
+210 | Normosan | needs_review | 280
+1196 | Normosan fix | needs_review | 1762
+626 | Norprolac | needs_review | 907
+627 | Norvasc | needs_review | 909
+628 | Norvasc | needs_review | 910
+1206 | Nossin | needs_review | 1784
+1112 | Novo-Helisen Depot | needs_review | 1631
+1113 | Novo-Helisen Depot | needs_review | 1632
+629 | Novothyral | needs_review | 911
+630 | Novothyral 75 | needs_review | 912
+1167 | Novynette | needs_review | 1717
+1281 | Nurofen Forte | needs_review | 1911
+1221 | Nutriflex Peri | needs_review | 1807
+631 | Nystatyna Teva | needs_review | 913
+632 | Nystatyna VP | needs_review | 914
+1187 | Oekolp | needs_review | 1751
+1424 | Oekolp forte | needs_review | 2132
+1320 | Ofloxacin-POS | needs_review | 1974
+637 | Oftensin | needs_review | 921
+638 | Oftensin | needs_review | 922
+1071 | Oilatum | needs_review | 1567
+953 | Oksazepam TZF | needs_review | 1380
+639 | Olbas Oil | needs_review | 923
+640 | Olfen 100 SR | needs_review | 924
+641 | Olfen 75 | needs_review | 925
+1205 | Olfen UNO | needs_review | 1783
+642 | Olfen hydrożel | needs_review | 926
+1372 | Omegaven | needs_review | 2045
+1298 | Omeprazole Genoptim | needs_review | 1943
+954 | Omnic 0,4 | needs_review | 1381
+643 | Omnipaque | needs_review | 929
+1434 | Omnipaque | needs_review | 2159
+1606 | Omnipaque | needs_review | 928
+644 | Omniscan | needs_review | 930
+1164 | Onko BCG 100 | needs_review | 1712
+645 | Opacorden | needs_review | 931
+1501 | Optibetol 0,5% | needs_review | 2293
+646 | Orgametril | needs_review | 932
+858 | Original Tymianek i Podbiał | needs_review | 1239
+1521 | Orofar Total Action | needs_review | 2319
+647 | Ortanol Max | needs_review | 933
+648 | Orungal | needs_review | 934
+649 | Ospen 1000 | needs_review | 938
+650 | Ospen 1500 | needs_review | 939
+651 | Ospen 750 | needs_review | 940
+524 | Ostenil 70 | needs_review | 752
+652 | Osteogenon | needs_review | 941
+1576 | Otrex 600 | needs_review | 2404
+1540 | Otrivin Allergy | needs_review | 2348
+653 | Ovestin | needs_review | 943
+654 | Ovestin | needs_review | 944
+655 | Ovestin | needs_review | 945
+727 | Owix | needs_review | 1049
+728 | Owix | needs_review | 1050
+1106 | Oxalin Baby | needs_review | 1619
+1107 | Oxalin Junior | needs_review | 1620
+656 | Oxazepam GSK | needs_review | 946
+1184 | Oxis Turbuhaler | needs_review | 1744
+657 | Oxsoralen | needs_review | 947
+658 | Oxycardil 120 | needs_review | 948
+659 | Oxycort | needs_review | 950
+29 | Oxycort A | needs_review | 40
+1288 | Oxytocin-Grindex | needs_review | 1921
+660 | Oxytocin-Richter | needs_review | 951
+1675 | PSMAtrace | needs_review | 22282
+1153 | PV Jod 10% | needs_review | 1694
+367 | Palexia | needs_review | 495
+1528 | Pamifos-30 | needs_review | 2328
+1513 | Panadol Femina | needs_review | 2307
+988 | Pancuronium Jelfa | needs_review | 1432
+1543 | Pangrol 10 000 | needs_review | 2356
+662 | Papaverinum hydrochloricum WZF | needs_review | 955
+663 | Paracetamol Farmina | needs_review | 958
+664 | Paracetamol Farmina | needs_review | 959
+1388 | Paracetamol Filofarm | needs_review | 2069
+1529 | Paracetamol Galena | needs_review | 2331
+1319 | Paracetamol Hasco | needs_review | 1973
+1324 | Paracetamol Hasco | needs_review | 1981
+1325 | Paracetamol Hasco | needs_review | 1982
+1326 | Paracetamol Hasco | needs_review | 1983
+1327 | Paracetamol Hasco | needs_review | 1984
+1290 | Pecto Drill | needs_review | 1926
+1291 | Pecto Drill | needs_review | 1927
+667 | Pectosol | needs_review | 963
+1522 | Pelethrocin | needs_review | 2320
+1453 | Penester | needs_review | 2195
+668 | Penicillinum Crystallisatum TZF | needs_review | 965
+669 | Pentaerythritol compositum | needs_review | 968
+670 | Pentasa | needs_review | 969
+671 | Pentasa | needs_review | 970
+1299 | Pentasa | needs_review | 1944
+1390 | Pentasa | needs_review | 2071
+1652 | Pentegin | needs_review | 21910
+1653 | Pentegin | needs_review | 21911
+1654 | Pentegin | needs_review | 21912
+672 | Pentohexal 600 retard | needs_review | 971
+1393 | Perazin 25 mg | needs_review | 2077
+928 | Perindopril + Indapamide Krka | needs_review | 1337
+673 | Perlinganit | needs_review | 972
+674 | Perosall D | needs_review | 975
+675 | Perosall T13 | needs_review | 976
+676 | Petinimid | needs_review | 978
+677 | Pevaryl | needs_review | 979
+1565 | Pevazol | needs_review | 2393
+678 | Pevisone | needs_review | 980
+679 | Pharmalgen Hymenoptera venoms | needs_review | 981
+680 | Phenytoinum WZF | needs_review | 982
+1332 | Phytodolor | needs_review | 1990
+1651 | Phytomenadione BB Pharma | needs_review | 21909
+681 | Pigmentum Castellani | needs_review | 984
+682 | Piloxidil | needs_review | 986
+683 | Pimafucin | needs_review | 987
+684 | Pimafucin | needs_review | 988
+685 | Pimafucort | needs_review | 989
+1552 | PiniHelix | needs_review | 2373
+980 | Pirolam | needs_review | 1420
+981 | Pirolam | needs_review | 1421
+982 | Pirolam | needs_review | 1422
+687 | Plendil | needs_review | 992
+688 | Plendil | needs_review | 993
+1353 | Plofed 1% | needs_review | 2020
+1266 | Pluscard | needs_review | 1882
+689 | Polcortolon | needs_review | 995
+1278 | Polcortolon TC | needs_review | 1906
+690 | Polcrom | needs_review | 996
+692 | Polfenon | needs_review | 999
+1047 | Polfilin | needs_review | 1526
+1048 | Polfilin | needs_review | 1527
+693 | Polfilin prolongatum | needs_review | 1001
+694 | Polfungicid | needs_review | 1002
+1341 | Polgentec | needs_review | 2002
+1656 | Polidia | needs_review | 21914
+966 | Polocard | needs_review | 1402
+967 | Polocard | needs_review | 1403
+696 | Polopiryna C | needs_review | 1004
+695 | Polopiryna Max | needs_review | 1003
+697 | Polopiryna S | needs_review | 1005
+1447 | Polprazol Acidcontrol | needs_review | 2188
+485 | PoltechColloid | needs_review | 680
+484 | PoltechDMSA | needs_review | 679
+483 | PoltechMBrIDA | needs_review | 678
+1598 | Poltram Retard 100 | needs_review | 2439
+1599 | Poltram Retard 150 | needs_review | 2440
+1665 | Poltraxin | needs_review | 22012
+698 | Polyvaccinum mite Nieswoista szczepionka bakteryjna | needs_review | 1006
+699 | Polyvaccinum submite Nieswoista szczepionka bakteryjna | needs_review | 1007
+1647 | Pomalidomid Reig Jofre | needs_review | 21904
+1648 | Pomalidomid Reig Jofre | needs_review | 21905
+968 | Posorutin | needs_review | 1404
+700 | Posterisan | needs_review | 1008
+701 | Posterisan | needs_review | 1009
+702 | Posterisan H | needs_review | 1010
+1607 | Posterisan H | needs_review | 1011
+703 | Pramolan | needs_review | 1013
+172 | Prattack | needs_review | 232
+1314 | Prenome | needs_review | 1967
+704 | Prepidil | needs_review | 1014
+636 | Pridinol Zentiva | needs_review | 920
+1509 | Primacor | needs_review | 2302
+706 | Primolut-Nor | needs_review | 1017
+1322 | ProHance | needs_review | 1979
+707 | Procto-Glyvenol | needs_review | 1018
+708 | Procto-Glyvenol | needs_review | 1019
+711 | Profenid | needs_review | 1022
+1025 | Profenid | needs_review | 1494
+1188 | Prograf | needs_review | 1752
+1189 | Prograf | needs_review | 1753
+709 | Proktosedon | needs_review | 1020
+710 | Proktosedon | needs_review | 1021
+713 | Promazin Jelfa | needs_review | 1024
+1367 | Pronoran | needs_review | 2035
+1216 | Propecia | needs_review | 1798
+1224 | Propofol 1% Fresenius | needs_review | 1810
+714 | Proscar | needs_review | 1029
+1440 | Prostalong Max | needs_review | 2172
+715 | Prostamol Uno | needs_review | 1030
+1161 | Prostavasin 60 | needs_review | 1708
+716 | Prostin VR | needs_review | 1032
+718 | Provera | needs_review | 1035
+7 | Proxacin 1% | needs_review | 6
+1658 | Psylipax | needs_review | 21960
+720 | Puder płynny | needs_review | 1039
+719 | Puder płynny Aflofarm | needs_review | 1038
+721 | Puder płynny wysuszający | needs_review | 1040
+722 | Puder płynny z anestezyną | needs_review | 1041
+723 | Pulmicort Turbuhaler | needs_review | 1044
+724 | Pulmozyme | needs_review | 1046
+725 | Pyralgin | needs_review | 1047
+726 | Pyralgina | needs_review | 1048
+1625 | Quadrixam | needs_review | 21581
+1627 | Quadrixam | needs_review | 21609
+1628 | Quadrixam | needs_review | 21610
+481 | Radirex | needs_review | 676
+730 | Ranigast | needs_review | 1052
+731 | Ranigast | needs_review | 1053
+1120 | Ranigast Pro | needs_review | 1647
+732 | Ranisan 150 mg | needs_review | 1054
+1128 | Rantudil Retard | needs_review | 1657
+733 | Raphacholin C | needs_review | 1055
+734 | Reasec | needs_review | 1057
+1561 | Rectanal Enema | needs_review | 2389
+1135 | Regulon | needs_review | 1670
+736 | Relanium | needs_review | 1061
+737 | Relanium | needs_review | 1062
+738 | Relanium | needs_review | 1063
+1554 | Relpax | needs_review | 2375
+1011 | Relsed | needs_review | 1469
+1012 | Relsed | needs_review | 1470
+1470 | Remifemin | needs_review | 2236
+739 | Reparil | needs_review | 1064
+740 | Resonium A | needs_review | 1065
+1044 | Retrovir | needs_review | 1522
+1045 | Retrovir | needs_review | 1523
+1426 | Reumaherb | needs_review | 2137
+1402 | Reumaphyt | needs_review | 2097
+1608 | Riastap | needs_review | 21520
+741 | Rifamazid | needs_review | 1067
+742 | Rifamazid | needs_review | 1068
+743 | Rifampicyna TZF | needs_review | 1069
+744 | Rifampicyna TZF | needs_review | 1070
+1420 | Rigevidon | needs_review | 2128
+175 | Riluzol PMCS | needs_review | 235
+745 | Rispolept | needs_review | 1071
+1152 | Rispolept | needs_review | 1689
+146 | Rivaldo | needs_review | 195
+746 | Rivanol 0,1% | needs_review | 1075
+1303 | Robitussin Expectorans | needs_review | 1949
+1370 | Rolicyn | needs_review | 2038
+1544 | Rostil | needs_review | 2357
+747 | Rovamycine | needs_review | 1076
+748 | Rovamycine | needs_review | 1077
+1491 | Rozex | needs_review | 2278
+1492 | Rozex | needs_review | 2279
+71 | Roztwory do testów punktowych | needs_review | 96
+1459 | Roztwór Ringera | needs_review | 2209
+749 | Rub-Arom | needs_review | 1078
+1295 | Rubital Forte | needs_review | 1937
+1655 | Runaplax + ASA | needs_review | 21913
+750 | Rutoven | needs_review | 1081
+751 | Sabril | needs_review | 1085
+1323 | Sabril | needs_review | 1980
+752 | Sachol żel stomatologiczny | needs_review | 1086
+753 | Sal Ems factitium | needs_review | 1087
+754 | Sal Vichy factitium | needs_review | 1088
+1403 | Salazopyrin EN | needs_review | 2100
+755 | Salbutamol Hasco | needs_review | 1090
+756 | Salbutamol WZF | needs_review | 1091
+1108 | Salofalk 500 | needs_review | 1621
+1145 | Salofalk 500 | needs_review | 1682
+955 | Salviasept | needs_review | 1384
+758 | Sandimmun | needs_review | 1094
+759 | Sandimmun Neoral | needs_review | 1095
+760 | Sandimmun Neoral | needs_review | 1096
+761 | Sandimmun Neoral | needs_review | 1097
+1111 | Sandimmun Neoral | needs_review | 1630
+1214 | Sandostatin LAR | needs_review | 1792
+185 | Sanosvit Calcium | needs_review | 245
+1285 | Sanval | needs_review | 1915
+762 | Saridon | needs_review | 1100
+763 | Scandonest 30 mg/ml | needs_review | 1101
+764 | Scopolan | needs_review | 1103
+765 | Scorbolamid | needs_review | 1104
+766 | Sebidin | needs_review | 1105
+1428 | Sedam 3 | needs_review | 2141
+769 | Sedomix | needs_review | 1108
+770 | Senes Apteo Med | needs_review | 1109
+771 | Septanest z adrenaliną 1:100 000 | needs_review | 1110
+1195 | Septosan fix | needs_review | 1761
+1361 | Seractil | needs_review | 2029
+1362 | Seractil | needs_review | 2030
+1466 | Seretide 125 | needs_review | 2229
+1467 | Seretide 250 | needs_review | 2230
+1465 | Seretide 50 | needs_review | 2228
+1328 | Seretide Dysk 100 | needs_review | 1985
+1329 | Seretide Dysk 250 | needs_review | 1986
+1330 | Seretide Dysk 500 | needs_review | 1987
+1172 | Serevent Dysk | needs_review | 1726
+772 | Sermion | needs_review | 1113
+773 | Sermion | needs_review | 1114
+774 | Seronil | needs_review | 1115
+775 | Seronil | needs_review | 1116
+776 | Seroxat | needs_review | 1117
+1013 | Sevorane | needs_review | 1471
+1431 | Sevredol | needs_review | 2151
+717 | Siarczan protaminy 1% | needs_review | 1034
+777 | Signopam | needs_review | 1118
+778 | Simet | needs_review | 1119
+1533 | Simvacard 20 | needs_review | 2338
+1534 | Simvacard 40 | needs_review | 2339
+1536 | Simvachol | needs_review | 2342
+1537 | Simvachol | needs_review | 2343
+1538 | Simvachol | needs_review | 2344
+1506 | Simvasterol | needs_review | 2299
+1507 | Simvasterol | needs_review | 2300
+1066 | Singulair 10 | needs_review | 1559
+24 | Singulair 5 | needs_review | 33
+779 | Sintrom | needs_review | 1120
+596 | Sinumedin | needs_review | 862
+1028 | Sinupret | needs_review | 1500
+1029 | Sinupret | needs_review | 1501
+1207 | Siofor 500 | needs_review | 1785
+1208 | Siofor 850 | needs_review | 1786
+781 | Sirupus Pini compositus | needs_review | 1123
+999 | Sirupus Plantaginis Plantagen 12 cz Ekstraktu z Babki Lancetowatej | needs_review | 1449
+1490 | Skinoren | needs_review | 2277
+785 | Skinsept Color | needs_review | 1128
+786 | Skinsept Pur | needs_review | 1129
+541 | Sojourn | needs_review | 778
+1350 | Solian | needs_review | 2016
+1351 | Solian | needs_review | 2018
+788 | Solpadeine | needs_review | 1134
+789 | Solu-Medrol | needs_review | 1135
+790 | Solu-Medrol | needs_review | 1136
+791 | Solu-Medrol | needs_review | 1138
+792 | Soluvit N | needs_review | 1140
+1389 | Solvertyl | needs_review | 2070
+1109 | Somatostatin-Eumedica | needs_review | 1624
+793 | Sonol | needs_review | 1141
+1085 | Sortis 10 | needs_review | 1590
+16 | Sortis 20 | needs_review | 23
+1069 | Sortis 40 | needs_review | 1564
+794 | Sotahexal 160 | needs_review | 1143
+1520 | Soyfem | needs_review | 2318
+549 | Spamilan | needs_review | 790
+1385 | Spamilan | needs_review | 2063
+795 | Spasmalgon | needs_review | 1145
+1339 | Spasmolina | needs_review | 1997
+796 | Spersallerg | needs_review | 1146
+797 | Spironol | needs_review | 1147
+798 | Spironol 100 | needs_review | 1148
+1289 | Staloral | needs_review | 1922
+1315 | Staloral | needs_review | 1968
+1316 | Staloral | needs_review | 1969
+799 | Stamaril | needs_review | 1152
+171 | Staveran 120 | needs_review | 230
+800 | Stediril 30 | needs_review | 1156
+1321 | Strepsils Intensive | needs_review | 1976
+1075 | Strepsils Junior | needs_review | 1573
+802 | Strepsils pomarańczowy z witaminą C | needs_review | 1159
+801 | Strepsils z miodem i cytryną | needs_review | 1158
+803 | Streptomycinum TZF | needs_review | 1160
+805 | Succus Echinaceae Phytopharm | needs_review | 1162
+806 | Succus Hyperici Phytopharm | needs_review | 1163
+807 | Succus Taraxaci Phytopharm | needs_review | 1164
+1649 | Sugammadex MSN | needs_review | 21907
+808 | Sulfacetamidum Polpharma | needs_review | 1165
+809 | Sulfacetamidum WZF 10 % HEC | needs_review | 1166
+1017 | Sulfarinol | needs_review | 1476
+811 | Sulfasalazin EN Krka | needs_review | 1168
+810 | Sulfasalazin Krka | needs_review | 1167
+106 | Sulpiryd Teva | needs_review | 141
+812 | Sulpiryd Teva | needs_review | 1169
+989 | Sumamed | needs_review | 1433
+991 | Sumamed | needs_review | 1435
+1366 | Sumamed | needs_review | 2034
+990 | Sumamed forte | needs_review | 1434
+1449 | Sumamigren | needs_review | 2190
+1450 | Sumamigren | needs_review | 2191
+1569 | Supremin | needs_review | 2397
+813 | Sustonit | needs_review | 1170
+422 | Sympramol | needs_review | 591
+814 | Syntarpen | needs_review | 1172
+1510 | Syntarpen | needs_review | 2304
+815 | Syrop sosnowy złożony Aflofarm | needs_review | 1173
+782 | Syrop z babki lancetowatej Ziołowa Tradycja | needs_review | 1124
+1039 | Syrop z babki lancetowatej i jeżówki Ziołowa Tradycja | needs_review | 1517
+64 | Syrop z cebuli Ziołowa Tradycja | needs_review | 88
+784 | Syrop z dziewanny Ziołowa Tradycja | needs_review | 1126
+816 | Systen 50 | needs_review | 1174
+1185 | Systen Conti | needs_review | 1746
+1186 | Systen Sequi | needs_review | 1747
+101 | Szczepionka tężcowa adsorbowana (T) | needs_review | 132
+837 | TFX | needs_review | 1203
+820 | Tabex | needs_review | 1179
+250 | Tabletki nasercowe Herbapol Wrocław | needs_review | 331
+1455 | Taclar | needs_review | 2197
+1056 | Talvosilen | needs_review | 1544
+1054 | Talvosilen Forte | needs_review | 1542
+822 | Tamoxifen Sandoz | needs_review | 1185
+962 | Tamoxifen-Ebewe 10 | needs_review | 1396
+1050 | Tamoxifen-Egis | needs_review | 1537
+823 | Tanakan | needs_review | 1186
+824 | Taninal | needs_review | 1187
+825 | Tantum Rosa | needs_review | 1188
+826 | Tantum Verde | needs_review | 1189
+827 | Tantum Verde | needs_review | 1190
+1516 | Tantum Verde Smak miodowo-pomarańczowy | needs_review | 2311
+1131 | Tantum Verde Smak miętowy | needs_review | 1665
+828 | Tarcefandol | needs_review | 1191
+829 | Tarcefoksym | needs_review | 1192
+830 | Tardyferon | needs_review | 1193
+1352 | Tarfazolin | needs_review | 2019
+831 | Targocid | needs_review | 1194
+832 | Tarivid 200 | needs_review | 1196
+1160 | Taromentin | needs_review | 1707
+1176 | Taromentin | needs_review | 1732
+1181 | Tarsime | needs_review | 1739
+1000 | Tartriakson | needs_review | 1450
+1468 | Tartriakson | needs_review | 2231
+1427 | Tavanic | needs_review | 2138
+833 | Tazocin | needs_review | 1198
+1517 | Tears Naturale II | needs_review | 2312
+834 | Tegretol | needs_review | 1200
+835 | Tegretol CR 400 | needs_review | 1201
+964 | Tenaxum | needs_review | 1400
+1590 | Tenox | needs_review | 2428
+983 | Tertensif SR | needs_review | 1423
+1062 | Tetana | needs_review | 1553
+836 | Tetracyclinum | needs_review | 1202
+1603 | Texibax | needs_review | 160
+838 | Theophyllinum Tramco | needs_review | 1204
+1077 | Theospirex retard | needs_review | 1576
+839 | Theospirex retard 300 mg | needs_review | 1206
+840 | Thiocodin | needs_review | 1207
+729 | Thiogamma Turbo-Set | needs_review | 1051
+841 | Thymoglobuline 5 mg/ml | needs_review | 1208
+1227 | Thyrosan | needs_review | 1814
+842 | Tialorid | needs_review | 1209
+843 | Tialorid mite | needs_review | 1210
+1518 | Timo-COMOD 0,5 % | needs_review | 2313
+844 | Timoptic 0,5% | needs_review | 1211
+593 | Tinctura Calendulae Phytopharm | needs_review | 857
+590 | Tinctura Crataegi Herbapol w Krakowie SA | needs_review | 854
+592 | Tinctura Ginkgo bilobae Phytopharm | needs_review | 856
+594 | Tinctura Salviae Phytopharm | needs_review | 858
+845 | Tinidazolum Polpharma | needs_review | 1212
+280 | Titlodine | needs_review | 371
+1313 | Tlen medyczny Linde | needs_review | 1964
+1539 | Tobradex | needs_review | 2346
+846 | Tobrex | needs_review | 1214
+1451 | Tokovit A + E | needs_review | 2192
+1582 | Tolperis VP | needs_review | 2410
+1670 | Tolvaptan Sandoz | needs_review | 22119
+1671 | Tolvaptan Sandoz | needs_review | 22120
+1672 | Tolvaptan Sandoz | needs_review | 22121
+1673 | Tolvaptan Sandoz | needs_review | 22122
+1674 | Tolvaptan Sandoz | needs_review | 22123
+847 | Torecan | needs_review | 1215
+848 | Torecan | needs_review | 1216
+849 | Tormentiol | needs_review | 1217
+540 | Tormexal forte | needs_review | 777
+1084 | Torvalipin | needs_review | 1588
+850 | Tracutil | needs_review | 1219
+1230 | Tramadol Vitabalans | needs_review | 1822
+851 | Tramal | needs_review | 1222
+852 | Tramal | needs_review | 1223
+1068 | Tramal Retard 100 | needs_review | 1563
+1079 | Tramal Retard 150 | needs_review | 1581
+17 | Tramal Retard 200 | needs_review | 24
+1551 | Tramundin | needs_review | 2372
+1542 | Tran Hasco | needs_review | 2355
+1600 | Transtec 35 mcg/h | needs_review | 2441
+992 | Traumon | needs_review | 1436
+993 | Traumon | needs_review | 1437
+853 | Travocort | needs_review | 1227
+854 | Travogen | needs_review | 1228
+1349 | Triacyt MR | needs_review | 2015
+1043 | Tribiotic | needs_review | 1521
+1234 | Trifas 10 | needs_review | 1832
+1236 | Trifas 10 | needs_review | 1834
+1235 | Trifas 200 | needs_review | 1833
+1237 | Trifas 200 | needs_review | 1836
+1233 | Trifas COR | needs_review | 1831
+855 | Trilac | needs_review | 1229
+1309 | Trileptal | needs_review | 1956
+1057 | Trimesan | needs_review | 1545
+166 | Trimesolphar | needs_review | 224
+1252 | Tritace 2,5 | needs_review | 1858
+1435 | Tritace 2,5 comb | needs_review | 2161
+1392 | Troxerutin CHEMA | needs_review | 2076
+1594 | Troxerutin Synteza | needs_review | 2435
+969 | Troxescorbin | needs_review | 1405
+856 | Trusopt | needs_review | 1234
+1277 | Tussal Antitussicum | needs_review | 1905
+1296 | Tussal Expectorans | needs_review | 1939
+1479 | Tussi Drill | needs_review | 2250
+1562 | Tussidex | needs_review | 2390
+857 | Tussipect | needs_review | 1238
+1644 | Twilev | needs_review | 21793
+1645 | Twilev | needs_review | 21794
+1646 | Twilev | needs_review | 21795
+819 | Ty-Szczepionka durowa | needs_review | 1177
+860 | Ubretid | needs_review | 1243
+1209 | Ultiva | needs_review | 1787
+1210 | Ultiva | needs_review | 1788
+1212 | Ultiva | needs_review | 1790
+364 | Ultrapiryna | needs_review | 492
+1359 | Ultrapiryna Forte | needs_review | 2026
+861 | Ultravist 300 | needs_review | 1244
+862 | Ultravist 370 | needs_review | 1245
+865 | Unasyn | needs_review | 1248
+1310 | Unguentum Neomycini | needs_review | 1957
+866 | Unguentum undecylenicum | needs_review | 1251
+1014 | Unidox Solutab | needs_review | 1472
+868 | Upsarin C | needs_review | 1253
+869 | Uromitexan | needs_review | 1254
+1194 | Urosan fix | needs_review | 1760
+870 | Urosept | needs_review | 1256
+1342 | Urotrim | needs_review | 2003
+1343 | Urotrim | needs_review | 2004
+871 | Ursofalk | needs_review | 1257
+10 | Ursopol | needs_review | 14
+1078 | Ursopol | needs_review | 1577
+872 | Vagosan | needs_review | 1259
+1155 | Valerin | needs_review | 1698
+873 | Validol | needs_review | 1260
+859 | Vamin 18 Electrolyte-Free | needs_review | 1240
+47 | Vaminolact | needs_review | 63
+874 | Variderm | needs_review | 1263
+1231 | Varilrix | needs_review | 1823
+1481 | Vasilip | needs_review | 2254
+1482 | Vasilip | needs_review | 2255
+1643 | Velenta | needs_review | 21755
+1391 | Venescin | needs_review | 2075
+875 | Venolan | needs_review | 1266
+1179 | Ventolin | needs_review | 1737
+19 | Veral | needs_review | 27
+876 | Vermox | needs_review | 1267
+274 | Verospiron | needs_review | 364
+1268 | Verospiron | needs_review | 1885
+877 | Vesanoid | needs_review | 1268
+878 | Vessel due F | needs_review | 1269
+879 | Vessel due F | needs_review | 1270
+984 | Vicebrol | needs_review | 1424
+903 | Vicks VapoRub | needs_review | 1301
+880 | Vidisic | needs_review | 1271
+881 | Vigantol | needs_review | 1272
+882 | Vigantoletten 1000 | needs_review | 1273
+883 | Vigantoletten 500 | needs_review | 1274
+884 | Vinpoton | needs_review | 1275
+1439 | Viprosal B | needs_review | 2171
+885 | Viregyt-K | needs_review | 1276
+1257 | Visipaque | needs_review | 1866
+886 | Vita Buerlecithin | needs_review | 1278
+1049 | Vitacon | needs_review | 1529
+887 | Vitalipid N Adult | needs_review | 1280
+888 | Vitalipid N Infant | needs_review | 1281
+889 | Vitamina C Synteza | needs_review | 1282
+891 | Vitaminum A + D3 Medana | needs_review | 1284
+1174 | Vitaminum A + E Hasco | needs_review | 1728
+1360 | Vitaminum A + E Medana | needs_review | 2027
+1173 | Vitaminum A 12000 + E 70 Hasco | needs_review | 1727
+1429 | Vitaminum A 2000 + D3 400 Hasco | needs_review | 2145
+1132 | Vitaminum A Hasco | needs_review | 1666
+1387 | Vitaminum A Hasco | needs_review | 2068
+890 | Vitaminum A Medana | needs_review | 1283
+892 | Vitaminum B compositum | needs_review | 1285
+893 | Vitaminum B1 Richter | needs_review | 1286
+894 | Vitaminum B2 Teva | needs_review | 1289
+895 | Vitaminum B6 Teva | needs_review | 1290
+896 | Vitaminum C Teva | needs_review | 1292
+1292 | Vitaminum E 400 mg Hasco | needs_review | 1929
+1082 | Vitaminum E Hasco | needs_review | 1586
+897 | Vitaminum E Medana | needs_review | 1293
+1139 | Vitaminum E Medana | needs_review | 1674
+1140 | Vitaminum E Medana | needs_review | 1675
+1344 | Vitaminum E Medana | needs_review | 2006
+1340 | Vitaminum E Synteza | needs_review | 1998
+898 | Vitreolent | needs_review | 1295
+1061 | Vivacor | needs_review | 1552
+1070 | Vivacor | needs_review | 1565
+899 | Voltaren | needs_review | 1296
+1547 | Voltaren Acti | needs_review | 2368
+901 | Voltaren SR 100 | needs_review | 1298
+902 | Voltaren SR 75 | needs_review | 1299
+900 | Voltaren Sport | needs_review | 1297
+705 | Vratizolin | needs_review | 1016
+1620 | Vyselik | needs_review | 21540
+1621 | Vyselik | needs_review | 21541
+1497 | Woda do wstrzykiwań BRAUN | needs_review | 2289
+1124 | Xalatan | needs_review | 1652
+904 | Xanax | needs_review | 1304
+905 | Xanax | needs_review | 1305
+906 | Xanax | needs_review | 1306
+18 | Xanax SR | reviewed | 26
+1080 | Xanax SR | needs_review | 1583
+1255 | Xartan | needs_review | 1864
+1086 | Xenna Extra Comfort | needs_review | 1591
+1524 | Ximve | needs_review | 2322
+1525 | Ximve | needs_review | 2323
+1526 | Ximve | needs_review | 2324
+907 | Xylocaine 2% | needs_review | 1307
+908 | Xylodont 2% | needs_review | 1308
+909 | Xylodont 2% z adrenaliną 1:100.000 | needs_review | 1309
+911 | Xylogel 0,1% | needs_review | 1313
+910 | Xylogel dla dzieci | needs_review | 1312
+914 | Xylometazolin VP | needs_review | 1316
+1001 | Xylometazolin VP | needs_review | 1455
+912 | Xylometazolin WZF 0,05% | needs_review | 1314
+915 | Xylometazolin WZF 0,1% | needs_review | 1317
+913 | Xylorin | needs_review | 1315
+916 | Zavedos | needs_review | 1318
+917 | Zentel | needs_review | 1320
+105 | Zibor | needs_review | 137
+918 | Ziele Pięciornika gęsiego | needs_review | 1322
+919 | Ziele Przywrotnika | needs_review | 1323
+920 | Ziele Tasznika | needs_review | 1329
+921 | Zinacef | needs_review | 1330
+922 | Zinacef | needs_review | 1331
+923 | Zincas | needs_review | 1332
+924 | Zincteral | needs_review | 1333
+925 | Zinnat | needs_review | 1334
+926 | Zinnat | needs_review | 1335
+927 | Zinnat | needs_review | 1336
+1126 | Zinnat | needs_review | 1654
+1228 | Zinnat | needs_review | 1820
+929 | Znamię kukurydzy | needs_review | 1338
+1169 | Zobuxa | needs_review | 1719
+930 | Zocor 10 | needs_review | 1340
+931 | Zocor 20 | needs_review | 1341
+1040 | Zocor 40 | needs_review | 1518
+1368 | Zocor 80 | needs_review | 2036
+932 | Zofran | needs_review | 1343
+1438 | Zofran Zydis | needs_review | 2168
+933 | Zoladex | needs_review | 1345
+1091 | Zoladex LA | needs_review | 1598
+2 | Zoledronic acid Fresenius Kabi | needs_review | 1
+1015 | Zoloft | needs_review | 1473
+1016 | Zoloft | needs_review | 1474
+1371 | Zomiren | needs_review | 2041
+1460 | Zoxon 1 | needs_review | 2216
+934 | Zyrtec | needs_review | 1348
+1493 | Zyvoxid | needs_review | 2280
+1494 | Zyvoxid | needs_review | 2281
+817 | d-Szczepionka błonicza adsorbowana | needs_review | 1175
+1097 | Świetlik fix | needs_review | 1606

@@ -10,7 +10,8 @@ namespace DrugCompare.Infrastructure.SQLite.Rag;
 public sealed class SqliteFtsRagRetriever : IRagRetriever
 {
     private static readonly HashSet<string> StopWords = new(StringComparer.OrdinalIgnoreCase)
-    { "jakie", "jaki", "jaka", "jak", "czy", "są", "sa", "jest", "dla", "dotyczą", "dotycza", "dotyczy", "stosowania", "leku", "lek", "ten", "tego", "można", "mozna", "ma" };
+    { "jakie", "jaki", "jaka", "jak", "czy", "są", "sa", "jest", "dla", "dotyczą", "dotycza", "dotyczy", "stosowania", "leku", "lek", "ten", "tego", "można", "mozna", "ma",
+      "posiada", "posiadają", "posiadaja", "występują", "wystepuja", "lekowe", "lekowych", "lekami" };
     private static readonly string[] MedicalPrefixes =
         ["ostrzeż", "ostrzez", "przeciwwskaz", "interakc", "dawk", "niewydoln", "wątrob", "watrob", "ciężk", "ciezk"];
     private readonly SqliteConnectionFactory _connectionFactory;
@@ -164,19 +165,24 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
     {
         var terms = Regex.Matches(query, @"[\p{L}\p{N}]+")
             .Select(match => match.Value)
+            // Correct only known topic-word typos, never drug names or strengths.
+            .Select(term => term.Equals("interacje", StringComparison.OrdinalIgnoreCase) ? "interakcje" : term)
             .Where(term => term.Length >= 2 && !StopWords.Contains(term))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(term =>
             {
+                var aliases = InteractionEvidencePolicy.SearchAliases(term);
+                if (aliases.Count > 0)
+                    return "(" + string.Join(" OR ", aliases.Select(alias => $"\"{alias}\"*")) + ")";
                 var prefix = MedicalPrefixes.FirstOrDefault(value => term.StartsWith(value, StringComparison.OrdinalIgnoreCase));
                 return prefix is null ? $"\"{term}\"" : $"\"{prefix}\"*";
             })
             .ToArray();
 
-        return terms.Length == 0 ? null : string.Join(" ", terms);
+        return terms.Length == 0 ? null : string.Join(" AND ", terms);
     }
 
-    private static KnowledgeChunkResult Map(SqliteDataReader reader)
+    internal static KnowledgeChunkResult Map(SqliteDataReader reader)
     {
         return new KnowledgeChunkResult
         {

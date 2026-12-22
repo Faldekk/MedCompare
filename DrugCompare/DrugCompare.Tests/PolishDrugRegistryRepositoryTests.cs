@@ -475,6 +475,37 @@ public sealed class PolishDrugRegistryRepositoryTests
         }
     }
 
+    [DataTestMethod]
+    [DataRow("jakie interacje lekowe posiada APAP Forte")]
+    [DataRow("Jakie interakcje lekowe posiada APAP Forte?")]
+    public async Task RagRetriever_NaturalQuestionAndTopicTypo_PreserveProductQualifier(string query)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"rag-question-{Guid.NewGuid():N}.db");
+        try
+        {
+            await CreateKnowledgeBaseDatabaseAsync(path);
+            await using var connection = new SqliteConnection($"Data Source={path};Pooling=False");
+            await connection.OpenAsync();
+            await using var command = connection.CreateCommand();
+            command.CommandText = """
+                INSERT INTO knowledge_chunks (id, source_type, source_title, product_name, section_number, chunk_text, chunk_hash, review_status, created_at)
+                VALUES (1, 'ChPL', 'Interakcje', 'APAP Forte', '4.5', 'Interakcje z innymi produktami leczniczymi.', 'one', 'needs_review', '2026-01-01'),
+                       (2, 'ChPL', 'Interakcje', 'APAP migrena', '4.5', 'Interakcje z innymi produktami leczniczymi.', 'two', 'reviewed', '2026-01-01');
+                INSERT INTO knowledge_chunks_fts (rowid, source_title, product_name, section_number, chunk_text)
+                SELECT id, source_title, product_name, section_number, chunk_text FROM knowledge_chunks;
+                """;
+            await command.ExecuteNonQueryAsync();
+            var retriever = new SqliteFtsRagRetriever(CreateConnectionFactory(path));
+            var results = await retriever.RetrieveAsync(query, new RagRetrievalOptions { IncludeNeedsReview = true });
+            Assert.AreEqual(1, results.Count);
+            Assert.AreEqual("APAP Forte", results[0].ProductName);
+            Assert.AreEqual("needs_review", results[0].ReviewStatus);
+            Assert.AreEqual(0, (await retriever.RetrieveAsync(query, new RagRetrievalOptions())).Count);
+            Assert.AreEqual(QueryIntent.Interaction, QueryIntentClassifier.Classify(query));
+        }
+        finally { SqliteConnection.ClearAllPools(); if (File.Exists(path)) File.Delete(path); }
+    }
+
     private static SqliteConnectionFactory CreateConnectionFactory(string databasePath)
     {
         var configuration = new ConfigurationBuilder()
@@ -483,7 +514,7 @@ public sealed class PolishDrugRegistryRepositoryTests
         return new SqliteConnectionFactory(configuration);
     }
 
-    private static async Task CreateKnowledgeBaseDatabaseAsync(string databasePath)
+    internal static async Task CreateKnowledgeBaseDatabaseAsync(string databasePath)
     {
         await using var connection = new SqliteConnection($"Data Source={databasePath}");
         await connection.OpenAsync();

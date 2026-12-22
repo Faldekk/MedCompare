@@ -14,6 +14,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
     private readonly ISubstanceLookupService _substanceLookupService;
     private readonly IInteractionCheckerService _interactionCheckerService;
     private readonly IAuditLogService _auditLogService;
+    private readonly IInteractionHistoryService _interactionHistoryService;
 
     private string _drugNameInput = string.Empty;
     private string _manualSubstanceInput = string.Empty;
@@ -29,12 +30,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         IDrugLookupService drugLookupService,
         ISubstanceLookupService substanceLookupService,
         IInteractionCheckerService interactionCheckerService,
-        IAuditLogService auditLogService)
+        IAuditLogService auditLogService,
+        IInteractionHistoryService interactionHistoryService)
     {
         _drugLookupService = drugLookupService;
         _substanceLookupService = substanceLookupService;
         _interactionCheckerService = interactionCheckerService;
         _auditLogService = auditLogService;
+        _interactionHistoryService = interactionHistoryService;
 
         FindDrugCommand = new AsyncRelayCommand(FindDrugAsync, () => CanWork);
         AcceptDetectedSubstanceCommand = new RelayCommand(AcceptDetectedSubstance, () => CanWork);
@@ -359,7 +362,15 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         try
         {
-            var accepted = AcceptedSubstances.ToList();
+            // Keep the checked case independent from later edits to the UI models.
+            var accepted = AcceptedSubstances.Select(substance => new ActiveSubstanceItem
+            {
+                DatabaseId = substance.DatabaseId,
+                Name = substance.Name,
+                NormalizedName = substance.NormalizedName,
+                DDInterId = substance.DDInterId,
+                Source = substance.Source
+            }).ToList();
 
             var interactions = await _interactionCheckerService.CheckInteractionsAsync(accepted);
 
@@ -388,9 +399,27 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
             StatusMessage = ResultSummaryMessage;
 
+            // A persistence failure must not turn a successful check into a failed check.
+            try
+            {
+                StatusMessage = "Zapisywanie sprawdzenia w historii…";
+                await _interactionHistoryService.SaveInteractionCheckAsync(accepted, interactions);
+                StatusMessage = ResultSummaryMessage + " Zapisano w historii.";
+            }
+            catch (Exception historyError)
+            {
+                StatusMessage = ResultSummaryMessage +
+                    " Nie udało się zapisać historii. Wynik pozostaje dostępny; możesz wyeksportować raport.";
+                await SafeAuditAsync("InteractionHistorySaveFailed", new
+                {
+                    Error = historyError.Message,
+                    Timestamp = DateTime.Now
+                });
+            }
+
             await SafeAuditAsync("InteractionChecked", new
             {
-                AcceptedSubstances = AcceptedSubstances.Select(x => new
+                AcceptedSubstances = accepted.Select(x => new
                 {
                     x.Name,
                     x.DatabaseId,

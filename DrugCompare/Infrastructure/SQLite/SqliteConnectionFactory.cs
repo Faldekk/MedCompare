@@ -33,7 +33,10 @@ public class SqliteConnectionFactory
             {
                 if (!File.Exists(bundledDatabasePath))
                 {
-                    throw new FileNotFoundException("Nie znaleziono bazowego pliku SQLite.", bundledDatabasePath);
+                    throw new FileNotFoundException(
+                        $"Brakuje bazy startowej:\n{bundledDatabasePath}\n\n" +
+                        "Rozpakuj ponownie kompletną paczkę aplikacji, razem z katalogiem data i plikiem medcompare.db. " +
+                        "Nie twórz pustego pliku bazy.", bundledDatabasePath);
                 }
 
                 Directory.CreateDirectory(localDatabaseDirectory);
@@ -50,7 +53,9 @@ public class SqliteConnectionFactory
         if (string.IsNullOrWhiteSpace(builder.DataSource) || !File.Exists(builder.DataSource))
         {
             throw new FileNotFoundException(
-                "Nie znaleziono lokalnej bazy danych SQLite.",
+                $"Brakuje bazy danych:\n{builder.DataSource}\n\n" +
+                "Przywróć bazę z kopii zapasowej lub popraw ścieżkę DefaultConnection w appsettings.json. " +
+                "Nie twórz pustego pliku bazy.",
                 builder.DataSource);
         }
 

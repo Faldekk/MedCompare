@@ -1,0 +1,151 @@
+[
+  {
+    "question": "Czy mo\u017Cna \u0142\u0105czy\u0107 ibuprofen z ketorolac?",
+    "seconds": 88.4111966,
+    "InteractionAssessment": "CHECKER INTERAKCJI \u2014 wynik bazy, nie odpowied\u017A Ollama\nIbuprofen \u2192 Ibuprofen\nKetorolac \u2192 Ketorolac\n\nIbuprofen \u002B Ketorolac: Major. \u0179r\u00F3d\u0142o: DDInter 2.0.\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygni\u0119ciem przeciwwskazania. Interpretacj\u0119 nale\u017Cy por\u00F3wna\u0107 z ChPL.",
+    "GeneratedAnswer": "Nie uzyskano odpowiedzi modelu. Odpowied\u017A modelu zosta\u0142a odrzucona, poniewa\u017C nie przesz\u0142a kontroli \u017Ar\u00F3de\u0142. Spr\u00F3buj ponownie. Szczeg\u00F3\u0142y: Every finding requires a verbatim evidenceQuote from a cited, supplied fragment (at least 20 characters).",
+    "StatusMessage": "Odpowied\u017A modelu zosta\u0142a odrzucona, poniewa\u017C nie przesz\u0142a kontroli \u017Ar\u00F3de\u0142. Spr\u00F3buj ponownie. Szczeg\u00F3\u0142y: Every finding requires a verbatim evidenceQuote from a cited, supplied fragment (at least 20 characters).",
+    "sources": [
+      {
+        "Id": 6124,
+        "SourceTitle": "ChPL Metafen Ibuprofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ego skuteczno\u015B\u0107; - cyklosporyn\u0105: r\u00F3wnoczesne stosowanie NLPZ i cyklosporyny zwi\u0119ksza ryzyko dzia\u0142ania nefrotoksycznego; - antybiotykami chinolonowymi:\r\n\r\njednoczesne stosowanie NLPZ z antybiotykami chinolonowymi zwi\u0119ksza ryzyko wyst\u0105pienia drgawek."
+      },
+      {
+        "Id": 6122,
+        "SourceTitle": "ChPL Metafen Ibuprofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Ibuprofenu, podobnie jak innych lek\u00F3w z grupy NLPZ, nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z poni\u017Cej wymienionymi lekami: - kwasem acetylosalicylowym: jednoczesne stosowanie kwasu acetylosalicylowego i ibuprofenu nie jest zalecane ze wzgl\u0119du na mo\u017Cliwo\u015B\u0107 nasilenia dzia\u0142a\u0144 niepo\u017C\u0105danych. Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu agregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1). - innymi lekami z grupy NLPZ: zwi\u0119ksza si\u0119 ryzyko wyst\u0105pienia dzia\u0142a\u0144 niepo\u017C\u0105danych; - lekami przeciwnadci\u015Bnieniowymi: leki z grupy NLPZ mog\u0105 zmniejszy\u0107 skuteczno\u015B\u0107 dzia\u0142ania lek\u00F3w zmniejszaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi; - lekami moczop\u0119dnymi: istniej\u0105 nieliczne dowody na zmniejszenie skuteczno\u015Bci dzia\u0142ania lek\u00F3w moczop\u0119dnych; - lekami"
+      },
+      {
+        "Id": 7590,
+        "SourceTitle": "ChPL Dernilan, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji Brak danych na temat ewentualnych interakcji alantoiny, nikotynamidu i kamfory stosowanych miejscowo na sk\u00F3r\u0119. Kwas salicylowy wyst\u0119puj\u0105cy w ma\u015Bci mo\u017Ce nasila\u0107 dzia\u0142anie terapeutyczne innych niesteroidowych lek\u00F3w przeciwzapalnych (kwas acetylosalicylowy, ibuprofen, ketoprofen, diklofenak)."
+      },
+      {
+        "Id": 46841,
+        "SourceTitle": "ChPL Runaplax \u002B ASA, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "wi, poniewa\u017C te produkty lecznicze na og\u00F3\u0142 zwi\u0119kszaj\u0105 ryzyko krwawienia, a czas krwawienia mo\u017Ce ulec wyd\u0142u\u017Ceniu (patrz punkt 4.4). Leki przeciwzapalne\r\n\r\ni przeciwreumatyczne, zawieraj\u0105ce salicylany, zwi\u0119kszaj\u0105 ryzyko owrzodze\u0144 przewodu pokarmowego i krwawienia. Jednoczesne stosowanie (tego samego dnia) niekt\u00F3rych NLPZ, takich jak ibuprofen i naproksen, mo\u017Ce os\u0142abia\u0107 nieodwracalne dzia\u0142anie przeciwp\u0142ytkowe kwasu acetylosalicylowego. Znaczenie kliniczne tej interakcji nie jest znane. Podawanie niekt\u00F3rych NLPZ, takich jak ibuprofen lub naproksen, pacjentom ze zwi\u0119kszonym ryzykiem sercowo-naczyniowym mo\u017Ce ogranicza\u0107 kardioprotekcyjne dzia\u0142anie kwasu acetylosalicylowego (patrz punkt 4.4). Wyniki bada\u0144 eksperymentalnych wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce hamowa\u0107 wp\u0142yw ma\u0142ych dawek kwasu acetylosalicylowego na agregacj\u0119 p\u0142ytek krwi, gdy jest podawany jednocze\u015Bnie. W badaniu, w kt\u00F3rym przyjmowano pojedyncz\u0105 dawk\u0119 400 mg ibuprofenu 8 godzin przed lub 30 minut po podaniu produktu zawieraj\u0105cego kwas acetylosalicylowy o szybkim uwalnianiu (81 mg), wp\u0142yw kwasu acetylosalicylowego na tworzenie tromboksanu lub agregacj\u0119 p\u0142ytek krwi by\u0142 zmniejszony. Jednak ze wzgl\u0119du na ograniczon\u0105 ilo\u015B\u0107 dost\u0119pnych danych"
+      },
+      {
+        "Id": 43808,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie gdy ibuprofen w du\u017Cych dawkach jest podawany z worykonazolem lub\r\n\r\nflukonazolem."
+      },
+      {
+        "Id": 1028,
+        "SourceTitle": "ChPL Acard, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Cz\u0119sto\u015B\u0107 wyst\u0119powania interakcji kwasu acetylosalicylowego stosowanego w ma\u0142ych dawkach nie jest dok\u0142adnie poznana. Wi\u0119kszo\u015B\u0107 dotychczas opisanych interakcji dotyczy podawania kwasu acetylosalicylowego w dawkach konwencjonalnych, tj. od 1 g do 3 g na dob\u0119.\r\n\r\n4 Leki przeciwwskazane do jednoczesnego stosowania z kwasem acetylosalicylowym:  \u2022 metotreksat w dawkach 15 mg na tydzie\u0144 lub wi\u0119kszych Nasilenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.3).  Interakcje wymagaj\u0105ce zachowania szczeg\u00F3lnej ostro\u017Cno\u015Bci:  \u2022 metotreksat w dawkach mniejszych ni\u017C 15 mg na tydzie\u0144 Zwi\u0119kszenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.4).  \u2022 ibuprofen Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen"
+      },
+      {
+        "Id": 43149,
+        "SourceTitle": "ChPL Modafen Extra Grip, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ego podawania obu produkt\u00F3w leczniczych. Zydowudyna: Istniej\u0105 dowody na zwi\u0119kszone ryzyko powstawania krwiak\u00F3w i krwiak\u00F3w u pacjent\u00F3w  z hemofili\u0105 HIV\r\n\r\n(\u002B) leczonych jednocze\u015Bnie zydowudyn\u0105 i ibuprofenem. Sulfonylomoczniki: Badania kliniczne wykaza\u0142y interakcje mi\u0119dzy niesteroidowymi lekami przeciwzapalnymi  a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Chocia\u017C interakcje mi\u0119dzy\r\n\r\n9 ibuprofenem i pochodnymi sulfonylomocznika nie zosta\u0142y dotychczas opisane, zaleca si\u0119 sprawdzenie warto\u015Bci st\u0119\u017Cenia glukozy we krwi jako \u015Brodek ostro\u017Cno\u015Bci przy jednoczesnym przyjmowaniu. Antybiotyki chinolonowe: Dane z bada\u0144 na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko wyst\u0105pienia drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w chinolonowych. U pacjent\u00F3w przyjmuj\u0105cych NLPZ i chinolony mo\u017Ce wyst\u0119powa\u0107 zwi\u0119kszone ryzyko wyst\u0105pienia drgawek. Heparyny; Gingko biloba: Zwi\u0119kszone ryzyko krwawienia. Inhibitory CYP2C9: Jednoczesne podawanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniu  z worykonazolem i flukonazolem (inhibitory CYP2C9) wykazano zwi\u0119kszon\u0105 ekspozycj\u0119 na  S (\u002B)-ibuprofen o oko\u0142o 80 do 100%. Nale\u017Cy rozwa\u017Cy\u0107"
+      },
+      {
+        "Id": 24255,
+        "SourceTitle": "ChPL Polocard, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Leki przeciwwskazane do jednoczesnego stosowania z kwasem acetylosalicylowym: \u2022 metotreksat w dawkach 15 mg na tydzie\u0144 lub wi\u0119kszych. Zwi\u0119kszenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.3.).  Interakcje wymagaj\u0105ce zachowania szczeg\u00F3lnej ostro\u017Cno\u015Bci: \u2022 metotreksat w dawkach mniejszych ni\u017C 15 mg na tydzie\u0144. Zwi\u0119kszenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.4). \u2022 ibuprofen  Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu acetylosalicylowego na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczenia wspomnianych danych oraz w\u0105tpliwo\u015Bci zwi\u0105zane z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych,"
+      },
+      {
+        "Id": 24291,
+        "SourceTitle": "ChPL Polocard, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "i inne rodzaje interakcji  Leki przeciwwskazane do jednoczesnego stosowania z kwasem acetylosalicylowym: \u2022 metotreksat w dawkach 15 mg na tydzie\u0144 lub wi\u0119kszych. Zwi\u0119kszenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.3.).  Interakcje wymagaj\u0105ce zachowania szczeg\u00F3lnej ostro\u017Cno\u015Bci: \u2022 metotreksat w dawkach mniejszych ni\u017C 15 mg na tydzie\u0144. Zwi\u0119kszenie toksycznego dzia\u0142ania metotreksatu na szpik (zmniejszony klirens nerkowy metotreksatu podczas jednoczesnego stosowania z lekami przeciwzapalnymi - w tym z kwasem acetylosalicylowym - oraz wypieranie przez salicylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.4). \u2022 ibuprofen  Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu acetylosalicylowego na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczenia wspomnianych danych oraz w\u0105tpliwo\u015Bci zwi\u0105zane z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych,"
+      },
+      {
+        "Id": 43807,
+        "SourceTitle": "ChPL Ibuprom Max Express, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "wykaza\u0142y interakcj\u0119 pomi\u0119dzy niesteroidowymi lekami przeciwzapalnymi a lekami przeciwcukrzycowymi (pochodnymi sulfonylomocznika). Cho\u0107 dotychczas nie\r\n\r\nopisano interakcji pomi\u0119dzy ibuprofenem a pochodnymi sulfonylomocznika, zapobiegawczo zaleca si\u0119 kontrol\u0119 st\u0119\u017Cenia glukozy we krwi w przypadku jednoczesnego stosowania tych lek\u00F3w.  Antybiotyki z grupy chinolon\u00F3w: Dane uzyskane w badaniach na zwierz\u0119tach wskazuj\u0105, \u017Ce NLPZ mog\u0105 zwi\u0119ksza\u0107 ryzyko drgawek zwi\u0105zanych ze stosowaniem antybiotyk\u00F3w z grupy chinolon\u00F3w. Pacjenci przyjmuj\u0105cy NLPZ  i chinolony mog\u0105 by\u0107 nara\u017Ceni na zwi\u0119kszone ryzyko wyst\u0105pienia drgawek.  Mifepryston: Nie nale\u017Cy stosowa\u0107 NLPZ w okresie 8-12 dni po podaniu mifeprystonu, poniewa\u017C mog\u0105 one os\u0142abia\u0107 dzia\u0142anie mifepristonu.  Inhibitory CYP2C9: Jednoczesne stosowanie ibuprofenu z inhibitorami CYP2C9 mo\u017Ce zwi\u0119ksza\u0107 ekspozycj\u0119 na ibuprofen (substrat CYP2C9). W badaniach z worykonazolem oraz flukonazolem (inhibitory CYP2C9), wykazano zwi\u0119kszon\u0105 o oko\u0142o 80 do 100% ekspozycj\u0119 S (\u002B)-ibuprofenu. Nale\u017Cy rozwa\u017Cy\u0107 zmniejszenie dawki ibuprofenu w przypadku jednoczesnego podawania inhibitor\u00F3w CYP2C9, szczeg\u00F3lnie gdy ibuprofen w du\u017Cych dawkach jest podawany z worykonazolem lub"
+      },
+      {
+        "Id": 11755,
+        "SourceTitle": "ChPL Cardiopirin, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "okarmowego z powodu dzia\u0142ania synergicznego.   Ibuprofen  Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu\r\n\r\nacetylosalicylowego na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczenia wspomnianych danych oraz w\u0105tpliwo\u015Bci zwi\u0105zane  z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych, sformu\u0142owanie jednoznacznych wniosk\u00F3w dotycz\u0105cych regularnego stosowania ibuprofenu nie jest mo\u017Cliwe, a kliniczne nast\u0119pstwa interakcji w przypadku dora\u017Anego podawania ibuprofenu s\u0105 ma\u0142o prawdopodobne (patrz punkt 5.1).  Cyklosporyna, takrolimus Jednoczesne stosowanie niesteroidowych lek\u00F3w przeciwzapalnych i cyklosporyny lub takrolimusu mo\u017Ce nasila\u0107 dzia\u0142anie nefrotoksyczne cyklosporyny i takrolimusu. Czynno\u015B\u0107 nerek powinna by\u0107 monitorowana w przypadku jednoczesnego stosowania tych lek\u00F3w z kwasem acetylosalicylowym.  Walproinian Kwas acetylosalicylowy zmniejsza wi\u0105zanie walproinianu z bia\u0142kami osocza, zwi\u0119kszaj\u0105c tym samym st\u0119\u017Cenia wolnej frakcji walproinianu w osoczu w stanie stacjonarnym.   Fenytoina  Salicylany zmniejszaj\u0105 wi\u0105zanie fenytoiny z bia\u0142kami osocza. To mo\u017Ce prowadzi\u0107 do zmniejszonego"
+      },
+      {
+        "Id": 36514,
+        "SourceTitle": "ChPL Seractil, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu\r\n\r\nagregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1). Pomimo \u017Ce nie istniej\u0105 dane dla deksibuprofenu, uzasadnione jest za\u0142o\u017Cenie, \u017Ce pomi\u0119dzy deksibuprofenem  (= S(\u002B)-ibuprofen) (kt\u00F3ry jest aktywnym farmakologicznie enancjomerem ibuprofenu) i kwasem acetylosalicylowym w ma\u0142ej dawce wyst\u0119puje podobna interakcja.  Leki przeciwnadci\u015Bnieniowe NLPZ mog\u0105 zmniejsza\u0107 skuteczno\u015B\u0107 lek\u00F3w beta-adrenolitycznych, prawdopodobnie w wyniku hamowania syntezy prostaglandyn rozszerzaj\u0105cych naczynia krwiono\u015Bne. R\u00F3wnoczesne stosowanie lek\u00F3w z grupy NLPZ i inhibitor\u00F3w ACE lub antagonist\u00F3w receptora angiotensyny II mo\u017Ce wi\u0105za\u0107 si\u0119 ze zwi\u0119kszonym ryzykiem ostrej niewydolno\u015Bci nerek, zw\u0142aszcza u pacjent\u00F3w z"
+      },
+      {
+        "Id": 36555,
+        "SourceTitle": "ChPL Seractil, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "danych.  Dane do\u015Bwiadczalne wskazuj\u0105, \u017Ce ibuprofen mo\u017Ce kompetycyjnie hamowa\u0107 dzia\u0142anie ma\u0142ych dawek kwasu acetylosalicylowego polegaj\u0105ce na hamowaniu\r\n\r\nagregacji p\u0142ytek krwi, gdy leki te s\u0105 podawane jednocze\u015Bnie. Pomimo braku pewno\u015Bci, czy dane te mo\u017Cna ekstrapolowa\u0107 do sytuacji klinicznych, nie mo\u017Cna wykluczy\u0107, \u017Ce regularne, d\u0142ugotrwa\u0142e stosowanie ibuprofenu mo\u017Ce ogranicza\u0107 dzia\u0142anie kardioprotekcyjne ma\u0142ych dawek kwasu acetylosalicylowego. Uwa\u017Ca si\u0119, \u017Ce sporadyczne przyjmowanie ibuprofenu nie ma istotnego znaczenia klinicznego (patrz punkt 5.1). Pomimo \u017Ce nie istniej\u0105 dane dla deksibuprofenu, uzasadnione jest za\u0142o\u017Cenie, \u017Ce pomi\u0119dzy deksibuprofenem  (= S(\u002B)-ibuprofen) (kt\u00F3ry jest aktywnym farmakologicznie enancjomerem ibuprofenu) i kwasem acetylosalicylowym w ma\u0142ej dawce wyst\u0119puje podobna interakcja.  Leki przeciwnadci\u015Bnieniowe NLPZ mog\u0105 zmniejsza\u0107 skuteczno\u015B\u0107 lek\u00F3w beta-adrenolitycznych, prawdopodobnie w wyniku hamowania syntezy prostaglandyn rozszerzaj\u0105cych naczynia krwiono\u015Bne. R\u00F3wnoczesne stosowanie lek\u00F3w z grupy NLPZ i inhibitor\u00F3w ACE lub antagonist\u00F3w receptora angiotensyny II mo\u017Ce wi\u0105za\u0107 si\u0119 ze zwi\u0119kszonym ryzykiem ostrej niewydolno\u015Bci nerek, zw\u0142aszcza u pacjent\u00F3w z"
+      },
+      {
+        "Id": 1029,
+        "SourceTitle": "ChPL Acard, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "licylany metotreksatu z po\u0142\u0105cze\u0144 z bia\u0142kami osocza - patrz punkt 4.4).  \u2022 ibuprofen Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen\r\n\r\nwp\u0142ywu ma\u0142ych dawek ASA na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczenia wspomnianych danych oraz w\u0105tpliwo\u015Bci zwi\u0105zane z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych, sformu\u0142owanie jednoznacznych wniosk\u00F3w dotycz\u0105cych regularnego stosowania ibuprofenu nie jest mo\u017Cliwe, a kliniczne nast\u0119pstwa interakcji w przypadku dora\u017Anego podawania ibuprofenu s\u0105 ma\u0142o prawdopodobne (patrz punkt 5.1).  \u2022 leki przeciwzakrzepowe, np. pochodne kumaryny, heparyna Jednoczesne stosowanie kwasu acetylosalicylowego z lekami przeciwzakrzepowymi mo\u017Ce powodowa\u0107 nasilenie dzia\u0142ania przeciwzakrzepowego: zwi\u0119kszone ryzyko wyd\u0142u\u017Cenia czasu krwawienia i krwotok\u00F3w, wynikaj\u0105ce z wypierania lek\u00F3w przeciwzakrzepowych z ich po\u0142\u0105cze\u0144 z bia\u0142kami osocza oraz w\u0142a\u015Bciwo\u015Bci antyagregacyjnych kwasu acetylosalicylowego.  \u2022 inne niesteroidowe leki przeciwzapalne, w tym salicylany w du\u017Cych dawkach (\u22653 g na dob\u0119) Jednoczesne stosowanie niesteroidowych lek\u00F3w przeciwzapalnych z kwasem acetylosalicylowym zwi\u0119ksza"
+      },
+      {
+        "Id": 3062,
+        "SourceTitle": "ChPL Aspirin Cardio, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "karmowego oraz uszkodzenia nerek, na skutek synergicznego dzia\u0142ania tych lek\u00F3w.  Jednoczesne (tego samego dnia) stosowanie niekt\u00F3rych NLPZ, takich jak\r\n\r\nibuprofen i naproksen, mo\u017Ce zmniejszy\u0107 nieodwracalny hamuj\u0105cy wp\u0142yw ASA na agregacj\u0119 p\u0142ytek krwi. Kliniczne znaczenie tych interakcji jest nieznane. Leczenie niekt\u00F3rymi lekami z grupy NLPZ, takimi jak naproksen i ibuprofen, pacjent\u00F3w ze zwi\u0119kszonym ryzykiem sercowo-naczyniowym mo\u017Ce ograniczy\u0107 kardioprotekcyjne dzia\u0142anie ASA (patrz punkt 4.4). \u2022 Metamizol. Metamizol stosowany jednocze\u015Bnie z ASA mo\u017Ce zmniejsza\u0107 wp\u0142yw ASA na agregacj\u0119 p\u0142ytek krwi. Dlatego nale\u017Cy zachowa\u0107 ostro\u017Cno\u015B\u0107 podczas stosowania metamizolu u pacjent\u00F3w otrzymuj\u0105cych ma\u0142e dawki ASA w celu ochrony mi\u0119\u015Bnia sercowego.  \u2022 Leki przeciwzakrzepowe, np. pochodne kumaryny, heparyna. Jednoczesne stosowanie ASA z lekami przeciwzakrzepowymi mo\u017Ce powodowa\u0107 nasilenie dzia\u0142ania przeciwzakrzepowego: zwi\u0119kszone ryzyko wyd\u0142u\u017Cenia czasu krwawienia i krwotok\u00F3w, wynikaj\u0105ce z wypierania lek\u00F3w przeciwzakrzepowych z ich po\u0142\u0105cze\u0144 z bia\u0142kami osocza oraz w\u0142a\u015Bciwo\u015Bci antyagregacyjnych ASA. \u2022  Selektywne inhibitory wychwytu zwrotnego serotoniny (SSRI).  Zwi\u0119kszone ryzyko krwawienia z g\u00F3rnego"
+      },
+      {
+        "Id": 17459,
+        "SourceTitle": "ChPL Polopiryna Max, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "dzia\u0142anie digoksyny.  Selektywne inhibitory zwrotnego wychwytu serotoniny (SSRI): zwi\u0119kszone ryzyko krwawie\u0144 z g\u00F3rnego odcinka przewodu pokarmowego na\r\n\r\nskutek synergistycznego dzia\u0142ania tych lek\u00F3w.  Alkohol: zwi\u0119ksza cz\u0119sto\u015B\u0107 i nasilenie krwawie\u0144 z przewodu pokarmowego spowodowanych przez kwas acetylosalicylowy. W trakcie leczenia nie nale\u017Cy pi\u0107 alkoholu.  Omeprazol i kwas askorbowy nie wp\u0142ywaj\u0105 na wch\u0142anianie kwasu acetylosalicylowego.  Ibuprofen: dane do\u015Bwiadczalne sugeruj\u0105, \u017Ce ibuprofen mo\u017Ce hamowa\u0107 dzia\u0142anie kwasu acetylosalicylowego stosowanego w niskich dawkach na agregacj\u0119 p\u0142ytek krwi, w przypadku r\u00F3wnoczesnego podawania. Jednak dane te s\u0105 ograniczone oraz nie ma pewno\u015Bci co do ekstrapolacji danych ex vivo w odniesieniu do sytuacji klinicznej, nie mo\u017Cna sformu\u0142owa\u0107 jednoznacznych wniosk\u00F3w co do regularnego stosowania ibuprofenu, a w przypadku dora\u017Anego przyjmowania ibuprofenu wyst\u0105pienie klinicznie istotnego efektu jest ma\u0142o prawdopodobne (patrz punkt 5.1).\r\n\r\n5 Leki zoboj\u0119tniaj\u0105ce sok \u017Co\u0142\u0105dkowy, zwi\u0119kszaj\u0105c pH, mog\u0105 uszkodzi\u0107 otoczk\u0119 tabletki."
+      },
+      {
+        "Id": 17520,
+        "SourceTitle": "ChPL Polopiryna S, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "ne ryzyko wyst\u0105pienia choroby wrzodowej i krwawienia z przewodu pokarmowego oraz zmniejszenie st\u0119\u017Cenia salicylan\u00F3w w osoczu w trakcie kortykoterapii i\r\n\r\nzwi\u0119kszenie ryzyka przedawkowania salicylan\u00F3w po zako\u0144czeniu przyjmowania glikokortykosteroid\u00F3w.  Inhibitory konwertazy angiotensyny (ACE) stosowane jednocze\u015Bnie z kwasem acetylosalicylowym w du\u017Cych dawkach - zmniejszenie dzia\u0142ania przeciwnadci\u015Bnieniowego poprzez zmniejszenie filtracji k\u0142\u0119buszkowej, wynikaj\u0105ce z hamowania produkcji prostaglandyn, dzia\u0142aj\u0105cych rozszerzaj\u0105co na naczynia krwiono\u015Bne.  Kwas walproinowy Kwas acetylosalicylowy zwi\u0119ksza toksyczno\u015B\u0107 kwasu walproinowego, poprzez wypieranie go z po\u0142\u0105cze\u0144 z bia\u0142kami osocza. Kwas walproinowy nasila dzia\u0142anie antyagregacyjne kwasu acetylosalicylowego ze wzgl\u0119du na synergistyczne dzia\u0142anie antyagregacyjne obu lek\u00F3w.  Ibuprofen Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu acetylosalicylowego na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczenia wspomnianych danych oraz w\u0105tpliwo\u015Bci zwi\u0105zane z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych, sformu\u0142owanie jednoznacznych"
+      },
+      {
+        "Id": 11754,
+        "SourceTitle": "ChPL Cardiopirin, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "nie syntezy prostaglandyn. Zalecane jest nawodnienie pacjenta  i monitorowanie czynno\u015Bci nerek na pocz\u0105tku leczenia.   Inhibitory anhydrazy w\u0119glanowej\r\n\r\n(acetazolamid)  Mo\u017Ce powodowa\u0107 ci\u0119\u017Ck\u0105 kwasic\u0119 i zwi\u0119kszone toksyczne dzia\u0142anie na obwodowy uk\u0142ad nerwowy.   Kortykosteroidy stosowane systemowo  Ryzyko wyst\u0105pienia owrzodzenia i krwawienia z przewodu pokarmowego mo\u017Ce si\u0119 zwi\u0119kszy\u0107 podczas jednoczesnego stosowania kwasu acetylosalicylowego i kortykosteroid\u00F3w (patrz punkt 4.4).   Metotreksat (stosowany w dawkach \u003C 15 mg na tydzie\u0144)  Skojarzenie metotreksatu i kwasu acetylosalicylowego powoduje nasilenie toksyczno\u015Bci hematologicznej z powodu zmniejszonego klirensu nerkowego metotreksatu przez kwas acetylosalicylowy. W ci\u0105gu pierwszych tygodni stosowania leczenia skojarzonego nale\u017Cy cotygodniowo kontrolowa\u0107 morfologi\u0119 krwi. Dok\u0142adne monitorowanie nale\u017Cy prowadzi\u0107 w przypadku nawet \u0142agodnych zaburze\u0144 czynno\u015Bci nerek, jak r\u00F3wnie\u017C w przypadku pacjent\u00F3w w podesz\u0142ym wieku.   Inne leki NLPZ  Zwi\u0119kszone ryzyko owrzodze\u0144 i krwawie\u0144 z przewodu pokarmowego z powodu dzia\u0142ania synergicznego.   Ibuprofen  Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu"
+      },
+      {
+        "Id": 6123,
+        "SourceTitle": "ChPL Metafen Ibuprofen, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "zaj\u0105cych ci\u015Bnienie t\u0119tnicze krwi; - lekami moczop\u0119dnymi: istniej\u0105 nieliczne dowody na zmniejszenie skuteczno\u015Bci dzia\u0142ania lek\u00F3w moczop\u0119dnych; - lekami\r\n\r\nprzeciwzakrzepowymi: z nielicznych danych klinicznych wynika, \u017Ce leki z grupy NLPZ mog\u0105 zwi\u0119ksza\u0107 dzia\u0142anie lek\u00F3w przeciwzakrzepowych, np. warfaryny (acenokumarolu) (patrz punkt 4.4); - zydowudyn\u0105: istniej\u0105 dowody na wyd\u0142u\u017Cenie okresu krwawienia u pacjent\u00F3w leczonych jednocze\u015Bnie ibuprofenem i zydowudyn\u0105; - metotreksatem i litem: dowiedziono, \u017Ce leki z grupy NLPZ mog\u0105 powodowa\u0107 zwi\u0119kszenie st\u0119\u017Cenia\r\n\r\n5 w osoczu zar\u00F3wno litu, jak i metotreksanu; zaleca si\u0119 kontrol\u0119 st\u0119\u017Cenia litu i metotreksatu  w surowicy; - kortykosteroidami: r\u00F3wnoczesne stosowanie NLPZ i kortykosteroid\u00F3w mo\u017Ce zwi\u0119ksza\u0107 ryzyko dzia\u0142a\u0144 niepo\u017C\u0105danych, zw\u0142aszcza dotycz\u0105cych przewodu pokarmowego; - glikozydami nasercowymi: NLPZ mog\u0105 nasila\u0107 objawy niewydolno\u015Bci serca i zwi\u0119ksza\u0107 st\u0119\u017Cenie glikozyd\u00F3w nasercowych w osoczu; - mifeprystonem: NLPZ stosowane w okresie od 8 do 12 dni po podaniu mifeprystonu mog\u0105 zmniejszy\u0107 jego skuteczno\u015B\u0107; - cyklosporyn\u0105: r\u00F3wnoczesne stosowanie NLPZ i cyklosporyny zwi\u0119ksza ryzyko dzia\u0142ania nefrotoksycznego; - antybiotykami chinolonowymi:"
+      },
+      {
+        "Id": 20497,
+        "SourceTitle": "ChPL Etopiryna Kontrol, section 4.5",
+        "SectionNumber": "4.5",
+        "ReviewStatus": "needs_review",
+        "ChunkText": "h. Produktu leczniczego nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z pochodnymi sulfonylomocznika.  Leki zwi\u0119kszaj\u0105ce wydalanie kwasu moczowego (np. probenecyd,\r\n\r\nsulfinpirazon): Salicylany os\u0142abiaj\u0105 dzia\u0142anie lek\u00F3w zwi\u0119kszaj\u0105cych wydalanie kwasu moczowego. Produktu leczniczego nie nale\u017Cy stosowa\u0107 jednocze\u015Bnie z lekami przeciw dnie.  Digoksyna: Produkt leczniczy mo\u017Ce nasila\u0107 dzia\u0142anie digoksyny.  Leki trombolityczne: Produkt leczniczy mo\u017Ce nasila\u0107 dzia\u0142anie lek\u00F3w trombolitycznych, takich jak streptokinaza i alteplaza.  Alkohol: Alkohol zwi\u0119ksza cz\u0119sto\u015B\u0107 i nasilenie krwawie\u0144 z przewodu pokarmowego spowodowanych przez kwas acetylosalicylowy. W trakcie leczenia nie nale\u017Cy spo\u017Cywa\u0107 alkoholu.  Omeprazol i kwas askorbowy: Omeprazol i kwas askorbowy nie wp\u0142ywaj\u0105 na wch\u0142anianie kwasu acetylosalicylowego.  Ibuprofen: Dane do\u015Bwiadczalne wskazuj\u0105 na mo\u017Cliwo\u015B\u0107 hamowania przez ibuprofen wp\u0142ywu ma\u0142ych dawek kwasu acetylosalicylowego na agregacj\u0119 p\u0142ytek krwi w przypadku jednoczesnego podawania obu lek\u00F3w. Z uwagi jednak na ograniczone dane oraz w\u0105tpliwo\u015Bci zwi\u0105zane z ekstrapolacj\u0105 danych uzyskanych ex vivo do warunk\u00F3w klinicznych, nie mo\u017Cna wyci\u0105gn\u0105\u0107 jednoznacznych wniosk\u00F3w\r\n\r\n5 dotycz\u0105cych regularnego"
+      }
+    ]
+  }
+]

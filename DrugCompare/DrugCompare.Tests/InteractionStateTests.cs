@@ -129,9 +129,9 @@ public sealed class InteractionStateTests
     }
 
     private static ActiveSubstanceItem Substance(string name) => new() { Name = name, NormalizedName = name };
-    private static InteractionCheckerViewModel Create(Services s) => new(s, s, s, s);
+    private static InteractionCheckerViewModel Create(Services s) => new(s, s, s, s, s);
 
-    private sealed class Services : IDrugLookupService, ISubstanceLookupService, IInteractionCheckerService, IAuditLogService
+    private sealed class Services : IDrugLookupService, ISubstanceLookupService, IInteractionCheckerService, IAuditLogService, IInteractionHistoryService
     {
         public Task<DrugLookupResult?> DrugResult { get; set; } = Task.FromResult<DrugLookupResult?>(null);
         public Task<ActiveSubstanceItem?> SubstanceResult { get; set; } = Task.FromResult<ActiveSubstanceItem?>(null);
@@ -146,5 +146,7 @@ public sealed class InteractionStateTests
         public Task WriteAsync(string eventType, object? details) => Task.CompletedTask;
         public Task<List<AuditLogItem>> GetRecentLogsAsync(int limit = 50) => Task.FromResult(new List<AuditLogItem>());
         public Task<List<AuditLogItem>> GetRecentAsync(int limit = 50) => GetRecentLogsAsync(limit);
+        public Task SaveInteractionCheckAsync(IReadOnlyCollection<ActiveSubstanceItem> substances, IReadOnlyCollection<InteractionResult> results) => Task.CompletedTask;
+        public Task<List<InteractionHistoryItem>> GetRecentHistoryAsync(int limit = 20) => Task.FromResult(new List<InteractionHistoryItem>());
     }
 }

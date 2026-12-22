@@ -1,0 +1,23 @@
+STAN BAZY PO UZUPEŁNIENIU — 14.10.2026
+
+Polski rejestr: 22 785 rekordów produktów.
+Tabela drugs (moduł interakcji): 107 165 rekordów.
+ChPL dostępne w bazie wiedzy: 1 675 dokumentów.
+Fragmenty RAG: 48 023.
+
+Dodano łącznie 74 nowe dokumenty ChPL i 4 210 fragmentów RAG.
+Przeprowadzono trzy partie (100 + 500 + 200 kandydatów).
+Rekordy rejestru i tabeli drugs nie zostały sztucznie powielone.
+Przed każdą partią wykonano kopię aktywnej bazy przez SQLite Backup API.
+Szczegółowe wyniki partii znajdują się w plikach import-result.json.
+
+LISTY AKTUALNE:
+lista-lekow-rejestr-po.txt — polski rejestr: produkt, moc, postać, substancja.
+lista-lekow-ChPL-RAG-po.txt — dokumenty ChPL faktycznie zapisane w RAG, ze statusami.
+lista-lekow-modul-interakcji-po.txt — unikalne nazwy z tabeli drugs.
+
+Ważne: obecność produktu w rejestrze nie oznacza obecności jego ChPL w RAG.
+Dokumenty zachowały status needs_review; nie są przez to zweryfikowane.
+W konfiguracji aplikacji Rag:AllowNeedsReview=true dopuszcza je do generowania.
+Odpowiedzi z takich źródeł mają ostrzeżenie o niezweryfikowanej treści.
+Walidacja cytatów i wykluczenie rejected pozostają aktywne.

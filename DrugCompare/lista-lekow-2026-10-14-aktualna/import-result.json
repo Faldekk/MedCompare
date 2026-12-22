@@ -1,0 +1,663 @@
+{
+  "Imported": 69,
+  "Skipped": 0,
+  "Cancelled": false,
+  "BackupPath": "C:\\Users\\jmiku\\AppData\\Local\\ClinicDaddy\\backups\\medcompare-before-chpl-20261014-113605-78fcf3c5ce514cee99f3324729a56f24.db",
+  "Failures": [
+    {
+      "ProductId": 21501,
+      "ProductName": "Milbemycin oxime / Praziquantel Alfamed",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21506,
+      "ProductName": "Bimacox",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21509,
+      "ProductName": "Telmitraxx",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21548,
+      "ProductName": "Laryngomedin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21597,
+      "ProductName": "Pulsix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21599,
+      "ProductName": "Pulsix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21601,
+      "ProductName": "Pulsix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21605,
+      "ProductName": "Pulsix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21606,
+      "ProductName": "Pulsix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21615,
+      "ProductName": "BioBos Mastiguard",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21624,
+      "ProductName": "AviPro Salmonella Vac T",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21635,
+      "ProductName": "Calistrip Biox",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21636,
+      "ProductName": "Chloromed",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21660,
+      "ProductName": "Seliverm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21661,
+      "ProductName": "Seliverm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21662,
+      "ProductName": "Seliverm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21663,
+      "ProductName": "Seliverm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21664,
+      "ProductName": "Seliverm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21670,
+      "ProductName": "Prevexto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21746,
+      "ProductName": "Bovix Microclox EDC",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21747,
+      "ProductName": "Maropitant Bioveta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21753,
+      "ProductName": "VitaBim B1",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21786,
+      "ProductName": "Nanotrim",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21810,
+      "ProductName": "Vetoryl 20 mg kapsu\u0142ki twarde dla ps\u00F3w",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21834,
+      "ProductName": "Tulathromycin Bioveta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21836,
+      "ProductName": "Lovatrim LA",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21846,
+      "ProductName": "Lozenord",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21860,
+      "ProductName": "Phenosan",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21864,
+      "ProductName": "Phenosan",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21865,
+      "ProductName": "Phenosan",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21884,
+      "ProductName": "Bio-Vac IBD",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21890,
+      "ProductName": "Phenocoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21899,
+      "ProductName": "Phenocoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21900,
+      "ProductName": "Phenocoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21901,
+      "ProductName": "Phenocoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21919,
+      "ProductName": "Intramar Lacto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21921,
+      "ProductName": "Vetmedin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21940,
+      "ProductName": "Albendis",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21942,
+      "ProductName": "REFORDOG",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21949,
+      "ProductName": "REFORDOG",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21950,
+      "ProductName": "VeteCorH",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21951,
+      "ProductName": "REFORDOG",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21952,
+      "ProductName": "REFORDOG",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21953,
+      "ProductName": "REFORDOG",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21968,
+      "ProductName": "Benamix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21973,
+      "ProductName": "Emcepe",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21975,
+      "ProductName": "Milbetab",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21976,
+      "ProductName": "Milbetab",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21997,
+      "ProductName": "ProtecTix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 21998,
+      "ProductName": "ProtecTix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22000,
+      "ProductName": "ProtecTix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22001,
+      "ProductName": "ProtecTix",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22025,
+      "ProductName": "Dexmedocord",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22039,
+      "ProductName": "BioEquin F",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22046,
+      "ProductName": "BioEquin FT",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22047,
+      "ProductName": "Evoctin Plus",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22066,
+      "ProductName": "Sulfequine",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22100,
+      "ProductName": "Diazedor",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22139,
+      "ProductName": "Cocciril",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22163,
+      "ProductName": "Dorimec",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22175,
+      "ProductName": "Avishield IB QX",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22176,
+      "ProductName": "Stresoron",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22194,
+      "ProductName": "Milbetab",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22196,
+      "ProductName": "Milbetab",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22206,
+      "ProductName": "Robexera",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22215,
+      "ProductName": "Ventimaxx",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22216,
+      "ProductName": "Marbofloxacin Bioveta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22227,
+      "ProductName": "Sterofundin ISO Vet Care",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22229,
+      "ProductName": "Lyncoo",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22250,
+      "ProductName": "Novosol",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22252,
+      "ProductName": "Dehispot",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22254,
+      "ProductName": "Dehispot",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22256,
+      "ProductName": "Dehispot",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22270,
+      "ProductName": "Sodu chlorek B. Braun Vet Care",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22274,
+      "ProductName": "Duecoxin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22275,
+      "ProductName": "Duecoxin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22276,
+      "ProductName": "Duecoxin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22302,
+      "ProductName": "Proactive",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22303,
+      "ProductName": "Blockade",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22320,
+      "ProductName": "Salicifarm",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22337,
+      "ProductName": "BlueShield BTV3",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22367,
+      "ProductName": "Cadorex",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22375,
+      "ProductName": "Milbetab",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22377,
+      "ProductName": "Bimasil",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22389,
+      "ProductName": "Dexamethasone VMD",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22402,
+      "ProductName": "Citavar",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22403,
+      "ProductName": "Nemicina",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22425,
+      "ProductName": "BioBos BTV 3",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22443,
+      "ProductName": "Continence",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22444,
+      "ProductName": "Robexera",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22448,
+      "ProductName": "Labiprofen",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22491,
+      "ProductName": "Prevexto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22493,
+      "ProductName": "Prevexto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22497,
+      "ProductName": "Karbetocyna Bioveta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22532,
+      "ProductName": "Parecto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22533,
+      "ProductName": "Parecto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22534,
+      "ProductName": "Parecto",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22542,
+      "ProductName": "Simbia",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22544,
+      "ProductName": "Simbia",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22545,
+      "ProductName": "Simbia",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22553,
+      "ProductName": "Iniram",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22580,
+      "ProductName": "Milbenin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22581,
+      "ProductName": "Milbenin",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22582,
+      "ProductName": "Carpcoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22583,
+      "ProductName": "Carpcoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22584,
+      "ProductName": "Carpcoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22585,
+      "ProductName": "Carpcoat",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22601,
+      "ProductName": "Mastavance",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22602,
+      "ProductName": "Cubarmix Equi",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22605,
+      "ProductName": "Ketiva",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22609,
+      "ProductName": "AviGate ND QV4",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22611,
+      "ProductName": "Octollar",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22619,
+      "ProductName": "Octollar",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22635,
+      "ProductName": "Imidacloprid Flumethrin Alfamed",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22637,
+      "ProductName": "Imidacloprid Flumethrin Alfamed",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22638,
+      "ProductName": "Imidacloprid Flumethrin Alfamed",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22639,
+      "ProductName": "Mastibiz",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22644,
+      "ProductName": "Thiamavance",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22648,
+      "ProductName": "Ovimel",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22651,
+      "ProductName": "Dinoprost Bioveta",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22653,
+      "ProductName": "Cartaxx",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22662,
+      "ProductName": "Cartaxx",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22664,
+      "ProductName": "Cartaxx",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22667,
+      "ProductName": "Outgard",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22668,
+      "ProductName": "Outgard",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22669,
+      "ProductName": "Outgard",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22728,
+      "ProductName": "Trilodog",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22731,
+      "ProductName": "Trilodog",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22732,
+      "ProductName": "Glucokel",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22742,
+      "ProductName": "Bupranord",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    },
+    {
+      "ProductId": 22747,
+      "ProductName": "Ketoprocen",
+      "Message": "Nie wykryto sekcji ChPL. Dokument mo\u017Ce wymaga\u0107 OCR lub r\u0119cznego importu."
+    }
+  ]
+}

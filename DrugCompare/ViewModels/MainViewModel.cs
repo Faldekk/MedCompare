@@ -49,13 +49,15 @@ public sealed partial class MainViewModel : ObservableObject
     IKnowledgeBaseStatsService knowledgeBaseStatsService,
     IKnowledgeBaseSearchService knowledgeBaseSearchService,
     ILocalDatabaseBackupService databaseBackupService,
-    IChplBatchImportService chplBatchImportService)
+    IChplBatchImportService chplBatchImportService,
+    SettingsViewModel? settings = null)
     {
         InteractionChecker = interactionChecker;
         IcdLooker = icdLooker;
         PolishDrugRegistry = polishDrugRegistry;
         ChPLNavigator = chPLNavigator;
         EvidenceAssistant = evidenceAssistant;
+        Settings = settings;
 
         _databaseStatusService = databaseStatusService;
         _dataManagementService = dataManagementService;
@@ -120,6 +122,7 @@ public sealed partial class MainViewModel : ObservableObject
     public PolishDrugRegistryViewModel PolishDrugRegistry { get; }
 
     public EvidenceAssistantViewModel EvidenceAssistant { get; }
+    public SettingsViewModel? Settings { get; }
 
     public string DatabaseStatusText
     {

@@ -11,7 +11,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+<!-- Header -->
         <Border Grid.Row="0"
                 Background="White"
                 CornerRadius="0"
@@ -21,12 +21,12 @@
                 Margin="0,0,0,12">
 
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <StackPanel Grid.Column="0">
+                <StackPanel Grid.Row="0">
                     <TextBlock Text="ChPL Navigator"
                                FontSize="28"
                                FontWeight="Bold"
@@ -39,10 +39,7 @@
                                TextWrapping="Wrap"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center"
-                            Margin="20,0,0,0">
+                <WrapPanel Grid.Row="1" Margin="0,14,0,0">
 
                     <Button Content="Pobierz i zaimportuj ChPL"
                             Command="{Binding DownloadAndImportChplCommand}"
@@ -64,11 +61,13 @@
                             MinWidth="135"
                             Margin="0,0,8,0"/>
 
+                    <Button Content="Anuluj operację" Command="{Binding CancelOperationCommand}"
+                            Height="36" Margin="0,0,8,0"/>
                     <Button Content="Wyczyść"
                             Command="{Binding ClearCommand}"
                             Height="36"
                             MinWidth="90"/>
-                </StackPanel>
+                </WrapPanel>
             </Grid>
         </Border>
 
@@ -82,12 +81,12 @@
                 Margin="0,0,0,12">
 
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <StackPanel Grid.Column="0">
+                <StackPanel Grid.Row="0">
 
                     <TextBlock Text="Wybrany plik"
                                FontSize="13"
@@ -106,16 +105,25 @@
                                TextWrapping="Wrap"
                                Margin="0,0,0,8"/>
 
+                    <ProgressBar Height="4" IsIndeterminate="{Binding IsBusy}" Margin="0,0,0,8">
+                        <ProgressBar.Style>
+                            <Style TargetType="ProgressBar">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
                     <TextBlock Text="{Binding StatusMessage}"
                                FontSize="13"
                                Foreground="{StaticResource AccentBrush}"
                                TextWrapping="Wrap"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center"
-                            Margin="20,0,0,0">
+                <WrapPanel Grid.Row="1" Margin="0,14,0,0">
 
                     <Button Content="Surowy tekst"
         Command="{Binding OpenRawTextWindowCommand}"
@@ -140,7 +148,7 @@
         Command="{Binding ExportCsvCommand}"
         Height="34"
         MinWidth="105"/>
-                </StackPanel>
+                </WrapPanel>
             </Grid>
         </Border>
 
@@ -148,8 +156,8 @@
         <Grid Grid.Row="2">
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="430"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="2*" MinWidth="230"/>
+                <ColumnDefinition Width="3*"/>
             </Grid.ColumnDefinitions>
 
             <!-- Sections list -->

@@ -6,7 +6,9 @@ namespace DrugCompare.Application.Services.Implementations.Rag;
 
 public sealed class RagAnswerValidator : IRagAnswerValidator
 {
-    private static readonly HashSet<string> AllowedStatuses = ["reviewed", "verified"];
+    private readonly bool _allowNeedsReview;
+    public RagAnswerValidator(Microsoft.Extensions.Configuration.IConfiguration? configuration = null)
+        => _allowNeedsReview = RagSourcePolicy.AllowsUnreviewed(configuration);
 
     public RagAnswerValidationResult Validate(RagAnswer answer, IReadOnlyList<KnowledgeChunkResult> suppliedSources)
     {
@@ -16,14 +18,14 @@ public sealed class RagAnswerValidator : IRagAnswerValidator
         if (answer.Findings.Count == 0) return Invalid("Model returned no source-backed findings.");
         if (answer.Findings.Count > 4) return Invalid("Return at most four findings, without padding the answer.");
 
-        var allowedIds = suppliedSources.Where(source => AllowedStatuses.Contains(source.ReviewStatus)).Select(source => source.Id).ToHashSet();
+        var allowedIds = suppliedSources.Where(source => RagSourcePolicy.IsAllowed(source.ReviewStatus, _allowNeedsReview)).Select(source => source.Id).ToHashSet();
         var usedQuotes = new HashSet<string>(StringComparer.Ordinal);
         foreach (var finding in answer.Findings)
         {
             if (finding is null || string.IsNullOrWhiteSpace(finding.Claim) || finding.SourceIds is null || finding.SourceIds.Count == 0)
                 return Invalid("Every finding requires a claim and at least one source_id.");
             if (finding.SourceIds.Any(id => !allowedIds.Contains(id)))
-                return Invalid("Model cited a source that was not supplied as reviewed or verified evidence.");
+                return Invalid("Model cited a source not supplied or not allowed by the configured review policy.");
             var quote = Normalize(finding.EvidenceQuote ?? string.Empty);
             if (quote.Count(character => character == '•') > 1)
                 return Invalid("Do not merge separate bullet points into one finding. Use a quote covering only one bullet point and preserve its conditions.");

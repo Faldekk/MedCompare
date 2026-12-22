@@ -41,9 +41,12 @@ public partial class App : System.Windows.Application
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
+                .AddJsonFile(DrugCompare.Infrastructure.UserSettingsStore.DefaultPath, optional: true, reloadOnChange: false)
                 .Build();
 
             services.AddSingleton<IConfiguration>(configuration);
+            services.AddSingleton<DrugCompare.Infrastructure.UserSettingsStore>();
+            services.AddSingleton<SettingsViewModel>();
 
             RegisterSqliteRepositories(services);
             RegisterApplicationServices(services);
@@ -163,7 +166,11 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IPolishDrugRegistryService, PolishDrugRegistryService>();
         services.AddSingleton<IIcdCodeService, IcdCodeService>();
         services.AddSingleton<IAuditLogService, AuditLogService>();
-        services.AddSingleton<IRagRetriever, SqliteFtsRagRetriever>();
+        services.AddSingleton(sp => new OllamaHybridRagRetriever(sp.GetRequiredService<SqliteConnectionFactory>(), sp.GetRequiredService<IConfiguration>()));
+        services.AddSingleton<IRagRetriever>(sp => sp.GetRequiredService<OllamaHybridRagRetriever>());
+        services.AddSingleton<IEmbeddingIndexService>(sp => sp.GetRequiredService<OllamaHybridRagRetriever>());
+        services.AddSingleton<IMedicationSuggestionService, SqliteMedicationSuggestionService>();
+        services.AddSingleton<IEvidenceInteractionService, SqliteEvidenceInteractionService>();
         services.AddSingleton<IRagAnswerValidator, RagAnswerValidator>();
         services.AddSingleton(new HttpClient());
         services.AddSingleton<IRagAnswerService, OllamaRagAnswerService>();

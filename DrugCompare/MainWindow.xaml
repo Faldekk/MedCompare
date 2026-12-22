@@ -652,7 +652,7 @@
             </TabItem>
 
             <TabItem>
-                <views:SettingsView/>
+                <views:SettingsView DataContext="{Binding Settings}"/>
             </TabItem>
         </TabControl>
     </Grid>
