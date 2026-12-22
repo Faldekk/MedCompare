@@ -435,6 +435,8 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
             StatusMessage = answer.InsufficientEvidence
                 ? (answer.ModelWasCalled ? "Model zgłosił brak wystarczających źródeł." : "Brak dowodu odpowiadającego na pytanie. Ollama nie została wywołana.")
                 : "Sprawdzono identyfikatory i dosłowność cytatów. Zgodność znaczenia wniosków wymaga oceny człowieka.";
+            if (!string.IsNullOrWhiteSpace(answer.EvidenceContextNote))
+                GeneratedAnswer += Environment.NewLine + Environment.NewLine + answer.EvidenceContextNote;
             if (string.IsNullOrWhiteSpace(GeneratedAnswer))
                 GeneratedAnswer = "Brak wystarczających dowodów dotyczących tej odpowiedzi w dostarczonych fragmentach. Sprawdź ręcznie sekcję 4.5 ChPL i wynik checkera. Brak dowodu nie oznacza bezpieczeństwa. To komunikat aplikacji, nie odpowiedź modelu.";
             if (answer.Findings.Count > 0 && approvedSources.Take(4).Any(source => source.ReviewStatus == "needs_review"))
@@ -523,7 +525,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         // Never silently replace interaction evidence with indications/pharmacology.
         var interactionOptions = new RagRetrievalOptions
         {
-            Limit = options.Limit, IncludeNeedsReview = options.IncludeNeedsReview,
+            Limit = 50, RequiredInteractionSubstances = assessment.Substances.Select(s => s.Name).ToArray(), IncludeNeedsReview = options.IncludeNeedsReview,
             IncludeReviewed = options.IncludeReviewed, IncludeVerified = options.IncludeVerified,
             ProductName = options.ProductName, SectionNumber = "4.5"
         };

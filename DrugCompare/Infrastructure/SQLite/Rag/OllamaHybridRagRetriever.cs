@@ -15,6 +15,18 @@ namespace DrugCompare.Infrastructure.SQLite.Rag;
 // The clinical database remains authoritative. The separate index stores only reusable vectors.
 public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexService, IDisposable
 {
+    public sealed record Coverage(string Model, int SourceCount, int UniqueTexts, int IndexedSources, int IndexedUniqueTexts, IReadOnlyDictionary<string, int> MissingBySection);
+
+    public async Task<Coverage> GetCoverageAsync(CancellationToken cancellationToken = default)
+    {
+        var modelKey = await ModelKeyAsync(cancellationToken);
+        var sources = await ReadSourcesAsync(new RagRetrievalOptions { IncludeNeedsReview = true }, cancellationToken);
+        var existing = File.Exists(_indexPath) ? await ReadHashesAsync(modelKey, cancellationToken) : [];
+        var hashed = sources.Select(s => (Source: s, Hash: Hash(s))).ToList();
+        return new(_model, sources.Count, hashed.Select(s => s.Hash).Distinct().Count(),
+            hashed.Count(s => existing.Contains(s.Hash)), hashed.Where(s => existing.Contains(s.Hash)).Select(s => s.Hash).Distinct().Count(),
+            hashed.Where(s => !existing.Contains(s.Hash)).GroupBy(s => s.Source.SectionNumber ?? "unknown").ToDictionary(g => g.Key, g => g.Count()));
+    }
     private readonly SqliteConnectionFactory _factory;
     private readonly IRagRetriever _fts;
     private readonly HttpClient _client;
@@ -42,7 +54,7 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
 
     public async Task<IReadOnlyList<KnowledgeChunkResult>> RetrieveAsync(string query, RagRetrievalOptions options, CancellationToken cancellationToken = default)
     {
-        var lexical = await _fts.RetrieveAsync(query, options, cancellationToken);
+        var lexical = FilterEvidence(await _fts.RetrieveAsync(query, options, cancellationToken), options.RequiredInteractionSubstances);
         if (!_enabled || !File.Exists(_indexPath) || string.IsNullOrWhiteSpace(query))
         {
             SearchStatus = "FTS: brak indeksu embeddingów lub tryb wektorowy wyłączony.";
@@ -54,18 +66,19 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
             timeout.CancelAfter(TimeSpan.FromSeconds(25));
             var token = timeout.Token;
             var modelKey = await ModelKeyAsync(token);
-            var vectors = await Task.Run(() => ReadVectorsAsync(modelKey, token), token);
-            if (vectors.Count == 0) { SearchStatus = "FTS: indeks dla aktualnego modelu jest pusty. Zbuduj indeks."; return lexical; }
-            var queryVector = (await EmbedAsync(["task: search result | query: " + query], token))[0];
-            var semantic = await Task.Run(async () =>
+            var semanticOptions = new RagRetrievalOptions
             {
-                var semanticOptions = new RagRetrievalOptions
-                {
-                    ProductName = options.ProductName,
-                    SectionNumber = options.SectionNumber ?? QueryIntentClassifier.PreferredSections(QueryIntentClassifier.Classify(query)).FirstOrDefault(),
-                    IncludeNeedsReview = options.IncludeNeedsReview, IncludeReviewed = options.IncludeReviewed, IncludeVerified = options.IncludeVerified
-                };
-                var candidates = await ReadSourcesAsync(semanticOptions, token);
+                ProductName = options.ProductName,
+                SectionNumber = options.SectionNumber ?? QueryIntentClassifier.PreferredSections(QueryIntentClassifier.Classify(query)).FirstOrDefault(),
+                IncludeNeedsReview = options.IncludeNeedsReview, IncludeReviewed = options.IncludeReviewed, IncludeVerified = options.IncludeVerified
+            };
+            var candidates = await Task.Run(async () => FilterEvidence(await ReadSourcesAsync(semanticOptions, token), options.RequiredInteractionSubstances), token);
+            var hashes = candidates.Select(Hash).Distinct().ToArray();
+            var vectors = await Task.Run(() => ReadVectorsAsync(modelKey, token, hashes), token);
+            if (vectors.Count == 0) { SearchStatus = "FTS: brak wektorów dla aktualnego modelu i filtrów. Zbuduj lub uaktualnij indeks."; return lexical; }
+            var queryVector = (await EmbedAsync(["task: search result | query: " + query], token))[0];
+            var semantic = await Task.Run(() =>
+            {
                 return candidates.Select(source => (source, vector: vectors.GetValueOrDefault(Hash(source))))
                     .Where(item => item.vector is not null)
                     .Select(item => (item.source, score: Cosine(queryVector, item.vector!)))
@@ -100,11 +113,11 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
                 setup.CommandText = "CREATE TABLE IF NOT EXISTS vectors(corpus TEXT NOT NULL, model TEXT NOT NULL, hash TEXT NOT NULL, vector TEXT NOT NULL, PRIMARY KEY(corpus,model,hash));";
                 await setup.ExecuteNonQueryAsync(cancellationToken);
             }
-            var existing = await ReadVectorsAsync(modelKey, cancellationToken);
-            var pending = distinct.Where(s => !existing.ContainsKey(Hash(s))).ToList();
+            var existing = await ReadHashesAsync(modelKey, cancellationToken);
+            var pending = distinct.Where(s => !existing.Contains(Hash(s))).ToList();
             var completed = distinct.Count - pending.Count;
             progress?.Report(new(completed, distinct.Count, $"Indeks: {completed}/{distinct.Count} unikalnych fragmentów (źródeł: {sources.Count})."));
-            foreach (var batch in pending.Chunk(16))
+            foreach (var batch in pending.Chunk(32))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var embeddings = await EmbedAsync(batch.Select(Text).ToArray(), cancellationToken);
@@ -128,6 +141,14 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
             progress?.Report(new(completed, distinct.Count, SearchStatus));
         }
         finally { _buildGate.Release(); }
+    }
+
+    private static IReadOnlyList<KnowledgeChunkResult> FilterEvidence(IReadOnlyList<KnowledgeChunkResult> sources, IReadOnlyList<string> substances)
+    {
+        if (substances.Count == 0) return sources;
+        foreach (var source in sources) source.RequiredInteractionSubstances = substances;
+        var eligible = RagEvidenceCatalog.Build(sources).Select(e => e.SourceId).ToHashSet();
+        return sources.Where(s => eligible.Contains(s.Id)).ToList();
     }
 
     private string Corpus => Path.GetFullPath(_factory.DatabasePath).ToUpperInvariant();
@@ -154,17 +175,35 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
         return vectors;
     }
 
-    private async Task<Dictionary<string, float[]>> ReadVectorsAsync(string modelKey, CancellationToken token)
+    private async Task<HashSet<string>> ReadHashesAsync(string modelKey, CancellationToken token)
+    {
+        var result = new HashSet<string>();
+        await using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = _indexPath, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
+        await connection.OpenAsync(token);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT hash FROM vectors WHERE corpus=$corpus AND model=$model";
+        command.Parameters.AddWithValue("$corpus", Corpus); command.Parameters.AddWithValue("$model", modelKey);
+        await using var reader = await command.ExecuteReaderAsync(token);
+        while (await reader.ReadAsync(token)) result.Add(reader.GetString(0));
+        return result;
+    }
+
+    private async Task<Dictionary<string, float[]>> ReadVectorsAsync(string modelKey, CancellationToken token, IReadOnlyList<string> hashes)
     {
         var result = new Dictionary<string, float[]>();
         if (!File.Exists(_indexPath)) return result;
         await using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = _indexPath, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
         await connection.OpenAsync(token);
-        await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT hash, vector FROM vectors WHERE corpus=$corpus AND model=$model";
-        command.Parameters.AddWithValue("$corpus", Corpus); command.Parameters.AddWithValue("$model", modelKey);
-        await using var reader = await command.ExecuteReaderAsync(token);
-        while (await reader.ReadAsync(token)) result[reader.GetString(0)] = JsonSerializer.Deserialize<float[]>(reader.GetString(1)) ?? [];
+        foreach (var batch in hashes.Chunk(400))
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "SELECT hash, vector FROM vectors WHERE corpus=$corpus AND model=$model AND hash IN ("
+                + string.Join(",", batch.Select((_, i) => "$h" + i)) + ")";
+            command.Parameters.AddWithValue("$corpus", Corpus); command.Parameters.AddWithValue("$model", modelKey);
+            for (var i = 0; i < batch.Length; i++) command.Parameters.AddWithValue("$h" + i, batch[i]);
+            await using var reader = await command.ExecuteReaderAsync(token);
+            while (await reader.ReadAsync(token)) result[reader.GetString(0)] = JsonSerializer.Deserialize<float[]>(reader.GetString(1)) ?? [];
+        }
         return result;
     }
 

@@ -204,6 +204,82 @@ public sealed class OllamaServiceTests
     }
 
     [TestMethod]
+    public async Task Generate_DoesNotTrustModelSuppliedMappingMetadata()
+    {
+        using var client = Client(_ => Json(JsonSerializer.Serialize(new { message = new { content =
+            """{"findings":[{"claim":"Wniosek","sourceIds":[1],"evidenceId":1,"evidenceBasis":"Invented mapping"}],"insufficientEvidence":false,"evidenceContextNote":"Unsupported medical statement","extractiveEvidence":true}""" } })));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator()).GenerateAsync("Pytanie", Sources(1));
+        Assert.AreEqual("", answer.EvidenceContextNote);
+        Assert.IsFalse(answer.ExtractiveEvidence);
+        Assert.AreEqual("", answer.Findings.Single().EvidenceBasis);
+    }
+
+    [TestMethod]
+    [DataRow("Ibuprofen", "Ketorolac")]
+    [DataRow("Ibuprofen", "Diclofenac")]
+    public async Task PairAnswer_UsesDocumentedSharedClassRule_WithExplicitAtcProvenance(string first, string second)
+    {
+        var sources = Sources(1);
+        sources[0].ActiveSubstance = "Ibuprofenum";
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = [first, second];
+        sources[0].ChunkText = "- innymi lekami z grupy NLPZ: zwiększa się ryzyko wystąpienia działań niepożądanych;";
+        using var client = Client(_ => Answer(1));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync($"Czy można łączyć {first} z {second}?", sources);
+        Assert.IsTrue(answer.ModelWasCalled);
+        Assert.IsTrue(answer.ExtractiveEvidence);
+        Assert.AreEqual(sources[0].ChunkText, answer.Findings.Single().EvidenceQuote);
+        StringAssert.Contains(answer.EvidenceContextNote, "Reguła grupowa");
+        StringAssert.Contains(answer.EvidenceContextNote, "ogólnoustrojowego");
+        StringAssert.Contains(answer.EvidenceContextNote, "https://atcddd.fhi.no/");
+    }
+
+    [TestMethod]
+    [DataRow("Ibuprofenum", "Podobnie jak innych NLPZ jednoczesne stosowanie ibuprofenu z warfaryną zwiększa ryzyko krwawień.")]
+    [DataRow("Ketoprofenum", "Jednoczesne stosowanie ketoprofenu z innymi NLPZ zwiększa ryzyko działań niepożądanych.")]
+    [DataRow("Ibuprofenum", "Ibuprofen i NLPZ mają działania przeciwzapalne.")]
+    [DataRow("Diclofenacum", "Należy unikać stosowania diklofenaku z innymi NLPZ, chociaż takie interakcje są mało prawdopodobne po miejscowym stosowaniu diklofenaku.")]
+    public async Task ClassRule_RejectsAnalogyThirdDrugAndNonInteraction(string active, string text)
+    {
+        var sources = Sources(1);
+        sources[0].ActiveSubstance = active;
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Ketorolac"];
+        sources[0].ChunkText = text;
+        using var client = Client(_ => throw new AssertFailedException("Unrelated class text is not pair evidence."));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć ibuprofen z ketorolac?", sources);
+        Assert.IsTrue(answer.InsufficientEvidence);
+        Assert.IsFalse(answer.ModelWasCalled);
+    }
+
+    [TestMethod]
+    [DataRow("Diklofenak żel", "Należy unikać jednoczesnego stosowania diklofenaku z innymi NLPZ.")]
+    [DataRow("Diklofenak", "Należy unikać stosowania diklofenaku z innymi NLPZ, chociaż takie interakcje są mało prawdopodobne po miejscowym stosowaniu diklofenaku.")]
+    public async Task ClassRule_RejectsTopicalEvidenceForSystemicMapping(string product, string text)
+    {
+        var sources = Sources(1);
+        sources[0].ProductName = product;
+        sources[0].ActiveSubstance = "Diclofenacum";
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
+        sources[0].ChunkText = text;
+        using var client = Client(_ => throw new AssertFailedException("Systemic class mapping must not reuse topical evidence."));
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
+        Assert.IsTrue(answer.InsufficientEvidence);
+    }
+
+    [TestMethod]
+    public void ClassCatalog_DoesNotGuessMembershipForUnlistedOrRepeatedSubstances()
+    {
+        Assert.AreEqual(0, MedicationClassCatalog.SharedClass(["Ibuprofen", "Paracetamol"]).Count);
+        Assert.AreEqual(0, MedicationClassCatalog.SharedClass(["Ibuprofen", "Ibuprofen"]).Count);
+        Assert.AreEqual(2, MedicationClassCatalog.SharedClass(["Ibuprofen", "Diclofenac"]).Count);
+    }
+
+    [TestMethod]
     public async Task PairAnswer_DoesNotTreatChunkBoundaryFragmentsAsCompleteEvidence()
     {
         var sources = Sources(1);

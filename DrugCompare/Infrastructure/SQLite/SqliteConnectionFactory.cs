@@ -9,6 +9,24 @@ public class SqliteConnectionFactory
     private readonly string _connectionString;
     private readonly string _databasePath;
 
+    private SqliteConnectionFactory(string path)
+    {
+        _databasePath = path;
+        _connectionString = new SqliteConnectionStringBuilder
+        { DataSource = path, Mode = SqliteOpenMode.ReadOnly, Pooling = false, Cache = SqliteCacheMode.Private, ForeignKeys = true, DefaultTimeout = 5 }.ToString();
+    }
+
+    public static SqliteConnectionFactory ForReadOnlySnapshot(string path, string? activeDatabasePath = null)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path)) throw new ArgumentException("An absolute snapshot path is required.");
+        var full = Path.GetFullPath(path);
+        var active = activeDatabasePath ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "data", "medcompare.db");
+        if (full.Equals(Path.GetFullPath(active), StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("The API must not use the active desktop database.");
+        if (!File.Exists(full)) throw new FileNotFoundException("Snapshot does not exist.");
+        if ((File.GetAttributes(full) & FileAttributes.ReparsePoint) != 0) throw new ArgumentException("Snapshot symlinks are not allowed.");
+        return new SqliteConnectionFactory(full);
+    }
+
     public SqliteConnectionFactory(IConfiguration configuration)
     {
         var rawConnectionString = configuration.GetConnectionString("DefaultConnection")

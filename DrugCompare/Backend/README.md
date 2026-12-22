@@ -1,0 +1,69 @@
+# Backend — etap 1 / Stage 1
+
+## Etap 2 — adaptery SQLite i API odczytowe / SQLite adapters and read API
+
+`Backend/Sqlite` kompiluje teraz wszystkie adaptery z `Infrastructure/SQLite` jako niezależną bibliotekę `net8.0`. Źródła są linkowane, nie skopiowane. WPF referencjonuje tę bibliotekę; zachowuje lokalną konfigurację, migracje i wyłączne zarządzanie zapisami aktywnej bazy. Host nie rejestruje migracji, importu, historii zapisu ani restore.
+
+`SnapshotExport` używa SQLite Backup API ze źródłem `Mode=ReadOnly`, tworzy wyłącznie nowy plik (istniejący cel powoduje błąd) i sprawdza jego integralność. Nie używaj zwykłego kopiowania aktywnej bazy z pominięciem WAL.
+
+```powershell
+dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- C:/absolute/source.db C:/absolute/new-snapshot.db
+$env:Snapshot__Path = 'C:/absolute/new-snapshot.db'
+dotnet run --project Backend/Host/ClinicDaddy.Backend.Host.csproj -c Release --urls http://127.0.0.1:18080
+```
+
+API wymaga absolutnej ścieżki do istniejącej kopii. Fabryka snapshotów nie tworzy ani nie seeduje bazy; odrzuca standardową ścieżkę aktywnej bazy i symlinki oraz wymusza `ReadOnly`, prywatny cache i brak poolingu. Dla niestandardowej aktywnej bazy ustaw również `Snapshot__ActiveDatabasePath`, aby jawnie ją wykluczyć. Samą inną nazwą pliku nie można dowieść, że nie jest hardlinkiem aktywnej bazy — używaj eksportera i read-only mountu, nie aliasów tego samego pliku.
+
+| Endpoint | Kontrakt |
+| --- | --- |
+| `GET /healthz` | Żywotność procesu i tryb dostępu. |
+| `GET /readyz` | Faktyczny odczyt tabeli rejestru; 503 bez dostępnego snapshotu. |
+| `GET /api/capabilities` | Brak klinicznych operacji zapisu. |
+| `GET /api/registry?q=APAP&limit=20` | Rejestr; zapytanie 2–120 znaków, limit 1–100. |
+| `GET /api/medications/suggestions?q=ibu` | Do ośmiu podpowiedzi z rozpoznanym składem. |
+
+Brak konfiguracji snapshotu: odczyt API zwraca 503. Nieprawidłowy filtr: 400. Brak endpointów POST/PUT/DELETE; POST do trasy GET zwraca 405. Błędy bazy nie ujawniają ścieżek w odpowiedzi. API jest przeznaczone wyłącznie dla localhost; nie wystawiaj go publicznie bez autoryzacji i limitów ruchu.
+
+Docker:
+
+```powershell
+docker build -f Backend/Dockerfile -t clinicdaddy-backend:local .
+$env:SNAPSHOT_FILE = 'C:/absolute/new-snapshot.db'
+docker compose -f compose.yaml -f compose.backend.yaml -f compose.snapshot.yaml config
+docker compose -f compose.yaml -f compose.backend.yaml -f compose.snapshot.yaml up --build -d
+```
+
+Snapshot jest montowany tylko do odczytu; brak automatycznego tworzenia ścieżki bind mount. Nie montuj aktywnej bazy. Weryfikacja lokalna: pełny build i 149 testów przeszły, 9 operacyjnych pominiętych; sprawdzono HTTP, odmowę zapisu SQLite i niezmienność hasha snapshotu. Build Dockera został wywołany, ale silnik `dockerDesktopLinuxEngine` nie działał — obraz i jego działanie w kontenerze **nie są jeszcze potwierdzone**.
+
+### English — stage 2
+
+SQLite adapters now compile in the independent net8.0 `Backend/Sqlite` assembly, referenced by WPF and Host. The desktop retains active-database write ownership. Host only exposes bounded GET registry/suggestion queries; it never initializes, migrates or writes the clinical database.
+
+Use the snapshot exporter above: SQLite Backup API reads the source in read-only mode, reserves a new destination without overwriting and checks integrity. Configure an absolute `Snapshot__Path`, optionally `Snapshot__ActiveDatabasePath` for a custom desktop location. The snapshot factory never falls back to the desktop database; symlinks and the configured active path are rejected. SQLite read-only mode and the read-only Docker mount are independent safeguards. Do not substitute a hardlink or the live database.
+
+Local build/regression and HTTP smoke checks passed; the snapshot hash remained unchanged. Docker configuration validated, but the actual image build was blocked because Docker Desktop's Linux engine was unavailable. Container build/runtime validation remains outstanding. The earlier stage-one description below is historical.
+
+## Etap 1 — historia / Stage 1 — history
+
+`Core` jest biblioteką `net8.0` bez WPF. Kompiluje modele, kontrakty, modele dokumentów oraz implementacje RAG. Źródła są tymczasowo podłączone jako linked files z dotychczasowych katalogów: jedna implementacja, brak kopiowania klas. WPF wyklucza je ze swojej kompilacji i używa `ProjectReference` do Core. Zachowano namespace, aby nie zmieniać bindingów i kontraktów UI. Nazwa namespace `Features.ChPLNavigator.Models` pozostaje przejściowa; nie oznacza zależności od UI.
+
+SQLite, import i ViewModele pozostają w procesie desktopowym. Core nie referencjonuje WPF ani SQLite. Widoczność wewnętrznych pomocników dla obecnych adapterów SQLite zachowano przez `InternalsVisibleTo("DrugCompare")`.
+
+`Host` jest niezależnym ASP.NET Core hostem: `/healthz` i `/api/capabilities`. Nie ma dostępu do bazy ani klinicznych endpointów. WPF nadal działa lokalnie i nie wymaga uruchomienia hosta. Celowo nie dodano otwartego HTTP API przyjmującego dowolne źródła lub wykonującego import/restore.
+
+```powershell
+dotnet build DrugCompare.sln -c Release
+dotnet run --project Backend/Host/ClinicDaddy.Backend.Host.csproj --urls http://127.0.0.1:18080
+docker compose -f compose.yaml -f compose.backend.yaml config
+docker compose -f compose.yaml -f compose.backend.yaml up --build -d
+```
+
+Ostatnie polecenie uruchamia kontenery; nie zostało wykonane w ramach tej zmiany. Host kontenerowy pracuje bez roota, z read-only filesystem, bez capabilities i bez montowania bazy. Przed produkcją przypnij wersje/digesty obrazów.
+
+Następny etap: wydzielenie adapterów SQLite i parsera, jawne ścieżki danych zamiast profilu Windows, API odczytowe na kopii bazy, autoryzacja i dopiero potem decyzja o jednym właścicielu zapisów. Nie wolno uruchomić niezależnego importera kontenerowego na aktywnym pliku WPF.
+
+## English
+
+Core is a WPF-free net8.0 library compiling shared models, contracts and RAG implementations through linked source files. The desktop references that assembly and keeps the existing namespaces/UI. SQLite adapters and write ownership remain in the desktop process.
+
+Host is a runnable ASP.NET Core foundation with health/capability endpoints only. It has no database access or clinical API. The Compose overlay binds it to localhost:18080, with a non-root, read-only container and no database mount. Container execution has not been validated yet. This is an incremental extraction, not a completed backend migration; read-only adapters, authenticated APIs and write ownership are subsequent acceptance gates.

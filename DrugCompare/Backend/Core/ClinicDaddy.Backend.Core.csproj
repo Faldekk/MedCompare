@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Application/Models/**/*.cs" Link="Models/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../Application/Services/Contracts/**/*.cs" Link="Contracts/Services/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../Application/Repositories/Contracts/**/*.cs" Link="Contracts/Repositories/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../Application/Services/Implementations/Rag/**/*.cs" Link="Rag/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../Features/ChPLNavigator/Models/**/*.cs" Link="Documents/%(RecursiveDir)%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.8" />
+  </ItemGroup>
+</Project>

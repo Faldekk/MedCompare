@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace DrugCompare.Application.Models.Rag;
 
 public sealed class RagAnswer
@@ -5,8 +7,9 @@ public sealed class RagAnswer
     public string Summary { get; set; } = string.Empty;
     public List<RagFinding> Findings { get; set; } = [];
     public bool InsufficientEvidence { get; set; }
-    public bool ExtractiveEvidence { get; set; }
-    public bool ModelWasCalled { get; set; }
+    [JsonIgnore] public bool ExtractiveEvidence { get; set; }
+    [JsonIgnore] public bool ModelWasCalled { get; set; }
+    [JsonIgnore] public string EvidenceContextNote { get; set; } = "";
 }
 
 public sealed class RagFinding
@@ -15,6 +18,7 @@ public sealed class RagFinding
     public string Claim { get; set; } = string.Empty;
     public List<long> SourceIds { get; set; } = [];
     public string EvidenceQuote { get; set; } = string.Empty;
+    [JsonIgnore] public string EvidenceBasis { get; set; } = "";
 }
 
 public sealed class RagAnswerValidationResult

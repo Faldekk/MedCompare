@@ -51,12 +51,9 @@ public sealed class OllamaRagAnswerService : IRagAnswerService
         if (string.IsNullOrWhiteSpace(question)) throw new ArgumentException("Question is required.", nameof(question));
 
         var interactionQuestion = QueryIntentClassifier.Classify(question) == QueryIntent.Interaction;
-        var suppliedSources = retrievedSources
+        var candidates = retrievedSources
             .Where(source => RagSourcePolicy.IsAllowed(source.ReviewStatus, _allowNeedsReview))
             .Where(source => !interactionQuestion || source.SectionNumber == "4.5")
-            .Where(source => source.RequiredInteractionSubstances.Count == 0
-                || InteractionEvidencePolicy.CoversPair(source.ChunkText, source.RequiredInteractionSubstances))
-            .Take(MaxSources)
             .Select(source => new KnowledgeChunkResult
             {
                 Id = source.Id, ProductName = source.ProductName, ActiveSubstance = source.ActiveSubstance,
@@ -65,6 +62,13 @@ public sealed class OllamaRagAnswerService : IRagAnswerService
                 ChunkText = source.ChunkText
             })
             .ToList();
+        // Select sources that actually contain a usable, complete piece of evidence before
+        // applying the model-context limit. A high-ranked unrelated chunk must not crowd it out.
+        var candidateEvidence = RagEvidenceCatalog.Build(candidates);
+        var usableIds = candidateEvidence.Select(e => e.SourceId).ToHashSet();
+        var directIds = candidateEvidence.Where(e => string.IsNullOrEmpty(e.EvidenceBasis)).Select(e => e.SourceId).ToHashSet();
+        var suppliedSources = candidates.Where(s => usableIds.Contains(s.Id))
+            .OrderByDescending(s => directIds.Contains(s.Id)).Take(MaxSources).ToList();
         var evidenceCatalog = RagEvidenceCatalog.Build(suppliedSources);
         var sources = suppliedSources
             .Select(source => new
@@ -134,6 +138,13 @@ public sealed class OllamaRagAnswerService : IRagAnswerService
         {
             answer.ExtractiveEvidence = true;
             foreach (var finding in answer.Findings) finding.Claim = finding.EvidenceQuote;
+            if (answer.Findings.Any(f => !string.IsNullOrEmpty(f.EvidenceBasis)))
+            {
+                var substances = suppliedSources.First().RequiredInteractionSubstances;
+                var mappings = MedicationClassCatalog.SharedClass(substances);
+                answer.EvidenceContextNote = string.Join("\n", answer.Findings.Select(f => f.EvidenceBasis).Where(s => s.Length > 0).Distinct())
+                    + "\nŹródła mapowania ATC: " + string.Join("; ", mappings.Select(m => $"{m.Substance}: {m.ReferenceUrl}"));
+            }
         }
         // Never expose a second, unchecked medical narrative from the model.
         // The summary contains only its validated findings, not an automatic substitute answer.

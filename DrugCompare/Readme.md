@@ -1,396 +1,175 @@
 # ClinicDaddy / DrugCompare
 
-Lokalna aplikacja desktopowa WPF (.NET 8) do przeglądania polskiego rejestru leków, ICD, interakcji oraz dokumentów ChPL. Zawiera lokalne wyszukiwanie źródeł i opcjonalne tworzenie odpowiedzi RAG przez Ollama.
+Lokalna aplikacja desktopowa WPF (.NET 8, Windows) do przeglądania rejestru leków, ICD, interakcji i dokumentów ChPL, z wyszukiwaniem hybrydowym i opcjonalną Ollama.
 
-> **Ważne:** aplikacja jest narzędziem pomocniczym. Nie zastępuje ChPL, lekarza ani farmaceuty. Brak wyniku w lokalnej bazie nie potwierdza bezpieczeństwa terapii.
+**Język / Language:** [Polski](#polski) · [English](#english)
 
-Dokumentacja opisuje stan kodu na **14 października 2026 r.** Nazwa produktu to ClinicDaddy; projekt, przestrzenie nazw i plik wykonywalny nadal używają nazwy DrugCompare.
+> Narzędzie pomocnicze, nie klinicznie zwalidowany system. Brak wyniku nie potwierdza bezpieczeństwa terapii. Import nie oznacza zatwierdzenia treści.
 
-## Spis treści
+## Polski
 
-- [Status projektu](#status-projektu-i-kolejność-prac)
-- [Funkcje](#funkcje)
-- [Architektura](#architektura)
-- [Wymagania i uruchomienie](#wymagania)
-- [Konfiguracja](#konfiguracja)
-- [Publikacja](#publikacja)
-- [Struktura kodu](#struktura)
-- [SQLite i przepływy danych](#sqlite-i-przepływy-danych)
-- [RAG i Ollama](#dane-i-rag)
-- [Bezpieczeństwo](#bezpieczeństwo-i-ograniczenia)
-- [Testy i diagnostyka](#testy-i-diagnostyka)
+### Wydzielenie backendu — aktualizacja
 
-## Status projektu i kolejność prac
+Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania. `/api/registry` i `/api/medications/suggestions` sprawdzono lokalnie na kopii, podobnie jak 400/405 i niezmienność pliku. Build: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera pozostaje zablokowany przez niedziałający silnik Docker Desktop. Szczegóły: [Backend/README.md](Backend/README.md).
 
-Projekt jest w trakcie przygotowania do MVP. Poniższy opis obejmuje aktualny stan roboczy; nie oznacza pełnej akceptacji klinicznej ani ukończonego wydania.
+Modele, kontrakty i implementacje RAG kompiluje `Backend/Core` (`net8.0`, bez WPF). Źródła są przejściowo linkowane z obecnych katalogów, bez duplikacji klas. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
 
-Najpierw domykamy aplikację desktopową:
+### Status projektu
 
-1. Spójna, schludna szata graficzna w stylu aplikacji medycznej: jasne tło, czytelne elementy i prosty kod stylów.
-2. Nawigacja, układy widoków oraz zachowanie kontrolek przy zmianie rozmiaru okna.
-3. Obsługa błędów, stany ładowania i anulowanie operacji; trwały edytor ustawień Ollama jest wdrożony.
-4. Stabilność uruchamiania, kompilacja i testy regresji funkcji niezwiązanych z rozbudową RAG lub danych.
+Projekt jest przygotowywany do MVP. Nazwa produktu to ClinicDaddy; projekt, namespace i EXE nadal nazywają się DrugCompare. Dokumentacja opisuje bieżącą architekturę, nie dziennik kolejnych prób.
 
-**Aktualny etap: rozbudowa bazy ChPL i uruchamianie RAG także dla źródeł roboczych.** Na decyzję operatora w konfiguracji włączono `Rag:AllowNeedsReview=true`. Nie oznacza to zatwierdzenia danych ani gotowości klinicznej.
+Ostatni potwierdzony stan lokalnego korpusu: **6255 dokumentów ChPL, 282678 chunków, 195816 unikalnych wektorów**. Indeks pokrył wszystkie zaimportowane chunki; `integrity_check` indeksu zwrócił `ok`. To lokalny snapshot, nie gwarancja kompletności ani aktualności całego rejestru. Dokumenty robocze nadal wymagają przeglądu.
 
-Końcowy etap obejmie ocenę zgodności odpowiedzi ze źródłami, kontrolę parsera i fragmentacji ChPL, kompletność oraz aktualność bazy, przegląd niezatwierdzonych dokumentów i testy całego przepływu. Dopiero potem przygotujemy finalną paczkę portable i sprawdzimy ją na czystym Windows.
+Po powiększeniu bazy poprawiono dobór dowodów: przydatność dla pary jest sprawdzana przed top-K rankingu i fuzją, a nie dopiero po odrzuceniu pozostałych kandydatów. Trzy pytania live (ibuprofen/ketorolac, amlodypina/klarytromycyna, Ibuprom/diclofenac) przeszły ostatnią próbę. Raporty historyczne są w `reports/archive/`; nie zastępują powtarzalnych testów.
 
-Dotychczasowe testy techniczne nie potwierdzają poprawności klinicznej całej bazy. Import dokumentu nie nadaje mu automatycznie statusu `reviewed` ani `verified`.
+### Funkcje
 
-## Funkcje
+- Polski Rejestr Leków i ICD Looker;
+- Interaction Checker, historia sprawdzeń i audyt;
+- ChPL Navigator: pobieranie PDF, ekstrakcja tekstu, sekcje, zapis i eksport;
+- Evidence Assistant: podpowiedzi leków, lokalny checker par, retrieval i dowody wybrane przez Ollama;
+- trwałe ustawienia Ollama, diagnostyka bazy, backup i restore SQLite.
 
-- Polski Rejestr Leków z wyszukiwaniem części nazw;
-- ICD Looker;
-- Interaction Checker i historia sprawdzeń;
-- ChPL Navigator: dokumenty, sekcje i eksport;
-- Evidence Assistant: wyszukiwanie fragmentów źródeł, statusy weryfikacji oraz opcjonalny RAG przez Ollama;
-- status bazy, audit log oraz backup i bezpieczny restore SQLite.
+Ogólny import EMA/DDInter pozostaje wyłączony przez implementacje `DisabledDataManagement*`. Odczyt istniejących interakcji i osobny import ChPL działają niezależnie.
 
-Ogólny import EMA/DDInter jest obecnie wyłączony: startup rejestruje `DisabledDataManagementService` i `DisabledDataManagementRepository`. Odczyt już istniejących interakcji oraz osobny importer ChPL pozostają dostępne.
+### Architektura
 
-Widok ustawień pozwala zapisać preferencje Ollama: włączenie generowania, adres serwera, nazwę modelu i limit czasu. Zapis jest walidowany i zastępuje poprzedni plik dopiero po zapisaniu pliku tymczasowego. Zmiany wymagają restartu aplikacji; nie zmieniają bazy ani statusów źródeł.
-
-Po udanym sprawdzeniu `InteractionCheckerViewModel` zapisuje sprawdzony zestaw substancji i wyniki do historii, także gdy nie znaleziono interakcji. Błąd zapisu jest zgłaszany osobno i nie usuwa wyniku. Nieudane sprawdzenia nie trafiają do historii. Audyt zdarzenia jest odrębnym zapisem.
-
-## Architektura
-
-Aplikacja składa się z jednego projektu WPF i osobnego projektu testów. Warstwy są podziałem odpowiedzialności w kodzie, nie oddzielnymi mikroserwisami ani osobnymi bibliotekami. Ollama jest opcjonalną usługą działającą poza procesem aplikacji.
+Rozwiązanie zawiera WPF, testy oraz cztery projekty backendu: Core, Sqlite, Host i Snapshot. Współdzielone biblioteki zachowują jeden zestaw źródeł. Warstwy są podziałem odpowiedzialności, nie osobnymi mikroserwisami.
 
 ```text
-MainWindow / widoki XAML
-          |
-          v
-ViewModele + polecenia MVVM
-          |
-          v
-Kontrakty i usługi Application
-          |
-          +--> Repozytoria Infrastructure/SQLite --> lokalny plik SQLite
-          |
-          +--> ChPL: HTTP --> PDF --> tekst --> sekcje --> zapis/eksport
-          |
-          +--> RAG: FTS5 --> fragmenty dopuszczone polityką --> Ollama --> walidator
+MainWindow / XAML → ViewModele / polecenia MVVM
+                         ↓
+               kontrakty i usługi Application
+                 ├─ repozytoria SQLite → dane lokalne
+                 ├─ HTTP → PDF → tekst → sekcje → chunki
+                 └─ FTS5 + embeddingi → RRF → kwalifikacja dowodów
+                                            ↓
+                              Ollama wybiera ID → walidacja → UI
 ```
 
-### Prezentacja i MVVM
-
-- `MainWindow.xaml` jest powłoką: menu, zwijana nawigacja i przełączanie zakładek.
-- `MainViewModel` udostępnia ViewModele modułów oraz operacje wspólne: historię, audyt i zarządzanie danymi. Import partii jest wydzielony do `MainViewModel.ChplImport.cs`.
-- Moduły w `Features/` mają własne widoki i ViewModele; widoki przekrojowe znajdują się w `Views/`.
-- `CommunityToolkit.Mvvm` dostarcza obserwowalne właściwości i polecenia synchroniczne/asynchroniczne.
-- Zasoby i style współdzielone są w `App.xaml`; część stylów jest lokalna dla modułów. `Presentation/` zawiera zachowania klawiatury, konwertery i kontrolowane otwieranie linków.
-- ICD, rejestr i kontroler interakcji blokują kolidujące operacje podczas pracy. Historia i audyt mają niezależne stany ładowania. Zmiana zaakceptowanych substancji unieważnia wcześniejsze wyniki interakcji.
-- ChPL Navigator utrzymuje wspólny stan pracy przez pobieranie, parsowanie i zapis. Anulowanie jest przekazywane do pobierania, hashowania oraz importu; ekstraktor PDF sprawdza je między stronami, parser przed i po swojej pracy. Nie gwarantuje to natychmiastowego przerwania dekodowania pojedynczej strony. Nieudany nowy odczyt unieważnia poprzedni dokument, aby nie zapisać go przypadkiem jako nowego. Eksport blokuje kolidujące polecenia, ale nie oferuje anulowania w trakcie zapisu.
-
-MVVM nie oznacza tu całkowitej niezależności od WPF: część ViewModeli korzysta nadal z dialogów plikowych, komunikatów i timera UI. Projekt nie jest przygotowany do uruchamiania całego interfejsu poza Windows.
-
-### Usługi i repozytoria
-
-| Obszar | Odpowiedzialność |
+| Katalog | Odpowiedzialność |
 | --- | --- |
-| `Application/Models` | Modele produktów, substancji, wyników, bazy wiedzy i odpowiedzi RAG. |
-| `Application/Services/Contracts` | Operacje używane przez ViewModele. |
-| `Application/Services/Implementations` | Orkiestracja, przegląd wiedzy, import oraz komunikacja z Ollama. |
-| `Application/Repositories/Contracts` | Interfejsy dostępu do danych. |
-| `Infrastructure/SQLite` | SQL, połączenia, migracje, repozytoria i backup/restore. |
-| `Infrastructure/SQLite/KnowledgeBase` | Dokumenty, sekcje, fragmenty, review i import partii. |
-| `Infrastructure/SQLite/Rag` | Retrieval przez FTS5. |
+| `Features/` | Widoki i ViewModele modułów. |
+| `Views/`, `ViewModels/`, `Presentation/` | Wspólne widoki, stan i zachowania WPF. |
+| `Application/` | Modele, kontrakty, orkiestracja, polityka źródeł i walidacja. |
+| `Backend/` | Biblioteki Core/Sqlite, odczytowy Host HTTP i eksporter Snapshot. |
+| `Infrastructure/SQLite/` | SQL, repozytoria, migracje, backup i baza wiedzy. |
+| `Infrastructure/SQLite/Rag/` | FTS5, cache wektorów, ranking, rozpoznawanie par i podpowiedzi. |
+| `database/` | Schemat i migracje. |
+| `DrugCompare.Tests/` | Testy kontraktów, integracji i stanów; `Operations/` zawiera narzędzia operacyjne. |
+| `scripts/` | Publikacja i uruchamianie testów. |
 
-`DrugDataService` współdzieli implementację kontraktów wyszukiwania leków/substancji, interakcji i historii, delegując operacje do repozytoriów. SQL używa parametrów dla wartości użytkownika. Singleton fabryki połączeń nie oznacza jednego stale otwartego połączenia — repozytoria otwierają i zwalniają połączenia dla operacji.
+`App.xaml.cs` składa zależności przez DI. Startup wczytuje konfigurację i preferencje, rozwiązuje ścieżkę bazy, wykonuje migracje, następnie pokazuje okno. Repozytoria otwierają połączenia dla operacji; singleton fabryki nie jest jednym wspólnym połączeniem. Część ViewModeli zależy od WPF — logika nie jest jeszcze gotową biblioteką serwerową Linux.
 
-### Startup i wstrzykiwanie zależności
+### Dane i RAG
 
-Punktem składania zależności jest `App.xaml.cs`. Rejestracje używają głównie singletonów, więc stan modułów pozostaje podczas przełączania zakładek.
+Korpus: `chpl_documents → chpl_sections → knowledge_chunks`, z indeksem `knowledge_chunks_fts`. Dane kliniczne pozostają źródłem prawdy. Osobny cache wektorów: `%LocalAppData%\ClinicDaddy\search\embeddings.db`.
 
-1. `OnStartup` odczytuje `appsettings.json` z katalogu pliku wykonywalnego, a następnie opcjonalny plik preferencji użytkownika.
-2. Rejestruje konfigurację, repozytoria, usługi, ViewModele i główne okno w `Microsoft.Extensions.DependencyInjection`.
-3. `SqliteConnectionFactory` rozwiązuje ścieżkę aktywnej bazy.
-4. `SqliteDatabaseInitializer.InitializeAsync()` konfiguruje SQLite i wykonuje brakujące migracje.
-5. Dopiero po powodzeniu inicjalizacji pokazywane jest `MainWindow`.
-6. Przy zamknięciu zwalniany jest `ServiceProvider`.
+- FTS i podobieństwo embeddingów tworzą niezależne listy, łączone przez Reciprocal Rank Fusion. Model embeddingowy: `embeddinggemma`; generator domyślnie `qwen3:8b`.
+- Cache uwzględnia korpus, endpoint, digest modelu, wersję przetwarzania i hash treści. Filtry produktu, sekcji i aktualnego statusu są respektowane przy odczycie. Brak embeddingów powoduje fallback do FTS, nie potwierdzenie braku interakcji.
+- Rozpoznane pary korzystają z sekcji 4.5. Model wybiera identyfikatory dowodów; aplikacja pobiera oryginalny cytat. Odpowiedzi o parach są ekstrakcyjne, bez niezweryfikowanej parafrazy.
+- Jawny katalog ATC obejmuje obecnie ibuprofen, diclofenac i ketorolac w obsługiwanej regule NLPZ do stosowania ogólnoustrojowego. Wymaga odpowiedniego zdania ChPL, odrzuca analogie, trzeci lek i niezgodne dowody miejscowe. Wspólna klasa nie ustala severity ani przeciwwskazania.
+- Wynik DDInter jest osobny od odpowiedzi Ollama. Nazwy handlowe wymagają rozpoznanego składu; podpowiedzi nie obejmują automatycznie całego rejestru.
+- `Rag:AllowNeedsReview=true` jawnie dopuszcza robocze źródła z ostrzeżeniem. `rejected` są wykluczone. Statusów nie podnosi ani model, ani import.
 
-Błędy startu są raportowane dialogiem i logiem. Globalny handler wyjątków UI zapisuje diagnostykę, ale nie gwarantuje odzyskania spójnego stanu po każdym błędzie.
+Źródła mapowania: [ibuprofen M01AE01](https://atcddd.fhi.no/atc_ddd_index/?code=M01AE01), [diclofenac M01AB05](https://atcddd.fhi.no/atc_ddd_index/?code=M01AB05), [ketorolac M01AB15](https://atcddd.fhi.no/atc_ddd_index/?code=M01AB15). Nie jest to kompletny katalog klas leków.
 
-## Wymagania
+### Uruchomienie i konfiguracja
 
-- Windows;
-- SDK .NET obsługujące `net8.0-windows` do pracy deweloperskiej i dostęp do zależności NuGet przy pierwszym restore;
-- opcjonalnie [Ollama](https://ollama.com/) i lokalny model, np. `qwen3:8b`, dla generowania odpowiedzi RAG.
+Wymagany Windows i SDK obsługujące .NET 8 do budowania. Przygotuj kompletną bazę startową z udokumentowanym pochodzeniem; projekt nie tworzy pełnego korpusu z pustej bazy. Ustaw `ConnectionStrings:DefaultConnection` w lokalnym `appsettings.json`. Dla domyślnej bazy aktywne dane są przechowywane w `%LocalAppData%\ClinicDaddy\data\medcompare.db`. Bazy i ustawienia użytkownika nie powinny trafiać do Git.
 
-## Uruchomienie
-
-Polecenia uruchamiaj z katalogu zawierającego `DrugCompare.csproj`.
-
-**Baza startowa `data/medcompare.db` nie jest wersjonowana.** Sam klon repozytorium nie zapewnia działającej bazy produktów, ICD i interakcji. Dostarcz zgodną bazę do tego katalogu albo skonfiguruj ścieżkę do istniejącego pliku. Migracje w `database/` rozwijają głównie bazę wiedzy — nie odtwarzają całego korpusu klinicznego od zera.
+Skopiuj `appsettings.example.json` do `appsettings.json` przed pierwszym uruchomieniem. Przykład nie zawiera sekretów; domyślnie odrzuca źródła `needs_review`. Ich użycie wymaga świadomego włączenia `Rag:AllowNeedsReview`, nie zmiany statusów w bazie.
 
 ```powershell
-dotnet restore .\DrugCompare.csproj
-dotnet build .\DrugCompare.csproj --configuration Release
-dotnet run --project .\DrugCompare.csproj
-```
-
-Testy:
-
-```powershell
-dotnet test .\DrugCompare.Tests\DrugCompare.Tests.csproj --configuration Release
-```
-
-Jeżeli build zgłasza blokadę `DrugCompare.exe`, zamknij uruchomione instancje aplikacji i zakończ debugowanie przed ponowną kompilacją.
-
-## Konfiguracja
-
-```json
-{
-  "Database": { "Provider": "SQLite" },
-  "ConnectionStrings": { "DefaultConnection": "Data Source=data/medcompare.db" },
-  "Rag": {
-    "AllowNeedsReview": true,
-    "Ollama": {
-      "Enabled": true,
-      "Endpoint": "http://127.0.0.1:11434/",
-      "Model": "qwen3:8b",
-      "TimeoutSeconds": 180
-    }
-  }
-}
-```
-
-`Database:Provider` nie przełącza obecnie implementacji na inny silnik — startup rejestruje SQLite. Konfiguracja nie używa providerów zmiennych środowiskowych ani argumentów CLI. Po zmianie `appsettings.json` uruchom aplikację ponownie; edytuj plik używany przez daną kompilację/paczkę.
-
-Zakładka **Ustawienia** zapisuje wyłącznie konfigurację Ollama do `%LocalAppData%\ClinicDaddy\user-settings.json`. Ten plik ma pierwszeństwo przed ustawieniami Ollama z `appsettings.json` i jest wspólny dla wydań uruchamianych na tym samym koncie Windows. Limit czasu wynosi 30–600 sekund; adres wymaga HTTP(S), bez danych logowania, parametrów i fragmentu. Zdalny adres oznacza transmisję pytań i źródeł poza komputer. Zapis nie sprawdza dostępności serwera ani nie pobiera modelu — po restarcie użyj **Sprawdź Ollama**.
-
-Przy ręcznym uszkodzeniu składni JSON startup zgłosi błąd. Aby wrócić do konfiguracji paczki, zamknij aplikację i zmień nazwę pliku `user-settings.json`, zachowując go jako kopię.
-
-## Publikacja
-
-Jedynym wspieranym sposobem budowania paczki jest:
-
-```powershell
-.\scripts\Publish-Portable.ps1
-```
-
-Wynik trafia do `artifacts\ClinicDaddy-win-x64`. Aby świadomie nadpisać istniejącą paczkę:
-
-```powershell
-.\scripts\Publish-Portable.ps1 -Clean
-```
-
-Skrypt buduje Release, `win-x64`, self-contained i sprawdza obecność EXE, konfiguracji oraz bazy startowej. Takie wydanie nie wymaga osobnej instalacji runtime .NET. Baza startowa musi jednak być dostępna przed publikacją.
-
-`-Clean` usuwa dotychczasową zawartość katalogu wydania. Cel musi leżeć w podkatalogu `artifacts`; skrypt odrzuca reparse points w kontrolowanej ścieżce. Nie przechowuj tam jedynych kopii danych. Katalog nie musi istnieć w checkout — powstaje podczas publikacji.
-
-`publish/` i `artifacts/` są ignorowanymi katalogami wynikowymi, nie źródłami aplikacji. Przed dystrybucją sprawdź migracje, start na czystym Windows i zachowanie z istniejącą bazą użytkownika. Nie publikuj prywatnej historii, logów ani backupów.
-
-## Struktura
-
-```text
-Application/       Modele, kontrakty i usługi aplikacyjne
-Infrastructure/    SQLite oraz implementacje repozytoriów
-Features/          Moduły funkcjonalne i ich widoki
-Presentation/      Zachowania klawiatury, konwertery, WebDocumentLauncher
-Views/             Widoki aplikacyjne niezwiązane z pojedynczą funkcją
-ViewModels/        MainViewModel oraz orkiestracja importu partii
-database/          Schemat i migracje SQLite
-data/              Lokalna baza startowa (nie wersjonowana)
-sqlite_export/     Lokalne pliki referencyjne CSV, jeśli dostępne
-scripts/           Powtarzalne czynności deweloperskie
-DrugCompare.Tests/ Testy automatyczne
-```
-
-Główne pliki wejściowe to `App.xaml(.cs)`, `MainWindow.xaml(.cs)`, `DrugCompare.csproj` i `appsettings.json`. Struktura jest względna wobec katalogu projektu aplikacji.
-
-## SQLite i przepływy danych
-
-### Ścieżki i trwałość
-
-| Zasób | Lokalizacja / zachowanie |
-| --- | --- |
-| Baza startowa | `data/medcompare.db` w katalogu danej kompilacji/paczki. |
-| Domyślna aktywna baza | `%LocalAppData%\ClinicDaddy\data\medcompare.db`; kopiowana z bazy startowej tylko przy braku kopii użytkownika. |
-| Niestandardowa baza | Ścieżka z connection string; względna jest rozwiązywana wobec katalogu aplikacji. Brak automatycznego przeniesienia do LocalAppData. |
-| Pobrane PDF ChPL | `%LocalAppData%\ClinicDaddy\ChPL`. |
-| Ręczny backup | Plik wybrany w dialogu zapisu. |
-| Backup przed importem partii | `%LocalAppData%\ClinicDaddy\backups`. |
-| Backup przed restore | `medcompare-before-restore-*.db` obok aktywnej bazy. |
-| Raporty i eksporty | Lokalizacja wybrana przez użytkownika. |
-
-Nowa paczka nie nadpisuje istniejącej domyślnej bazy użytkownika. „Portable” opisuje dystrybucję binariów, **nie izolację danych w folderze paczki**: domyślna baza jest współdzielona przez uruchomienia na tym samym koncie Windows.
-
-Główne obszary danych to produkty/substancje (`drugs`, `active_substances` i relacje/synonimy), `substance_interactions`, `polish_drug_registry_items`, `icd_codes`, `interaction_history`, `audit_logs` oraz korpus `chpl_documents` → `chpl_sections` → `knowledge_chunks`. Indeks `knowledge_chunks_fts` służy wyszukiwaniu FTS5.
-
-Inicjalizator włącza foreign keys, WAL, `synchronous=NORMAL` i czas oczekiwania na blokadę. Migracje `001`–`004` są wykonywane transakcyjnie, a ich identyfikatory trafiają do `schema_migrations`; wykonane migracje nie są ponawiane przy każdym starcie.
-
-### Backup i restore
-
-Backup używa SQLite Backup API. Restore odrzuca wskazanie aktywnego pliku jako źródła, wykonuje `PRAGMA integrity_check`, tworzy kopię sprzed przywrócenia, czyści pule połączeń i zastępuje aktywny plik. Po restore należy ponownie uruchomić aplikację.
-
-`integrity_check` nie potwierdza kompletności schematu, autentyczności, aktualności ani poprawności klinicznej danych. Przywracaj zaufane kopie i zachowuj kopię sprzed podmiany. Nie podmieniaj ręcznie aktywnej bazy podczas pracy aplikacji. Backup może zawierać historię/audyt — nie jest plikiem do publicznego Git.
-
-### Rejestr, ICD i interakcje
-
-Rejestr używa parametryzowanego `LIKE` w nazwach, substancjach i wybranych polach rejestracyjnych; preferuje dopasowanie dokładne i prefiks. To wyszukiwanie częściowe, nie pełna korekta literówek. ICD przeszukuje kod/nazwę i obsługuje filtr rozdziału.
-
-Interaction Checker wykrywa substancje produktu, a użytkownik zatwierdza listę. Dla każdej pary repozytorium szuka interakcji po lokalnych ID, następnie po znormalizowanych nazwach. `DDInterId` istnieje w modelu, ale nie jest obecnie głównym kluczem tej kwerendy. Severity pochodzi z rekordu interakcji, nie z modelu językowego. Brak rekordu oznacza brak znalezionych danych, nie bezpieczeństwo połączenia.
-
-### ChPL: dokument → sekcje → fragmenty
-
-1. Użytkownik wybiera lokalny PDF albo bezpośredni adres PDF; rejestr może przekazać kontekst produktu.
-2. `ChplPdfDownloader` pobiera HTTP(S), sprawdza odpowiedź/nagłówek PDF i limit transferu 50 MB. Plik tymczasowy jest promowany dopiero po zakończeniu pobierania.
-3. `PdfTextExtractor` używa PdfPig; nie zawiera OCR dla samych skanów.
-4. `ChplSectionParser` rozpoznaje sekcje, a `ChplRuleTagger` uzupełnia metadane pomocnicze.
-5. `KnowledgeBaseIngestionService` tworzy rekordy dokumentu i sekcji, hashe oraz metadane parsera.
-6. `SqliteAtomicKnowledgeBaseIngestionRepository` zapisuje dokument, sekcje i fragmenty transakcyjnie.
-7. Importowane dane otrzymują `needs_review`, niezależnie od etykiet dostarczonego dokumentu.
-
-Eksportery CSV/JSON działają na sparsowanym dokumencie. Neutralizacja formuł w CSV zmienia reprezentację eksportową, nie dane źródłowe ani JSON.
-
-## Dane i RAG
-
-Retrieval jest **leksykalny, oparty na SQLite FTS5**; nie używa bazy wektorowej ani embeddingów. `QueryIntentClassifier` preferuje odpowiednie sekcje ChPL. Filtry produktu, sekcji i statusów ograniczają wyniki, ale nie gwarantują kompletności dowodów.
-
-Kwerenda pomija rozpoznane słowa pomocnicze pytań (np. „jakie”, „posiada”, „lekowe”), normalizuje wybrane polskie rdzenie medyczne oraz znaną literówkę „interacje”. Nie jest to ogólna korekta pisowni. Pozostałe terminy nadal są łączone warunkiem AND; nazwy produktów, kwalifikatory (np. Forte) i moc nie są rozmywane ani automatycznie zamieniane na inne preparaty.
-
-```text
-Pytanie + filtry
-  -> SqliteFtsRagRetriever
-  -> fragmenty reviewed/verified oraz needs_review w trybie roboczym
-  -> OllamaRagAnswerService /api/chat
-  -> RagAnswerValidator
-  -> maksymalnie jedna próba naprawy
-  -> wnioski z cytatami albo jawny błąd/brak dowodów
-```
-
-Evidence Assistant pokazuje dostępność Ollama oraz skonfigurowanego modelu. Po uruchomieniu widoku połączenie jest sprawdzane automatycznie; przycisk **Sprawdź Ollama** ponawia sprawdzenie. Brak serwera lub modelu nie blokuje wyszukiwania źródeł. Podczas generowania widać czas oczekiwania i można użyć **Anuluj odpowiedź**. Timeout, błędny format oraz odrzucone cytowania mają osobne komunikaty; aplikacja nie zastępuje błędu gotową odpowiedzią.
-
-**Szukaj tylko źródeł** wykonuje tylko wyszukiwanie. **Zapytaj Ollama (RAG)** uruchamia pobranie źródeł i generowanie. Pole odpowiedzi pokazuje także jawnie oznaczony komunikat aplikacji, gdy model nie został wywołany, jest niedostępny albo nie zwrócił zwalidowanych wniosków. Widok ma prosty, przewijany układ pionowy: formularz, odpowiedź, tabela źródeł i zwijana ręczna weryfikacja. Licznik rozróżnia źródła widoczne od dopuszczonych do RAG. W trybie ścisłym brak zatwierdzonych źródeł uruchamia diagnostyczny podgląd `needs_review` bez generowania. W aktualnym trybie roboczym `needs_review` mogą być wysyłane do modelu, a odpowiedź otrzymuje ostrzeżenie o niezweryfikowanych danych. Żaden status w bazie nie jest przez to zmieniany. Sama nazwa handlowa może pasować do różnych produktów — należy podać pytanie i konkretną postać leku.
-
-Test `RagUiDiagnosticsTests` ma dwie niezależne flagi opt-in: `CLINICDADDY_UI_DIAGNOSTIC=1` odczytuje statystyki i wyszukuje źródła w domyślnej bazie UI (ReadOnly), a `CLINICDADDY_UI_DIAGNOSTIC_MODEL=1` wykonuje rzeczywiste polecenie ViewModelu z lokalną Ollama dla Xanaxu, wyłącznie na źródłach zatwierdzonych. Nie zmienia statusów dokumentów i nie zastępuje ręcznego testu okna ani oceny medycznej.
-
-Do modelu trafiają maksymalnie cztery fragmenty dopuszczone polityką (po 900 znaków). Generowanie ma kontekst 4096 tokenów, ograniczoną długość i wyłączony osobny tok rozumowania. Są to ustawienia dla krótkiej redakcji lokalnych źródeł, nie pełnego przeglądu wszystkich dokumentów. Poprawne cytowanie identyfikatora nie potwierdza poprawności klinicznej twierdzenia.
-
-Każdy wniosek modelu musi również zawierać dosłowny cytat (`evidenceQuote`) z fragmentu rzeczywiście wysłanego do Ollama. Walidacja toleruje tylko różnice w białych znakach, nie parafrazy cytatów. Widok pokazuje wnioski z dowodami, bez osobnego niezweryfikowanego podsumowania. Nadal konieczna jest ocena zgodności znaczenia przez człowieka — zgodny cytat nie gwarantuje poprawnej interpretacji. Nie są zmieniane statusy przeglądu ani treść bazy.
-
-Model nie generuje osobnego podsumowania: właściwość `Summary` po generowaniu składa się wyłącznie z jego zwalidowanych wniosków (jest pusta przy niewystarczających dowodach). Powielone cytaty oraz więcej niż cztery wnioski są odrzucane, z jedną próbą naprawy przez model.
-
-Test `LiveRagAcceptanceTests` można włączyć przez ustawienie `CLINICDADDY_LIVE_DB` (pełna ścieżka aktywnej bazy) i `CLINICDADDY_RAG_REPORT` (docelowy plik JSON). Czyta SQLite w trybie ReadOnly, wywołuje rzeczywistą Ollama i zapisuje odpowiedź wraz ze źródłami do ręcznej oceny. Domyślnie jest pomijany.
-
-### Diagnostyka niezatwierdzonych dokumentów
-
-Test `UnreviewedMultiProductBenchmark` bada APAP dla dzieci FORTE, Ibuprom RR MAX i APAP migrena. Wymaga dodatkowego, jawnego `CLINICDADDY_DIAGNOSTIC_UNREVIEWED=1`. Pobiera fragmenty `needs_review` bez ich zatwierdzania. Wyłącznie na kopiach w pamięci testu dostosowuje status do kontraktu generatora; w raporcie zachowuje rzeczywiste statusy z SQLite. Kod testów nie jest częścią aplikacji. Generator w trybie ścisłym (`AllowNeedsReview=false`) nadal odrzuca `needs_review`; obecna konfiguracja aplikacji jawnie włącza tryb roboczy.
-
-```powershell
-$env:CLINICDADDY_LIVE_DB = "$env:LOCALAPPDATA\ClinicDaddy\data\medcompare.db"
-$env:CLINICDADDY_RAG_REPORT = "$PWD\artifacts\rag-check\diagnostic-report.json"
-$env:CLINICDADDY_DIAGNOSTIC_UNREVIEWED = '1'
-New-Item -ItemType Directory -Path artifacts\rag-check -Force | Out-Null
-dotnet test DrugCompare.Tests\DrugCompare.Tests.csproj -c Release --filter FullyQualifiedName~UnreviewedMultiProductBenchmark
-Remove-Item Env:\CLINICDADDY_DIAGNOSTIC_UNREVIEWED
-```
-
-Użyj nowej nazwy raportu, aby zachować wcześniejsze wyniki. Każdy przypadek jest zapisywany osobno również po błędzie; surowe odpowiedzi trafiają obok raportu. Błędy techniczne powodują niepowodzenie testu po ukończeniu całego zestawu. Sukces techniczny NIE jest zatwierdzeniem medycznym; ocena znaczenia jest oznaczona `pending_manual_review`.
-
-W zakładce **Zarządzanie danymi** można pobierać brakujące ChPL w partiach od 10 do 500 produktów. Import tworzy kopię SQLite przed pobraniem, pokazuje postęp i przyczyny błędów. Anulowanie zachowuje ukończone zapisy. **Ponów błędy** ponownie próbuje pobrać nieudane pozycje; kolejna zwykła partia przechodzi dalej w rejestrze. Kolejka błędów i pozycja partii są zachowywane w ramach bieżącej sesji aplikacji, a raporty importu trafiają do dziennika operacji.
-
-Importer uzupełnia brakujące dokumenty. Nie wykrywa jeszcze nowych wersji już zapisanych ChPL. Dokumenty bez rozpoznawalnego tekstu lub sekcji wymagają ręcznego sprawdzenia.
-
-Dokumenty ChPL oraz fragmenty RAG mają statusy `needs_review`, `reviewed`, `verified` i `rejected`. `Rag:AllowNeedsReview=true` dopuszcza dodatkowo `needs_review`, bez pozornego podnoszenia ich statusu. `rejected` pozostają wykluczone. Przy `false` lub braku klucza obowiązuje tryb ścisły. Walidacja ID i dosłowności cytatu nadal działa w obu trybach.
-
-Zmiana review obejmuje dokument, sekcje i fragmenty oraz zapis audytu w transakcji. Nazwa recenzenta jest wpisywana przez operatora, nie jest uwierzytelnioną rolą ani podpisem cyfrowym.
-
-### Uruchomienie Ollama i kontrakt odpowiedzi
-
-Po zainstalowaniu i uruchomieniu Ollama pobierz model zgodny z konfiguracją:
-
-```powershell
+dotnet restore DrugCompare.sln
+dotnet build DrugCompare.sln -c Release
+ollama pull embeddinggemma
 ollama pull qwen3:8b
-ollama list
 ```
 
-Jeśli serwer nie działa, uruchom aplikację Ollama lub `ollama serve`; nie uruchamiaj drugiej instancji przy zajętym porcie. Domyślny endpoint to `http://127.0.0.1:11434/`. Timeout jest ograniczony do 30–600 sekund (domyślnie 180).
+Konfiguracja używa `Rag:Ollama` (`Enabled`, `Endpoint`, `Model`, `TimeoutSeconds`) oraz `Rag:Embeddings` (`Enabled`, `Endpoint`, `Model`, opcjonalnie `IndexPath`). Domyślny endpoint hosta: `http://127.0.0.1:11434/`. Preferencje generatora można zapisać w UI; restart stosuje zmiany. Modele nie są automatycznie pobierane.
 
-`RagAnswer` zawiera `Findings` i `InsufficientEvidence`; każdy `RagFinding` ma `Claim`, `SourceIds`, `EvidenceQuote`. Żądanie przekazuje ograniczony JSON Schema w polu `format`, `stream=false`, `think=false`, limit generowania 1536 i temperaturę 0.1. Schemat ogranicza liczbę wniosków do 4, Claim do 300 znaków i EvidenceQuote do 400; brak możliwości zachowania pełnego warunku w limicie powinien prowadzić do pominięcia wniosku, nie skracania jego znaczenia. Walidator nadal sprawdza ID, statusy, długość i dosłowność cytatu, liczbę wniosków oraz powtórzenia. **Nie dowodzi zgodności znaczenia twierdzenia z cytatem.** Format opiera się na [structured outputs Ollama](https://docs.ollama.com/capabilities/structured-outputs).
+Indeksowanie uruchamiaj po imporcie z Evidence Assistant; można anulować i wznowić zapisane partie. Nie uruchamiaj drugiego indeksowania równolegle. Nie udostępniaj aktywnego pliku SQLite niezależnym pisarzom.
 
-Konfiguracja dopuszcza zdalny HTTP(S), więc pytanie i fragmenty mogą opuścić komputer. Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. Aplikacja nie ma gotowego mechanizmu anonimizacji ani uwierzytelniania takiej transmisji.
-
-### Sprawdzanie par w Evidence Assistant
-
-Evidence Assistant przy pytaniu o łączenie dwóch leków używa teraz również `IInteractionCheckerService` — tej samej logiki co Interaction Checker. Wynik DDInter jest pokazywany w osobnym polu i nie jest przedstawiany jako odpowiedź Ollama ani sztucznie dodawany do cytatów ChPL. Nie wymaga działania modelu i nie zapisuje historii sprawdzeń.
-
-**Sprawdź parę (bez Ollama)** wykonuje tylko rozpoznanie nazw i sprawdzenie checkera. **Zapytaj Ollama (RAG)** wykonuje sprawdzenie pary, a następnie próbuje zredagować odpowiedź z ChPL. Błąd lub odrzucenie odpowiedzi modelu nie usuwa wyniku checkera. W testach rzeczywistego modelu dla pary ibuprofen/diclofenac ujawniono niestabilność redakcji: schema JSON usunęła błąd formatu w kolejnej próbie, ale kontrola dosłowności cytatów nadal odrzuciła odpowiedź. Same testy jednostkowe nie oznaczają akceptacji tego przepływu ani klinicznej kompletności danych.
-
-Można wpisać dwie nazwy w pytaniu, np. `Czy można łączyć ibuprofen z ketorolac?`, lub uzupełnić opcjonalne pola **Pierwszy lek / Drugi lek**. Rozpoznawane są dokładne nazwy substancji, synonimy (jeżeli baza ma taką tabelę) i nazwy handlowe z tabeli `drugs`, wraz z ich składnikami. To lokalny słownik, nie gwarancja obsługi każdej nazwy polskiego rejestru. Przy niepełnej nazwie handlowej aplikacja pokazuje dostępne pełne nazwy, zamiast automatycznie wybierać inną postać lub moc. Pokazywane jest mapowanie nazw na substancje. Ta sama substancja pod dwiema nazwami powoduje ostrzeżenie o możliwym dublowaniu dawki.
-
-Dla par fragmenty ChPL są pobierane osobno dla każdej rozpoznanej substancji, a wyniki przeplatane. Dokument jednego leku nie musi zawierać nazwy drugiego, żeby trafić do wyszukiwania. Brak wpisu DDInter nie oznacza bezpieczeństwa; `Major` nie jest automatycznie tłumaczone jako bezwzględne przeciwwskazanie. Wynik modelu nadal wymaga własnych cytatów i oceny znaczenia. Wykryte braki danych z wcześniejszych testów par nie zostały tym podłączeniem uzupełnione.
-
-## Bezpieczeństwo i ograniczenia
-
-- `Presentation/WebDocumentLauncher.cs` jest wspólną granicą otwierania źródeł, ChPL i ulotek: dopuszcza bezwzględne HTTP(S), odrzuca lokalne/UNC/file/custom-scheme cele, znaki kontrolne i dane logowania w URI; do systemu przekazuje zwalidowany adres kanoniczny.
-- `ChplCsvExporter` neutralizuje początkowe `=`, `+`, `-`, `@`, także po białych znakach, znakach kontrolnych i znakach formatu Unicode, przed escapingiem CSV. Nie gwarantuje zachowania dowolnego arkusza po ponownym zapisaniu pliku.
-- Limit transferu PDF nie stanowi pełnego limitu czasu/pamięci dekodowania każdego lokalnego dokumentu.
-- Baza, PDF, logi, backupy i eksporty polegają na ochronie konta i uprawnieniach plikowych Windows. Projekt nie zapewnia szyfrowania danych ani osobnej autoryzacji użytkowników aplikacji.
-- Testy techniczne, poprawne cytowanie i integralność SQLite nie zastępują oceny źródeł ani walidacji klinicznej.
-
-## Testy i diagnostyka
-
-Projekt testów używa MSTest i obejmuje repozytoria/fixtures SQLite, import partii, walidację RAG, odpowiedzi HTTP Ollama, stany operacji ViewModeli, ładowanie WPF/nawigację oraz zabezpieczenia linków i CSV. Testy WPF wymagają Windows. Ich przejście nie jest pełnym ręcznym testem uruchomionej aplikacji.
-
-Przykład ograniczonego zestawu bez rzeczywistego wywołania modelu:
+### Testy
 
 ```powershell
-dotnet test .\DrugCompare.Tests\DrugCompare.Tests.csproj -c Release --filter "FullyQualifiedName~DocumentSecurityTests|FullyQualifiedName~SearchStateTests|FullyQualifiedName~InteractionStateTests|FullyQualifiedName~HistoryAndAuditStateTests|FullyQualifiedName~ViewLoadingTests"
+dotnet test DrugCompare.Tests/DrugCompare.Tests.csproj -c Release --filter "TestCategory=Deterministic" --logger trx --results-directory TestResults
+powershell -File scripts/Test-Offline.ps1
+powershell -File scripts/Test-Offline.ps1 -ContractsOnly
 ```
 
-Testy live opisane wyżej są domyślnie pomijane/inconclusive. Flagi diagnostyczne nie są konfiguracją normalnej pracy aplikacji. Raport techniczny wymaga odrębnej oceny znaczenia medycznego.
+Pierwsze polecenie uruchamia wyłącznie niezależne kontrakty i działa również przy zablokowanych skryptach PowerShell. Nie zmieniaj polityki wykonywania tylko na potrzeby runnera. Ostatnia pełna regresja: 149 zaliczonych, 9 testów środowiskowych pominiętych; raport TRX jest lokalnym wynikiem wykonania, nie oceną asystenta.
 
-Logi tekstowe są zapisywane obok pliku wykonywalnego danej kompilacji:
+Skrypt izoluje testy od odziedziczonych flag operacyjnych. Testy używają fixture, atrap HTTP i tymczasowych baz, nie oceny przez model. Wynik zapisuje MSTest w `TestResults/*.trx`; kod wyjścia informuje o powodzeniu. Pierwszy restore NuGet może wymagać sieci. Testy live/operacyjne są domyślnie pomijane; ich jawne włączenie może uruchomić sieć lub zapis do lokalnej bazy. Szczegóły: [testy PL/EN](DrugCompare.Tests/README.md).
 
-| Plik | Przeznaczenie |
+Testy techniczne sprawdzają kontrakty, cytaty, filtry, ranking, anulowanie, historię, ustawienia, backupy, parser i układ WPF. Nie dowodzą poprawności klinicznej wniosków ani kompletności danych.
+
+### Import, publikacja i pozostałe prace
+
+Kontynuacja importu objęła 20 partii: +3789 dokumentów, 5466 pominięć (niekoniecznie unikalnych), 745 błędów — 615 odpowiedzi bez PDF, 129 bez sekcji, 1 błąd dekodowania. Każda partia miała backup i raport; import nie został utożsamiony z ukończeniem rejestru. Brak OCR i niedostępne źródła wymagają osobnej obsługi. Zachowuj manifesty również przy archiwizacji, żeby nie ponawiać stale tych samych pozycji.
+
+Publikacja: `scripts/Publish-Portable.ps1` — najpierw sprawdź jego parametry. Nadal wymagany jest test gotowej paczki na czystym Windows. Pełny plan: [FINISHING_PLAN.md](FINISHING_PLAN.md); układ plików: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md).
+
+Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają API na localhost:18080 i osobny snapshot montowany read-only. WPF pozostaje na Windows i jest jedynym właścicielem zapisów aktywnej bazy. Build/runtime kontenera wymaga jeszcze weryfikacji; publiczne API i worker zapisu nie są gotowe. Instrukcja: [DOCKER_SETUP.md](DOCKER_SETUP.md).
+
+### Ograniczenia bezpieczeństwa
+
+Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. Konfiguracja HTTP(S) może wskazywać serwer zdalny. Raporty i logi mogą zawierać ścieżki lokalne; nie publikuj ich bez przeglądu. Przywracanie danych wymaga sprawdzonej kopii i kopii przed nadpisaniem. Porządkowanie projektu nie jest zgodą na usuwanie baz i backupów.
+
+## English
+
+### Backend extraction update
+
+Stage 2: SQLite adapters now compile in `Backend/Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `Backend/Snapshot` creates a consistent new copy through SQLite Backup API without overwriting. Local HTTP/read-only checks passed, as did 149 regression tests (9 skipped). Actual Docker image validation is blocked by the unavailable Docker Desktop Linux engine; see [backend documentation](Backend/README.md).
+
+Models, contracts and RAG implementations compile in WPF-free `Backend/Core`. Sources are linked rather than duplicated. The desktop retains its UI and active-database write ownership; Host reads a separate snapshot through the extracted adapters. Not all desktop operations are exposed through APIs yet.
+
+### Project status and features
+
+ClinicDaddy is a Windows WPF application targeting .NET 8. The project, namespaces and executable retain the name DrugCompare. It provides Polish medicinal-product and ICD lookup, interaction checking/history, ChPL extraction and ingestion, an Evidence Assistant, settings, audit and SQLite backup/restore. General EMA/DDInter bulk import remains disabled; existing interaction data and the dedicated ChPL importer are separate.
+
+The last verified local snapshot contains **6,255 documents, 282,678 chunks and 195,816 unique vectors**, with full imported-chunk coverage and an index integrity check of `ok`. This does not establish registry completeness or clinical validity. After fixing evidence selection before ranking limits, all three live interaction questions passed. Historical execution reports belong in `reports/archive/`, not in the operational instructions.
+
+### Architecture
+
+The solution contains WPF, tests and four backend projects: Core, Sqlite, Host and Snapshot. Shared libraries compile one source set, organized by responsibility rather than separate microservices. `App.xaml.cs` is the desktop DI composition root: configuration, database resolution and migrations precede window creation. Repositories open connections per operation.
+
+| Area | Responsibility |
 | --- | --- |
-| `startup-error.log` | Błędy startu i nieobsłużone wyjątki UI. |
-| `app-lifecycle.log` | Etapy startu i zamknięcia. |
-| `chpl-import.log` | Pobieranie, ekstrakcja i import dokumentów. |
-| `rag-ui.log` | Przebieg generowania i błędy RAG. |
+| `Features`, `Views`, `ViewModels`, `Presentation` | XAML modules, MVVM state and shared WPF behavior. |
+| `Application` | Models, contracts, orchestration, source policy and validation. |
+| `Backend` | Core/Sqlite libraries, read-only HTTP Host and Snapshot exporter. |
+| `Infrastructure/SQLite` | SQL repositories, migrations, backup and knowledge ingestion. |
+| `Infrastructure/SQLite/Rag` | FTS5, vector cache, hybrid ranking, pair resolution and name suggestions. |
+| `DrugCompare.Tests` | Deterministic contracts, integration/state tests and opt-in operations. |
 
-Przy braku uprawnień zapis logów może się nie udać. Audyt w SQLite jest osobnym mechanizmem. Przed udostępnieniem diagnostyki usuń dane wrażliwe i prywatne ścieżki.
+The corpus is `chpl_documents → chpl_sections → knowledge_chunks`, with FTS5 alongside it. The clinical database remains authoritative. Embeddings are stored in a separate SQLite cache under the user's ClinicDaddy search directory.
 
-Najczęstsze punkty kontroli: zgodna/dostępna baza, właściwy `appsettings.json` przy EXE, pliki migracji, brak blokady EXE przez inną instancję, endpoint Ollama i zgodna nazwa pobranego modelu. Pusty RAG może wynikać też z filtrów albo braku zatwierdzonych źródeł.
+### Retrieval and evidence
 
-## Pozostałe prace do MVP
+FTS and `embeddinggemma` cosine rankings are combined through Reciprocal Rank Fusion. Current product, section and review filters are enforced. Cache identity includes corpus, endpoint, model digest, preprocessing version and content hash. Unavailable embeddings fall back to FTS.
 
-### RAG: kontekst interakcji i dowody (16.10.2026)
+For resolved medication pairs, usable evidence is qualified **before** semantic top-K and fusion, preventing unrelated documents from crowding it out. Pair retrieval uses section 4.5. Default generator `qwen3:8b` selects evidence IDs; application code supplies literal quotations. Pair output is extractive, not an unchecked medical paraphrase. DDInter results remain separate.
 
-- Rozpoznana para leków jest wyszukiwana oddzielnie dla każdej substancji, wyłącznie w sekcji 4.5 ChPL. Brak trafień nie powoduje już przejścia do wskazań/sekcji 5.1.
-- FTS uwzględnia jawne polskie aliasy ibuprofenu, ketorolaku, diklofenaku, amlodypiny i klarytromycyny. Nie jest to kompletny słownik nazw ani wyszukiwanie wektorowe.
-- Model wybiera `evidenceId` oraz `sourceIds` z ograniczonego katalogu dowodów. Aplikacja pobiera dosłowny cytat, a następnie nadal sprawdza status źródła, jego ID i zgodność tekstu.
-- Dla rozpoznanych par model wybiera wyłącznie fragmenty wymieniające obie substancje (z obsługiwanymi aliasami/odmianami). UI pokazuje oryginalny fragment zamiast niezweryfikowanej parafrazy. To tryb ekstrakcyjny, nie automatyczne rozstrzygnięcie kliniczne.
-- Ograniczenie jest celowo zachowawcze: dowód opisujący tylko klasę leków może zostać pominięty. Brak fragmentu nie oznacza braku interakcji; osobny wynik DDInter pozostaje widoczny.
-- Próba live: amlodypina + klarytromycyna zwróciła właściwe fragmenty 4.5 po około 30 s. Dla ibuprofenu + ketorolaku i Ibupromu + diklofenaku aktualny zestaw kandydatów nie dostarczył dowodu spełniającego warunek obu nazw. Nie należy deklarować pełnego pokrycia tych par przez RAG.
-- Wdrożono wyszukiwanie hybrydowe FTS + embeddingi opisane poniżej. Porównanie modeli generujących pozostaje osobnym etapem; obecny model generujący nadal to `qwen3:8b`.
+The explicit ATC catalogue currently supports systemic ibuprofen, diclofenac and ketorolac for the documented NSAID rule, with the references linked in the Polish section. A relevant coadministration passage is required; analogies, third-drug statements and incompatible topical evidence are rejected. Membership alone never establishes severity or a contraindication. Working mode may explicitly allow `needs_review` with a warning; rejected evidence is excluded and status is never automatically promoted.
 
-### Embeddingi, indeks hybrydowy i podpowiedzi leków
+### Setup and testing
 
-`OllamaHybridRagRetriever` łączy niezależne wyniki FTS5 i podobieństwa cosinusowego przez Reciprocal Rank Fusion. Model embeddingowy to `embeddinggemma`; generowanie nadal obsługuje `qwen3:8b`. Embeddingi powstają przez lokalny [`POST /api/embed`](https://docs.ollama.com/api/embed). Model można pobrać poleceniem `ollama pull embeddinggemma` ([opis modelu](https://ollama.com/library/embeddinggemma)). Aplikacja sama nie pobiera modeli.
+Use Windows and an SDK supporting .NET 8. Configure a valid seed database with documented provenance through `ConnectionStrings:DefaultConnection`; an empty file is not a complete database. Build and model-install commands are listed above. Both generation and embedding endpoints default to localhost:11434. Ollama models are not downloaded automatically.
 
-- Indeks jest osobnym plikiem `%LocalAppData%\ClinicDaddy\search\embeddings.db`. Nie modyfikuje ani nie zatwierdza ChPL. To odtwarzalna pamięć wektorów, nie baza źródeł medycznych.
-- Klucz indeksu obejmuje ścieżkę bazy, endpoint, digest modelu, wersję przygotowania tekstu i hash treści. Po zmianie źródła lub modelu stare wektory nie są używane. Statusy i filtry produktu/sekcji są ponownie sprawdzane w aktualnej bazie przed zwróceniem wyniku.
-- Brak indeksu/modelu, timeout lub uszkodzony indeks przełącza wyszukiwanie na FTS. Anulowanie przez użytkownika nie jest ukrywane jako fallback. Podobieństwo wektorowe służy wyłącznie rankingowi, nie jest oceną pewności klinicznej.
-- W Evidence Assistant rozwiń „Wyszukiwanie hybrydowe — indeks embeddingów”. Dostępne są indeksowanie sekcji 4.5, wszystkich sekcji i anulowanie. Zapis odbywa się partiami; ponowienie pomija ukończone, niezmienione treści. Po imporcie nowych ChPL uaktualnij indeks.
-- Zbudowany i sprawdzony indeks startowy obejmuje **4679 źródeł sekcji 4.5 / 3954 unikalne wektory**. Pozostałe sekcje nie zostały jeszcze przeliczone — korzystają z FTS, dopóki użytkownik nie wykona indeksowania wszystkich sekcji. Dla rozpoznanej intencji gałąź semantyczna zachowuje właściwą sekcję, zamiast wypełniać odpowiedź niepowiązanymi interakcjami.
-- Indeksowane wejście jest ograniczone do 2800 znaków na fragment; model nie otrzymuje całego PDF. Wektor nie zastępuje walidacji cytatów. Urwane początki/końce zdań są pomijane przez katalog dowodów.
+Copy `appsettings.example.json` to local `appsettings.json` before first startup. The example contains no secrets and rejects `needs_review` by default; enabling working sources is an explicit operator decision, not a database status promotion.
 
-Podpowiedzi są w polach „Pierwszy lek” i „Drugi lek” w rozwijanej sekcji pary leków. Po co najmniej dwóch znakach i 250 ms przerwy pojawia się do ośmiu nazw. Kliknięcie wstawia dokładną nazwę. Lista rozróżnia substancję czynną od nazwy handlowej i pokazuje przypisany skład; obejmuje nazwy handlowe z mapowaniem do substancji w module interakcji, nie cały polski rejestr. Nie wybiera automatycznie leku ani zamiennika. Spóźniona odpowiedź dla poprzedniego tekstu jest ignorowana.
+Run `scripts/Test-Offline.ps1` for routine regression or add `-ContractsOnly` for general deterministic contracts. The runner temporarily removes inherited operational flags, then restores them. Fixtures, HTTP doubles and temporary databases replace live dependencies; no AI judge is used. NuGet restore may need network initially. MSTest emits TRX results and a nonzero exit code on failure. See [test documentation](DrugCompare.Tests/README.md).
 
-Końcowe sprawdzenie na rzeczywistej bazie i Ollama: amlodypina + klarytromycyna dała dwa właściwe, kompletne cytaty po około 9–11 s na rozgrzanym modelu; nie jest to gwarantowany czas ani niezależna weryfikacja kliniczna. Dla ibuprofenu + ketorolaku i Ibupromu + diklofenaku wyszukiwanie hybrydowe działało, ale katalog nie znalazł wystarczającego dowodu wymieniającego obie substancje. Model generujący nie był wtedy wywoływany. Nadal brakuje zweryfikowanego mapowania klas leków; brak dowodu nie oznacza braku interakcji.
+The continued import added 3,789 documents over 20 batches, with backups and individual reports; 745 attempts failed and 5,466 skips may include repeated records. Do not equate that loop with full registry coverage. OCR, source availability, clinical review and currency remain separate work.
 
-1. Domknięcie obsługi ChPL, błędów, nawigacji i regresji UI.
-2. Końcowy przegląd aktualności/kompletności bazy, parsera, fragmentacji i znaczenia odpowiedzi RAG.
-3. Ewentualne uzupełnianie odpowiedzi severity z DDInter, z jawnym źródłem i brakami danych — obecnie odłożone.
-4. Test całej paczki na czystym Windows i akceptacja zakresu MVP.
+### Delivery and limitations
 
-Zamknięte technicznie: zapis historii sprawdzeń, trwałe ustawienia Ollama, build self-contained oraz lokalny test procesu EXE na izolowanej kopii bazy (migracje i pokazanie głównego okna potwierdzone logiem). Brak skonfigurowanej bazy został sprawdzony osobno: błąd trafia do logu, pusty plik nie jest tworzony. Nie zastępuje to testu wizualnego ani uruchomienia na świeżym Windows. Po kolejnych zmianach kodu paczkę trzeba opublikować ponownie.
+If Windows blocks PowerShell scripts, use the direct `dotnet test` command with `TestCategory=Deterministic` shown above. Do not change execution policy just to run the wrapper. The latest full regression produced 149 passes and 9 environment-dependent skips, recorded in a local TRX file.
 
-Obecność funkcji lub przycisków nie oznacza gotowości do zastosowań klinicznych.
+Portable publishing uses `scripts/Publish-Portable.ps1`; inspect its parameters and test the package on a clean Windows system. [FINISHING_PLAN.md](FINISHING_PLAN.md) records remaining acceptance work. [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) describes directory ownership.
 
-### Operacyjny eksport list i import ChPL
+Base Compose runs Ollama on localhost:11435; overlays add a read-only snapshot API on localhost:18080. WPF remains on Windows and owns active database writes. Container build/runtime validation is outstanding; public APIs and write workers require further controls. See [Docker setup](DOCKER_SETUP.md). Do not mount the live desktop SQLite file into an independent writer.
 
-`DatabaseMaintenanceOperation` jest domyślnie pomijanym punktem operacyjnym, nie testem klinicznym. `CLINICDADDY_MAINTENANCE_REPORT` wskazuje nowy katalog raportu i włącza odczyt/eksport list. Dodatkowe `CLINICDADDY_MAINTENANCE_IMPORT=1` jawnie zezwala na zapis do aktywnej bazy oraz pobieranie brakujących ChPL. Przed partią powstaje backup. Limit ustala `CLINICDADDY_MAINTENANCE_LIMIT` (1–500, domyślnie 100); opcjonalne `CLINICDADDY_MAINTENANCE_AFTER_ID` pozwala przejść dalej w rejestrze. Operacja ma limit czasu 8 minut, zapisuje listy przed/po i raport błędów. Nie importuje historii ani audytu do list. Lista rejestru nie oznacza, że każdy produkt ma już dokument dostępny w RAG.
+No missing result proves a combination safe. Technical tests are not clinical validation. Do not transmit identifiable patient data to unapproved endpoints. Review local paths and sensitive information before publishing reports or logs; preserve databases and backups during cleanup.

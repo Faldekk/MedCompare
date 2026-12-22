@@ -2,6 +2,7 @@
 
 public sealed class RagRetrievalOptions
 {
+    public IReadOnlyList<string> RequiredInteractionSubstances { get; set; } = [];
     public int Limit { get; set; } = 10;
 
     public bool IncludeNeedsReview { get; set; } = false;

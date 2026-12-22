@@ -1,0 +1,11 @@
+services:
+  backend:
+    environment:
+      Snapshot__Path: /snapshots/snapshot.db
+    volumes:
+      - type: bind
+        source: ${SNAPSHOT_FILE:?Set SNAPSHOT_FILE to a verified database copy}
+        target: /snapshots/snapshot.db
+        read_only: true
+        bind:
+          create_host_path: false

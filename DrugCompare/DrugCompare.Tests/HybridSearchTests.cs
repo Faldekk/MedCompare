@@ -17,6 +17,21 @@ namespace DrugCompare.Tests;
 public class HybridSearchTests
 {
     [TestMethod]
+    public async Task PairEvidence_IsSelectedBeforeTopK_NotCrowdedOutByUnrelatedChunks()
+    {
+        await WithDatabase(async (factory, config, execute) =>
+        {
+            await execute("UPDATE knowledge_chunks SET active_substance='Ibuprofenum', chunk_text='Należy unikać jednoczesnego stosowania ibuprofenu z innymi NLPZ.' WHERE id=6;");
+            using var hybrid = new OllamaHybridRagRetriever(factory, config, new HttpClient(new EmbedHandler()));
+            await hybrid.BuildAsync("4.5");
+            var result = await hybrid.RetrieveAsync("unmatched", new RagRetrievalOptions
+            { Limit = 1, SectionNumber = "4.5", RequiredInteractionSubstances = ["Ibuprofen", "Ketorolac"] });
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(6L, result[0].Id, "Eligible evidence must survive a one-item ranking budget.");
+        });
+    }
+
+    [TestMethod]
     public void Fusion_DeduplicatesSources_AndRewardsBothBranches()
     {
         KnowledgeChunkResult S(long id) => new() { Id = id };
@@ -35,6 +50,9 @@ public class HybridSearchTests
             var handler = new EmbedHandler();
             using var hybrid = new OllamaHybridRagRetriever(factory, config, new HttpClient(handler));
             await hybrid.BuildAsync(null);
+            var coverage = await hybrid.GetCoverageAsync();
+            Assert.AreEqual(5, coverage.SourceCount);
+            Assert.AreEqual(coverage.SourceCount, coverage.IndexedSources);
             var indexed = handler.EmbedCalls;
             await hybrid.BuildAsync(null);
             Assert.AreEqual(indexed, handler.EmbedCalls, "An unchanged index must be reused.");
@@ -45,6 +63,7 @@ public class HybridSearchTests
             await execute("UPDATE knowledge_chunks SET review_status='rejected' WHERE id=1; UPDATE knowledge_chunks SET chunk_text='changed after indexing' WHERE id=2;");
             Assert.AreEqual(0, (await hybrid.RetrieveAsync("unmatched", options)).Count,
                 "A changed source and a newly rejected source must never leak from stale vector storage.");
+            Assert.AreEqual(1, (await hybrid.GetCoverageAsync()).MissingBySection["4.5"]);
             handler.Digest = "model-v2";
             Assert.AreEqual(0, (await hybrid.RetrieveAsync("unmatched", options)).Count);
             StringAssert.Contains(hybrid.SearchStatus, "aktualnego modelu");

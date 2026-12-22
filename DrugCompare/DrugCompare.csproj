@@ -9,6 +9,17 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<Compile Remove="Backend\**" />
+		<Compile Remove="Infrastructure\SQLite\**\*.cs" />
+		<ProjectReference Include="Backend\Sqlite\ClinicDaddy.Backend.Sqlite.csproj" />
+		<EmbeddedResource Remove="Backend\**" />
+		<Page Remove="Backend\**" />
+		<Compile Remove="Application\Models\**\*.cs" />
+		<Compile Remove="Application\Services\Contracts\**\*.cs" />
+		<Compile Remove="Application\Repositories\Contracts\**\*.cs" />
+		<Compile Remove="Application\Services\Implementations\Rag\**\*.cs" />
+		<Compile Remove="Features\ChPLNavigator\Models\**\*.cs" />
+		<ProjectReference Include="Backend\Core\ClinicDaddy.Backend.Core.csproj" />
 		<Compile Remove="data2\**" />
 		<EmbeddedResource Remove="data2\**" />
 		<None Remove="data2\**" />
@@ -21,6 +32,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="System.Text.Json" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
 		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.8" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.8" />

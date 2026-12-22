@@ -23,3 +23,9 @@ data/*.db-wal
 TestResults/
 *.trx
 *.log
+
+# Local operational reports (may contain machine-specific paths).
+/reports/
+/chpl-import-*/
+/rag-after-complete-import-*
+/CHECKPOINT.md

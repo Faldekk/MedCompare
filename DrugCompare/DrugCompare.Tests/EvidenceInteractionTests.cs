@@ -30,9 +30,9 @@ public class EvidenceInteractionTests
         using var hybrid = Environment.GetEnvironmentVariable("CLINICDADDY_HYBRID") == "1"
             ? new OllamaHybridRagRetriever(factory, config) : null;
         if (hybrid is not null && Environment.GetEnvironmentVariable("CLINICDADDY_BUILD_EMBEDDINGS") == "1")
-            await hybrid.BuildAsync(Environment.GetEnvironmentVariable("CLINICDADDY_EMBEDDING_SCOPE") == "all" ? null : "4.5", new Progress<EmbeddingIndexProgress>(p =>
-            { if (p.Completed % 128 < 16 || p.Completed == p.Total) Console.WriteLine(p.Message); }));
+            await hybrid.BuildAsync(Environment.GetEnvironmentVariable("CLINICDADDY_EMBEDDING_SCOPE") == "all" ? null : "4.5", new IndexProgress(report + ".index-progress.txt"));
         var indexStatus = hybrid?.SearchStatus;
+        var indexCoverage = hybrid is not null ? await hybrid.GetCoverageAsync() : null;
         var checker = new DrugCompare.Application.Services.Implementations.DrugDataService(null!, null!, new SqliteInteractionRepository(factory), null!);
         using var answerClient = new System.Net.Http.HttpClient();
         using var statusClient = new System.Net.Http.HttpClient();
@@ -40,6 +40,7 @@ public class EvidenceInteractionTests
             new DrugCompare.Application.Services.Implementations.Rag.RagAnswerValidator(config));
         var statusService = new DrugCompare.Application.Services.Implementations.Rag.OllamaStatusService(statusClient, config);
         var results = new List<object>();
+        var failures = new List<string>();
         var suggestionService = new SqliteMedicationSuggestionService(factory);
         var suggestionChecks = new Dictionary<string, IReadOnlyList<MedicationSuggestion>>();
         foreach (var prefix in new[] { "ibu", "nuro", "amlo", "clar" })
@@ -57,14 +58,33 @@ public class EvidenceInteractionTests
             var timer = System.Diagnostics.Stopwatch.StartNew();
             await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
             results.Add(new { question, seconds = timer.Elapsed.TotalSeconds, vm.InteractionAssessment,
-                vm.GeneratedAnswer, vm.StatusMessage, retrievalMode = hybrid?.SearchStatus ?? "FTS", indexStatus, suggestionChecks,
+                vm.GeneratedAnswer, vm.StatusMessage, retrievalMode = hybrid?.SearchStatus ?? "FTS", indexStatus, indexCoverage, suggestionChecks,
                 sources = vm.Results.Select(s => new { s.Id, s.SourceTitle, s.SectionNumber, s.ReviewStatus, s.ChunkText }).ToArray() });
             await File.WriteAllTextAsync(report, System.Text.Json.JsonSerializer.Serialize(results,
                 new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
             Console.WriteLine($"{question}: {timer.Elapsed.TotalSeconds:F0}s; {vm.StatusMessage}; answer={vm.GeneratedAnswer.Length}");
             Assert.IsFalse(vm.IsBusy);
             Assert.IsFalse(vm.StatusMessage.StartsWith("Lokalny RAG nie jest dostępny"), vm.StatusMessage);
+            if (Environment.GetEnvironmentVariable("CLINICDADDY_EXPECT_CLASS") == "1")
+            {
+                if (!vm.GeneratedAnswer.Contains("Oryginalne fragmenty ChPL")) failures.Add(question + ": " + vm.StatusMessage);
+                if (!question.Contains("amlodipine"))
+                    if (!vm.GeneratedAnswer.Contains("Reguła grupowa ChPL")) failures.Add(question + ": missing class evidence");
+                Assert.IsFalse(vm.GeneratedAnswer.Contains("miejscowym stosowaniu diklofenaku"), "Do not mix topical and systemic class evidence.");
+            }
         }
+        if (Environment.GetEnvironmentVariable("CLINICDADDY_EXPECT_FULL_INDEX") == "1")
+        {
+            Assert.AreEqual(indexCoverage!.SourceCount, indexCoverage.IndexedSources, "Some current source chunks are not yet indexed.");
+            var indexPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "search", "embeddings.db");
+            await using var indexConnection = new SqliteConnection($"Data Source={indexPath};Mode=ReadOnly;Pooling=False");
+            await indexConnection.OpenAsync();
+            await using var integrity = indexConnection.CreateCommand(); integrity.CommandText = "PRAGMA integrity_check";
+            var check = Convert.ToString(await integrity.ExecuteScalarAsync());
+            await File.WriteAllTextAsync(report + ".integrity.txt", $"Index SQLite integrity_check: {check}\nSources: {indexCoverage.SourceCount}\nIndexed: {indexCoverage.IndexedSources}\nUnique vectors: {indexCoverage.IndexedUniqueTexts}\n");
+            Assert.AreEqual("ok", check);
+        }
+        Assert.AreEqual(0, failures.Count, string.Join(Environment.NewLine, failures));
     }
 
     [TestMethod]
@@ -282,6 +302,15 @@ public class EvidenceInteractionTests
         public bool Empty { get; set; }
         public Task<List<InteractionResult>> CheckInteractionsAsync(IReadOnlyCollection<ActiveSubstanceItem> substances)
             => Task.FromResult(Empty ? new List<InteractionResult>() : [new() { SubstanceA = "Ibuprofen", SubstanceB = "Diclofenac", Severity = "Major", Source = "fixture" }]);
+    }
+
+    private sealed class IndexProgress(string path) : IProgress<EmbeddingIndexProgress>
+    {
+        public void Report(EmbeddingIndexProgress progress)
+        {
+            File.WriteAllText(path, $"{DateTimeOffset.Now:O}\n{progress.Message}\n{progress.Completed}/{progress.Total}");
+            if (progress.Completed % 256 < 32 || progress.Completed == progress.Total) Console.WriteLine(progress.Message);
+        }
     }
 
     private sealed class Rag : IRagRetriever, IRagAnswerService, IOllamaStatusService
