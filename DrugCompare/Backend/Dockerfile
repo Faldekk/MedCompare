@@ -11,6 +11,11 @@ COPY Backend/ Backend/
 RUN dotnet publish Backend/Host/ClinicDaddy.Backend.Host.csproj -c Release -o /out --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
+# Apply distro security updates even when the upstream runtime tag has not yet
+# been rebuilt. Upgrade installed packages only; keep the same Debian release.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /out/ ./
 ENV ASPNETCORE_HTTP_PORTS=8080

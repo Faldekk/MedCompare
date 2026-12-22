@@ -1,5 +1,62 @@
 # Docker Scout — lista poprawek i punkt wznowienia
 
+## Aktualizacja — 14/14 poprawek potwierdzone i uruchomione lokalnie
+
+Stan po remediacji: 2026-12-22. `Backend/Dockerfile` aktualizuje zainstalowane pakiety z istniejących repozytoriów Debiana (`apt-get update` + `apt-get upgrade --no-install-recommends`). Nie dodano repozytoriów, nie zmieniono dystrybucji, nie wyłączono weryfikacji podpisów. Zaktualizowano 18 pakietów binarnych należących do sześciu rodzin z tabeli P1. Samo pobranie świeżego `aspnet:8.0` nie wystarczyło: upstream nadal wskazywał ten sam digest.
+
+| Pomiar Scout | Przed | Po |
+| --- | ---: | ---: |
+| Wszystkie zgłoszenia | 79 | 65 |
+| Critical | 2 | 2 |
+| High | 14 | 8 |
+| Medium | 16 | 11 |
+| Low | 47 | 44 |
+| Z dostępną poprawką (`--only-fixed`) | 14 | 0 |
+
+Porównano identyfikatory CVE w wynikach SARIF: usunięto dokładnie wszystkie 14 pozycji z tabeli P1 poniżej; żadna z nich nie pozostała w nowym raporcie. **Nie jest to wynik zero CVE.** Komunikat „No vulnerable package detected” dotyczy wyłącznie filtra `--only-fixed`, nie całego obrazu.
+
+Nowy obraz, również używany przez działający kontener `clinicdaddy-backend-1`:
+
+`sha256:e3a4bf86c221a849c2086a89c905e89811445e37fbba17e783a8acd7b42ca322`
+
+Tagi lokalne: `clinicdaddy-backend:security-candidate` i `clinicdaddy-backend:latest`. Poprzedni obraz zachowano pod `clinicdaddy-backend:scout-baseline`. Nie opublikowano obrazów w registry. Zmiana Dockerfile pozostaje zmianą checkoutu do osobnego commita; stan lokalnego wdrożenia potwierdzono przez `docker inspect`.
+
+Wersje potwierdzone przez `dpkg-query` w uruchomionym kontenerze:
+
+- libc6 i libc-bin: `2.36-9+deb12u15`;
+- libpam0g: `1.5.2-6+deb12u3` (zaktualizowano także moduły/runtime PAM);
+- zlib1g: `1:1.2.13.dfsg-1+deb12u1`;
+- login i passwd: `1:4.13.1+dfsg1-0+deb12u1`;
+- libzstd1: `1.5.4+dfsg2-5+deb12u1`;
+- util-linux i jego zainstalowane biblioteki: `2.38.1-5+deb12u4`.
+
+Weryfikacja wykonana:
+
+- build `docker build --pull -f Backend/Dockerfile -t clinicdaddy-backend:security-candidate .` — sukces;
+- Scout pełny, `--only-fixed`, SARIF przed/po — 14/14 usunięte; końcowy `--only-fixed --exit-code` zwrócił 0;
+- health i readiness 200, rejestr APAP 3 wyniki, podpowiedzi `ibu` 8 wyników;
+- brak `q`, pojedynczy znak, długość 121 i limity 0/101 — 400; POST — 405;
+- próby SQL injection (`' OR 1=1 --`, fraza z DROP TABLE) i ścieżka `../../etc/passwd` w parametrze `q` — 200 z pustą listą w obu endpointach, bez błędu SQL i bez odczytu pliku; prawidłowe wyszukiwanie działało także po tych próbach;
+- restart kontenera, ponowna gotowość i odczyt rejestru — sukces;
+- SHA256 snapshotu nadal `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`;
+- pełna regresja offline: 149 zaliczonych, 9 operacyjnych pominiętych; NuGet nie zgłasza znanych podatności w sześciu projektach;
+- UID 1654, read-only rootfs/mount, brak capabilities, no-new-privileges, port wyłącznie 127.0.0.1; brak appsettings, katalogu danych i socketa Dockera w `/app`/kontenerze.
+
+Aktywnej bazy nie otwierano ani nie montowano. Nie wykonano importu, indeksowania ani testów live Ollama. Kontener pozostawiono uruchomiony na tej samej kopii read-only.
+
+### Dalsze potencjalne ryzyka — nie zamknięte przez te 14 aktualizacji
+
+1. **Runtime poza wsparciem:** według [polityki Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) .NET 8 zakończył wsparcie 2026-11-10. Stan środowiska tej weryfikacji to 2026-12-22. Aktualizacja Debiana nie przywraca wsparcia runtime. Następny etap: zaplanować i przetestować przejście na wspierane LTS (np. .NET 10), osobno dla backendu i WPF; nie zmieniać tylko tagu obrazu bez zgodności TFM i testów.
+2. **65 pozostałych zgłoszeń pakietów:** nadal otwarte 2 Critical / 8 High / 11 Medium / 44 Low. Dotychczasowe listy P0 i bazowe liczniki niżej są historyczne. Osiągalność CVE przez .NET API nie została udowodniona ani wykluczona; brak bezpośredniego wywołania Perla w Host nie uzasadnia automatycznego wyciszenia jego CVE.
+3. **Zasoby i ruch:** `Memory=0`, brak PidsLimit w inspect; Compose nie ustala CPU/memory/PID ani limitu ruchu. Podpowiedzi i wyszukiwanie zawierają skany tekstu/LIKE, więc limit liczby wyników nie ogranicza kosztu równoległych zapytań. Nie przeprowadzano testu przeciążenia. Dodać limity i cancellation/timeout rejestru przed szerszym udostępnieniem.
+4. **API bez uwierzytelniania:** obecnie wyłącznie localhost, brak endpointów zapisu i brak socketa Dockera. To ograniczenie ekspozycji, nie autoryzacja. Przed LAN/public: auth, dozwolone hosty, limity, polityka danych. Przegląd dotyczył Host, jego dwóch repozytoriów, fabryki snapshotów, Dockerfile, Compose i wykluczeń obrazu; nie był pełnym pentestem aplikacji.
+5. **Powtarzalność poprawek:** warstwa APT może zostać użyta z cache. Do okresowego odświeżenia używać `docker build --pull --no-cache -f Backend/Dockerfile -t clinicdaddy-backend:security-candidate .`, ponownie Scout i testy. Docelowo przypiąć sprawdzone obrazy/digesty i automatyzować odświeżanie; sam pin nie zapewnia aktualności.
+6. **Granica snapshotu:** parametry q są wiązane SQL, a read-only enforced zarówno przez SQLite, jak i mount. Fabryka odrzuca standardową aktywną ścieżkę i końcowy symlink; nie dowodzi odrębności hardlinków/aliasów katalogów. Ścieżka jest konfiguracją operatora, nie parametrem HTTP. Nadal używać eksportera i sprawdzonej odrębnej kopii; nie akceptować dowolnego pliku od zdalnego klienta.
+
+Następna sesja: zacząć od runtime LTS/minimalnego obrazu oraz pozostałych Critical/High, nie powtarzać zamkniętych 14 bez nowego raportu. Przed dalszą zmianą sprawdzić aktualny digest i zachować ten wynik przed/po.
+
+English update: all 14 fixable findings were removed and the updated image is running locally. Full Scout still reports 65 findings (2C/8H/11M/44L). API, invalid-input checks, parameterized-query probes, restart and unchanged snapshot hash passed; regression is 149 passed/9 skipped. No active database access. Remaining priorities: supported .NET LTS migration, residual CVE assessment, resource/rate limits and authentication before broader exposure. This was a targeted dependency remediation and boundary review, not a complete penetration test.
+
 ## Zacznij tutaj po powrocie
 
 Cel kolejnej sesji: zmniejszyć podatności obrazu backendu, zachowując działający WPF i API read-only. **Nie importować ponownie danych, nie przebudowywać embeddingów, nie otwierać ani nie montować aktywnej bazy.** Ten dokument jest backlogiem z rzeczywistego Docker Scout, nie potwierdzeniem napraw ani kompletnego audytu aplikacji.
@@ -18,7 +75,7 @@ Stan pomiaru: 2026-12-22, Docker Scout 1.28.0, linux/amd64. Kod bazowy przed tym
 
 Nie zakładaj, że tag nadal wskazuje ten digest ani że lokalny snapshot istnieje na innym komputerze. Najpierw sprawdź stan. Nie publikuj obrazu do registry ani danych bez osobnego polecenia.
 
-## Wynik Scout — baseline, jeszcze nienaprawiony
+## Wynik Scout — historyczny baseline przed remediacją
 
 146 pakietów, 18 pakietów z podatnościami, **79 zgłoszeń: 2 Critical / 14 High / 16 Medium / 47 Low**. Filtr `--only-fixed`: **14 zgłoszeń w 6 pakietach: 0 Critical / 6 High / 5 Medium / 3 Low**. Pozostałe 65 nie ma wskazanej poprawki dla tej dystrybucji w aktualnym raporcie. To klasyfikacja skanera; osiągalność przez API nie została potwierdzona. `not fixed` nie oznacza ani bezpieczeństwa, ani braku poprawki we wszystkich innych dystrybucjach.
 
@@ -122,7 +179,7 @@ Oczekiwane: health/ready 200, APAP 3 wyniki, `ibu` 8 podpowiedzi, `q=a` i `limit
 - Naprawiono eksport WAL: SQLite Backup API tworzy nowy plik, następnie **wyłącznie cel** otrzymuje `journal_mode=DELETE`. Integralność sprawdzona; test obejmuje źródło WAL i brak docelowych sidecarów.
 - Ostatnia pełna regresja: **149 zaliczonych, 9 operacyjnych pominiętych**. Nie uruchomiono ponownie importu, indeksowania ani testów live Ollama.
 - Poprzednio poprawiono NuGet: `System.Text.Json 10.0.16`, `SQLitePCLRaw.bundle_e_sqlite3 2.1.14`; NuGet nie zgłaszał znanych podatności. Nie utożsamiać tego z czystym systemem operacyjnym obrazu.
-- **Naprawy CVE systemowych z tego dokumentu nie zostały jeszcze wdrożone.** Nie resetować danych ani zmniejszać zabezpieczeń w celu poprawienia licznika Scout.
+- **14 poprawek z tabeli P1 zostało wdrożonych lokalnie i potwierdzonych w aktualizacji na początku dokumentu.** Pozostałe 65 zgłoszeń jest otwarte. Nie resetować danych ani zmniejszać zabezpieczeń w celu poprawienia licznika Scout.
 
 ## English handoff
 
