@@ -1,5 +1,7 @@
 # Docker Scout — lista poprawek i punkt wznowienia
 
+Najnowszy status testu czystego Windows: **zablokowany** — host ma Windows 11 Home, Windows Sandbox nie jest obsługiwany, nie uruchomiono czystego gościa. Nie zmieniano systemu i nie dotykano aktywnej bazy. Szczegóły blokady i procedura wznowienia: [PORTABLE_ACCEPTANCE.md](PORTABLE_ACCEPTANCE.md). Nie oznaczać tej bramki jako zaliczonej na podstawie wcześniejszego lokalnego testu self-contained.
+
 Aktualizacja portable: paczka .NET 10 self-contained została zbudowana, rozpakowana i sprawdzona w WPF na kopii bazy; APAP 22 wyniki, exit 0, 151 testów zaliczonych / 9 pominiętych. Dokładny ZIP, hashe, izolacja i ograniczenie testu czystego Windows: [PORTABLE_ACCEPTANCE.md](PORTABLE_ACCEPTANCE.md). Zmiany wspólnych domyślnych ścieżek z tego etapu nie zostały jeszcze przebudowane w działającym obrazie backendu; ostatni wynik Scout poniżej dotyczy wskazanego digestu etapu migracji.
 
 ## Bieżący checkpoint — migracja .NET 10 LTS zakończona
