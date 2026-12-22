@@ -34,7 +34,7 @@
 4. Wydzielić API/worker do importu, indeksowania i retrieval. Dodać trwały rejestr zadań, postęp, anulowanie, limity, retry i idempotencję.
 5. Określić jednego właściciela zapisów SQLite. Nie udostępniać jednego aktywnego pliku niezależnym pisarzom WPF i kontenera; alternatywnie zaplanować osobną migrację do serwera bazy.
 6. Przed wystawieniem API poza localhost: uwierzytelnianie, autoryzacja, limity zasobów, zasady danych pacjentów i sekretów.
-7. Dockerfile i testy kontraktów snapshotów są gotowe. Dokończyć rzeczywisty build i test kontenera po uruchomieniu Docker Desktop; następnie zweryfikować restart i aktualizację na kopii danych. Host nie wykonuje migracji.
+7. Dockerfile, build Linux i test HTTP kontenera na kopii przeszły. Snapshot eksportowany ze źródła WAL jest normalizowany do samodzielnego pliku DELETE. Pozostaje weryfikacja restartu i aktualizacji. Host nie wykonuje migracji.
 8. Przypiąć sprawdzony obraz Ollama do wersji/digestu przed wydaniem; `latest` jest wyłącznie domyślną konfiguracją startową.
 
 Nie wdrożono jeszcze konteneryzacji całej aplikacji ani migracji danych.

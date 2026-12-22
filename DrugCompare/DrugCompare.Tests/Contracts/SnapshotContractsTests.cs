@@ -16,11 +16,15 @@ public class SnapshotContractsTests
         try
         {
             using (var c = new SqliteConnection($"Data Source={source};Pooling=False"))
-            { c.Open(); using var cmd = c.CreateCommand(); cmd.CommandText = "CREATE TABLE fixture(value TEXT); INSERT INTO fixture VALUES('original')"; cmd.ExecuteNonQuery(); }
+            { c.Open(); using var cmd = c.CreateCommand(); cmd.CommandText = "PRAGMA journal_mode=WAL; CREATE TABLE fixture(value TEXT); INSERT INTO fixture VALUES('original')"; cmd.ExecuteNonQuery(); }
             SnapshotExport.Create(source, target);
+            Assert.IsFalse(File.Exists(target + "-wal"));
+            Assert.IsFalse(File.Exists(target + "-shm"));
             Assert.ThrowsException<IOException>(() => SnapshotExport.Create(source, target));
             Assert.ThrowsException<ArgumentException>(() => SqliteConnectionFactory.ForReadOnlySnapshot(source, source));
             using var snapshot = SqliteConnectionFactory.ForReadOnlySnapshot(target, source).CreateConnection(); snapshot.Open();
+            using var mode = snapshot.CreateCommand(); mode.CommandText = "PRAGMA journal_mode";
+            Assert.AreEqual("delete", mode.ExecuteScalar());
             using var write = snapshot.CreateCommand(); write.CommandText = "INSERT INTO fixture VALUES('changed')";
             Assert.AreEqual(8, Assert.ThrowsException<SqliteException>(() => write.ExecuteNonQuery()).SqliteErrorCode);
             using var original = new SqliteConnection($"Data Source={source};Mode=ReadOnly;Pooling=False"); original.Open();

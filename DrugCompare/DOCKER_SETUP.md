@@ -1,5 +1,7 @@
 # Docker — przygotowanie / Preparation
 
+Lista podatności obrazu, konkretne poprawki i instrukcja wznowienia: [DOCKER_SCOUT_FIXES.md](DOCKER_SCOUT_FIXES.md). / Image vulnerability backlog and restart instructions: [DOCKER_SCOUT_FIXES.md](DOCKER_SCOUT_FIXES.md).
+
 Obecna aplikacja WPF pozostaje na Windows. Podstawowy `compose.yaml` uruchamia opcjonalne zaplecze Ollama. Nakładki `compose.backend.yaml` i `compose.snapshot.yaml` dodają niezależne API odczytowe na kopii bazy. Instrukcje eksportu, endpointy i ograniczenia: [Backend/README.md](Backend/README.md). Aktywna baza nigdy nie trafia do obrazu ani do kontenera jako plik zapisywalny.
 
 ```powershell
@@ -20,4 +22,4 @@ Domyślna konfiguracja korzysta z CPU. GPU wymaga osobnego sprawdzenia sprzętu,
 
 The base Compose setup runs Ollama on localhost port 11435, with a named model volume. WPF remains a Windows application. The backend and snapshot overlays add a separate read-only API on localhost:18080; see [Backend/README.md](Backend/README.md) for snapshot export and startup instructions. Point generation and embedding endpoints at port 11435 after stopping active jobs. Host models are not automatically reused. GPU support, API authentication and write workers require separate implementation and validation. See [FINISHING_PLAN.md](FINISHING_PLAN.md).
 
-Konfiguracja Compose przeszła walidację, lokalny backend przeszedł testy HTTP i read-only SQLite. Budowa obrazu została zablokowana przez niedostępny silnik Docker Desktop; test kontenera pozostaje do wykonania. / Compose configuration and local backend HTTP/read-only checks passed. Image building was blocked by the unavailable Docker Desktop engine; container runtime validation is still pending.
+Build obrazu i test kontenera przeszły. Projekt `clinicdaddy` jest widoczny w Docker Desktop, backend słucha na localhost:18080. Używaj snapshotu wyeksportowanego aktualnym narzędziem: docelowy plik ma tryb DELETE i nie wymaga WAL/SHM. Hash kopii pozostał niezmieniony po testach API. / Image building and container HTTP checks passed. The `clinicdaddy` Compose project is visible in Docker Desktop on localhost:18080. Use the current exporter to create a standalone DELETE-mode snapshot without WAL/SHM dependencies. The snapshot hash remained unchanged after API tests.

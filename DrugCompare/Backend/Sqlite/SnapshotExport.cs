@@ -16,6 +16,14 @@ public static class SnapshotExport
         using var destination = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = destinationPath, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
         destination.Open();
         source.BackupDatabase(destination);
+        // Backup copies the source journal mode too. A single-file read-only mount
+        // must not require adjacent WAL/SHM files or a writable snapshot directory.
+        using (var journal = destination.CreateCommand())
+        {
+            journal.CommandText = "PRAGMA journal_mode=DELETE";
+            if (!string.Equals(Convert.ToString(journal.ExecuteScalar()), "delete", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("Snapshot could not be made standalone; do not serve this file.");
+        }
         using var check = destination.CreateCommand(); check.CommandText = "PRAGMA integrity_check";
         if (!Equals(check.ExecuteScalar(), "ok")) throw new InvalidDataException("Snapshot integrity check failed; do not serve this file.");
     }

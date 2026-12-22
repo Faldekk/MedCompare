@@ -1,5 +1,13 @@
 # Backend — etap 1 / Stage 1
 
+## Zweryfikowany Docker / Verified Docker
+
+Build obrazu i uruchomienie projektu Compose `clinicdaddy` przeszły. Backend jest dostępny na `http://127.0.0.1:18080`. Test kontenera: health/ready 200, rejestr APAP 3 wyniki, podpowiedzi `ibu` 8 wyników, nieprawidłowe filtry 400, POST 405. SHA256 zamontowanego snapshotu przed i po testach jest identyczne. Aktywna baza nie była otwierana ani montowana.
+
+Eksporter po SQLite Backup API ustawia **wyłącznie w nowym pliku docelowym** `journal_mode=DELETE`. Jest to konieczne dla samodzielnego pliku montowanego read-only: snapshot odziedziczony z WAL może wymagać sąsiednich plików WAL/SHM i zwracać błąd otwarcia w kontenerze. Stary snapshot można ponownie wyeksportować do nowego pliku bez otwierania aktywnej bazy. Test kontraktowy sprawdza eksport ze źródła WAL i brak sidecarów w wyniku.
+
+Image build and Compose project `clinicdaddy` startup passed. Container HTTP checks passed (200/400/405), with an unchanged snapshot SHA256. The active database was neither opened nor mounted. The exporter now converts only the new destination to DELETE journal mode, producing a standalone read-only snapshot without WAL/SHM dependencies. Earlier engine-unavailable notes below describe the previous validation stage, not the current status.
+
 ## Etap 2 — adaptery SQLite i API odczytowe / SQLite adapters and read API
 
 `Backend/Sqlite` kompiluje teraz wszystkie adaptery z `Infrastructure/SQLite` jako niezależną bibliotekę `net8.0`. Źródła są linkowane, nie skopiowane. WPF referencjonuje tę bibliotekę; zachowuje lokalną konfigurację, migracje i wyłączne zarządzanie zapisami aktywnej bazy. Host nie rejestruje migracji, importu, historii zapisu ani restore.
