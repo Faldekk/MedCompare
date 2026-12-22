@@ -1,6 +1,6 @@
 # ClinicDaddy / DrugCompare
 
-Lokalna aplikacja desktopowa WPF (.NET 8, Windows) do przeglądania rejestru leków, ICD, interakcji i dokumentów ChPL, z wyszukiwaniem hybrydowym i opcjonalną Ollama.
+Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestru leków, ICD, interakcji i dokumentów ChPL, z wyszukiwaniem hybrydowym i opcjonalną Ollama.
 
 **Język / Language:** [Polski](#polski) · [English](#english)
 
@@ -10,9 +10,9 @@ Lokalna aplikacja desktopowa WPF (.NET 8, Windows) do przeglądania rejestru lek
 
 ### Wydzielenie backendu — aktualizacja
 
-Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania. `/api/registry` i `/api/medications/suggestions` sprawdzono lokalnie na kopii, podobnie jak 400/405 i niezmienność pliku. Build: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera pozostaje zablokowany przez niedziałający silnik Docker Desktop. Szczegóły: [Backend/README.md](Backend/README.md).
+Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](Backend/README.md), [checkpoint Scout](DOCKER_SCOUT_FIXES.md).
 
-Modele, kontrakty i implementacje RAG kompiluje `Backend/Core` (`net8.0`, bez WPF). Źródła są przejściowo linkowane z obecnych katalogów, bez duplikacji klas. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
+Modele, kontrakty i implementacje RAG kompiluje `Backend/Core` (`net10.0`, bez WPF). WPF i testy używają `net10.0-windows`, biblioteki i narzędzia backendu `net10.0`; Docker używa SDK/ASP.NET 10. Źródła są przejściowo linkowane z obecnych katalogów, bez duplikacji klas. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
 
 ### Status projektu
 
@@ -76,7 +76,7 @@ Korpus: `chpl_documents → chpl_sections → knowledge_chunks`, z indeksem `kno
 
 ### Uruchomienie i konfiguracja
 
-Wymagany Windows i SDK obsługujące .NET 8 do budowania. Przygotuj kompletną bazę startową z udokumentowanym pochodzeniem; projekt nie tworzy pełnego korpusu z pustej bazy. Ustaw `ConnectionStrings:DefaultConnection` w lokalnym `appsettings.json`. Dla domyślnej bazy aktywne dane są przechowywane w `%LocalAppData%\ClinicDaddy\data\medcompare.db`. Bazy i ustawienia użytkownika nie powinny trafiać do Git.
+Wymagany Windows i SDK obsługujące .NET 10 do budowania (zalecane SDK 10). Dla wydania zależnego od frameworka potrzebny jest aktualny .NET 10 Desktop Runtime; wydanie self-contained zawiera runtime. Przygotuj kompletną bazę startową z udokumentowanym pochodzeniem; projekt nie tworzy pełnego korpusu z pustej bazy. Ustaw `ConnectionStrings:DefaultConnection` w lokalnym `appsettings.json`. Dla domyślnej bazy aktywne dane są przechowywane w `%LocalAppData%\ClinicDaddy\data\medcompare.db`. Bazy i ustawienia użytkownika nie powinny trafiać do Git.
 
 Skopiuj `appsettings.example.json` do `appsettings.json` przed pierwszym uruchomieniem. Przykład nie zawiera sekretów; domyślnie odrzuca źródła `needs_review`. Ich użycie wymaga świadomego włączenia `Rag:AllowNeedsReview`, nie zmiany statusów w bazie.
 
@@ -121,13 +121,13 @@ Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. K
 
 ### Backend extraction update
 
-Stage 2: SQLite adapters now compile in `Backend/Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `Backend/Snapshot` creates a consistent new copy through SQLite Backup API without overwriting. Local HTTP/read-only checks passed, as did 149 regression tests (9 skipped). Actual Docker image validation is blocked by the unavailable Docker Desktop Linux engine; see [backend documentation](Backend/README.md).
+Stage 2: SQLite adapters now compile in `Backend/Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `Backend/Snapshot` creates a consistent new standalone DELETE-mode copy through SQLite Backup API without overwriting. .NET 10 build, 149 regression tests (9 skipped), Docker build, HTTP checks and restart passed; the snapshot hash remained unchanged. Scout reports 0 Critical, 0 High, 21 Medium and 3 Low, not zero CVEs. See [backend documentation](Backend/README.md) and [Scout checkpoint](DOCKER_SCOUT_FIXES.md).
 
 Models, contracts and RAG implementations compile in WPF-free `Backend/Core`. Sources are linked rather than duplicated. The desktop retains its UI and active-database write ownership; Host reads a separate snapshot through the extracted adapters. Not all desktop operations are exposed through APIs yet.
 
 ### Project status and features
 
-ClinicDaddy is a Windows WPF application targeting .NET 8. The project, namespaces and executable retain the name DrugCompare. It provides Polish medicinal-product and ICD lookup, interaction checking/history, ChPL extraction and ingestion, an Evidence Assistant, settings, audit and SQLite backup/restore. General EMA/DDInter bulk import remains disabled; existing interaction data and the dedicated ChPL importer are separate.
+ClinicDaddy is a Windows WPF application targeting .NET 10 LTS. WPF/tests target `net10.0-windows`, backend libraries/tools target `net10.0`, and Docker uses SDK/ASP.NET 10. The project, namespaces and executable retain the name DrugCompare. It provides Polish medicinal-product and ICD lookup, interaction checking/history, ChPL extraction and ingestion, an Evidence Assistant, settings, audit and SQLite backup/restore. General EMA/DDInter bulk import remains disabled; existing interaction data and the dedicated ChPL importer are separate.
 
 The last verified local snapshot contains **6,255 documents, 282,678 chunks and 195,816 unique vectors**, with full imported-chunk coverage and an index integrity check of `ok`. This does not establish registry completeness or clinical validity. After fixing evidence selection before ranking limits, all three live interaction questions passed. Historical execution reports belong in `reports/archive/`, not in the operational instructions.
 
@@ -156,7 +156,7 @@ The explicit ATC catalogue currently supports systemic ibuprofen, diclofenac and
 
 ### Setup and testing
 
-Use Windows and an SDK supporting .NET 8. Configure a valid seed database with documented provenance through `ConnectionStrings:DefaultConnection`; an empty file is not a complete database. Build and model-install commands are listed above. Both generation and embedding endpoints default to localhost:11434. Ollama models are not downloaded automatically.
+Use Windows and an SDK supporting .NET 10 (SDK 10 recommended). Framework-dependent WPF builds require the current .NET 10 Desktop Runtime; self-contained packages include it. Configure a valid seed database with documented provenance through `ConnectionStrings:DefaultConnection`; an empty file is not a complete database. Build and model-install commands are listed above. Both generation and embedding endpoints default to localhost:11434. Ollama models are not downloaded automatically.
 
 Copy `appsettings.example.json` to local `appsettings.json` before first startup. The example contains no secrets and rejects `needs_review` by default; enabling working sources is an explicit operator decision, not a database status promotion.
 

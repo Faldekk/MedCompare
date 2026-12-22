@@ -1,5 +1,57 @@
 # Docker Scout — lista poprawek i punkt wznowienia
 
+## Bieżący checkpoint — migracja .NET 10 LTS zakończona
+
+Ta sekcja zastępuje status runtime i liczniki wcześniejszych etapów poniżej. Data: 2026-12-22. Poprzednie poprawki 14/14 zostały wypchnięte w commicie `1366f51`; migracja jest kolejnym etapem.
+
+- WPF i testy: `net10.0-windows`; Core, Sqlite, Host, Snapshot: `net10.0`.
+- Docker: SDK 10 / ASP.NET 10; runtime potwierdzony jako **10.0.16**, baza **Ubuntu 24.04.5 LTS**. APT aktualizuje pakiety w tej samej dystrybucji. Tagi .NET 10 nie korzystają z poprzedniego Debiana.
+- Dokładny digest obrazu uruchomionego i przeskanowanego: `sha256:db2080791cbd3395e690bad09e5cb5140db136aa7c2a27586fc463af901da491`.
+- Runtime bazowy: `sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4`; SDK bazowy: `sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e`.
+- Obraz `clinicdaddy-backend:net10-candidate` przypisano również do `clinicdaddy-backend:latest`; kontener `clinicdaddy-backend-1` działa w projekcie `clinicdaddy` na localhost:18080. Obraz przed migracją zachowano pod `clinicdaddy-backend:net8-security-baseline`.
+
+| Scout pełny | .NET 8 po 14 poprawkach | .NET 10 |
+| --- | ---: | ---: |
+| Critical | 2 | 0 |
+| High | 8 | 0 |
+| Medium | 11 | 21 |
+| Low | 44 | 3 |
+| Razem | 65 | 24 |
+| Z dostępną poprawką | 0 | 0 |
+
+148 pakietów zindeksowanych. To porównanie obrazów na różnych dystrybucjach, nie dowód naprawy każdego starego CVE przez zmianę kodu. Pozostałe 24 zgłoszenia nadal są otwarte. Scout `--only-fixed` niczego nie zgłasza, ale pełny skan nie jest czysty.
+
+Pozostałe zgłoszenia (wszystkie `not fixed` wg obecnego Scout dla Ubuntu):
+
+| Pakiet źródłowy | Poziom | CVE |
+| --- | --- | --- |
+| shadow | Low | CVE-2024-56433 |
+| gnupg2 | Low | CVE-2026-105712 |
+| systemd | Low | CVE-2026-40228 |
+| dash | Medium | CVE-2026-102473, CVE-2026-102474 |
+| gcc-14 | Medium | CVE-2026-114690, CVE-2026-114691, CVE-2026-115455, CVE-2026-115456, CVE-2026-125709 |
+| openssl | Medium | CVE-2026-121481, CVE-2026-95690 |
+| glibc | Medium | CVE-2026-121757, CVE-2026-145112, CVE-2026-146837, CVE-2026-146838 |
+| icu | Medium | CVE-2026-137326 |
+| dpkg | Medium | CVE-2026-2219 |
+| gnutls28 | Medium | CVE-2026-67693, CVE-2026-88647, CVE-2026-88648, CVE-2026-95184, CVE-2026-95209, CVE-2026-95210 |
+
+Weryfikacja migracji:
+
+- pełny Release build sześciu projektów: **0 błędów / 0 ostrzeżeń**;
+- regresja wykonana na runtime .NET 10: **149 zaliczonych / 9 operacyjnych pominiętych**; NuGet bez znanych podatności;
+- testy WPF tworzą wszystkie widoki bez uruchamiania produkcyjnego startupu, sprawdzają małe rozmiary, brak nakładania paneli, przewijanie długiej odpowiedzi i zwinięte/rozwijane filtry;
+- frontend Evidence Assistant: opcjonalne filtry w expanderze, pole odpowiedzi 320px, ograniczenie szerokości formularza, wirtualizacja tabeli i nazwy accessibility; bez przebudowy logiki medycznej;
+- Docker build z SDK 10: sukces; faktyczny runtime ASP.NET/Core 10.0.16;
+- HTTP: health/ready 200, APAP 3 wyniki, `ibu` 8, błędne/za długie filtry 400, POST 405, próby SQL injection i odczytu ścieżki w `q` dały puste listy, bez wykonania instrukcji;
+- restart i ponowna gotowość/odczyt: sukces;
+- snapshot ten sam co wcześniej, read-only; SHA256 nadal `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`; aktywnej bazy nie otwierano ani nie montowano;
+- brak migracji danych, ponownego importu, indeksowania lub live Ollama. Nie uruchamiano produkcyjnego WPF na aktywnych danych ani nie wykonano jeszcze testu portable na czystym Windows.
+
+Następny etap: ocena 24 pozostałych zgłoszeń/minimalnego obrazu, limity CPU/pamięci/PID i ruchu, cancellation/timeout rejestru, autoryzacja przed wyjściem poza localhost, przypięcie sprawdzonych bazowych digestów i cykliczny rescan. Ryzyko EOL .NET 8 dotyczy już tylko starego obrazu/historycznych paczek — należy je zastąpić, nie uznawać za zaktualizowane przez sam nowy checkout. Przy ponownym buildzie digest może się zmienić; aktualizować checkpoint po pomiarze.
+
+English: migration to .NET 10 LTS is complete for all six projects and the running Docker backend. Full Scout is now 24 findings (0C/0H/21M/3L), with no fixable findings currently reported. Release build, 149 regression tests, WPF layout tests, snapshot-only HTTP checks and restart passed. Snapshot hash is unchanged; the live database was never opened or mounted. Clean-Windows portable acceptance and remaining CVE/resource/auth hardening are still pending. Older sections below are historical.
+
 ## Aktualizacja — 14/14 poprawek potwierdzone i uruchomione lokalnie
 
 Stan po remediacji: 2026-12-22. `Backend/Dockerfile` aktualizuje zainstalowane pakiety z istniejących repozytoriów Debiana (`apt-get update` + `apt-get upgrade --no-install-recommends`). Nie dodano repozytoriów, nie zmieniono dystrybucji, nie wyłączono weryfikacji podpisów. Zaktualizowano 18 pakietów binarnych należących do sześciu rodzin z tabeli P1. Samo pobranie świeżego `aspnet:8.0` nie wystarczyło: upstream nadal wskazywał ten sam digest.

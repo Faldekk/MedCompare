@@ -28,7 +28,7 @@
 
 ## P3 — Docker / Backend extraction
 
-1. Obecny projekt `net8.0-windows` z `UseWPF=true` pozostaje klientem Windows. Nie jest gotowym serwisem Linux.
+1. Obecny projekt `net10.0-windows` z `UseWPF=true` pozostaje klientem Windows. Backend używa `net10.0`; Docker SDK/ASP.NET 10. WPF nie jest serwisem Linux.
 2. Etap przygotowany: `compose.yaml` uruchamia wyłącznie Ollama, na localhost:11435, z osobnym wolumenem modeli. Nie montuje aktywnej bazy ani nie zmienia usług hosta.
 3. Wykonano: niezależny `Backend/Core`, adaptery `Backend/Sqlite`, host API odczytowego i eksporter snapshotów. WPF używa tych samych bibliotek; zachowuje wyłączne prawo zapisu aktywnej bazy.
 4. Wydzielić API/worker do importu, indeksowania i retrieval. Dodać trwały rejestr zadań, postęp, anulowanie, limity, retry i idempotencję.

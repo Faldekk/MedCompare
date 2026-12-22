@@ -56,6 +56,12 @@ public sealed class ViewLoadingTests
                 evidenceView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
                 evidenceView.UpdateLayout();
                 var answerBox = (TextBox)evidenceView.FindName("RagAnswerTextBox");
+                var sourceFilters = (Expander)evidenceView.FindName("SourceFiltersExpander");
+                Assert.IsFalse(sourceFilters.IsExpanded, "Opcjonalne filtry nie powinny przesuwać odpowiedzi poza ekran przy starcie.");
+                sourceFilters.IsExpanded = true;
+                evidenceView.UpdateLayout();
+                Assert.IsTrue(sourceFilters.ActualHeight > 0);
+                sourceFilters.IsExpanded = false;
                 answerBox.GetBindingExpression(TextBox.TextProperty)!.UpdateTarget();
                 Assert.AreEqual("Test widoczności odpowiedzi RAG", answerBox.Text);
                 Assert.IsTrue(answerBox.ActualHeight > 0, "Pole odpowiedzi musi mieć niezerową wysokość.");
