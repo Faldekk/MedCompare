@@ -49,8 +49,7 @@ public sealed class ChplPdfDownloader
         }
 
         var targetDirectory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "ClinicDaddy",
+            DrugCompare.Application.Models.LocalDataPaths.Root,
             "ChPL");
         Directory.CreateDirectory(targetDirectory);
 

@@ -47,7 +47,7 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
         _endpoint = new Uri(configuration["Rag:Embeddings:Endpoint"] ?? "http://127.0.0.1:11434/");
         if (_endpoint.Scheme is not ("http" or "https")) throw new ArgumentException("Invalid embedding endpoint.");
         _indexPath = configuration["Rag:Embeddings:IndexPath"] ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "search", "embeddings.db");
+            DrugCompare.Application.Models.LocalDataPaths.Root, "search", "embeddings.db");
         if (Path.GetFullPath(_indexPath).Equals(Path.GetFullPath(factory.DatabasePath), StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Embedding index must be separate from the clinical database.");
     }

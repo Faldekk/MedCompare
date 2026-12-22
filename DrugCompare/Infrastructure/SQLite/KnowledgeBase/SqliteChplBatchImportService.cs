@@ -31,7 +31,7 @@ public sealed class SqliteChplBatchImportService(
             var products = await LoadProductsAsync(limit, retryProductIds, cancellationToken);
             progress?.Report(new(0, products.Count, 0, 0, 0, "Tworzenie kopii zapasowej"));
             if (products.Count == 0) return new(0, 0, false, null, failures);
-            var backupDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "backups");
+            var backupDirectory = Path.Combine(DrugCompare.Application.Models.LocalDataPaths.Root, "backups");
             var pendingBackupPath = Path.Combine(backupDirectory, $"medcompare-before-chpl-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.db");
             await backup.CreateBackupAsync(pendingBackupPath, cancellationToken);
             backupPath = pendingBackupPath;

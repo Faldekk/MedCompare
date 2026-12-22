@@ -42,9 +42,7 @@ public class SqliteConnectionFactory
         if (IsBundledDefaultDatabase(configuredDataSource))
         {
             var localDatabaseDirectory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "ClinicDaddy",
-                "data");
+                DrugCompare.Application.Models.LocalDataPaths.Root, "data");
             var localDatabasePath = Path.Combine(localDatabaseDirectory, "medcompare.db");
 
             if (!File.Exists(localDatabasePath))

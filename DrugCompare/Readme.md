@@ -111,6 +111,8 @@ Kontynuacja importu objęła 20 partii: +3789 dokumentów, 5466 pominięć (niek
 
 Publikacja: `scripts/Publish-Portable.ps1` — najpierw sprawdź jego parametry. Nadal wymagany jest test gotowej paczki na czystym Windows. Pełny plan: [FINISHING_PLAN.md](FINISHING_PLAN.md); układ plików: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md).
 
+Pakowanie wymaga teraz `-SeedDatabasePath` ze zweryfikowaną kopią, nie aktywną bazą; do paczki trafia konfiguracja przykładowa bez lokalnych preferencji. Lokalny test ZIP .NET 10 przeszedł na izolowanym profilu (APAP 22 wyniki, exit 0). Szczegóły i hash: [PORTABLE_ACCEPTANCE.md](PORTABLE_ACCEPTANCE.md). `CLINICDADDY_DATA_ROOT` pozwala przekierować domyślne ścieżki danych w osobnym procesie testowym, bez zmiany standardowego profilu.
+
 Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają API na localhost:18080 i osobny snapshot montowany read-only. WPF pozostaje na Windows i jest jedynym właścicielem zapisów aktywnej bazy. Build/runtime kontenera wymaga jeszcze weryfikacji; publiczne API i worker zapisu nie są gotowe. Instrukcja: [DOCKER_SETUP.md](DOCKER_SETUP.md).
 
 ### Ograniczenia bezpieczeństwa
@@ -169,6 +171,8 @@ The continued import added 3,789 documents over 20 batches, with backups and ind
 If Windows blocks PowerShell scripts, use the direct `dotnet test` command with `TestCategory=Deterministic` shown above. Do not change execution policy just to run the wrapper. The latest full regression produced 149 passes and 9 environment-dependent skips, recorded in a local TRX file.
 
 Portable publishing uses `scripts/Publish-Portable.ps1`; inspect its parameters and test the package on a clean Windows system. [FINISHING_PLAN.md](FINISHING_PLAN.md) records remaining acceptance work. [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) describes directory ownership.
+
+Packaging requires `-SeedDatabasePath` pointing to a verified copy, never the active database, and ships sanitized example configuration. The extracted .NET 10 ZIP passed a local isolated-profile WPF smoke test (APAP: 22 products; exit 0). See [portable acceptance](PORTABLE_ACCEPTANCE.md) for hashes and the remaining clean-Windows gate. `CLINICDADDY_DATA_ROOT` redirects default data locations for an explicitly isolated process without changing standard profile behavior.
 
 Base Compose runs Ollama on localhost:11435; overlays add a read-only snapshot API on localhost:18080. WPF remains on Windows and owns active database writes. Container build/runtime validation is outstanding; public APIs and write workers require further controls. See [Docker setup](DOCKER_SETUP.md). Do not mount the live desktop SQLite file into an independent writer.
 

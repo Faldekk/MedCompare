@@ -17,6 +17,20 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         MainTabs.SelectedIndex = 0;
         UpdateNavigationState();
+        Loaded += FitInitialWindowToScreen;
+    }
+
+    private void FitInitialWindowToScreen(object sender, RoutedEventArgs e)
+    {
+        Loaded -= FitInitialWindowToScreen;
+        if (WindowState != WindowState.Normal) return;
+        var area = SystemParameters.WorkArea;
+        MinWidth = Math.Min(MinWidth, area.Width);
+        MinHeight = Math.Min(MinHeight, area.Height);
+        Width = Math.Min(Width, area.Width);
+        Height = Math.Min(Height, area.Height);
+        Left = Math.Clamp(Left, area.Left, Math.Max(area.Left, area.Right - Width));
+        Top = Math.Clamp(Top, area.Top, Math.Max(area.Top, area.Bottom - Height));
     }
 
     private void Navigate_Click(object sender, RoutedEventArgs e)

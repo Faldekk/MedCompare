@@ -1,5 +1,7 @@
 # Docker Scout — lista poprawek i punkt wznowienia
 
+Aktualizacja portable: paczka .NET 10 self-contained została zbudowana, rozpakowana i sprawdzona w WPF na kopii bazy; APAP 22 wyniki, exit 0, 151 testów zaliczonych / 9 pominiętych. Dokładny ZIP, hashe, izolacja i ograniczenie testu czystego Windows: [PORTABLE_ACCEPTANCE.md](PORTABLE_ACCEPTANCE.md). Zmiany wspólnych domyślnych ścieżek z tego etapu nie zostały jeszcze przebudowane w działającym obrazie backendu; ostatni wynik Scout poniżej dotyczy wskazanego digestu etapu migracji.
+
 ## Bieżący checkpoint — migracja .NET 10 LTS zakończona
 
 Ta sekcja zastępuje status runtime i liczniki wcześniejszych etapów poniżej. Data: 2026-12-22. Poprzednie poprawki 14/14 zostały wypchnięte w commicie `1366f51`; migracja jest kolejnym etapem.

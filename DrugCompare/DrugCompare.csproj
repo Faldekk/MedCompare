@@ -41,10 +41,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="appsettings.json">
+		<None Update="appsettings.json" Condition="'$(IncludeLocalConfiguration)' != 'false'">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
-		<None Update="data\medcompare.db">
+		<None Update="data\medcompare.db" Condition="'$(IncludeBundledDatabase)' != 'false'">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</None>

@@ -23,7 +23,7 @@ public sealed record OllamaUserSettings(bool Enabled, string Endpoint, string Mo
 public sealed class UserSettingsStore
 {
     public static string DefaultPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "user-settings.json");
+        DrugCompare.Application.Models.LocalDataPaths.Root, "user-settings.json");
     public string FilePath { get; }
     public UserSettingsStore() : this(DefaultPath) { }
     public UserSettingsStore(string filePath) => FilePath = filePath;
