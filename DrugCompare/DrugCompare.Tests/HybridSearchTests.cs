@@ -17,6 +17,30 @@ namespace DrugCompare.Tests;
 public class HybridSearchTests
 {
     [TestMethod]
+    public async Task FtsPairEvidence_IsQualifiedBeforeLimit_WithoutEmbeddingIndex()
+    {
+        await WithDatabase(async (factory, _, execute) =>
+        {
+            await execute("""
+                WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n<60)
+                INSERT INTO knowledge_chunks(id,source_type,source_title,product_name,active_substance,section_number,chunk_text,chunk_hash,review_status,clinical_priority,created_at)
+                SELECT 100+n,'ChPL','Ibuprofen','Ibuprofen','Ibuprofenum','4.5','Ibuprofen jest lekiem przeciwzapalnym.',CAST(100+n AS TEXT),'verified',100,'now' FROM seq;
+                UPDATE knowledge_chunks SET product_name='Ibuprofen',active_substance='Ibuprofenum',clinical_priority=0,
+                  chunk_text='Należy unikać jednoczesnego stosowania ibuprofenu z innymi NLPZ.' WHERE id=6;
+                DELETE FROM knowledge_chunks_fts;
+                INSERT INTO knowledge_chunks_fts(rowid,source_title,product_name,section_number,chunk_text)
+                SELECT id,source_title,product_name,section_number,chunk_text FROM knowledge_chunks;
+                """);
+            var fts = new SqliteFtsRagRetriever(factory);
+            var result = await fts.RetrieveAsync("ibuprofen", new RagRetrievalOptions
+            { Limit = 1, SectionNumber = "4.5", RequiredInteractionSubstances = ["Ibuprofen", "Ketorolac"] });
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(6L, result[0].Id, "A relevant pair quote must survive unrelated higher-ranking rows.");
+            Assert.AreEqual(2, result[0].RequiredInteractionSubstances.Count);
+        });
+    }
+
+    [TestMethod]
     public async Task PairEvidence_IsSelectedBeforeTopK_NotCrowdedOutByUnrelatedChunks()
     {
         await WithDatabase(async (factory, config, execute) =>

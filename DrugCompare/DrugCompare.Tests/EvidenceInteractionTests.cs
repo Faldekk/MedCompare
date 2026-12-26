@@ -20,7 +20,7 @@ public class EvidenceInteractionTests
         var report = Environment.GetEnvironmentVariable("CLINICDADDY_INTERACTION_OLLAMA_REPORT");
         if (string.IsNullOrWhiteSpace(report)) Assert.Inconclusive("Explicit report path required for live Ollama diagnostics.");
         if (File.Exists(report)) throw new IOException("Report already exists.");
-        var database = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "data", "medcompare.db");
+        var database = LiveTestDatabase.SnapshotPath();
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["ConnectionStrings:DefaultConnection"] = $"Data Source={database};Mode=ReadOnly;Pooling=False",
@@ -93,7 +93,7 @@ public class EvidenceInteractionTests
         var report = Environment.GetEnvironmentVariable("CLINICDADDY_EVIDENCE_PAIR_REPORT");
         if (string.IsNullOrWhiteSpace(report)) Assert.Inconclusive("Explicit report path required; actual database is read-only.");
         if (File.Exists(report)) throw new IOException("Report already exists.");
-        var database = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "data", "medcompare.db");
+        var database = LiveTestDatabase.SnapshotPath();
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             { ["ConnectionStrings:DefaultConnection"] = $"Data Source={database};Mode=ReadOnly;Pooling=False" }).Build();
         var factory = new SqliteConnectionFactory(config);

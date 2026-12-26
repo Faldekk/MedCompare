@@ -54,7 +54,9 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
         command.CommandText = sql;
 
         command.Parameters.AddWithValue("@query", ftsQuery);
-        command.Parameters.AddWithValue("@limit", Math.Clamp(options.Limit, 1, 50));
+        var limit = Math.Clamp(options.Limit, 1, 50);
+        if (options.RequiredInteractionSubstances.Count == 0)
+            command.Parameters.AddWithValue("@limit", limit);
 
         for (var i = 0; i < allowedStatuses.Count; i++)
         {
@@ -77,7 +79,14 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
 
         while (await reader.ReadAsync(cancellationToken))
         {
-            results.Add(Map(reader));
+            var source = Map(reader);
+            if (options.RequiredInteractionSubstances.Count > 0)
+            {
+                source.RequiredInteractionSubstances = options.RequiredInteractionSubstances;
+                if (RagEvidenceCatalog.Build([source]).Count == 0) continue;
+            }
+            results.Add(source);
+            if (results.Count == limit) break;
         }
 
         return results;
@@ -133,8 +142,12 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
 
         builder.AppendLine($"""
             ORDER BY {sectionRank}k.clinical_priority DESC, rank, k.id
-            LIMIT @limit;
         """);
+        // Pair evidence must be qualified before top-K even without embeddings.
+        // Stream ranked rows and stop after K eligible sources; do not materialize
+        // the complete candidate set or let unrelated high-ranked rows consume K.
+        if (options.RequiredInteractionSubstances.Count == 0) builder.AppendLine("LIMIT @limit");
+        builder.AppendLine(";");
 
         return builder.ToString();
     }

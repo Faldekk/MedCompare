@@ -13,7 +13,7 @@ public class GroupEvidenceDiagnostics
         var report = Environment.GetEnvironmentVariable("CLINICDADDY_GROUP_AUDIT");
         if (string.IsNullOrEmpty(report)) Assert.Inconclusive("Explicit new report path required.");
         if (File.Exists(report)) throw new IOException("Report exists.");
-        var database = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy", "data", "medcompare.db");
+        var database = LiveTestDatabase.SnapshotPath();
         await using var connection = new SqliteConnection($"Data Source={database};Mode=ReadOnly;Pooling=False");
         await connection.OpenAsync();
         async Task<List<Dictionary<string, object?>>> Query(string sql)
@@ -49,6 +49,10 @@ public class GroupEvidenceDiagnostics
         };
         await File.WriteAllTextAsync(report, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }));
         Assert.AreEqual("ok", result.integrity.Single().Values.Single());
+        Assert.AreEqual(0, result.foreignKeys.Count, "Foreign key violations in snapshot.");
+        Assert.AreEqual(0L, result.fts.Single()["missing"], "Chunks missing from FTS.");
+        Assert.AreEqual(0L, result.fts.Single()["orphaned"], "FTS rows without chunks.");
+        Assert.AreEqual(0L, result.emptyChunks.Single()["count"], "Empty knowledge chunks.");
         Console.WriteLine($"Evidence rows: {result.evidence.Count}; foreign key issues: {result.foreignKeys.Count}");
     }
 }

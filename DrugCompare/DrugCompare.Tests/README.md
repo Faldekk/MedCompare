@@ -1,5 +1,22 @@
 # Testy / Tests
 
+## Diagnostyka bazy i rzeczywistej Ollama na kopii
+
+`InspectLocalGroupEvidenceAndDatabase_ReadOnly` i testy live w `EvidenceInteractionTests` wymagają teraz jawnego `CLINICDADDY_TEST_DATABASE`. Nie wybierają automatycznie aktywnej bazy. Używać istniejącego, odrębnego snapshotu; test odrzuca standardową ścieżkę aktywnej bazy i działa w trybie read-only. Raport docelowy musi być nowym plikiem.
+
+```powershell
+$env:CLINICDADDY_TEST_DATABASE = (Resolve-Path './reports/snapshots/docker-standalone-20261222-153104.db').Path
+$env:CLINICDADDY_GROUP_AUDIT = Join-Path (Get-Location) 'reports/database-new-audit.json'
+dotnet test DrugCompare.Tests/DrugCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~InspectLocalGroupEvidenceAndDatabase_ReadOnly'
+$env:CLINICDADDY_INTERACTION_OLLAMA_REPORT = Join-Path (Get-Location) 'reports/rag-new-live.json'
+$env:CLINICDADDY_EXPECT_CLASS = '1'
+dotnet test DrugCompare.Tests/DrugCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~ActualOllama_InteractionQuestions_ReadOnly'
+```
+
+Drugi test wywołuje prawdziwą lokalną Ollama i jawnie dopuszcza `needs_review` tylko w konfiguracji testu. To nie zmienia statusów w bazie ani konfiguracji aplikacji. Bez flagi HYBRID sprawdza samodzielny retrieval FTS i generowanie, bez budowania embeddingów. Nie ustawiaj `CLINICDADDY_BUILD_EMBEDDINGS` podczas tej kontroli. Po zakończeniu usuń flagi operacyjne przed zwykłą regresją lub użyj runnera offline. Inne starsze narzędzia operacyjne mogą mieć odrębne kontrakty — nie uruchamiaj ich masowo.
+
+English: the database audit and EvidenceInteraction live tests now require an explicit snapshot through `CLINICDADDY_TEST_DATABASE`, never an implicit active database. The live test uses local Ollama in explicit unreviewed working mode without changing database review statuses. Without HYBRID it verifies standalone FTS generation, not full existing-vector-index coverage. Never enable index construction during a read-only audit.
+
 ## Powtarzalny przebieg / Reproducible run
 
 Najprostszy niezależny zestaw, również gdy polityka Windows blokuje skrypty:
