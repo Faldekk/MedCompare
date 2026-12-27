@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Update="Fixtures\RagGoldenCases.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\App.xaml" LogicalName="DrugCompare.Tests.AppTheme.xaml" />
     <Using Include="System.IO" />
     <ProjectReference Include="..\DrugCompare.csproj" />

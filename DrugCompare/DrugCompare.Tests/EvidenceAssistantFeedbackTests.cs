@@ -79,13 +79,39 @@ public class EvidenceAssistantFeedbackTests
         Assert.AreEqual(1, services.Calls);
     }
 
-    private sealed class Services : IRagRetriever, IRagAnswerService, IOllamaStatusService
+    [TestMethod]
+    [TestCategory("Deterministic")]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task CheckerEvidenceStaysSeparateFromSourceSummaryEvenWithoutRagEvidence(bool hasSources)
+    {
+        var services = new Services { HasSources = hasSources, HasFindings = hasSources };
+        var vm = new EvidenceAssistantViewModel(services, null!, services, services, evidenceInteractionService: services)
+        { Query = "Syntetyczne pytanie kontrolne" };
+        await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
+        StringAssert.Contains(vm.InteractionAssessment, "DDInter — syntetyczny wynik kontrolny");
+        Assert.IsFalse(vm.GeneratedAnswer.Contains("DDInter"), "Checker results must not become model/source-summary text.");
+        Assert.AreEqual(hasSources ? 1 : 0, services.Calls);
+        if (hasSources)
+        {
+            StringAssert.Contains(vm.GeneratedAnswer, "Testowy fragment źródła. [1]");
+            StringAssert.Contains(vm.GeneratedAnswer, "Źródła cytowane:");
+        }
+        else StringAssert.Contains(vm.GeneratedAnswer, "Ollama nie została wywołana");
+    }
+
+    private sealed class Services : IRagRetriever, IRagAnswerService, IOllamaStatusService, IEvidenceInteractionService
     {
         public bool HasSources { get; set; }
         public bool NeedsReviewOnly { get; set; }
         public bool Available { get; set; } = true;
         public bool HasFindings { get; set; }
         public int Calls { get; private set; }
+        public Task<EvidenceInteractionAssessment> CheckAsync(string question, string firstMedication,
+            string secondMedication, CancellationToken cancellationToken = default)
+            => Task.FromResult(new EvidenceInteractionAssessment(true, true, "DDInter — syntetyczny wynik kontrolny",
+                [new DrugCompare.Application.Models.ActiveSubstanceItem { Name = "Synthetic A" },
+                 new DrugCompare.Application.Models.ActiveSubstanceItem { Name = "Synthetic B" }], []));
         public Task<IReadOnlyList<KnowledgeChunkResult>> RetrieveAsync(string query, RagRetrievalOptions options, CancellationToken cancellationToken = default)
             => Task.FromResult<IReadOnlyList<KnowledgeChunkResult>>(HasSources ? [new() { Id = 1, ReviewStatus = "reviewed" }]
                 : NeedsReviewOnly && options.IncludeNeedsReview ? [new() { Id = 2, ReviewStatus = "needs_review" }] : []);
@@ -97,7 +123,7 @@ public class EvidenceAssistantFeedbackTests
             return Task.FromResult(new RagAnswer
             {
                 ModelWasCalled = true, InsufficientEvidence = !HasFindings,
-                Findings = HasFindings ? [new() { Claim = "Testowy wniosek", SourceIds = [2], EvidenceQuote = "Testowy fragment źródła." }] : []
+                Findings = HasFindings ? [new() { Claim = "Testowy wniosek", SourceIds = [NeedsReviewOnly ? 2 : 1], EvidenceQuote = "Testowy fragment źródła." }] : []
             });
         }
     }

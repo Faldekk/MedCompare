@@ -2,7 +2,7 @@
 
 Stan weryfikacji: 2026-12-27. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-Ostatnia regresja na świeżym lokalnym klonie kandydata zmian: 164 zaliczone, 12 testów operacyjnych pominiętych, 0 błędów. Build wszystkich 6 projektów i utworzenie pustej bazy z 5 migracjami przeszły. Nie jest to jeszcze opublikowany commit main. Szczegóły: [schemat i weryfikacja](database/README.md).
+Ostatnia lokalna regresja wspólnego skryptu CI po dodaniu golden set: **191 zaliczonych, 12 operacyjnych pominiętych, 0 błędów**; build wszystkich 6 projektów bez ostrzeżeń. Nowe testy pozostają lokalne. Opublikowany `769df73` przeszedł hosted Windows CI: 172/12; wcześniejszy świeży klon potwierdził też 5 migracji pustej bazy. Szczegóły: [testy](DrugCompare.Tests/README.md), [schemat i weryfikacja](database/README.md).
 
 ## Zasady wykonania
 
@@ -86,8 +86,8 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Wymagane SQL-e wersjonowane i sprawdzane w outputach WPF, testów i Snapshot.
 - [x] TRX jako jedyny artifact, uprawnienie contents:read, pełne SHA akcji, brak importów/pakowania/publikacji.
 - [x] Workflow opublikowany; pierwszy hosted run [52165098144](https://github.com/Faldekk/MedCompare/actions/runs/52165098144) dla `39bd1a1` zielony: 172 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń.
-- [ ] Golden set RAG: prawidłowe i błędne ID, literalne cytaty, powtórzenia źródeł, negacje/warunki, brak dowodów, źródła robocze, DDInter osobno.
-- [ ] Opt-in live Ollama i audyt snapshotu pozostają osobnym przebiegiem, nigdy wymaganym zwykłym CI.
+- [x] Golden set kontraktów RAG: 17 niezależnie opisanych przypadków JSON (ID/statusy/cytaty/negacja/brak dowodów) i 2 scenariusze ViewModelu DDInter osobno. Wyłącznie syntetyczne źródła i atrapy. Nie jest to kliniczny benchmark ani dowód rozumienia znaczenia przez model. Szczegóły w `DrugCompare.Tests/README.md`.
+- [x] Testy live pozostają opt-in; wspólny skrypt CI czyści flagi i sprawdza TRX, że 12 testów operacyjnych nie wykonano. Nowych testów nie uzależniono od Ollama/snapshotu.
 
 **Gotowe, gdy:** czysty checkout przechodzi powtarzalny Windows CI bez lokalnych danych autora. Zielony test cytatów nie jest określany jako walidacja kliniczna.
 

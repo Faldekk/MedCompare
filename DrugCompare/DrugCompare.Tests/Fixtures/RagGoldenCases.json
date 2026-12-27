@@ -1,0 +1,19 @@
+[
+  { "id": "reviewed-literal", "status": "reviewed", "expectedValid": true },
+  { "id": "verified-literal", "status": "verified", "expectedValid": true },
+  { "id": "working-source-default-deny", "status": "needs_review", "expectedValid": false },
+  { "id": "working-source-explicit-mode", "status": "needs_review", "allowNeedsReview": true, "expectedValid": true },
+  { "id": "rejected-source-stays-denied", "status": "rejected", "allowNeedsReview": true, "expectedValid": false },
+  { "id": "unknown-status-denied", "status": "unexpected", "allowNeedsReview": true, "expectedValid": false },
+  { "id": "unknown-citation-id", "status": "reviewed", "sourceIds": [999], "expectedValid": false },
+  { "id": "duplicate-citation-number-deduplicated", "status": "reviewed", "sourceIds": [101,101], "expectedValid": true },
+  { "id": "missing-citation", "status": "reviewed", "sourceIds": [], "expectedValid": false },
+  { "id": "negation-removed", "status": "reviewed", "quote": "Można pominąć warunek kontrolny, nawet jeżeli pozostała część dokumentu jest dostępna.", "expectedValid": false },
+  { "id": "quote-too-short", "status": "reviewed", "quote": "Nie można.", "expectedValid": false },
+  { "id": "same-evidence-repeated", "status": "reviewed", "duplicateFinding": true, "expectedValid": false },
+  { "id": "no-findings-without-insufficient-flag", "status": "reviewed", "omitFindings": true, "expectedValid": false },
+  { "id": "no-evidence-explicit", "status": "reviewed", "emptySources": true, "omitFindings": true, "insufficientEvidence": true, "expectedValid": true },
+  { "id": "no-sources-with-claim", "status": "reviewed", "emptySources": true, "expectedValid": false },
+  { "id": "insufficient-with-findings-contradiction", "status": "reviewed", "insufficientEvidence": true, "expectedValid": false },
+  { "id": "invalid-null-findings", "status": "reviewed", "nullFindings": true, "expectedValid": false }
+]

@@ -1,5 +1,21 @@
 # Testy / Tests
 
+## Golden set RAG — offline, dane syntetyczne
+
+`Fixtures/RagGoldenCases.json` zawiera 17 jawnych przypadków i oczekiwanych wyników. `RagGoldenSetTests` ładuje go jako osobne testy MSTest kategorii `Deterministic`. Fixture jest kopiowany do outputu; brak pliku, zduplikowane nazwy przypadków lub niezamierzone usunięcie przypadków zatrzymują zestaw.
+
+Pokrycie: reviewed/verified, domyślne odrzucenie needs_review i jawny tryb roboczy, rejected/nieznany status, błędne/brakujące/powtórzone ID, zmieniona negacja w cytacie, krótki i powtórzony cytat, brak źródeł/wniosków, sprzeczny insufficient-evidence i null findings. Dopuszczone wyniki przechodzą także formatter: zachowany pełny syntetyczny warunek/negacja, lokalne [1], źródła poniżej, jawny status i brak niezweryfikowanej narracji modelu.
+
+Dwa scenariusze `CheckerEvidenceStaysSeparateFromSourceSummaryEvenWithoutRagEvidence` sprawdzają ViewModel na atrapach usług: osobny wynik DDInter z dostępnymi źródłami RAG i bez nich. Brak źródeł nie uruchamia nawet atrapy generatora. Nie ma połączeń HTTP, bazy klinicznej ani rzeczywistej Ollama. To test kontraktów aplikacji, nie skuteczności modelu, rozumienia negacji ani klinicznej poprawności odpowiedzi. Pozostałe granice, m.in. kompletność cytowanych zdań przy wiązaniu evidence IDs, są pokryte w `OllamaServiceTests` z atrapą transportu.
+
+English: 17 versioned JSON cases exercise review/citation contracts and extractive formatting, with two mocked ViewModel cases keeping DDInter separate. Tests use synthetic wording and fake services, not live model calls or patient data. Passing does not establish semantic entailment or clinical validity.
+
+```powershell
+pwsh -File DrugCompare/scripts/Test-Offline.ps1 -ContractsOnly
+```
+
+Polecenie powyżej wykonuje się z root repo; pełny `Test-CI.ps1` obejmuje te same nowe przypadki bez filtra.
+
 ## Diagnostyka bazy i rzeczywistej Ollama na kopii
 
 `InspectLocalGroupEvidenceAndDatabase_ReadOnly` i testy live w `EvidenceInteractionTests` wymagają teraz jawnego `CLINICDADDY_TEST_DATABASE`. Nie wybierają automatycznie aktywnej bazy. Używać istniejącego, odrębnego snapshotu; test odrzuca standardową ścieżkę aktywnej bazy i działa w trybie read-only. Raport docelowy musi być nowym plikiem.
