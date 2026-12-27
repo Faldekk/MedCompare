@@ -37,7 +37,7 @@ public class RagUiDiagnosticsTests
         await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
         Console.WriteLine($"UI command: sources={vm.Results.Count}; output chars={vm.GeneratedAnswer.Length}; status={vm.StatusMessage}");
         Assert.IsFalse(vm.IsBusy);
-        StringAssert.Contains(vm.GeneratedAnswer, "Wnioski modelu", vm.StatusMessage);
+        StringAssert.Contains(vm.GeneratedAnswer, "Podsumowanie", vm.StatusMessage);
     }
 
     [TestMethod]

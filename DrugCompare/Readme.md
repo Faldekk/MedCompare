@@ -40,6 +40,8 @@ Ogólny import EMA/DDInter pozostaje wyłączony przez implementacje `DisabledDa
 
 ### Architektura
 
+Jedno główne rozwiązanie znajduje się w katalogu repozytorium: [DrugCompare.sln](../DrugCompare.sln). Zawiera wszystkie 6 projektów. Polecenia w tej dokumentacji wykonuj z katalogu aplikacji `DrugCompare/`, dlatego ścieżka rozwiązania to `../DrugCompare.sln`. Foldery `Source` i `Backend` w Solution Explorer są logiczne; pliki `.csproj` pozostają na miejscu.
+
 Rozwiązanie zawiera WPF, testy oraz cztery projekty backendu: Core, Sqlite, Host i Snapshot. Współdzielone biblioteki zachowują jeden zestaw źródeł. Warstwy są podziałem odpowiedzialności, nie osobnymi mikroserwisami.
 
 ```text
@@ -69,6 +71,16 @@ MainWindow / XAML → ViewModele / polecenia MVVM
 
 ### Dane i RAG
 
+#### Podsumowanie i cytowania w Evidence Assistant
+
+Odpowiedź zaczyna się krótkim podsumowaniem: maksymalnie dwa kompletne fragmenty wybrane przez Ollama, z lokalnymi odnośnikami `[1]`, `[2]`. Podsumowanie jest **ekstrakcyjne**, nie swobodnie parafrazowane; aplikacja nie urywa warunków ani negacji, aby zmieścić tekst w limicie. Poniżej znajduje się lista „Źródła cytowane”: nazwa produktu, sekcja ChPL, status weryfikacji, oryginalny cytat i link dokumentu, jeżeli jest dostępny. Powtórne użycie tego samego fragmentu źródłowego zachowuje ten sam numer; techniczne ID chunków pozostają w oddzielnej tabeli wszystkich wyszukanych fragmentów.
+
+DDInter ma osobny panel i nie jest dopisywany do odpowiedzi modelu jako jej część. Weryfikacja obejmuje dozwolone ID i dosłowność cytatów; nie stanowi walidacji klinicznej ani gwarancji kompletności. `needs_review` pozostają jawnie oznaczone. Brak dowodów, błąd lub anulowanie nie są zastępowane wymyślonym podsumowaniem. Numery cytowań dotyczą tylko bieżącej odpowiedzi.
+
+Formatowanie sprawdza `RagAnswerFormatterTests`; test operacyjny `AdditionalRagDiagnostics` wymaga jawnego snapshotu i może korzystać z osobnego pełnego indeksu. Nie uruchamia importu ani ponownego indeksowania. Regresja tego etapu: 155 zaliczonych, 12 testów operacyjnych pominiętych.
+
+Test rzeczywistej `qwen3:8b` na izolowanej kopii z indeksem `embeddinggemma`: ketorolac + diclofenac, Nurofen + diclofenac oraz clarithromycin + amlodipine zwróciły podsumowania i numerowane źródła (ok. 22–37 s). Dwa przypadki nierozpoznanych nazw poprawnie wymagały doprecyzowania bez wywołania modelu. Łącznie 5/5 oczekiwań technicznych; nie jest to potwierdzenie prawdziwości interpretacji klinicznej. Użyto jawnego trybu roboczego `AllowNeedsReview=true`, bez zmian statusów.
+
 Korpus: `chpl_documents → chpl_sections → knowledge_chunks`, z indeksem `knowledge_chunks_fts`. Dane kliniczne pozostają źródłem prawdy. Osobny cache wektorów: `%LocalAppData%\ClinicDaddy\search\embeddings.db`.
 
 - FTS i podobieństwo embeddingów tworzą niezależne listy, łączone przez Reciprocal Rank Fusion. Model embeddingowy: `embeddinggemma`; generator domyślnie `qwen3:8b`.
@@ -87,8 +99,8 @@ Wymagany Windows i SDK obsługujące .NET 10 do budowania (zalecane SDK 10). Dla
 Skopiuj `appsettings.example.json` do `appsettings.json` przed pierwszym uruchomieniem. Przykład nie zawiera sekretów; domyślnie odrzuca źródła `needs_review`. Ich użycie wymaga świadomego włączenia `Rag:AllowNeedsReview`, nie zmiany statusów w bazie.
 
 ```powershell
-dotnet restore DrugCompare.sln
-dotnet build DrugCompare.sln -c Release
+dotnet restore ../DrugCompare.sln
+dotnet build ../DrugCompare.sln -c Release
 ollama pull embeddinggemma
 ollama pull qwen3:8b
 ```
@@ -147,6 +159,8 @@ The last verified local snapshot contains **6,255 documents, 282,678 chunks and 
 
 ### Architecture
 
+The only solution is [DrugCompare.sln](../DrugCompare.sln) at repository root and contains all six projects. Commands here run from the application directory, using `../DrugCompare.sln`. Solution Explorer folders are logical; project files remain in their existing directories.
+
 The solution contains WPF, tests and four backend projects: Core, Sqlite, Host and Snapshot. Shared libraries compile one source set, organized by responsibility rather than separate microservices. `App.xaml.cs` is the desktop DI composition root: configuration, database resolution and migrations precede window creation. Repositories open connections per operation.
 
 | Area | Responsibility |
@@ -161,6 +175,14 @@ The solution contains WPF, tests and four backend projects: Core, Sqlite, Host a
 The corpus is `chpl_documents → chpl_sections → knowledge_chunks`, with FTS5 alongside it. The clinical database remains authoritative. Embeddings are stored in a separate SQLite cache under the user's ClinicDaddy search directory.
 
 ### Retrieval and evidence
+
+#### Short summaries and numbered citations
+
+Evidence Assistant now begins with at most two complete source passages selected by Ollama, followed by local references such as `[1]`, `[2]`. This is an **extractive summary**, not unchecked medical paraphrasing; qualifiers and negations are not truncated. The cited-source list below includes product, ChPL section, review status, verbatim quotations and the document URL when available. Reused source fragments keep the same reference number. Technical chunk IDs remain in the separate retrieved-fragment table.
+
+DDInter is displayed separately, not merged into model output. Citation membership and literal quotation checks do not establish clinical validity, completeness or entailment of any broader interpretation. Working sources retain their `needs_review` warning. Missing evidence, cancellation and errors are reported explicitly. Citation numbers apply only to the current answer. Formatter tests and opt-in real-Ollama snapshot diagnostics cover this flow; routine regression at this stage: 155 passed, 12 operational tests skipped.
+
+Real `qwen3:8b` checks using an isolated database copy and its full `embeddinggemma` index passed all five technical scenarios: three cited answers (about 22–37 seconds) and two unresolved-name requests correctly stopped before model invocation. Working `needs_review` sources were explicitly allowed only in test configuration; statuses were not changed. This is not clinical validation.
 
 FTS and `embeddinggemma` cosine rankings are combined through Reciprocal Rank Fusion. Current product, section and review filters are enforced. Cache identity includes corpus, endpoint, model digest, preprocessing version and content hash. Unavailable embeddings fall back to FTS.
 

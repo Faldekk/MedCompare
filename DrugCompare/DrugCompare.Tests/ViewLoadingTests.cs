@@ -3,6 +3,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Markup;
+using System.Xml.Linq;
 using CommunityToolkit.Mvvm.Input;
 using DrugCompare.Presentation.Behaviors;
 using DrugCompare.Features.ChPLNavigator;
@@ -26,8 +28,16 @@ public sealed class ViewLoadingTests
         {
             try
             {
-                var app = new App();
-                app.InitializeComponent();
+                // Load the actual shared theme without constructing production App:
+                // pumping WPF must not execute DI, migrations or database startup.
+                var app = new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                using var themeStream = typeof(ViewLoadingTests).Assembly.GetManifestResourceStream("DrugCompare.Tests.AppTheme.xaml")!;
+                var theme = XDocument.Load(themeStream);
+                XNamespace presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+                var dictionary = new XElement(presentation + "ResourceDictionary",
+                    theme.Root!.Attributes().Where(attribute => attribute.IsNamespaceDeclaration),
+                    theme.Root.Element(presentation + "Application.Resources")!.Elements());
+                app.Resources = (ResourceDictionary)XamlReader.Parse(dictionary.ToString());
 
                 UserControl[] views =
                 [
@@ -168,6 +178,7 @@ public sealed class ViewLoadingTests
                 var rawTextWindow = new RawChplTextWindow("Przykładowy tekst ChPL");
                 rawTextWindow.Close();
                 mainWindow.Close();
+                app.Shutdown();
             }
             catch (Exception exception)
             {

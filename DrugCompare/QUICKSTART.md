@@ -2,6 +2,8 @@
 
 ## Polski
 
+W Visual Studio otwieraj wyłącznie [główne DrugCompare.sln](../DrugCompare.sln) w katalogu repozytorium. Zawiera WPF, testy, Core, Sqlite, Host i Snapshot. Polecenia launchera wykonuj z katalogu aplikacji `DrugCompare/`; ścieżki jego projektów nie uległy zmianie.
+
 Przykłady można uruchamiać poleceniem `pwsh -File` w PowerShell 7 zamiast `powershell -File`. Nie zmieniaj polityki wykonywania skryptów; launcher jej nie obchodzi.
 
 WPF działa na Windows. Docker uruchamia **oddzielne API odczytowe**, nie okno WPF. API nie jest jeszcze pełnym backendem RAG dla desktopu. Ollama może działać lokalnie; nie trzeba uruchamiać jej drugi raz w Dockerze.

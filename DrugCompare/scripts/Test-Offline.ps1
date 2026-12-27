@@ -1,6 +1,7 @@
 param([switch]$ContractsOnly)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+$solutionPath = Join-Path (Split-Path -Parent $projectRoot) 'DrugCompare.sln'
 $saved = @{}
 # Prevent inherited operational flags from triggering local imports/live tests.
 foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*') {
@@ -8,7 +9,7 @@ foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*')
     [Environment]::SetEnvironmentVariable($entry.Name, $null, 'Process')
 }
 try {
-    $arguments = @('test', (Join-Path $projectRoot 'DrugCompare.Tests/DrugCompare.Tests.csproj'), '-c', 'Release', '--logger', 'trx', '--results-directory', (Join-Path $projectRoot 'TestResults'))
+    $arguments = @('test', $solutionPath, '-c', 'Release', '-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false', '--logger', 'trx', '--results-directory', (Join-Path $projectRoot 'TestResults'))
     if ($ContractsOnly) { $arguments += @('--filter', 'TestCategory=Deterministic') }
     & dotnet @arguments
     $testExitCode = $LASTEXITCODE

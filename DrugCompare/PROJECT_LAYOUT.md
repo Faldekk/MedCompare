@@ -18,7 +18,7 @@
 | `reports/archive/database/` | Zakończone audyty bazy. |
 | `reports/archive/inventory/` | Historyczne eksporty list leków. |
 
-`App.xaml`, `MainWindow.xaml`, plik projektu i rozwiązania pozostają w katalogu głównym zgodnie z obecnym układem WPF.
+`App.xaml`, `MainWindow.xaml` i `DrugCompare.csproj` pozostają w katalogu aplikacji. Jedyny `DrugCompare.sln` jest poziom wyżej, w katalogu repozytorium, i zawiera wszystkie 6 projektów. Nie ma drugiego rozwiązania wewnątrz katalogu aplikacji. Foldery `Source` i `Backend` w rozwiązaniu są logiczne; nie zmieniają ścieżek plików.
 
 Główne instrukcje (`Readme.md`, `QUICKSTART.md`, `DOCKER_SETUP.md`) pozostają w katalogu głównym. Historyczne kontrole RAG, UI, portable i Scout znajdują się w `documentation/checkpoints/`; pełny indeks: [documentation/README.md](documentation/README.md). Istniejący lokalny `docs/` zawiera starsze niewersjonowane notatki — nie przenoszono ani nie usuwano ich automatycznie.
 

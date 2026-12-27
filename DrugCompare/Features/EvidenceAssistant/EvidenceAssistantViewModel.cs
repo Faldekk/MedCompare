@@ -439,22 +439,14 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
             WriteRagUiLog($"Ollama call started. Approved sources={approvedSources.Count}.");
             var answer = await _ragAnswerService.GenerateAsync(Query, approvedSources, cancellationToken);
             WriteRagUiLog($"Ollama call completed. Findings={answer.Findings.Count}; insufficient={answer.InsufficientEvidence}.");
-            GeneratedAnswer = answer.Summary;
-            if (answer.Findings.Count > 0)
-                GeneratedAnswer = (answer.ExtractiveEvidence
-                    ? "Oryginalne fragmenty ChPL wybrane przez model dla tej pary (bez automatycznej interpretacji):"
-                    : "Wnioski modelu z wybranych fragmentów (nie pełny przegląd ChPL):") + Environment.NewLine + Environment.NewLine
-                    + string.Join(Environment.NewLine + Environment.NewLine, answer.Findings.Select(finding => answer.ExtractiveEvidence
-                        ? $"• {finding.EvidenceQuote} [źródła: {string.Join(", ", finding.SourceIds)}]"
-                        : $"• {finding.Claim} [źródła: {string.Join(", ", finding.SourceIds)}]\nFragment źródła: {finding.EvidenceQuote}"));
+            GeneratedAnswer = RagAnswerFormatter.Format(answer, approvedSources);
             StatusMessage = answer.InsufficientEvidence
                 ? (answer.ModelWasCalled ? "Model zgłosił brak wystarczających źródeł." : "Brak dowodu odpowiadającego na pytanie. Ollama nie została wywołana.")
                 : "Sprawdzono identyfikatory i dosłowność cytatów. Zgodność znaczenia wniosków wymaga oceny człowieka.";
-            if (!string.IsNullOrWhiteSpace(answer.EvidenceContextNote))
-                GeneratedAnswer += Environment.NewLine + Environment.NewLine + answer.EvidenceContextNote;
             if (string.IsNullOrWhiteSpace(GeneratedAnswer))
                 GeneratedAnswer = "Brak wystarczających dowodów dotyczących tej odpowiedzi w dostarczonych fragmentach. Sprawdź ręcznie sekcję 4.5 ChPL i wynik checkera. Brak dowodu nie oznacza bezpieczeństwa. To komunikat aplikacji, nie odpowiedź modelu.";
-            if (answer.Findings.Count > 0 && approvedSources.Take(4).Any(source => source.ReviewStatus == "needs_review"))
+            var citedSourceIds = answer.Findings.SelectMany(finding => finding.SourceIds).ToHashSet();
+            if (approvedSources.Any(source => citedSourceIds.Contains(source.Id) && source.ReviewStatus == "needs_review"))
             {
                 GeneratedAnswer = "UWAGA: odpowiedź oparta również na źródłach needs_review — treść niezweryfikowana.\n\n" + GeneratedAnswer;
                 StatusMessage = "Odpowiedź modelu ze źródeł roboczych. Cytaty sprawdzone technicznie; treść i interpretacja wymagają weryfikacji.";

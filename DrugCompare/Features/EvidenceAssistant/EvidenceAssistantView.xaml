@@ -81,6 +81,12 @@
             </WrapPanel>
 
             <StackPanel x:Name="RagResponsePanel" Margin="0,0,0,18">
+                <TextBlock Text="DDInter — osobny wynik bazy interakcji" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8">
+                    <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                        <DataTrigger Binding="{Binding InteractionAssessment}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                        <DataTrigger Binding="{Binding InteractionAssessment}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    </Style.Triggers></Style></TextBlock.Style>
+                </TextBlock>
                 <TextBox Text="{Binding InteractionAssessment, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                          MinHeight="80" MaxHeight="230" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
                     <TextBox.Style>
@@ -96,7 +102,7 @@
                         </Style>
                     </TextBox.Style>
                 </TextBox>
-                <TextBlock Text="Odpowiedź / wynik operacji" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock Text="Podsumowanie i źródła" FontSize="18" FontWeight="SemiBold"/>
                 <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,8,0,8"/>
                 <StackPanel>
                     <StackPanel.Style>
@@ -121,7 +127,7 @@
             </StackPanel>
 
             <StackPanel x:Name="RagSourcesPanel">
-                <TextBlock Text="Znalezione źródła" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock Text="Wszystkie wyszukane fragmenty — szczegóły techniczne" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/>
                 <TextBlock Text="{Binding SourcesSummary}" TextWrapping="Wrap" Margin="0,6,0,10"/>
                 <DataGrid ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}" Height="250"
                           EnableRowVirtualization="True" EnableColumnVirtualization="True" RowHeaderWidth="0"

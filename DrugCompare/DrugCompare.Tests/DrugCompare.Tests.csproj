@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\App.xaml" LogicalName="DrugCompare.Tests.AppTheme.xaml" />
     <Using Include="System.IO" />
     <ProjectReference Include="..\DrugCompare.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />

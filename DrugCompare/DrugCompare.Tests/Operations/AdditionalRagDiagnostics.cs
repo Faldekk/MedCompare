@@ -55,7 +55,8 @@ public class AdditionalRagDiagnostics
             await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
             var calls = counting.ChatCalls - before;
             var passed = expectModel
-                ? calls > 0 && vm.GeneratedAnswer.Contains("Oryginalne fragmenty ChPL")
+                ? calls > 0 && vm.GeneratedAnswer.Contains("Podsumowanie") && vm.GeneratedAnswer.Contains("[1]")
+                    && vm.GeneratedAnswer.Contains("Źródła cytowane:") && !vm.GeneratedAnswer.Contains("CHECKER INTERAKCJI")
                 : calls == 0 && vm.StatusMessage.Contains("Doprecyzuj parę");
             if (vm.IsBusy || !passed) failures.Add(question + ": " + vm.StatusMessage);
             rows.Add(new { question, expectModel, modelRequests = calls, passed, seconds = timer.Elapsed.TotalSeconds,

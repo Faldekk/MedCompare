@@ -66,7 +66,7 @@ SQLite, import i ViewModele pozostają w procesie desktopowym. Core nie referenc
 `Host` jest niezależnym ASP.NET Core hostem: `/healthz` i `/api/capabilities`. Nie ma dostępu do bazy ani klinicznych endpointów. WPF nadal działa lokalnie i nie wymaga uruchomienia hosta. Celowo nie dodano otwartego HTTP API przyjmującego dowolne źródła lub wykonującego import/restore.
 
 ```powershell
-dotnet build DrugCompare.sln -c Release
+dotnet build ../DrugCompare.sln -c Release
 dotnet run --project Backend/Host/ClinicDaddy.Backend.Host.csproj --urls http://127.0.0.1:18080
 docker compose -f compose.yaml -f compose.backend.yaml config
 docker compose -f compose.yaml -f compose.backend.yaml up --build -d

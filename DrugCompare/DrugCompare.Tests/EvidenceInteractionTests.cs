@@ -67,7 +67,7 @@ public class EvidenceInteractionTests
             Assert.IsFalse(vm.StatusMessage.StartsWith("Lokalny RAG nie jest dostępny"), vm.StatusMessage);
             if (Environment.GetEnvironmentVariable("CLINICDADDY_EXPECT_CLASS") == "1")
             {
-                if (!vm.GeneratedAnswer.Contains("Oryginalne fragmenty ChPL")) failures.Add(question + ": " + vm.StatusMessage);
+                if (!vm.GeneratedAnswer.Contains("Podsumowanie")) failures.Add(question + ": " + vm.StatusMessage);
                 if (!question.Contains("amlodipine"))
                     if (!vm.GeneratedAnswer.Contains("Reguła grupowa ChPL")) failures.Add(question + ": missing class evidence");
                 Assert.IsFalse(vm.GeneratedAnswer.Contains("miejscowym stosowaniu diklofenaku"), "Do not mix topical and systemic class evidence.");
@@ -134,7 +134,7 @@ public class EvidenceInteractionTests
             assessments.Add(new { realModel = true, vm.InteractionAssessment, vm.GeneratedAnswer, vm.StatusMessage, sourceCount = vm.Results.Count });
             Console.WriteLine($"REAL EA: sources={vm.Results.Count}; answer chars={vm.GeneratedAnswer.Length}; status={vm.StatusMessage}");
             StringAssert.Contains(vm.InteractionAssessment, "Moderate");
-            if (!vm.GeneratedAnswer.Contains("Wnioski modelu")) modelFailure = vm.StatusMessage;
+            if (!vm.GeneratedAnswer.Contains("Podsumowanie")) modelFailure = vm.StatusMessage;
         }
         await File.WriteAllTextAsync(report, System.Text.Json.JsonSerializer.Serialize(assessments,
             new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));

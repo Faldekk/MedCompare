@@ -350,7 +350,7 @@ public sealed class OllamaServiceTests
             using var body = JsonDocument.Parse(request.Content!.ReadAsStringAsync().GetAwaiter().GetResult());
             var format = body.RootElement.GetProperty("format");
             Assert.AreEqual(JsonValueKind.Object, format.ValueKind);
-            Assert.AreEqual(4, format.GetProperty("properties").GetProperty("findings").GetProperty("maxItems").GetInt32());
+            Assert.AreEqual(2, format.GetProperty("properties").GetProperty("findings").GetProperty("maxItems").GetInt32());
             return Answer(1);
         });
         var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator()).GenerateAsync("Pytanie", Sources(1));
