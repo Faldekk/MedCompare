@@ -16,7 +16,7 @@ public class DatabaseStatusTests
     public async Task MainViewModelExposesDetailedStatusAndClearsBusyState()
     {
         var service = new StatusService();
-        var vm = Main(service);
+        var vm = CreateMainViewModel(service);
         await vm.LoadDatabaseStatusCommand.ExecuteAsync(null);
         Assert.AreSame(service.Result, vm.DatabaseStatusDetails);
         Assert.IsFalse(vm.IsBusy);
@@ -27,7 +27,7 @@ public class DatabaseStatusTests
     public async Task MainViewModelStatusReadCanBeCancelledWithoutHidingCancellation()
     {
         var service = new StatusService { Delay = true };
-        var vm = Main(service);
+        var vm = CreateMainViewModel(service);
         var task = vm.LoadDatabaseStatusCommand.ExecuteAsync(null);
         await service.Started.Task.WaitAsync(TimeSpan.FromSeconds(5));
         vm.CancelDatabaseStatusCommand.Execute(null);
@@ -36,7 +36,7 @@ public class DatabaseStatusTests
         StringAssert.Contains(vm.StatusMessage, "anulowany");
     }
 
-    private static DrugCompare.ViewModels.MainViewModel Main(StatusService service)
+    private static DrugCompare.ViewModels.MainViewModel CreateMainViewModel(StatusService service)
         => new(null!, null!, null!, null!, service, null!, null!, null!, null!, null!, null!, null!, null!);
 
     private sealed class StatusService : DrugCompare.Application.Services.Contracts.IDatabaseStatusService
