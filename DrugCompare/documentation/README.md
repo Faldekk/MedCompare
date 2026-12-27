@@ -1,0 +1,20 @@
+# Dokumentacja uzupełniająca / Supporting documentation
+
+Instrukcje bieżącej pracy pozostają łatwo dostępne w katalogu głównym:
+
+- [Start WPF i Dockera / Quick start](../QUICKSTART.md)
+- [Architektura / Architecture](../Readme.md)
+- [Docker](../DOCKER_SETUP.md)
+- [Plan dalszych prac / Remaining work](../FINISHING_PLAN.md)
+- [Układ projektu / Project layout](../PROJECT_LAYOUT.md)
+
+Raporty techniczne i punkty wznowienia / Technical checks and checkpoints:
+
+- [Pełny indeks kopii — zakończony](checkpoints/PREVIEW_INDEX_CHECKPOINT.md)
+- [Diagnostyka źródeł i wektorów](checkpoints/RAG_INDEX_DIAGNOSTIC.md)
+- [Kontrola bazy i RAG](checkpoints/DATABASE_RAG_CHECK.md)
+- [Docker Scout — historyczne wyniki i lista poprawek](checkpoints/DOCKER_SCOUT_FIXES.md)
+- [Odbiór portable .NET 10](checkpoints/PORTABLE_ACCEPTANCE.md)
+- [Odświeżenie UI](checkpoints/UI_REFRESH.md)
+
+Pliki checkpointów zawierają historyczne ścieżki poleceń i raportów. Nie są aktualną instrukcją startu; do uruchamiania używaj QUICKSTART. Lokalne dane, modele, backupy, ZIP-y i raporty wykonania nie są wersjonowane.

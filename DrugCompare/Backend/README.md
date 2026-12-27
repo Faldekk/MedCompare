@@ -2,7 +2,7 @@
 
 ## Runtime .NET 10 LTS
 
-Wszystkie projekty backendu używają `net10.0`, WPF i testy `net10.0-windows`. Docker buduje przez oficjalne SDK 10 i uruchamia ASP.NET 10; aktualny domyślny wariant obrazu bazuje na Ubuntu. Warstwa APT aktualizuje pakiety w tej samej dystrybucji. Nie dodano migracji bazy ani nowego właściciela zapisów. Starsze sekcje poniżej opisują historię wydzielania backendu; bieżący wynik Scout i digest są w [DOCKER_SCOUT_FIXES.md](../DOCKER_SCOUT_FIXES.md).
+Wszystkie projekty backendu używają `net10.0`, WPF i testy `net10.0-windows`. Docker buduje przez oficjalne SDK 10 i uruchamia ASP.NET 10; aktualny domyślny wariant obrazu bazuje na Ubuntu. Warstwa APT aktualizuje pakiety w tej samej dystrybucji. Nie dodano migracji bazy ani nowego właściciela zapisów. Starsze sekcje poniżej opisują historię wydzielania backendu; bieżący wynik Scout i digest są w [DOCKER_SCOUT_FIXES.md](../documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
 
 All backend projects target `net10.0`; WPF/tests target `net10.0-windows`. Docker uses the official SDK/ASP.NET 10 images (currently Ubuntu-based). Distro updates stay within the base release. No database migration or write ownership change is introduced. Historical extraction notes below may mention earlier framework versions; see the linked Scout checkpoint for current image results.
 

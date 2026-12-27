@@ -2,7 +2,7 @@
 
 Najprostszy start offline: [QUICKSTART.md](QUICKSTART.md) i `Start-ClinicDaddy.ps1 -Mode Backend -SnapshotPath <kopia>`. Bez `-Prepare` nie ma builda ani pull; skrypt sprawdza gotowość API i niezmienność hasha kopii. / Use the launcher for offline-first startup, readiness checks and snapshot hash verification.
 
-Lista podatności obrazu, konkretne poprawki i instrukcja wznowienia: [DOCKER_SCOUT_FIXES.md](DOCKER_SCOUT_FIXES.md). / Image vulnerability backlog and restart instructions: [DOCKER_SCOUT_FIXES.md](DOCKER_SCOUT_FIXES.md).
+Lista podatności obrazu, konkretne poprawki i instrukcja wznowienia: [DOCKER_SCOUT_FIXES.md](documentation/checkpoints/DOCKER_SCOUT_FIXES.md). / Image vulnerability backlog and restart instructions: [DOCKER_SCOUT_FIXES.md](documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
 
 Obecna aplikacja WPF pozostaje na Windows. Podstawowy `compose.yaml` uruchamia opcjonalne zaplecze Ollama. Nakładki `compose.backend.yaml` i `compose.snapshot.yaml` dodają niezależne API odczytowe na kopii bazy. Instrukcje eksportu, endpointy i ograniczenia: [Backend/README.md](Backend/README.md). Aktywna baza nigdy nie trafia do obrazu ani do kontenera jako plik zapisywalny.
 

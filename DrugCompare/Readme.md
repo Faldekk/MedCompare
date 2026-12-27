@@ -8,13 +8,15 @@ Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestr
 
 ## Polski
 
+Dokumentacja uzupełniająca i checkpointy: [documentation/README.md](documentation/README.md).
+
 ### Szybki start offline
 
 Jeden launcher dla WPF, odczytowego API Docker i opcjonalnej Ollama: [QUICKSTART.md](QUICKSTART.md). `Start-ClinicDaddy.ps1` domyślnie nie pobiera ani nie buduje; jednorazowe przygotowanie wymaga jawnego `-Prepare`. Testuj na osobnym profilu/snapshotcie, nie aktywnej bazie.
 
 ### Wydzielenie backendu — aktualizacja
 
-Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](Backend/README.md), [checkpoint Scout](DOCKER_SCOUT_FIXES.md).
+Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](Backend/README.md), [checkpoint Scout](documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
 
 Modele, kontrakty i implementacje RAG kompiluje `Backend/Core` (`net10.0`, bez WPF). WPF i testy używają `net10.0-windows`, biblioteki i narzędzia backendu `net10.0`; Docker używa SDK/ASP.NET 10. Źródła są przejściowo linkowane z obecnych katalogów, bez duplikacji klas. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
 
@@ -115,7 +117,7 @@ Kontynuacja importu objęła 20 partii: +3789 dokumentów, 5466 pominięć (niek
 
 Publikacja: `scripts/Publish-Portable.ps1` — najpierw sprawdź jego parametry. Nadal wymagany jest test gotowej paczki na czystym Windows. Pełny plan: [FINISHING_PLAN.md](FINISHING_PLAN.md); układ plików: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md).
 
-Pakowanie wymaga teraz `-SeedDatabasePath` ze zweryfikowaną kopią, nie aktywną bazą; do paczki trafia konfiguracja przykładowa bez lokalnych preferencji. Lokalny test ZIP .NET 10 przeszedł na izolowanym profilu (APAP 22 wyniki, exit 0). Szczegóły i hash: [PORTABLE_ACCEPTANCE.md](PORTABLE_ACCEPTANCE.md). `CLINICDADDY_DATA_ROOT` pozwala przekierować domyślne ścieżki danych w osobnym procesie testowym, bez zmiany standardowego profilu.
+Pakowanie wymaga teraz `-SeedDatabasePath` ze zweryfikowaną kopią, nie aktywną bazą; do paczki trafia konfiguracja przykładowa bez lokalnych preferencji. Lokalny test ZIP .NET 10 przeszedł na izolowanym profilu (APAP 22 wyniki, exit 0). Szczegóły i hash: [PORTABLE_ACCEPTANCE.md](documentation/checkpoints/PORTABLE_ACCEPTANCE.md). `CLINICDADDY_DATA_ROOT` pozwala przekierować domyślne ścieżki danych w osobnym procesie testowym, bez zmiany standardowego profilu.
 
 Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają API na localhost:18080 i osobny snapshot montowany read-only. WPF pozostaje na Windows i jest jedynym właścicielem zapisów aktywnej bazy. Build/runtime kontenera wymaga jeszcze weryfikacji; publiczne API i worker zapisu nie są gotowe. Instrukcja: [DOCKER_SETUP.md](DOCKER_SETUP.md).
 
@@ -125,13 +127,15 @@ Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. K
 
 ## English
 
+Supporting documentation and checkpoints: [documentation/README.md](documentation/README.md).
+
 ### Offline-first quick start
 
 See [QUICKSTART.md](QUICKSTART.md) for a single Desktop/Docker launcher. Normal startup uses existing binaries/images without downloads or builds; initial setup explicitly uses `-Prepare`. WPF stays on Windows and the Docker API reads only a separate snapshot.
 
 ### Backend extraction update
 
-Stage 2: SQLite adapters now compile in `Backend/Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `Backend/Snapshot` creates a consistent new standalone DELETE-mode copy through SQLite Backup API without overwriting. .NET 10 build, 149 regression tests (9 skipped), Docker build, HTTP checks and restart passed; the snapshot hash remained unchanged. Scout reports 0 Critical, 0 High, 21 Medium and 3 Low, not zero CVEs. See [backend documentation](Backend/README.md) and [Scout checkpoint](DOCKER_SCOUT_FIXES.md).
+Stage 2: SQLite adapters now compile in `Backend/Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `Backend/Snapshot` creates a consistent new standalone DELETE-mode copy through SQLite Backup API without overwriting. .NET 10 build, 149 regression tests (9 skipped), Docker build, HTTP checks and restart passed; the snapshot hash remained unchanged. Scout reports 0 Critical, 0 High, 21 Medium and 3 Low, not zero CVEs. See [backend documentation](Backend/README.md) and [Scout checkpoint](documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
 
 Models, contracts and RAG implementations compile in WPF-free `Backend/Core`. Sources are linked rather than duplicated. The desktop retains its UI and active-database write ownership; Host reads a separate snapshot through the extracted adapters. Not all desktop operations are exposed through APIs yet.
 
@@ -180,7 +184,7 @@ If Windows blocks PowerShell scripts, use the direct `dotnet test` command with 
 
 Portable publishing uses `scripts/Publish-Portable.ps1`; inspect its parameters and test the package on a clean Windows system. [FINISHING_PLAN.md](FINISHING_PLAN.md) records remaining acceptance work. [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) describes directory ownership.
 
-Packaging requires `-SeedDatabasePath` pointing to a verified copy, never the active database, and ships sanitized example configuration. The extracted .NET 10 ZIP passed a local isolated-profile WPF smoke test (APAP: 22 products; exit 0). See [portable acceptance](PORTABLE_ACCEPTANCE.md) for hashes and the remaining clean-Windows gate. `CLINICDADDY_DATA_ROOT` redirects default data locations for an explicitly isolated process without changing standard profile behavior.
+Packaging requires `-SeedDatabasePath` pointing to a verified copy, never the active database, and ships sanitized example configuration. The extracted .NET 10 ZIP passed a local isolated-profile WPF smoke test (APAP: 22 products; exit 0). See [portable acceptance](documentation/checkpoints/PORTABLE_ACCEPTANCE.md) for hashes and the remaining clean-Windows gate. `CLINICDADDY_DATA_ROOT` redirects default data locations for an explicitly isolated process without changing standard profile behavior.
 
 Base Compose runs Ollama on localhost:11435; overlays add a read-only snapshot API on localhost:18080. WPF remains on Windows and owns active database writes. Container build/runtime validation is outstanding; public APIs and write workers require further controls. See [Docker setup](DOCKER_SETUP.md). Do not mount the live desktop SQLite file into an independent writer.
 

@@ -10,12 +10,17 @@
 | `database/` | Schemat i migracje SQLite. |
 | `DrugCompare.Tests/` | Regresja i jawnie włączane testy operacyjne. |
 | `scripts/` | Skrypty budowania i publikowania. |
+| `documentation/` | Indeks dokumentacji oraz raporty i checkpointy techniczne. |
+| `reports/launcher/desktop/` | Bieżący developerski build uruchamiany launcherem. |
+| `reports/archive/previews/` | Nieaktywne starsze buildy podglądu, zachowane bez kasowania. |
 | `data/` | Lokalna baza startowa; nie wersjonować danych użytkownika. |
 | `reports/archive/rag/` | Zakończone raporty pytań, interakcji i indeksowania. |
 | `reports/archive/database/` | Zakończone audyty bazy. |
 | `reports/archive/inventory/` | Historyczne eksporty list leków. |
 
 `App.xaml`, `MainWindow.xaml`, plik projektu i rozwiązania pozostają w katalogu głównym zgodnie z obecnym układem WPF.
+
+Główne instrukcje (`Readme.md`, `QUICKSTART.md`, `DOCKER_SETUP.md`) pozostają w katalogu głównym. Historyczne kontrole RAG, UI, portable i Scout znajdują się w `documentation/checkpoints/`; pełny indeks: [documentation/README.md](documentation/README.md). Istniejący lokalny `docs/` zawiera starsze niewersjonowane notatki — nie przenoszono ani nie usuwano ich automatycznie.
 
 ## Praca operacyjna
 
