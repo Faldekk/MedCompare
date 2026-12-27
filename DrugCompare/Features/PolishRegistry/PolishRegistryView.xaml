@@ -26,7 +26,7 @@
             <Setter Property="Padding" Value="10,6" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
             <Setter Property="FontSize" Value="14" />
         </Style>
 
@@ -34,7 +34,7 @@
             <Setter Property="Background" Value="{StaticResource SoftAccentBrush}" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Height" Value="36" />
             <Setter Property="MinWidth" Value="92" />
             <Setter Property="Padding" Value="14,4" />
@@ -48,11 +48,11 @@
             <Setter Property="CanUserAddRows" Value="False" />
             <Setter Property="CanUserDeleteRows" Value="False" />
             <Setter Property="IsReadOnly" Value="True" />
-            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="GridLinesVisibility" Value="None" />
             <Setter Property="HeadersVisibility" Value="Column" />
             <Setter Property="RowHeaderWidth" Value="0" />
             <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Background" Value="#FFFFFF" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
             <Setter Property="RowBackground" Value="#FFFFFF" />
@@ -75,6 +75,7 @@
 
             <Grid IsEnabled="{Binding CanWork}">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -137,6 +138,18 @@
                     Content="Wyczyść"
                     Command="{Binding ClearCommand}"
                     Margin="0,0,0,10" />
+                <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,0,0,8">
+                    <ItemsControl ItemsSource="{Binding SearchSuggestions}" MaxHeight="160">
+                        <ItemsControl.Template><ControlTemplate TargetType="ItemsControl"><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></ControlTemplate></ItemsControl.Template>
+                        <ItemsControl.ItemTemplate><DataTemplate>
+                            <Button Command="{Binding DataContext.ChooseSuggestionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}" HorizontalContentAlignment="Left" Margin="0,2" Height="Auto" MinHeight="32">
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                            </Button>
+                        </DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding SuggestionStatus}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                </StackPanel>
             </Grid>
         </Border>
 
@@ -327,35 +340,34 @@
                         VerticalScrollBarVisibility="Auto"
                         HorizontalScrollBarVisibility="Disabled">
 
-                        <StackPanel Width="779">
+                        <StackPanel>
                             <TextBlock
                                 Text="Dokumenty"
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource SecondaryTextBrush}" />
 
-                            <StackPanel
-                                Orientation="Horizontal"
+                            <WrapPanel
                                 Margin="0,8,0,16">
 
                                 <Button
                                     Content="Przekaż do ChPL"
                                     Command="{Binding SendToChplNavigatorCommand}"
                                     MinWidth="145"
-                                    Margin="0,0,8,0" />
+                                    Margin="0,0,8,8" />
 
                                 <Button
                                     Content="Otwórz ChPL"
                                     Command="{Binding OpenChplCommand}"
                                     MinWidth="120"
-                                    Margin="0,0,8,0" />
+                                    Margin="0,0,8,8" />
 
                                 <Button
                                     Content="Otwórz ulotkę"
                                     Command="{Binding OpenLeafletCommand}"
                                     MinWidth="130"
-                                    Margin="0,0,0,0" />
-                            </StackPanel>
+                                    Margin="0,0,0,8" />
+                            </WrapPanel>
 
                             <TextBlock
                                 Text="Numer pozwolenia"

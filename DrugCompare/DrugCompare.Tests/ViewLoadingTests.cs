@@ -153,11 +153,17 @@ public sealed class ViewLoadingTests
                 Assert.AreEqual(0, tabs.SelectedIndex);
                 toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Assert.AreEqual(Visibility.Visible, expanded.Visibility);
-                foreach (var size in new[] { new Size(1100, 700), new Size(1400, 900) })
+                foreach (var size in new[] { new Size(960, 640), new Size(1100, 700), new Size(1400, 900) })
                 {
+                    mainWindow.Width = size.Width;
+                    mainWindow.Height = size.Height;
                     mainWindow.Measure(size);
                     mainWindow.Arrange(new Rect(new Point(), size));
                     mainWindow.UpdateLayout();
+                    if (size.Width < 1040)
+                        Assert.AreEqual(Visibility.Visible, collapsed.Visibility, "Narrow windows need a compact navigation rail.");
+                    if (size.Width >= 1120)
+                        Assert.AreEqual(Visibility.Visible, expanded.Visibility, "Auto-collapsed navigation should return on a wide window.");
                 }
                 var rawTextWindow = new RawChplTextWindow("Przykładowy tekst ChPL");
                 rawTextWindow.Close();

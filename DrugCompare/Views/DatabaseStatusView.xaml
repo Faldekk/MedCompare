@@ -6,7 +6,7 @@
             CornerRadius="0"
             Padding="14"
             BorderBrush="{StaticResource LineBrush}"
-            BorderThickness="1"
+            BorderThickness="0"
             Margin="0,12,0,0">
         <Grid>
             <Grid.RowDefinitions>
@@ -23,18 +23,19 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel>
-                    <TextBlock Text="Database Status"
+                    <TextBlock Text="Stan bazy danych"
                                FontSize="18"
                                FontWeight="Bold"/>
 
-                    <TextBlock Text="Overview of local SQLite data currently used by the application."
+                    <TextBlock Text="Dane lokalne używane przez aplikację. Źródła ChPL, ich weryfikacja i indeks wektorowy to oddzielne warstwy."
+                               TextWrapping="Wrap"
                                FontSize="12"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,3,0,0"/>
                 </StackPanel>
 
                 <Button Grid.Column="1"
-                        Content="Reload status"
+                        Content="Odśwież stan"
                         Command="{Binding LoadDatabaseStatusCommand}"
                         Width="140"
                         Height="34"/>
@@ -43,7 +44,7 @@
             <Border Grid.Row="1"
                     Background="{StaticResource SurfaceBrush}"
                     BorderBrush="{StaticResource LineBrush}"
-                    BorderThickness="1"
+                    BorderThickness="0"
                     CornerRadius="0"
                     Padding="14"
                     Margin="0,0,0,16">
@@ -53,11 +54,20 @@
                            TextWrapping="Wrap"/>
             </Border>
 
-            <TextBlock Grid.Row="2"
-                       Text="This tab confirms that the application is running on local SQLite data. Full EMA and DDInter datasets are not committed to the repository; they must be imported locally."
+            <StackPanel Grid.Row="2">
+            <TextBlock Text="Źródła i indeks RAG" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
+            <WrapPanel Margin="0,0,0,10">
+                <Button Content="Sprawdź źródła i wektory" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCommand}" Margin="0,0,8,6"/>
+                <Button Content="Anuluj" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCancelCommand}" Margin="0,0,0,6"/>
+            </WrapPanel>
+            <TextBox Text="{Binding EvidenceAssistant.EmbeddingStatus, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="180"
+                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,12" AutomationProperties.Name="Diagnostyka źródeł i indeksu RAG"/>
+            <TextBlock
+                       Text="Indeks wektorowy jest oddzielnym plikiem, a nie częścią medcompare.db. W Evidence Assistant otwórz „Indeks wyszukiwania hybrydowego” → „Sprawdź źródła i wektory”, aby zobaczyć ścieżki i rzeczywiste pokrycie dla aktualnej bazy i modelu. Brak wektorów nie wyłącza FTS; statusy weryfikacji nadal określają dopuszczenie źródeł do odpowiedzi."
                        Foreground="{StaticResource MutedBrush}"
                        FontSize="12"
                        TextWrapping="Wrap"/>
+            </StackPanel>
         </Grid>
     </Border>
 </UserControl>

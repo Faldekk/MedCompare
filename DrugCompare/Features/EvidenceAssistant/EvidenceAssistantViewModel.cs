@@ -95,14 +95,28 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     }
 
     [RelayCommand(IncludeCancelCommand = true, CanExecute = nameof(CanWork))]
+    private async Task DiagnoseEmbeddingIndexAsync(CancellationToken cancellationToken)
+    {
+        if (_embeddingIndex is null || IsBusy) return;
+        IsBusy = true;
+        EmbeddingStatus = "Sprawdzanie źródeł i zgodności indeksu z bazą oraz modelem…";
+        try { EmbeddingStatus = await Task.Run(() => _embeddingIndex.DiagnoseAsync(cancellationToken), cancellationToken); }
+        catch (OperationCanceledException) { EmbeddingStatus = "Sprawdzanie indeksu anulowane."; }
+        catch (Exception ex) { EmbeddingStatus = $"Nie udało się sprawdzić indeksu: {ex.Message}. Sprawdź model embeddingów i wskazaną bazę."; }
+        finally { IsBusy = false; }
+    }
+
+    [RelayCommand(IncludeCancelCommand = true, CanExecute = nameof(CanWork))]
     private async Task BuildEmbeddingIndexAsync(string? section, CancellationToken cancellationToken)
     {
         if (_embeddingIndex is null || IsBusy) return;
         IsBusy = true;
+        EmbeddingStatus = "Odczytywanie źródeł i szukanie brakujących wektorów. Duża baza może wymagać chwili; możesz anulować.";
         try
         {
-            await _embeddingIndex.BuildAsync(section == "all" ? null : "4.5",
-                new Progress<EmbeddingIndexProgress>(p => EmbeddingStatus = p.Message), cancellationToken);
+            var progress = new Progress<EmbeddingIndexProgress>(p => EmbeddingStatus = p.Message);
+            await Task.Run(() => _embeddingIndex.BuildAsync(section == "all" ? null : "4.5",
+                progress, cancellationToken), cancellationToken);
             EmbeddingStatus = _embeddingIndex.SearchStatus;
         }
         catch (OperationCanceledException) { EmbeddingStatus = "Indeksowanie anulowane. Ukończone partie zachowano; można wznowić."; }
@@ -136,6 +150,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(CheckOllamaStatusCommand))]
     [NotifyCanExecuteChangedFor(nameof(CheckMedicationPairCommand))]
     [NotifyCanExecuteChangedFor(nameof(BuildEmbeddingIndexCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DiagnoseEmbeddingIndexCommand))]
     private bool isBusy;
 
     public bool CanEdit => !IsBusy;

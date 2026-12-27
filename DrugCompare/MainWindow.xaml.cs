@@ -9,6 +9,7 @@ namespace DrugCompare;
 public partial class MainWindow : Window
 {
     private bool _isNavigationCollapsed;
+    private bool _isAutoCollapsed;
 
     public MainWindow(MainViewModel viewModel)
     {
@@ -18,6 +19,24 @@ public partial class MainWindow : Window
         MainTabs.SelectedIndex = 0;
         UpdateNavigationState();
         Loaded += FitInitialWindowToScreen;
+        SizeChanged += (_, e) => ApplyResponsiveLayout(e.NewSize.Width);
+    }
+
+    protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+        if (e.Property == WidthProperty && MainTabs is not null && e.NewValue is double width && double.IsFinite(width))
+            ApplyResponsiveLayout(width);
+    }
+
+    private void ApplyResponsiveLayout(double width)
+    {
+        if (width <= 0) return;
+        MainTabs.Margin = width < 1040 ? new Thickness(16) : new Thickness(28, 24, 28, 24);
+        if (width < 1040 && !_isNavigationCollapsed)
+        { _isAutoCollapsed = true; SetNavigationCollapsed(true); }
+        else if (width >= 1120 && _isAutoCollapsed)
+        { _isAutoCollapsed = false; SetNavigationCollapsed(false); }
     }
 
     private void FitInitialWindowToScreen(object sender, RoutedEventArgs e)
@@ -78,7 +97,13 @@ public partial class MainWindow : Window
 
     private void ToggleNavigation_Click(object sender, RoutedEventArgs e)
     {
-        _isNavigationCollapsed = !_isNavigationCollapsed;
+        _isAutoCollapsed = false;
+        SetNavigationCollapsed(!_isNavigationCollapsed);
+    }
+
+    private void SetNavigationCollapsed(bool collapsed)
+    {
+        _isNavigationCollapsed = collapsed;
         NavigationToggle.Focus();
         NavigationToggle.ToolTip = _isNavigationCollapsed ? "Rozwiń menu" : "Zwiń menu";
         AutomationProperties.SetName(NavigationToggle, _isNavigationCollapsed ? "Rozwiń menu nawigacyjne" : "Zwiń menu nawigacyjne");
@@ -86,7 +111,7 @@ public partial class MainWindow : Window
 
         NavigationColumn.Width = _isNavigationCollapsed
             ? new GridLength(64)
-            : new GridLength(270);
+            : new GridLength(246);
 
         ExpandedNavigation.Visibility = _isNavigationCollapsed
             ? Visibility.Collapsed

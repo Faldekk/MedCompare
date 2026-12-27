@@ -76,7 +76,7 @@
                 CornerRadius="0"
                 Background="White"
                 BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="1">
+                BorderThickness="0">
 
             <Grid>
                 <Grid.RowDefinitions>

@@ -17,6 +17,47 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     [ObservableProperty]
     private string searchText = string.Empty;
 
+    public ObservableCollection<string> SearchSuggestions { get; } = [];
+    [ObservableProperty] private string suggestionStatus = "Wpisz co najmniej 2 znaki — podpowiedzi pochodzą z RPL.";
+    private CancellationTokenSource? _suggestionCancellation;
+    private bool _choosingSuggestion;
+
+    partial void OnSearchTextChanged(string value) => _ = RefreshSuggestionsAsync(value);
+
+    private async Task RefreshSuggestionsAsync(string value)
+    {
+        _suggestionCancellation?.Cancel();
+        _suggestionCancellation?.Dispose();
+        var cancellation = _suggestionCancellation = new CancellationTokenSource();
+        var token = cancellation.Token;
+        SearchSuggestions.Clear();
+        if (_choosingSuggestion || IsBusy || value.Trim().Length < 2) return;
+        try
+        {
+            await Task.Delay(250, token);
+            var items = await _polishDrugRegistryService.SearchAsync(value.Trim(), limit: 8);
+            token.ThrowIfCancellationRequested();
+            if (value != SearchText || IsBusy) return;
+            var names = items.SelectMany(item => new[] { item.ProductName, item.ActiveSubstanceText })
+                .Where(name => !string.IsNullOrWhiteSpace(name) && name.Contains(value.Trim(), StringComparison.OrdinalIgnoreCase))
+                .Distinct(StringComparer.OrdinalIgnoreCase).Take(8);
+            foreach (var name in names) SearchSuggestions.Add(name!);
+            SuggestionStatus = SearchSuggestions.Count == 0 ? "Brak podpowiedzi RPL. Spróbuj innego fragmentu nazwy." : "Wybierz produkt lub substancję z RPL, aby wyszukać.";
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception) { if (!token.IsCancellationRequested) SuggestionStatus = "Nie udało się pobrać podpowiedzi RPL. Możesz wyszukać ręcznie."; }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanWork))]
+    private async Task ChooseSuggestionAsync(string name)
+    {
+        _choosingSuggestion = true;
+        try { SearchText = name; }
+        finally { _choosingSuggestion = false; }
+        SearchSuggestions.Clear();
+        await SearchAsync(name);
+    }
+
     [ObservableProperty]
     private PolishDrugRegistryItem? selectedResult;
 
@@ -33,6 +74,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
         OnPropertyChanged(nameof(IsWorking));
         SearchCommand.NotifyCanExecuteChanged();
         ClearCommand.NotifyCanExecuteChanged();
+        ChooseSuggestionCommand.NotifyCanExecuteChanged();
     }
 
     public ObservableCollection<PolishDrugRegistryItem> Results { get; } = new();
@@ -102,6 +144,8 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
         try
         {
             IsBusy = true;
+            _suggestionCancellation?.Cancel();
+            SearchSuggestions.Clear();
             SearchText = query;
             StatusMessage = "Wyszukiwanie w Polskim Rejestrze Produktów Leczniczych...";
 

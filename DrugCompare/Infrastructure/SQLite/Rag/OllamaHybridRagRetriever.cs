@@ -37,6 +37,16 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
     private readonly SemaphoreSlim _buildGate = new(1, 1);
     public string SearchStatus { get; private set; } = "FTS; indeks embeddingów nie został jeszcze sprawdzony.";
 
+    public async Task<string> DiagnoseAsync(CancellationToken cancellationToken = default)
+    {
+        var coverage = await GetCoverageAsync(cancellationToken);
+        return $"Baza źródeł: {_factory.DatabasePath}\nIndeks: {Path.GetFullPath(_indexPath)}\n" +
+            $"Model: {_model}; źródła: {coverage.SourceCount}; unikalne teksty: {coverage.UniqueTexts}; " +
+            $"z wektorem dla tej bazy i modelu: {coverage.IndexedSources} ({coverage.IndexedUniqueTexts} unikalnych).\n" +
+            "Pokrycie obejmuje również needs_review. Widoczność w odpowiedzi zależy osobno od statusu weryfikacji. " +
+            "Brak wektorów nie wyłącza wyszukiwania FTS. Kopia bazy ma osobny identyfikator indeksu.";
+    }
+
     public OllamaHybridRagRetriever(SqliteConnectionFactory factory, IConfiguration configuration, HttpClient? client = null)
     {
         _factory = factory;

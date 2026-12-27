@@ -8,6 +8,10 @@ Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestr
 
 ## Polski
 
+### Szybki start offline
+
+Jeden launcher dla WPF, odczytowego API Docker i opcjonalnej Ollama: [QUICKSTART.md](QUICKSTART.md). `Start-ClinicDaddy.ps1` domyślnie nie pobiera ani nie buduje; jednorazowe przygotowanie wymaga jawnego `-Prepare`. Testuj na osobnym profilu/snapshotcie, nie aktywnej bazie.
+
 ### Wydzielenie backendu — aktualizacja
 
 Etap 2: adaptery SQLite kompiluje osobny `Backend/Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `Backend/Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](Backend/README.md), [checkpoint Scout](DOCKER_SCOUT_FIXES.md).
@@ -120,6 +124,10 @@ Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają
 Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. Konfiguracja HTTP(S) może wskazywać serwer zdalny. Raporty i logi mogą zawierać ścieżki lokalne; nie publikuj ich bez przeglądu. Przywracanie danych wymaga sprawdzonej kopii i kopii przed nadpisaniem. Porządkowanie projektu nie jest zgodą na usuwanie baz i backupów.
 
 ## English
+
+### Offline-first quick start
+
+See [QUICKSTART.md](QUICKSTART.md) for a single Desktop/Docker launcher. Normal startup uses existing binaries/images without downloads or builds; initial setup explicitly uses `-Prepare`. WPF stays on Windows and the Docker API reads only a separate snapshot.
 
 ### Backend extraction update
 

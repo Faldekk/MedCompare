@@ -11,10 +11,12 @@
                 <TextBlock Text="{Binding OllamaStatusText}" TextWrapping="Wrap" MaxWidth="500" Margin="0,6,0,6"/>
             </WrapPanel>
 
-            <Expander Header="Wyszukiwanie hybrydowe — indeks embeddingów" Margin="0,0,0,10">
+            <Expander Header="Indeks wyszukiwania hybrydowego" Margin="0,0,0,10">
                 <StackPanel Margin="0,6,0,6">
                     <TextBlock Text="{Binding EmbeddingStatus}" TextWrapping="Wrap"/>
                     <WrapPanel Margin="0,6,0,0">
+                        <Button Content="Sprawdź źródła i wektory" Command="{Binding DiagnoseEmbeddingIndexCommand}" Margin="0,0,8,6"/>
+                        <Button Content="Anuluj sprawdzanie" Command="{Binding DiagnoseEmbeddingIndexCancelCommand}" Margin="0,0,8,6"/>
                         <Button Content="Indeksuj interakcje (4.5)" Command="{Binding BuildEmbeddingIndexCommand}" CommandParameter="4.5" Margin="0,0,8,6"/>
                         <Button Content="Indeksuj wszystkie sekcje" Command="{Binding BuildEmbeddingIndexCommand}" CommandParameter="all" Margin="0,0,8,6"/>
                         <Button Content="Anuluj indeksowanie" Command="{Binding BuildEmbeddingIndexCancelCommand}" Margin="0,0,8,6"/>
@@ -28,7 +30,7 @@
                            TextWrapping="Wrap" Margin="0,4,0,4"/>
                 <TextBox Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" MinHeight="64" MaxHeight="140"
                          TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,6,0,12"/>
-                <Expander Header="Sprawdzenie pary leków — opcjonalne doprecyzowanie nazw">
+                <Expander Header="Para leków — opcjonalne doprecyzowanie">
                     <StackPanel Margin="0,10,0,12">
                         <TextBlock Text="Nazwy handlowe lub substancje czynne. Bez tych pól para jest rozpoznawana z pytania." TextWrapping="Wrap"/>
                         <TextBlock Text="Pierwszy lek" Margin="0,8,0,4"/>
@@ -71,7 +73,7 @@
                 </CheckBox>
             </StackPanel>
             <WrapPanel Margin="0,0,0,12">
-                <Button Content="Zapytaj Ollama (RAG)" Command="{Binding GenerateRagAnswerCommand}" Margin="0,0,8,8"/>
+                <Button Content="Zapytaj Ollama (RAG)" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding GenerateRagAnswerCommand}" Margin="0,0,8,8"/>
                 <Button Content="Sprawdź parę (bez Ollama)" Command="{Binding CheckMedicationPairCommand}" Margin="0,0,8,8"/>
                 <Button Content="Anuluj odpowiedź" Command="{Binding GenerateRagAnswerCancelCommand}" Margin="0,0,8,8"/>
                 <Button Content="Szukaj tylko źródeł" Command="{Binding SearchCommand}" Margin="0,0,8,8"/>
@@ -113,6 +115,7 @@
                 <TextBox x:Name="RagAnswerTextBox" Text="{Binding GeneratedAnswer, Mode=OneWay}"
                          IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
                          Height="320" VerticalContentAlignment="Top"
+                         BorderThickness="0" Background="#F7F9FD" Padding="14"
                          VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled"
                          AutomationProperties.Name="Pełna odpowiedź RAG — przewijaj, aby przeczytać całość"/>
             </StackPanel>

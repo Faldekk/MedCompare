@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Background="White"
-          Margin="24">
+          Margin="0">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,7 +17,7 @@
                 CornerRadius="0"
                 Padding="18"
                 BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="1"
+                BorderThickness="0"
                 Margin="0,0,0,12">
 
             <Grid>
@@ -77,7 +77,7 @@
                 CornerRadius="0"
                 Padding="14"
                 BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="1"
+                BorderThickness="0"
                 Margin="0,0,0,12">
 
             <Grid>
@@ -166,7 +166,7 @@
                     CornerRadius="0"
                     Padding="16"
                     BorderBrush="{StaticResource LineBrush}"
-                    BorderThickness="1"
+                    BorderThickness="0"
                     Margin="0,0,12,0">
 
                 <Grid>
@@ -197,9 +197,9 @@
                               CanUserAddRows="False"
                               IsReadOnly="True"
                               HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
+                              GridLinesVisibility="None"
                               BorderBrush="{StaticResource LineBrush}"
-                              BorderThickness="1"
+                              BorderThickness="0"
                               RowHeight="38">
 
                         <DataGrid.Columns>
@@ -225,7 +225,7 @@
                     CornerRadius="0"
                     Padding="18"
                     BorderBrush="{StaticResource LineBrush}"
-                    BorderThickness="1">
+                    BorderThickness="0">
 
                 <Grid>
                     <Grid.RowDefinitions>
@@ -239,7 +239,7 @@
                             CornerRadius="0"
                             Padding="14"
                             BorderBrush="{StaticResource LineBrush}"
-                            BorderThickness="1"
+                            BorderThickness="0"
                             Margin="0,0,0,12">
 
                         <Grid>
@@ -277,7 +277,7 @@
                             CornerRadius="0"
                             Padding="10"
                             BorderBrush="{StaticResource LineBrush}"
-                            BorderThickness="1"
+                            BorderThickness="0"
                             Margin="0,0,0,12">
 
                         <TextBlock Text="Podgląd podzielonej treści ChPL. Surowy tekst PDF jest dostępny w osobnym oknie."
@@ -296,7 +296,7 @@
                              HorizontalScrollBarVisibility="Disabled"
                              IsReadOnly="True"
                              BorderBrush="{StaticResource LineBrush}"
-                             BorderThickness="1"
+                             BorderThickness="0"
                              Padding="14"
                              Background="#FFFFFF"/>
                 </Grid>

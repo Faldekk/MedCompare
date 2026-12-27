@@ -10,14 +10,38 @@
         Title="ClinicDaddy"
         Height="900"
         Width="1400"
-        MinHeight="700"
-        MinWidth="1100"
+        MinHeight="600"
+        MinWidth="900"
         FontFamily="Segoe UI"
-        FontSize="13"
+        FontSize="14"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource CanvasBrush}">
 
     <Window.Resources>
+
+        <Style x:Key="NavigationIconStyle" TargetType="Path">
+            <Setter Property="Width" Value="19"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+            <Setter Property="StrokeThickness" Value="1.6"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="Data" Value="M4,2 H13 L18,7 V20 H4 Z M13,2 V7 H18 M7,11 H14 M7,15 H12"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="1"><Setter Property="Data" Value="M2,4 Q6,2 10,5 Q14,2 18,4 V19 Q14,17 10,20 Q6,17 2,19 Z M10,5 V20"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="2"><Setter Property="Data" Value="M2,11 H6 L9,3 L13,19 L16,11 H20"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="3"><Setter Property="Data" Value="M3,3 H19 V19 H3 Z M3,8 H19 M8,8 V19 M13,8 V19"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="4"><Setter Property="Data" Value="M8,2 H14 V8 H20 V14 H14 V20 H8 V14 H2 V8 H8 Z"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="5"><Setter Property="Data" Value="M3,5 A8,3 0 1 0 19,5 A8,3 0 1 0 3,5 M3,5 V17 A8,3 0 0 0 19,17 V5 M3,11 A8,3 0 0 0 19,11"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="6"><Setter Property="Data" Value="M4,3 H18 V20 H4 Z M7,7 H15 M7,11 H15 M7,15 H12"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="7"><Setter Property="Data" Value="M3,10 A8,8 0 1 1 5,17 M3,4 V10 H9 M11,6 V12 L15,14"/></DataTrigger>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="8"><Setter Property="Data" Value="M11,3 A8,8 0 1 0 11,19 A8,8 0 1 0 11,3 M11,8 A3,3 0 1 0 11,14 A3,3 0 1 0 11,8 M11,0 V3 M11,19 V22 M0,11 H3 M19,11 H22 M3,3 L5,5 M17,17 L19,19 M3,19 L5,17 M17,5 L19,3"/></DataTrigger>
+            </Style.Triggers>
+        </Style>
 
         <Style x:Key="CardStyle"
                TargetType="Border">
@@ -30,7 +54,7 @@
             <Setter Property="CornerRadius"
                     Value="0"/>
             <Setter Property="Padding"
-                    Value="22"/>
+                    Value="8,14"/>
             <Setter Property="Margin"
                     Value="0,0,0,14"/>
         </Style>
@@ -65,6 +89,15 @@
                     Value="Center"/>
             <Setter Property="Cursor"
                     Value="Hand"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="12,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Path Style="{StaticResource NavigationIconStyle}" HorizontalAlignment="Left"/>
+                        <ContentPresenter Grid.Column="1" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </Grid>
+                </Border>
+            </ControlTemplate></Setter.Value></Setter>
             <Style.Triggers>
                 <Trigger Property="Selector.IsSelected" Value="True">
                     <Setter Property="Background" Value="{StaticResource SoftAccentBrush}"/>
@@ -75,7 +108,7 @@
         </Style>
 
         <Style x:Key="CollapsedNavButtonStyle"
-               TargetType="Button" BasedOn="{StaticResource ClinicalButtonStyle}">
+               TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
             <Setter Property="Height"
                     Value="38"/>
             <Setter Property="Margin"
@@ -89,6 +122,11 @@
             <Setter Property="Cursor"
                     Value="Hand"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="8">
+                    <Path Style="{StaticResource NavigationIconStyle}"/>
+                </Border>
+            </ControlTemplate></Setter.Value></Setter>
             <Style.Triggers>
                 <Trigger Property="Selector.IsSelected" Value="True">
                     <Setter Property="Background" Value="{StaticResource SoftAccentBrush}"/>
@@ -103,15 +141,15 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="NavigationColumn"
-                              Width="270"/>
+                              Width="246"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- LEFT NAVIGATION -->
         <Border Grid.Column="0"
-                Background="#FFFFFF"
+                Background="#F7F9FD"
                 BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="0,0,1,0">
+                BorderThickness="0">
 
             <Grid>
                 <Grid.RowDefinitions>
@@ -121,13 +159,15 @@
                 </Grid.RowDefinitions>
 
                 <Button x:Name="NavigationToggle" Grid.Row="0"
-                        Content="☰"
                         ToolTip="Zwiń menu"
                         AutomationProperties.Name="Zwiń menu nawigacyjne"
                         Height="42"
                         Margin="10"
                         FontSize="18"
-                        Click="ToggleNavigation_Click"/>
+                        Click="ToggleNavigation_Click">
+                    <Path Data="M2,4 H18 M2,10 H18 M2,16 H18" Width="18" Height="16" Stretch="Uniform"
+                          Stroke="{StaticResource MutedBrush}" StrokeThickness="1.5" HorizontalAlignment="Center"/>
+                </Button>
 
                 <!-- Expanded navigation -->
                 <ScrollViewer x:Name="ExpandedNavigation"
@@ -137,8 +177,8 @@
                     <StackPanel Margin="18,0,18,0">
 
                         <TextBlock Text="ClinicDaddy"
-                                   FontSize="24"
-                                   FontWeight="Bold"
+                                   FontSize="23"
+                                   FontWeight="SemiBold"
                                    Foreground="{StaticResource InkBrush}"
                                    Margin="0,0,0,4"/>
 
@@ -292,7 +332,7 @@
         <TabControl x:Name="MainTabs"
                     SelectionChanged="MainTabs_SelectionChanged"
                     Grid.Column="1"
-                    Margin="22"
+                    Margin="28,24"
                     BorderThickness="0"
                     Background="Transparent">
 

@@ -46,6 +46,8 @@ EmbeddingGemma odpowiedziała na osobny syntetyczny `/api/embed`: 1 wektor, 768 
 
 ## Dowody lokalne i regresja
 
+Dodatkowy test pięciu pytań: wszystkie oczekiwania techniczne spełnione (`reports/rag-additional-checked-20261226-141418.json`). Ketorolac + diclofenac, Nurofen + diclofenac oraz odwrócona kolejność clarithromycin + amlodipine wywołały rzeczywistą Ollama. Nurofen + Voltaren (brak dokładnego mapowania produktu) i ibuprofen + fikcyjna nazwa poprawnie zażądały doprecyzowania bez wywołania modelu. Nie zgadywano składu produktu. To test przepływu i cytatów, nie walidacja kliniczna.
+
 - Audyt: `reports/db-rag-check-20261226-131243.json`.
 - Nieudany test przed poprawką: `reports/rag-fts-live-20261226-131256.json`.
 - Zaliczony test po poprawce: `reports/rag-fts-fixed-20261226-131457.json`.
