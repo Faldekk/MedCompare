@@ -93,6 +93,8 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 ## P2 — DX, dystrybucja i stan bazy
 
+- [x] Lokalny read-only preflight `Start-ClinicDaddy.ps1 -Mode Check`: pliki/config/runtime/nagłówek kopii, rozróżnienie ostrzeżeń i błędów; bez uruchamiania WPF/Docker/Ollama, tworzenia plików i pobierania. Testy launchera dodane do wspólnego CI. Na wcześniejszej kopii testowej: Ready=true z ostrzeżeniem o braku cache; nie jest to dowód integralności bazy ani test modelu. Zmiany lokalne, bez nowego hosted runu.
+
 - [x] Jeden launcher offline-first z jawnym `-Prepare`, profil kopii, API read-only, kontrola readiness i hasha.
 - [x] Istnieje skrypt publikacji portable z jawnym snapshotem; nie pisać drugiego konkurencyjnego skryptu.
 - [ ] Rozszerzyć istniejący publish o ZIP, SHA-256, manifest wersji aplikacji/danych i kontrolę kompletności. Bez prywatnych ustawień.

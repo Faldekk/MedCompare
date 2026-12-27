@@ -10,6 +10,7 @@ Pipeline wywołuje `DrugCompare/scripts/Test-CI.ps1`:
 4. Sprawdza kopiowanie schematu i migracji do wyjścia WPF, testów i narzędzia Snapshot.
 5. Uruchamia wspólny `Test-Offline.ps1 -NoBuild -NoRestore`: fixture i tymczasowe bazy, bez startu produkcyjnego App i bez faktycznych wywołań Ollama.
 6. Weryfikuje raport TRX: są zaliczone testy, a testy z klas katalogu `Operations` pozostały niewykonane.
+7. Uruchamia `Test-Launcher.ps1` bez `SnapshotPath`: syntetyczne pliki i negatywne przypadki preflight, bez startu aplikacji, kontenera i modeli. Fixture z samym nagłówkiem SQLite służy wyłącznie do testu kontroli plików — nie jest prawdziwą bazą kliniczną i nie przechodzi pełnej walidacji SQLite.
 
 Workflow ma tylko `contents: read`, nie zachowuje poświadczeń checkout, nie korzysta z sekretów ani cache bazy. Oficjalne akcje są przypięte do pełnych SHA. Jedynym uploadem są raporty `*.trx` z retencją 7 dni; nie ma buildu release, portable, kontenera, ZIP-a aplikacji ani publikacji bazy. Upload raportu nie jest pakowaniem aplikacji. Nie używa się `pull_request_target` ani runnera self-hosted.
 

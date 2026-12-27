@@ -4,7 +4,7 @@ WPF stays on Windows; Docker hosts a read-only API, not the desktop UI.
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('Desktop', 'Backend', 'Ollama', 'Status', 'Stop')]
+    [ValidateSet('Check', 'Desktop', 'Backend', 'Ollama', 'Status', 'Stop')]
     [string]$Mode = 'Status',
     [string]$DataRoot,
     [string]$SnapshotPath,
@@ -35,6 +35,87 @@ function Resolve-IsolatedPath([string]$Path) {
         if ($entry -is [IO.FileInfo]) { $entry = $entry.Directory } else { $entry = $entry.Parent }
     }
     return $resolved
+}
+
+if ($Mode -eq 'Check') {
+    if ($Prepare) { throw 'Check is read-only and cannot be combined with -Prepare.' }
+    $profile = Resolve-IsolatedPath $DataRoot
+    if (!$AppDirectory) { $AppDirectory = Join-Path $projectRoot 'reports/launcher/desktop' }
+    $checks = [Collections.Generic.List[object]]::new()
+    $config = $null
+    $settings = $null
+    $app = $null
+    function Add-Check([string]$Name, [string]$State, [string]$Message) {
+        $checks.Add([pscustomobject]@{ Name = $Name; State = $State; Message = $Message })
+    }
+    try {
+        $database = Resolve-IsolatedPath (Join-Path $profile 'data/medcompare.db')
+        if (!(Test-Path -LiteralPath $database -PathType Leaf)) { throw 'Database must be a file.' }
+        $stream = [IO.File]::Open($database, 'Open', 'Read', 'ReadWrite')
+        try {
+            $header = [byte[]]::new(16)
+            $read = $stream.Read($header, 0, 16)
+            if ($stream.Length -lt 1024 -or $read -ne 16 -or [Text.Encoding]::ASCII.GetString($header) -ne "SQLite format 3`0") {
+                throw 'Missing SQLite header or file too small. Do not create an empty replacement.'
+            }
+        } finally { $stream.Dispose() }
+        Add-Check 'Database' 'pass' "Copied database header present: $database. This is not an integrity/schema audit."
+    } catch { Add-Check 'Database' 'error' $_.Exception.Message }
+    try {
+        $app = Resolve-IsolatedPath $AppDirectory
+        if (!(Test-Path -LiteralPath $app -PathType Container)) { throw 'AppDirectory must be a directory.' }
+        foreach ($file in @('DrugCompare.exe', 'appsettings.json', 'database/schema_sqlite.sql',
+            'database/migrations/000_core_schema.sql', 'database/migrations/002_knowledge_clinical_metadata.sql',
+            'database/migrations/003_review_metadata.sql', 'database/migrations/004_section_aware_chunking.sql')) {
+            if (!(Test-Path -LiteralPath (Join-Path $app $file) -PathType Leaf)) { throw "Required application file missing: $file. Check does not build or create configuration." }
+            $null = Resolve-IsolatedPath (Join-Path $app $file)
+        }
+        Add-Check 'Application files' 'pass' $app
+        $config = Get-Content -LiteralPath (Join-Path $app 'appsettings.json') -Raw | ConvertFrom-Json
+        if ($config.Database.Provider -ne 'SQLite') { throw 'Database.Provider must be SQLite.' }
+        if ($config.ConnectionStrings.DefaultConnection -notmatch '^Data Source=data[/\\]medcompare\.db$') {
+            throw 'Connection string must use the isolated-profile default data/medcompare.db.'
+        }
+        $preferences = Join-Path $profile 'user-settings.json'
+        if (Test-Path -LiteralPath $preferences) {
+            $preferences = Resolve-IsolatedPath $preferences
+            $settings = Get-Content -LiteralPath $preferences -Raw | ConvertFrom-Json
+            if ($settings.ConnectionStrings) { throw 'Profile preferences must not override the database connection.' }
+            if ($settings.Database.Provider -and $settings.Database.Provider -ne 'SQLite') { throw 'Profile preferences contain an unsupported database provider.' }
+        }
+        Add-Check 'Configuration' 'pass' 'SQLite and isolated connection checked; no settings changed.'
+        if (Test-Path -LiteralPath (Join-Path $app 'coreclr.dll') -PathType Leaf) {
+            Add-Check 'Runtime' 'warning' 'Local runtime file present; binary completeness was not executed/validated.'
+        } elseif (Get-Command dotnet -ErrorAction SilentlyContinue) {
+            $runtimes = & dotnet --list-runtimes
+            if ($LASTEXITCODE -eq 0 -and $runtimes -match 'Microsoft.WindowsDesktop.App 10\.') {
+                Add-Check 'Runtime' 'pass' '.NET 10 Desktop Runtime available.'
+            } else { Add-Check 'Runtime' 'error' '.NET 10 Desktop Runtime missing. Nothing was downloaded.' }
+        } else { Add-Check 'Runtime' 'error' 'Install .NET 10 Desktop Runtime for this framework-dependent build.' }
+    } catch { Add-Check 'Application/configuration' 'error' $_.Exception.Message }
+    $index = Join-Path $profile 'search/embeddings.db'
+    if ($config.Rag.Embeddings.IndexPath) {
+        $index = [string]$config.Rag.Embeddings.IndexPath
+        if (![IO.Path]::IsPathFullyQualified($index)) { $index = Join-Path $app $index }
+    }
+    if ($settings.Rag.Embeddings.IndexPath) {
+        $index = [string]$settings.Rag.Embeddings.IndexPath
+        if (![IO.Path]::IsPathFullyQualified($index)) { $index = Join-Path $app $index }
+    }
+    try {
+        $index = [IO.Path]::GetFullPath($index)
+        $active = [IO.Path]::GetFullPath((Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'ClinicDaddy'))
+        if ($index.Equals($active, [StringComparison]::OrdinalIgnoreCase) -or $index.StartsWith($active + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'The configured vector cache points into the active profile; it was not inspected.'
+        }
+        if (Test-Path -LiteralPath $index) {
+            $null = Resolve-IsolatedPath $index
+            Add-Check 'Vector cache' 'warning' 'Profile cache file exists; coverage/model identity not checked. Use Database Status offline diagnostics.'
+        } else { Add-Check 'Vector cache' 'warning' 'No profile cache file; FTS may still work. No index was created.' }
+    } catch { Add-Check 'Vector cache' 'error' $_.Exception.Message }
+    [pscustomobject]@{ Ready = @($checks | Where-Object State -eq 'error').Count -eq 0; Profile = $profile;
+        Checks = $checks.ToArray(); Scope = 'Read-only prerequisites only; no app, Docker, Ollama, download, restore/build, migration or packaging.' }
+    return
 }
 
 if ($Mode -eq 'Desktop') {

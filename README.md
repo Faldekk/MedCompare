@@ -53,6 +53,8 @@ Open the single root [DrugCompare.sln](DrugCompare.sln). The following commands 
 
 Prepare a **separate copied profile** containing `data/medcompare.db`. The launcher does not discover or copy your active database, create a complete dataset from nothing, or change script execution policy.
 
+Use `-Mode Check -DataRoot C:\MedCompareCopy -AppDirectory C:\MedCompareBuild` for a read-only prerequisite report before starting anything. Inspect its `Ready` property and `Checks`; missing cache is a warning, while missing configuration/SQL or an invalid database header is an error. It does not create files, query Ollama, prove SQLite integrity or validate clinical data. See [quick start](DrugCompare/QUICKSTART.md).
+
 One-time developer preparation requires the .NET 10 SDK and may need network access for NuGet:
 
 ```powershell
@@ -124,6 +126,8 @@ Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymal
 **Nazwy:** MedCompare to nazwa repozytorium; ClinicDaddy to obecny branding UI i katalog danych; DrugCompare to nazwy techniczne projektu, EXE i namespace'ów. Jedno główne [DrugCompare.sln](DrugCompare.sln) zawiera wszystkie 6 projektów.
 
 Po wcześniejszym przygotowaniu zależności, modeli i indeksu aplikacja może działać offline. WPF pozostaje aplikacją Windows, a Docker uruchamia tylko osobne API odczytowe na kopii bazy. Launcher bez `-Prepare` niczego nie buduje ani nie pobiera. [Instrukcja uruchomienia](DrugCompare/QUICKSTART.md).
+
+Nowy `-Mode Check` sprawdza wymagane pliki, konfigurację, runtime i nagłówek jawnej kopii bazy, nie uruchamiając aplikacji ani usług. Wynik zawiera `Ready` oraz listę błędów/ostrzeżeń; nie jest pełnym audytem SQLite ani testem modelu. Niczego nie tworzy i nie naprawia automatycznie.
 
 ### Pochodzenie danych i ograniczenia
 

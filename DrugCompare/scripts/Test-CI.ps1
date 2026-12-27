@@ -56,6 +56,8 @@ try {
     if ($operational.Count -lt 1) { throw 'Operational-test guard found no matching test results.' }
     if (@($operational | Where-Object outcome -ne 'NotExecuted').Count) { throw 'Operational/live test unexpectedly executed.' }
     Write-Output "Verified $($operational.Count) operational tests were not executed."
+    & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $PSScriptRoot 'Test-Launcher.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Read-only launcher checks failed.' }
     Write-Output "Offline CI checks passed. TRX: $($trx.FullName)"
 } finally {
     foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }

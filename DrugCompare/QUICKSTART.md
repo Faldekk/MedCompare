@@ -10,6 +10,18 @@ WPF działa na Windows. Docker uruchamia **oddzielne API odczytowe**, nie okno W
 
 ### Desktop — jeden skrypt
 
+Najpierw można wykonać **kontrolę tylko do odczytu**, bez uruchamiania WPF, Docker i Ollama:
+
+```powershell
+$check = .\Start-ClinicDaddy.ps1 -Mode Check -DataRoot C:\ClinicDaddyCopy -AppDirectory C:\MedCompareBuild
+$check.Checks | Format-Table Name, State, Message -Wrap
+if (!$check.Ready) { Write-Warning 'Popraw zgłoszone błędy przed uruchomieniem.' }
+```
+
+Tryb `Check` niczego nie buduje, nie pobiera, nie tworzy konfiguracji/bazy/indeksu i nie przyjmuje `-Prepare`. Zwraca `Ready` i listę `pass`/`warning`/`error`; błędne lub niedozwolone ścieżki mogą rzucić wyjątek. Sam kod wyjścia nie zastępuje odczytu `Ready`. Sprawdza nagłówek pliku SQLite, wymagane pliki SQL/EXE/config i runtime — **nie** integralność/schemat bazy, kompletność wszystkich DLL, działanie modelu ani poprawność kliniczną. Obecność `coreclr.dll` jest tylko ostrzeżeniem o lokalnym runtime, nie testem jego sprawności. Brak cache jest ostrzeżeniem, nie zakazem korzystania z FTS. Pełne liczniki i hashe cache sprawdzaj w [Database Status](documentation/DATABASE_STATUS.md).
+
+English: `-Mode Check` is a read-only prerequisite check with a structured `Ready` result and per-check states. It never starts the app/services, creates files or downloads dependencies. It is not a SQLite integrity audit, binary-completeness test or model check. Inspect `Ready`; a zero shell exit code alone is not proof of readiness. Unsafe active-profile paths are rejected. `-Prepare` is not allowed in this mode.
+
 Profil musi zawierać `data/medcompare.db` z kopią bazy. Launcher odrzuca standardowy aktywny profil `%LocalAppData%/ClinicDaddy`, nie kopiuje go automatycznie i nie tworzy pustej bazy. WPF może zapisywać wyłącznie w wskazanym profilu testowym (migracje, historia, preferencje). Nie wskazuj innej aktywnej bazy pod własną ścieżką.
 
 Jednorazowe przygotowanie developerskiego buildu (SDK .NET 10; restore może wymagać internetu):
