@@ -10,6 +10,9 @@ Instrukcje bieżącej pracy pozostają łatwo dostępne w katalogu głównym:
 - [Pochodzenie danych i ograniczenia / Data provenance & limitations](DATA_PROVENANCE.md)
 - [Manifest audytowanej kopii i narzędzie audytu](datasets/README.md)
 - [Windows / .NET 10 — offline CI i świeży klon](OFFLINE_CI.md)
+- [Polityka bezpieczeństwa / Security policy](../../SECURITY.md)
+- [Ograniczenia produktu / Disclaimer](../../DISCLAIMER.md)
+- [Lokalne artefakty danych — hashe i liczniki](datasets/local-artifacts.review.json)
 
 Raporty techniczne i punkty wznowienia / Technical checks and checkpoints:
 

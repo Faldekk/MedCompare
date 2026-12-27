@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "scope": "Read-only CSV inventory and official terms review. No database was opened, no model invoked, no files downloaded from dataset sources.",
+  "combinedDatabaseRedistribution": "blocked-pending-artifact-lineage-and-rights-clearance",
+  "codeLicense": "not-selected-by-author",
+  "artifacts": [
+    {
+      "fileName": "ddinter2_merged_unique.csv",
+      "bytes": 9452739,
+      "parsedRows": 160235,
+      "sha256": "4CCB6464F329D00086444C7DF194329BA296463D075DB7DCB0851859715D3B38",
+      "observedColumns": ["DDInterID_A", "Drug_A", "DDInterID_B", "Drug_B", "Level"],
+      "upstreamFamilyCandidate": "DDInter 2.0",
+      "upstreamDownloadUrl": null,
+      "upstreamReleaseDate": null,
+      "downloadedAt": null,
+      "importerRevision": null,
+      "officialTermsUrl": "https://ddinter2.scbdd.com/terms/",
+      "publishedTerms": "CC-BY-NC-SA-4.0; additional site terms apply",
+      "artifactLineageStatus": "unverified",
+      "note": "Row count equals the earlier snapshot audit's upstream-pair/source group count; counts alone do not prove row-level identity or download provenance."
+    },
+    {
+      "fileName": "ema_drugs_active_substances_clean.csv",
+      "bytes": 8646380,
+      "parsedRows": 112942,
+      "sha256": "2F37F5836C7466C04488A0ADF7CA696C863CAA653FF7E56D70BD7466BCAA4ABE",
+      "observedColumns": ["DrugName", "ActiveSubstance", "Manufacturer"],
+      "upstreamFamilyCandidate": "filename says EMA; not substantiated by row-level provenance",
+      "upstreamDownloadUrl": null,
+      "upstreamReleaseDate": null,
+      "downloadedAt": null,
+      "importerRevision": null,
+      "officialTermsUrl": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+      "publishedTerms": "EMA-owned website material: attribution-based permission, with third-party exclusions; not an assigned licence for this CSV",
+      "artifactLineageStatus": "unverified"
+    },
+    {
+      "fileName": "icd11_pl_import.csv",
+      "bytes": 7124965,
+      "parsedRows": 34222,
+      "sha256": "399D7C76618BDDA6004055B32F1D28FDBABDB73D145BC4B7D20782DEDD79C8B2",
+      "observedColumns": ["code", "title", "description", "chapter", "parent_code", "source", "version"],
+      "observedReleaseLabel": "2023-01 PRERELEASE PL",
+      "upstreamDownloadUrl": null,
+      "upstreamReleaseDate": null,
+      "downloadedAt": null,
+      "importerRevision": null,
+      "officialTermsUrl": "https://icd.who.int/docs/icd-api/license/",
+      "translationTermsEvidenceUrl": "https://www.gov.pl/attachment/fa7cee77-1366-49a0-bb92-9bd7127440be",
+      "publishedTerms": "WHO classification CC-BY-ND-3.0-IGO; Polish translation publication evidence specifies CC-BY-ND-4.0. Exact local artifact remains unverified.",
+      "artifactLineageStatus": "unverified"
+    },
+    {
+      "fileName": "rpl_polish_drug_registry_import.csv",
+      "bytes": 7109758,
+      "parsedRows": 22785,
+      "sha256": "5DF27BC298F7B6D76EF9D00B952E89CABACDF60A3C81797694C975BFA9AC708A",
+      "observedSourceFileLabel": "Rejestr_Produktow_Leczniczych_calosciowy_stan_na_dzien_20260613_6.0.0.xml",
+      "claimedSnapshotDateFromLabel": "2026-06-13",
+      "upstreamDownloadUrl": null,
+      "upstreamReleaseDate": null,
+      "downloadedAt": null,
+      "importerRevision": null,
+      "officialPublisherEvidenceUrl": "https://www.gov.pl/web/urpl/rejestr-produktow-leczniczych3",
+      "catalogCandidateUrl": "https://dane.gov.pl/pl/dataset/397,rejestr-produktow-leczniczych",
+      "publishedTerms": null,
+      "artifactLineageStatus": "unverified",
+      "note": "Registry publication confirmed; dataset-specific reuse terms were not retrievable in this review. A public download does not establish unrestricted reuse of linked PDF content."
+    }
+  ]
+}

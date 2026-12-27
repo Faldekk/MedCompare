@@ -65,12 +65,13 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Root README poprawiony lokalnie; dokument implementacyjny wskazuje dokument główny.
 - [x] Dodano jawne ograniczenia, rozróżnienie importu/weryfikacji oraz zakresu offline.
 - [x] Audyt snapshotu i zewnętrzny manifest v1 z checksumą, migracjami, licznikami i etykietami źródeł; bez dopisywania danych do SQLite.
-- [ ] Zatwierdzić i wypchnąć te zmiany, następnie sprawdzić README widoczne na GitHub.
+- [x] Zmiany P0/P1 zatwierdzone i wypchnięte jako `39bd1a1`; hosted Windows CI zielony (172/12). Bieżące uzupełnienia P0.3 są lokalne do osobnej publikacji.
 - [ ] Potwierdzić konkretne pliki wejściowe: źródło, upstream release/dump date, hash, importer i warunki redystrybucji.
 - [ ] Uzupełnić brakujące metadane importu w nowym przepływie. `schema_migrations` nadal służy wyłącznie wersji schematu.
-- [ ] Określić warunki DDInter, ICD/WHO, EMA i RPL osobno. Etykieta `WHO ICD-11 PL prerelease` nie dowodzi oficjalnej publikacji tłumaczenia.
+- [x] Przejrzano warunki DDInter, WHO ICD-11, polskiego tłumaczenia i EMA. Dla RPL potwierdzono publikację rejestru, ale nie warunki konkretnego zasobu. Rozdzielono potwierdzone warunki rodziny źródła od niepotwierdzonego pochodzenia lokalnego artefaktu; rejestr CSV zawiera hashe i liczniki. Szczegóły: `documentation/DATA_PROVENANCE.md`.
 - [ ] Autor wybiera licencję **kodu**; dodać LICENSE, informację o zależnościach i odrębne notices danych.
-- [ ] Dodać SECURITY.md i DISCLAIMER.md: prywatne zgłaszanie błędów, zasady danych pacjentów, zakres narzędzia.
+- [x] Dodano root SECURITY.md i DISCLAIMER.md PL/EN: granice WPF/API/RAG, zasady danych pacjentów i raportowania, brak obietnic klinicznych/regulacyjnych. Skill define-security-policy wskazał wymóg jawnego opisu invariants i ograniczeń; nie dodano wykluczeń klas podatności.
+- [ ] Autor wybiera prywatny kanał zgłoszeń; GitHub private vulnerability reporting było wyłączone w czasie odczytu. Nie publikować exploit details i nie deklarować nieistniejącego kanału/SLA.
 - [ ] Wstawić 1–2 zanonimizowane screenshoty rzeczywistego UI, bez fikcyjnych odpowiedzi, danych pacjentów i prywatnych ścieżek.
 - [ ] Uzgodnić branding. Do czasu technicznego rename'u dokumentować różnicę MedCompare / ClinicDaddy / DrugCompare; nie robić masowej zmiany namespace'ów w PR ze schematem.
 - [ ] About GitHub: krótki opis prototypu/offline WPF, bez deklaracji uniwersalnego narzędzia dla lekarzy.
@@ -84,7 +85,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Testy fixture/temp SQLite; test WPF nie uruchamia produkcyjnego App/startupu.
 - [x] Wymagane SQL-e wersjonowane i sprawdzane w outputach WPF, testów i Snapshot.
 - [x] TRX jako jedyny artifact, uprawnienie contents:read, pełne SHA akcji, brak importów/pakowania/publikacji.
-- [ ] Opublikować workflow i potwierdzić pierwszy zielony run na GitHub-hosted Windows. Lokalny test świeżego klona nie zastępuje testu hostowanego.
+- [x] Workflow opublikowany; pierwszy hosted run [52165098144](https://github.com/Faldekk/MedCompare/actions/runs/52165098144) dla `39bd1a1` zielony: 172 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń.
 - [ ] Golden set RAG: prawidłowe i błędne ID, literalne cytaty, powtórzenia źródeł, negacje/warunki, brak dowodów, źródła robocze, DDInter osobno.
 - [ ] Opt-in live Ollama i audyt snapshotu pozostają osobnym przebiegiem, nigdy wymaganym zwykłym CI.
 

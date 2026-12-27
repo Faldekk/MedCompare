@@ -28,6 +28,8 @@ Fresh-clone verifier tworzy prywatny indeks i tymczasowy commit kandydata z bie�
 
 English: Windows-hosted CI restores and builds the complete .NET 10 solution and runs offline fixture tests. SQL tracking/output guards and skipped operational-test checks are shared with local fresh-clone verification. Only TRX results are uploaded; no database, local configuration, model, packaging or deployment is included. A local pass is not a hosted GitHub Actions run.
 
+Pierwszy run hostowany został następnie potwierdzony: [52165098144](https://github.com/Faldekk/MedCompare/actions/runs/52165098144), commit `39bd1a1`, success; 172 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń. Informacje poniżej opisują wcześniejszy etap lokalny, nie bieżący brak CI.
+
 ## Wynik lokalny — 2026-12-27
 
 Końcowy świeży klon: `reports/clean-clone-20261227-210702-2c068a41/result.json`. SDK 10.0.405 przygotowano w ignorowanym `reports/dotnet10`, ponieważ system udostępniał tylko SDK 8 i 11. PATH/DOTNET_ROOT zmieniono wyłącznie w procesie weryfikacji, bez konfiguracji systemowej. Build sześciu projektów: 0 błędów/ostrzeżeń; testy: **172 passed, 12 skipped, 0 failed**. Guard potwierdził niewykonanie wszystkich 12 testów operacyjnych. Pięć SQL-i było wersjonowanych i skopiowanych do wymaganych outputów, a bootstrap i audyt pustego schematu przeszły. Brak lokalnej bazy/configu w klonie. Nie uruchomiono Ollama, importu, indeksowania ani pakowania. Workflow nie był jeszcze wykonywany na GitHubie.
