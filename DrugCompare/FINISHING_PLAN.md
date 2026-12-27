@@ -1,46 +1,128 @@
-# Plan domknięcia / Completion plan
+# Plan poprawy MedCompare / Improvement plan
 
-## P0 — bieżące dane i RAG / Current data and RAG
+Stan weryfikacji: 2026-12-27. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-- [x] Indeks ukończony: 195816 unikalnych wektorów, pokrycie 282678/282678 chunków. Nie powtarzać importu ani pełnego indeksowania bez potrzeby.
-- [x] Potwierdzono pokrycie przez `GetCoverageAsync`, nie tylko licznik postępu.
-- [x] Kontrole integralności, kluczy obcych i FTS przeszły po imporcie.
-- [x] Trzy pytania na rzeczywistej Ollama przeszły: ibuprofen/ketorolac, Ibuprom/diclofenac, amlodipine/clarithromycin. Raporty pozostają lokalne w ignorowanym `reports/`.
-- [ ] Sprawdzić pozostałe braki importu względem aktualnej bazy. Przejście 20 partii nie oznacza przejścia całego rejestru; pominięcia mogą się powtarzać.
-- [ ] Uzupełnić selekcję kolejnych partii o trwałą listę pominiętych pozycji i ich przyczyn, aby nie wybierać ich ponownie w każdej partii.
-- [ ] Rozdzielić niedostępne PDF, brak sekcji/OCR i błędy dekodowania. Nie nadawać automatycznie statusu zatwierdzenia.
-- [ ] Przeprowadzić przegląd znaczenia dowodów i rozszerzać katalog klas wyłącznie z jawnym źródłem i testami negatywnymi; zachować rozróżnienie postaci i drogi podania.
+Ostatnia regresja na świeżym lokalnym klonie kandydata zmian: 164 zaliczone, 12 testów operacyjnych pominiętych, 0 błędów. Build wszystkich 6 projektów i utworzenie pustej bazy z 5 migracjami przeszły. Nie jest to jeszcze opublikowany commit main. Szczegóły: [schemat i weryfikacja](database/README.md).
 
-## P1 — aplikacja / Application acceptance
+## Zasady wykonania
 
-- [ ] Pełna regresja Release oraz manualne testy UI przy małym oknie, długich odpowiedziach, anulowaniu i awarii Ollama.
-- [ ] Backup/restore: test na kopii danych, także blokady SQLite i kopia przed nadpisaniem.
-- [ ] Test pierwszego uruchomienia bez bazy i brakujących modeli; czytelne instrukcje bazy startowej i jej pochodzenia/licencji.
-- [ ] Test portable na czystym Windows bez SDK .NET.
-- [ ] Spójny branding ClinicDaddy, informacje o wersji i ograniczeniach klinicznych.
+- Nigdy nie używać aktywnej bazy do testów, audytów, publikacji ani jako zapisywalnego montowania Dockera.
+- Nie wykonywać importu, pełnego indeksowania ani pakowania tylko po to, aby sprawdzić build.
+- Nie usuwać automatycznie duplikatów, nie podnosić statusów źródeł i nie traktować braku wyniku jako bezpieczeństwa.
+- DDInter pozostaje oddzielone od wypowiedzi modelu; cytaty muszą być dosłowne, a `needs_review` jawne.
+- Osobny commit/PR na każdy etap; zakres zmian i raport testów mają być możliwe do odtworzenia.
+- Licencja kodu nie oznacza licencji na połączoną bazę danych.
+- Przepisywanie historii i force push wymagają oddzielnej, wyraźnej zgody oraz backupu.
 
-## P2 — porządki / Repository cleanup
+## Zweryfikowany stan i porównanie handoffu
 
-- [ ] Po końcowych testach przenieść zakończone raporty, zachowując ich manifesty i ścieżki do backupów.
-- [x] Wydzielono testy kontraktowe i operacyjne, zachowując kompilację i regresję.
-- [ ] Ujednolicić odpowiedzialności `Features`, wspólnych `Views` i `ViewModels`, bez masowego przenoszenia XAML na ślepo.
-- [x] README PL/EN opisuje aktualną architekturę, stan danych i granice backendu.
+| Twierdzenie / zadanie | Weryfikacja obecnego stanu |
+| --- | --- |
+| SQL nie jest wersjonowany | Naprawione lokalnie: wąskie wyjątki `.gitignore`, pięć SQL-i sprawdzonych w świeżym klonie kandydata. |
+| Schemat pozwala odtworzyć wszystkie tabele | Tak dla nowej pustej bazy: migracja `000_core_schema` uzupełnia tabele podstawowe; brak seed danych pozostaje jawny. |
+| `LIMIT 1` po ID jest niedeterministyczny | **Potwierdzone w kodzie.** Brak `ORDER BY`; ścieżka po nazwach ma ranking severity, ale także wymaga stabilnego tie-breakera i spójnej obsługi zapisu severity. |
+| Duplikaty w rzeczywistych danych | **Nie znaleziono w audytowanej kopii.** 627 553 rekordy = 627 553 nieukierunkowane pary; wszystkie a&lt;b; duplikatów, konfliktów, par własnych, NULL i brakujących substancji: 0. |
+| Symetria zapytań | Zapis kanoniczny nie wymaga osobnych rekordów B–A. Próba 100 par przez rzeczywiste repozytorium: 0 różnic między A–B i B–A. |
+| Normalizacja myślników | **Potwierdzony problem P0.** 65/3 628 zapisanych `normalized_name` nie odpowiada transformacji fallbacku; wszystkie 65 zawierają myślnik zamieniany na spację. Nie oznacza to awarii ścieżki po ID. |
+| README root jest nieaktualny / pusty `select` | Poprawione **lokalnie**: root README PL/EN opisuje .NET 10, SQLite, RAG i Docker; pusty plik usunięto. Pozostaje commit i weryfikacja opublikowanej gałęzi. |
+| Dwa rozwiązania / brak summary | Już rozwiązane w `41247ee`: jeden główny `DrugCompare.sln`, 6 projektów, krótkie summary [1]/[2], źródła poniżej i DDInter osobno. |
+| Wersjonowanie bazy nie istnieje | Częściowo błędne: istnieje `schema_migrations`. Brakowało kompletnego manifestu pochodzenia datasetów; narzędzie i manifest odczytowy dodano lokalnie. |
+| Należy deduplikować PostgreSQL/SQLite | **Nieaktualne.** SQLite jest runtime aplikacji; nie znaleziono obecnych repozytoriów PostgreSQL. |
+| Licencja DDInter znana wyłącznie z third party | Sprawdzono pierwotne [warunki DDInter 2.0](https://ddinter2.scbdd.com/terms/): CC BY-NC-SA 4.0. Pochodzenie konkretnego eksportu i pozostałe licencje nadal wymagają weryfikacji. |
+| Duże pliki historyczne | Potwierdzono 3 bloby: EXE 71 960 313 B i dwa ZIP-y 97 680 055 B / 87 509 787 B. Lokalne loose objects to ok. 244 MiB, nie potwierdzono wartości 153 MB z handoffu. Historia nie została zmieniona. |
+| CI / licencja kodu | Dodano lokalnie Windows/.NET 10 workflow i wspólny skrypt CI; świeży klon przechodzi 172 testy, 12 live pominiętych. Pierwszy run hostowany czeka na publikację. Wybór licencji kodu nadal należy do autora. |
 
-## P3 — Docker / Backend extraction
+Dowód danych: [manifest audytowanej kopii](documentation/datasets/audited-snapshot.manifest.json), [format i powtórzenie audytu](documentation/datasets/README.md). Hash przed/po: `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`. To wynik tej kopii, nie gwarancja dotycząca przyszłych importów ani aktywnej bazy użytkownika.
 
-1. Obecny projekt `net10.0-windows` z `UseWPF=true` pozostaje klientem Windows. Backend używa `net10.0`; Docker SDK/ASP.NET 10. WPF nie jest serwisem Linux.
-2. Etap przygotowany: `compose.yaml` uruchamia wyłącznie Ollama, na localhost:11435, z osobnym wolumenem modeli. Nie montuje aktywnej bazy ani nie zmienia usług hosta.
-3. Wykonano: niezależny `Backend/Core`, adaptery `Backend/Sqlite`, host API odczytowego i eksporter snapshotów. WPF używa tych samych bibliotek; zachowuje wyłączne prawo zapisu aktywnej bazy.
-4. Wydzielić API/worker do importu, indeksowania i retrieval. Dodać trwały rejestr zadań, postęp, anulowanie, limity, retry i idempotencję.
-5. Określić jednego właściciela zapisów SQLite. Nie udostępniać jednego aktywnego pliku niezależnym pisarzom WPF i kontenera; alternatywnie zaplanować osobną migrację do serwera bazy.
-6. Przed wystawieniem API poza localhost: uwierzytelnianie, autoryzacja, limity zasobów, zasady danych pacjentów i sekretów.
-7. Dockerfile, build Linux i test HTTP kontenera na kopii przeszły. Snapshot eksportowany ze źródła WAL jest normalizowany do samodzielnego pliku DELETE. Pozostaje weryfikacja restartu i aktualizacji. Host nie wykonuje migracji.
-8. Przypiąć sprawdzony obraz Ollama do wersji/digestu przed wydaniem; `latest` jest wyłącznie domyślną konfiguracją startową.
+## P0.1 — odtwarzalny schemat i świeży clone
 
-Nie wdrożono jeszcze konteneryzacji całej aplikacji ani migracji danych.
+- [x] Przejrzeć lokalne SQL-e pod kątem danych, dumpów i sekretów; zawierają DDL i triggery FTS.
+- [x] Dodać wąskie wyjątki od `*.sql`, bez odblokowywania eksportów.
+- [x] Dodać definicje ChPL/RAG i migracje 002–004.
+- [x] Uzupełnić bazowy DDL: PK, FK, indeksy i reguły NULL, bez danych klinicznych.
+- [x] Jawny bootstrap nowej bazy; zwykły desktop nadal wymaga datasetu.
+- [x] Testy inicjalizacji, ponownego startu, aktualizacji i rollbacku migracji; świeży klon przechodzi build oraz regresję.
+
+**Gotowe, gdy:** checkout/clone bez lokalnych plików ignorowanych buduje wszystkie 6 projektów i przechodzi testy; jawna baza tymczasowa otrzymuje cały wymagany schemat; migracje są idempotentne. Desktop bez seed datasetu pokazuje czytelny błąd, nie pozornie działającą pustą aplikację.
+
+## P0.2 — deterministyczne interakcje i zgodność nazw
+
+Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID, symetria i nieinwazyjna normalizacja. Początkowa blokada 64 par została wyjaśniona: duplikaty mają zgodne tożsamości DDInter. Resolver dopuszcza teraz te równoważne lokalne ID bez scalania i nadal odrzuca rzeczywiste niejednoznaczności. Sprawdzono 65/65 nazw na niezmienionej kopii (SHA-256 zgodny przed/po, integrity_check=ok): 520/520 prób po nazwach zgodnych z ID i 65 symetrycznych par po ID. Regresja: **170 zaliczonych, 12 pominiętych, 0 błędów**. [Reguły, ograniczenia i raport audytu](documentation/INTERACTION_LOOKUP.md).
+
+- [x] Wspólny ranking severity dla ID, nazw i sortowania, z case/whitespace i nieznanymi wartościami.
+- [x] Stabilny tie-breaker źródło/ID; nie jest klinicznym rozstrzygnięciem konfliktu.
+- [x] Fixture symetrii, konfliktów, źródeł, NULL i unknown.
+- [x] Wspólna normalizacja wejścia i zapisanych kluczy, bez zmiany danych.
+- [x] Audyt kolizji 65 nazw na kopii; aktywna baza nietknięta.
+- [x] Niezależne testy myślników oraz rzeczywiste ścieżki ID/nazwy sprawdzone na kopii.
+- [x] Wyjaśniono lokalne duplikaty na kopii: 1 689 grup po dwa ID, wspólne DDInter ID/nazwy, równe liczby referencji. Nowy resolver dopuszcza równoważne ID bez scalania. 65/65 nazw i 520 prób po nazwach zgodnych z ID; 160 235 grup para-upstream/źródło bez konfliktów severity. Hash kopii bez zmian. Szczegóły w `documentation/INTERACTION_LOOKUP.md`.
+- [ ] Pozostaje osobny UX dla rzeczywiście sprzecznych/brakujących upstream ID i odtworzenie historycznego importu; nie jest to powód blokowania rozpoznanych równoważnych rekordów DDInter.
+
+**Gotowe, gdy:** wynik nie zależy od kolejności INSERT ani kierunku pary; testy konfliktów wybierają jawnie określony wynik; 65 wskazanych nazw ma sprawdzoną ścieżkę dopasowania bez utraty ID i bez klinicznego komunikatu „bezpieczne”.
+
+## P0.3 — pochodzenie, uprawnienia i dokumentacja portfolio
+
+- [x] Root README poprawiony lokalnie; dokument implementacyjny wskazuje dokument główny.
+- [x] Dodano jawne ograniczenia, rozróżnienie importu/weryfikacji oraz zakresu offline.
+- [x] Audyt snapshotu i zewnętrzny manifest v1 z checksumą, migracjami, licznikami i etykietami źródeł; bez dopisywania danych do SQLite.
+- [ ] Zatwierdzić i wypchnąć te zmiany, następnie sprawdzić README widoczne na GitHub.
+- [ ] Potwierdzić konkretne pliki wejściowe: źródło, upstream release/dump date, hash, importer i warunki redystrybucji.
+- [ ] Uzupełnić brakujące metadane importu w nowym przepływie. `schema_migrations` nadal służy wyłącznie wersji schematu.
+- [ ] Określić warunki DDInter, ICD/WHO, EMA i RPL osobno. Etykieta `WHO ICD-11 PL prerelease` nie dowodzi oficjalnej publikacji tłumaczenia.
+- [ ] Autor wybiera licencję **kodu**; dodać LICENSE, informację o zależnościach i odrębne notices danych.
+- [ ] Dodać SECURITY.md i DISCLAIMER.md: prywatne zgłaszanie błędów, zasady danych pacjentów, zakres narzędzia.
+- [ ] Wstawić 1–2 zanonimizowane screenshoty rzeczywistego UI, bez fikcyjnych odpowiedzi, danych pacjentów i prywatnych ścieżek.
+- [ ] Uzgodnić branding. Do czasu technicznego rename'u dokumentować różnicę MedCompare / ClinicDaddy / DrugCompare; nie robić masowej zmiany namespace'ów w PR ze schematem.
+- [ ] About GitHub: krótki opis prototypu/offline WPF, bez deklaracji uniwersalnego narzędzia dla lekarzy.
+
+**Gotowe, gdy:** świeży odbiorca widzi zgodne z kodem możliwości i ograniczenia, a każdy dataset ma sprawdzalne pochodzenie albo jawny status nieustalony. Brak uprawnień jest bramką blokującą dystrybucję bazy.
+
+## P1 — CI i powtarzalne testy
+
+- [x] Windows runner + .NET 10, root `DrugCompare.sln`, restore/build/test; `global.json` blokuje niejawne przejście do SDK 11.
+- [x] Wszystkie `CLINICDADDY_*` flagi operacyjne wyłączone; bez Ollama, produkcyjnej bazy, modeli i sekretów.
+- [x] Testy fixture/temp SQLite; test WPF nie uruchamia produkcyjnego App/startupu.
+- [x] Wymagane SQL-e wersjonowane i sprawdzane w outputach WPF, testów i Snapshot.
+- [x] TRX jako jedyny artifact, uprawnienie contents:read, pełne SHA akcji, brak importów/pakowania/publikacji.
+- [ ] Opublikować workflow i potwierdzić pierwszy zielony run na GitHub-hosted Windows. Lokalny test świeżego klona nie zastępuje testu hostowanego.
+- [ ] Golden set RAG: prawidłowe i błędne ID, literalne cytaty, powtórzenia źródeł, negacje/warunki, brak dowodów, źródła robocze, DDInter osobno.
+- [ ] Opt-in live Ollama i audyt snapshotu pozostają osobnym przebiegiem, nigdy wymaganym zwykłym CI.
+
+**Gotowe, gdy:** czysty checkout przechodzi powtarzalny Windows CI bez lokalnych danych autora. Zielony test cytatów nie jest określany jako walidacja kliniczna.
+
+## P2 — DX, dystrybucja i stan bazy
+
+- [x] Jeden launcher offline-first z jawnym `-Prepare`, profil kopii, API read-only, kontrola readiness i hasha.
+- [x] Istnieje skrypt publikacji portable z jawnym snapshotem; nie pisać drugiego konkurencyjnego skryptu.
+- [ ] Rozszerzyć istniejący publish o ZIP, SHA-256, manifest wersji aplikacji/danych i kontrolę kompletności. Bez prywatnych ustawień.
+- [ ] Pakować bazę dopiero po weryfikacji praw; alternatywnie paczka bez danych z instrukcją legalnego pozyskania.
+- [ ] Test clean Windows bez SDK. Dotychczasowy lokalny test self-contained i Windows Home bez Sandbox nie zaliczają tej bramki.
+- [ ] Database Status: ścieżka aktualnej kopii/profilu, liczniki tabel, zaobserwowane importy, status manifestu i pokrycie indeksu — bez prezentowania daty importu jako daty upstream.
+- [ ] Jeśli importer ma wrócić: powtarzalne wejścia, manifest, raport błędów, idempotencja i lista trwałych pominięć. Nie przywracać wyłączonego importu EMA/DDInter bez osobnego zakresu.
+- [ ] Aktualny build/test API/Scout przed wydaniem; nie prezentować historycznego skanu jako bieżącego wyniku.
+
+**Gotowe, gdy:** użytkownik może uruchomić przygotowaną aplikację offline i wie, jakich danych/modeli brakuje, a paczka daje się odtworzyć z kontrolowanych wejść.
+
+## P3 — kontrolowane porządki i rozwój
+
+- [ ] Duże bloby Git: najpierw backup/bundle, lista dotkniętych refs i uzgodnienie z użytkownikami klonów.
+- [ ] Dopiero po osobnej zgodzie rozważyć filter-repo/force push i instrukcję ponownego klonowania. Brak tej operacji nie blokuje naprawy logiki ani CI.
+- [ ] Techniczny rename w oddzielnym etapie: assembly, namespace, XAML, skrypty, Docker i kompatybilność istniejącego katalogu danych. Nie przenosić automatycznie aktywnej bazy.
+- [ ] Nowy Drug Explorer / RPL → Interaction Checker po P0/P1, z testami niejednoznacznych składów.
+- [ ] Dalsze wydzielanie API/workerów: trwałe zadania, retry, limity, anulowanie, jeden właściciel zapisu. Nie uruchamiać niezależnych pisarzy SQLite.
+- [ ] Uwierzytelnianie i limity przed wystawieniem API poza localhost.
+
+## Kolejność proponowanych PR-ów
+
+1. **P0.1:** wersjonowane SQL + pełny bazowy DDL + testy świeżego środowiska.
+2. **P0.2:** deterministyczny wybór interakcji + zgodność normalizacji + regresja kopii.
+3. **P0.3:** zatwierdzenie dokumentacji/manifestu, decyzje licencyjne i screenshoty.
+4. **P1:** Windows CI oparte na czystym checkout.
+5. **P2:** stan danych i powtarzalna publikacja, dopiero po zgodzie na pakowanie.
+6. **P3:** historia Git i branding jako osobne, kontrolowane operacje.
 
 ## English summary
 
-The import batch loop and embedding index completed: 6255 documents, 282678 chunks and 195816 unique vectors, with full chunk coverage. Integrity checks and the three live Ollama regression questions passed after retrieval filtering was fixed. Remaining priorities are clinical evidence review, unresolved import errors, portable Windows acceptance and manual UI checks.
+The handoff correctly identifies missing tracked SQL and nondeterministic ID lookup. The snapshot audit found 627,553 canonical, unique pairs with no duplicate/conflicting/self/orphan rows and no direction mismatch in a 100-pair repository sample. However, 65 stored substance keys conflict with the current hyphen-to-space input normalization. Treat schema reproducibility and name/selection semantics as P0.
 
-The base Compose file runs Ollama; overlays add a read-only snapshot API. Core and SQLite libraries are extracted and shared by WPF and Host. WPF remains the only active database writer. The exporter creates a new, integrity-checked snapshot. Local build, regression and HTTP checks passed; Docker image/runtime validation is blocked by the unavailable engine. Authentication, workers and container acceptance remain outstanding. Never mount the live desktop database into an independent writer container.
+Root README cleanup and a read-only external dataset manifest are local changes, not yet proof of an updated published branch. Published DDInter 2.0 terms specify CC BY-NC-SA 4.0; specific dump provenance, other data licences and the author's code licence are separate decisions. Windows CI follows schema repair. Packaging, history rewrite, force push, technical renaming and new product features are not authorized merely by this plan.

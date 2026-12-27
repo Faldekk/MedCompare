@@ -35,6 +35,9 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
 
         await using var connection = _connectionFactory.CreateConnection();
         await connection.OpenAsync();
+        // Connection-local functions keep input and stored legacy keys equivalent without rewriting data.
+        connection.CreateFunction<string?, string>("interaction_name", Normalize, isDeterministic: true);
+        connection.CreateFunction<string?, int>("interaction_severity", GetSeverityScore, isDeterministic: true);
 
         System.Diagnostics.Debug.WriteLine($"INTERACTION DB: {connection.DataSource}");
         System.Diagnostics.Debug.WriteLine(
@@ -57,6 +60,9 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
                     continue;
                 }
 
+                // Known IDs are authoritative; do not substitute a similarly named substance.
+                if (first.DatabaseId.HasValue && second.DatabaseId.HasValue) continue;
+
                 var byName = await FindInteractionByNormalizedNameAsync(connection, first, second);
 
                 if (byName is not null)
@@ -70,6 +76,9 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
 
         return results
             .OrderByDescending(x => GetSeverityScore(x.Severity))
+            .ThenBy(x => x.SubstanceA, StringComparer.Ordinal)
+            .ThenBy(x => x.SubstanceB, StringComparer.Ordinal)
+            .ThenBy(x => x.Source, StringComparer.Ordinal)
             .ToList();
     }
 
@@ -103,6 +112,9 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
                     si.substance_a_id = @second_id
                     AND si.substance_b_id = @first_id
                 )
+            ORDER BY interaction_severity(si.severity) DESC,
+                lower(trim(coalesce(si.source, ''))) COLLATE BINARY,
+                coalesce(si.source, '') COLLATE BINARY, si.id
             LIMIT 1;
             """;
 
@@ -141,7 +153,11 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             return null;
         }
 
-        const string sql = """
+        var firstIds = await ResolveNameIdsAsync(connection, firstName, first.DatabaseId);
+        var secondIds = await ResolveNameIdsAsync(connection, secondName, second.DatabaseId);
+        if (firstIds.Count == 0 || secondIds.Count == 0 || firstIds.Intersect(secondIds).Any()) return null;
+
+        var sql = """
             SELECT
                 si.id,
                 si.severity,
@@ -153,30 +169,27 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             JOIN active_substances b ON b.id = si.substance_b_id
             WHERE
                 (
-                    a.normalized_name = @first_name
-                    AND b.normalized_name = @second_name
+                    a.id IN (FIRST_IDS)
+                    AND b.id IN (SECOND_IDS)
                 )
                 OR
                 (
-                    a.normalized_name = @second_name
-                    AND b.normalized_name = @first_name
+                    a.id IN (SECOND_IDS)
+                    AND b.id IN (FIRST_IDS)
                 )
             ORDER BY
-                CASE
-                    WHEN si.severity IN ('Contraindicated', 'X', 'x') THEN 5
-                    WHEN si.severity IN ('Major', 'D', 'd') THEN 4
-                    WHEN si.severity IN ('Moderate', 'C', 'c') THEN 3
-                    WHEN si.severity IN ('Minor', 'B', 'b') THEN 2
-                    WHEN si.severity IN ('A', 'a') THEN 1
-                    ELSE 0
-                END DESC
+                interaction_severity(si.severity) DESC,
+                lower(trim(coalesce(si.source, ''))) COLLATE BINARY,
+                coalesce(si.source, '') COLLATE BINARY, si.id
             LIMIT 1;
             """;
 
         await using var command = connection.CreateCommand();
-        command.CommandText = sql;
-        command.Parameters.AddWithValue("@first_name", firstName);
-        command.Parameters.AddWithValue("@second_name", secondName);
+        var firstParameters = firstIds.Select((_, i) => "@first" + i).ToArray();
+        var secondParameters = secondIds.Select((_, i) => "@second" + i).ToArray();
+        command.CommandText = sql.Replace("FIRST_IDS", string.Join(",", firstParameters)).Replace("SECOND_IDS", string.Join(",", secondParameters));
+        for (var i = 0; i < firstIds.Count; i++) command.Parameters.AddWithValue(firstParameters[i], firstIds[i]);
+        for (var i = 0; i < secondIds.Count; i++) command.Parameters.AddWithValue(secondParameters[i], secondIds[i]);
 
         await using var reader = await command.ExecuteReaderAsync();
 
@@ -186,6 +199,24 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         }
 
         return BuildResult(reader, "name fallback");
+    }
+
+    internal static async Task<List<long>> ResolveNameIdsAsync(SqliteConnection connection, string key, long? knownId = null)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT id,name,ddinter_id FROM active_substances WHERE interaction_name(normalized_name)=@key ORDER BY id";
+        command.Parameters.AddWithValue("@key", key);
+        var candidates = new List<(long Id, string Name, string Identity)>();
+        await using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync()) candidates.Add((reader.GetInt64(0), reader.GetString(1), reader.IsDBNull(2) ? "" : reader.GetString(2).Trim()));
+        if (knownId.HasValue) return candidates.Any(c => c.Id == knownId.Value) ? [knownId.Value] : [];
+        if (candidates.Count <= 1) return candidates.Select(c => c.Id).ToList();
+        // Same upstream identity is an alias between local rows, NOT a database merge.
+        // A name alone, a missing upstream ID, or conflicting IDs never establishes equivalence.
+        var identity = candidates[0].Identity;
+        if (!System.Text.RegularExpressions.Regex.IsMatch(identity, @"^DDInter[0-9]+$", System.Text.RegularExpressions.RegexOptions.CultureInvariant)
+            || candidates.Any(c => c.Identity != identity || Normalize(c.Name) != key)) return [];
+        return candidates.Select(c => c.Id).ToList();
     }
 
     private static InteractionResult BuildResult(SqliteDataReader reader, string matchMode)
@@ -205,18 +236,16 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         };
     }
 
-    private static string Normalize(string value)
+    internal static string Normalize(string? value)
     {
-        return value
-            .Trim()
-            .ToLowerInvariant()
-            .Replace("_", " ")
-            .Replace("-", " ");
+        return string.Join(" ", (value ?? "").ToLowerInvariant()
+            .Replace('_', ' ').Replace('-', ' ')
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
 
-    private static int GetSeverityScore(string severity)
+    private static int GetSeverityScore(string? severity)
     {
-        var value = severity.Trim().ToLowerInvariant();
+        var value = severity?.Trim().ToLowerInvariant();
 
         return value switch
         {
@@ -224,7 +253,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             "major" => 4,
             "moderate" => 3,
             "minor" => 2,
-            "unknown" => 1,
+            "unknown" => 0,
             "x" => 5,
             "d" => 4,
             "c" => 3,

@@ -1,4 +1,4 @@
-param([switch]$ContractsOnly)
+param([switch]$ContractsOnly, [switch]$NoBuild, [switch]$NoRestore)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $solutionPath = Join-Path (Split-Path -Parent $projectRoot) 'DrugCompare.sln'
@@ -11,6 +11,8 @@ foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*')
 try {
     $arguments = @('test', $solutionPath, '-c', 'Release', '-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false', '--logger', 'trx', '--results-directory', (Join-Path $projectRoot 'TestResults'))
     if ($ContractsOnly) { $arguments += @('--filter', 'TestCategory=Deterministic') }
+    if ($NoBuild) { $arguments += '--no-build' }
+    if ($NoRestore) { $arguments += '--no-restore' }
     & dotnet @arguments
     $testExitCode = $LASTEXITCODE
 } finally {

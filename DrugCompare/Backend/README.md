@@ -1,5 +1,15 @@
 # Backend — etap 1 / Stage 1
 
+## Audyt datasetów i manifest kopii
+
+Narzędzie Snapshot obsługuje także odczytowy audyt par i manifest JSON, bez migracji i zmiany rekordów:
+
+```powershell
+dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- audit C:\Copies\snapshot.db C:\Reports\new-manifest.json
+```
+
+Polecenie wykonuj z katalogu aplikacji. Wymaga samodzielnej kopii bez WAL/SHM oraz nowego pliku wyjściowego. Porównuje hash przed/po i nie uruchamia produkcyjnego inicjalizatora. [Format manifestu, wyniki i ograniczenia](../documentation/datasets/README.md). To nie jest narzędzie deduplikacji ani zatwierdzania danych klinicznych.
+
 ## Runtime .NET 10 LTS
 
 Wszystkie projekty backendu używają `net10.0`, WPF i testy `net10.0-windows`. Docker buduje przez oficjalne SDK 10 i uruchamia ASP.NET 10; aktualny domyślny wariant obrazu bazuje na Ubuntu. Warstwa APT aktualizuje pakiety w tej samej dystrybucji. Nie dodano migracji bazy ani nowego właściciela zapisów. Starsze sekcje poniżej opisują historię wydzielania backendu; bieżący wynik Scout i digest są w [DOCKER_SCOUT_FIXES.md](../documentation/checkpoints/DOCKER_SCOUT_FIXES.md).

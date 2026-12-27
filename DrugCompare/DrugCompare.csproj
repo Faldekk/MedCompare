@@ -10,6 +10,10 @@
 
 	<ItemGroup>
 		<Compile Remove="Backend\**" />
+		<Compile Remove="reports\**" />
+		<Page Remove="reports\**" />
+		<EmbeddedResource Remove="reports\**" />
+		<None Remove="reports\**" />
 		<Compile Remove="Infrastructure\SQLite\**\*.cs" />
 		<ProjectReference Include="Backend\Sqlite\ClinicDaddy.Backend.Sqlite.csproj" />
 		<EmbeddedResource Remove="Backend\**" />
@@ -48,14 +52,6 @@
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</None>
-  <None Update="database\schema_sqlite.sql">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-  </None>
-  <None Update="database\migrations\**\*.sql">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-  </None>
 	</ItemGroup>
 
 	<ItemGroup>

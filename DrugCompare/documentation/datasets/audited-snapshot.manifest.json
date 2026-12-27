@@ -1,0 +1,208 @@
+{
+  "formatVersion": 1,
+  "createdUtc": "2026-12-27T14:20:46.4634433Z",
+  "snapshot": {
+    "fileName": "docker-standalone-20261222-153104.db",
+    "bytes": 1192546304,
+    "sha256": "8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73"
+  },
+  "schemaMigrations": [
+    "001_knowledge_base",
+    "002_knowledge_clinical_metadata",
+    "003_review_metadata",
+    "004_section_aware_chunking"
+  ],
+  "datasets": [
+    {
+      "table": "active_substances",
+      "rows": 3628,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": null,
+      "observedImportLexicalMax": null,
+      "observedSources": [
+        {
+          "value": "DDInter 2.0",
+          "rows": 3628
+        }
+      ],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "substance_interactions",
+      "rows": 627553,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": null,
+      "observedImportLexicalMax": null,
+      "observedSources": [
+        {
+          "value": "DDInter 2.0",
+          "rows": 627553
+        }
+      ],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "icd_codes",
+      "rows": 34222,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": "2026-06-14 00:58:36",
+      "observedImportLexicalMax": "2026-06-14 00:58:36",
+      "observedSources": [
+        {
+          "value": "WHO ICD-11 PL prerelease",
+          "rows": 34222
+        }
+      ],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "polish_drug_registry_items",
+      "rows": 22785,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": "2026-06-14 00:59:04",
+      "observedImportLexicalMax": "2026-06-14 00:59:04",
+      "observedSources": [
+        {
+          "value": "RPL",
+          "rows": 22785
+        }
+      ],
+      "observedSourceVersions": [
+        {
+          "value": "2026-06-13 / 6.0.0",
+          "rows": 22785
+        }
+      ]
+    },
+    {
+      "table": "drugs",
+      "rows": 107165,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": null,
+      "observedImportLexicalMax": null,
+      "observedSources": [
+        {
+          "value": "EMA",
+          "rows": 107165
+        }
+      ],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "drug_active_substances",
+      "rows": 88392,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": null,
+      "observedImportLexicalMax": null,
+      "observedSources": [],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "chpl_documents",
+      "rows": 6255,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": "2026-07-24T09:18:36.0992887Z",
+      "observedImportLexicalMax": "2026-12-22T01:45:23.8742743Z",
+      "observedSources": [],
+      "observedSourceVersions": []
+    },
+    {
+      "table": "knowledge_chunks",
+      "rows": 282678,
+      "provenanceStatus": "unverified",
+      "upstreamVersion": null,
+      "upstreamPublishedAt": null,
+      "sourceArtifactSha256": null,
+      "redistributionLicense": null,
+      "observedImportLexicalMin": null,
+      "observedImportLexicalMax": null,
+      "observedSources": [],
+      "observedSourceVersions": []
+    }
+  ],
+  "interactions": {
+    "counts": {
+      "totalRows": 627553,
+      "ascendingRows": 627553,
+      "descendingRows": 0,
+      "selfPairRows": 0,
+      "nullEndpointRows": 0,
+      "missingSubstanceRows": 0,
+      "emptySeverityRows": 0,
+      "uniqueNonSelfPairs": 627553,
+      "reciprocalPairs": 0,
+      "reciprocalPairsWithinSource": 0,
+      "severityConflictPairsAcrossAllSources": 0,
+      "severityConflictPairSourceGroups": 0,
+      "repeatedPairSourceSeverityGroups": 0,
+      "repeatedPairSourceSeverityExcessRows": 0,
+      "exactDuplicateGroups": 0,
+      "exactDuplicateExcessRows": 0,
+      "lookupSamplePairs": 100,
+      "lookupSampleMismatches": 0
+    },
+    "exactDuplicateColumns": [
+      "description",
+      "last_updated",
+      "management",
+      "severity",
+      "source",
+      "source_interaction_id",
+      "substance_a_id",
+      "substance_b_id"
+    ],
+    "severityConflictsWithinSource": [],
+    "duplicateExamples": []
+  },
+  "substanceNames": {
+    "available": true,
+    "counts": {
+      "rowsChecked": 3628,
+      "missingNormalizedNameRows": 0,
+      "storedNotInInputNormalFormRows": 65,
+      "nameToStoredMismatchRows": 65,
+      "storedHyphenRows": 65,
+      "storedUnderscoreRows": 0
+    },
+    "comparison": "Current interaction name fallback: Trim().ToLowerInvariant().Replace(\u0027_\u0027,\u0027 \u0027).Replace(\u0027-\u0027,\u0027 \u0027), ordinal comparison to stored normalized_name; no data was changed."
+  },
+  "limitations": [
+    "Read-only technical audit, not clinical validation; no rows were repaired or deduplicated.",
+    "Upstream release dates, versions, input hashes and redistribution licences remain unverified unless independently documented.",
+    "Observed import timestamps/source labels are not verified upstream publication dates or releases.",
+    "Import min/max values are raw lexicographic SQL bounds, not chronological dates; stored timestamp formats may differ.",
+    "Observed source/version distributions include at most 50 labels, ordered by row count.",
+    "Pair grouping excludes null endpoints and self-pairs; invalid foreign keys are reported separately.",
+    "Severity conflict comparison uses lower(trim(coalesce(severity,\u0027\u0027))); source identity remains exact, including NULL.",
+    "Multiple independent sources or different descriptions are not automatically duplicate clinical evidence.",
+    "The database checksum is external to SQLite and must not be stored inside the hashed database."
+  ]
+}

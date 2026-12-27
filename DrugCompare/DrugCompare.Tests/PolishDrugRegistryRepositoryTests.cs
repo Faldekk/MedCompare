@@ -225,7 +225,7 @@ public sealed class PolishDrugRegistryRepositoryTests
             {
                 await connection.OpenAsync();
                 await using var command = connection.CreateCommand();
-                command.CommandText = "CREATE TABLE polish_drug_registry_items (id INTEGER PRIMARY KEY);";
+                command.CommandText = "CREATE TABLE bootstrap_marker (id INTEGER PRIMARY KEY);";
                 await command.ExecuteNonQueryAsync();
             }
 
@@ -236,7 +236,7 @@ public sealed class PolishDrugRegistryRepositoryTests
             await verified.OpenAsync();
             await using var verifyCommand = verified.CreateCommand();
             verifyCommand.CommandText = "SELECT COUNT(*) FROM schema_migrations;";
-            Assert.AreEqual(4L, Convert.ToInt64(await verifyCommand.ExecuteScalarAsync()));
+            Assert.AreEqual(5L, Convert.ToInt64(await verifyCommand.ExecuteScalarAsync()));
             verifyCommand.CommandText = "SELECT COUNT(*) FROM pragma_table_info('knowledge_chunks') WHERE name IN ('clinical_category', 'reviewed_by', 'parent_section_id', 'chunk_index');";
             Assert.AreEqual(4L, Convert.ToInt64(await verifyCommand.ExecuteScalarAsync()));
         }

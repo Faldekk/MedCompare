@@ -33,27 +33,32 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
                 source
             FROM active_substances
             WHERE
-                normalized_name = @normalized
-                OR normalized_name LIKE '%' || @normalized || '%'
-                OR name LIKE '%' || @query || '%'
-            ORDER BY
-                CASE
-                    WHEN normalized_name = @normalized THEN 0
-                    WHEN normalized_name LIKE @normalized || '%' THEN 1
-                    WHEN name LIKE @query || '%' THEN 2
-                    ELSE 3
-                END,
-                name
-            LIMIT 1;
+                id = @id;
             """;
 
         await using var connection = _connectionFactory.CreateConnection();
         await connection.OpenAsync();
+        connection.CreateFunction<string?, string>("interaction_name", SqliteInteractionRepository.Normalize, isDeterministic: true);
+        var ids = await SqliteInteractionRepository.ResolveNameIdsAsync(connection, normalized);
+        if (ids.Count == 0)
+        {
+            await using var exists = connection.CreateCommand();
+            exists.CommandText = "SELECT EXISTS(SELECT 1 FROM active_substances WHERE interaction_name(normalized_name)=@key)";
+            exists.Parameters.AddWithValue("@key", normalized);
+            var ambiguous = Convert.ToInt64(await exists.ExecuteScalarAsync()) != 0;
+            return new ActiveSubstanceItem
+            {
+                Name = query, NormalizedName = normalized,
+                Source = ambiguous
+                    ? "Niejednoznaczna nazwa — wybierz konkretną substancję z podpowiedzi"
+                    : "Nie znaleziono dokładnej nazwy w lokalnej bazie — wpis ręczny"
+            };
+        }
 
         await using var command = connection.CreateCommand();
         command.CommandText = sql;
-        command.Parameters.AddWithValue("@query", query);
-        command.Parameters.AddWithValue("@normalized", normalized);
+        // Equivalent local IDs have already passed the shared DDInter identity guard.
+        command.Parameters.AddWithValue("@id", ids[0]);
 
         await using var reader = await command.ExecuteReaderAsync();
 
@@ -65,7 +70,7 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
                 Name = query,
                 NormalizedName = normalized,
                 DDInterId = null,
-                Source = "Manual - not found in SQLite database"
+                Source = "Nie znaleziono dokładnej nazwy w lokalnej bazie — wpis ręczny"
             };
         }
 
@@ -160,7 +165,7 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
 
     private static string Normalize(string value)
     {
-        return value.Trim().ToLowerInvariant().Replace("_", " ").Replace("-", " ");
+        return SqliteInteractionRepository.Normalize(value);
     }
 
     private static string GetString(SqliteDataReader reader, string column)

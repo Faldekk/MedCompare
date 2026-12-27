@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MedCompare read-only snapshot dataset manifest, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "createdUtc", "snapshot", "schemaMigrations", "datasets", "interactions", "substanceNames", "limitations"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "createdUtc": { "type": "string", "format": "date-time" },
+    "snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fileName", "bytes", "sha256"],
+      "properties": {
+        "fileName": { "type": "string" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      }
+    },
+    "schemaMigrations": { "type": "array", "items": { "type": "string" } },
+    "datasets": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["table", "rows", "provenanceStatus", "upstreamVersion", "upstreamPublishedAt", "sourceArtifactSha256", "redistributionLicense", "observedImportLexicalMin", "observedImportLexicalMax", "observedSources", "observedSourceVersions"],
+        "properties": {
+          "table": { "type": "string" },
+          "rows": { "type": ["integer", "null"], "minimum": 0 },
+          "provenanceStatus": { "const": "unverified" },
+          "upstreamVersion": { "$ref": "#/$defs/nullableText" },
+          "upstreamPublishedAt": { "$ref": "#/$defs/nullableText" },
+          "sourceArtifactSha256": { "type": ["string", "null"], "pattern": "^[A-F0-9]{64}$" },
+          "redistributionLicense": { "$ref": "#/$defs/nullableText" },
+          "observedImportLexicalMin": { "$ref": "#/$defs/nullableText" },
+          "observedImportLexicalMax": { "$ref": "#/$defs/nullableText" },
+          "observedSources": { "$ref": "#/$defs/labels" },
+          "observedSourceVersions": { "$ref": "#/$defs/labels" }
+        }
+      }
+    },
+    "interactions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["counts", "exactDuplicateColumns", "severityConflictsWithinSource", "duplicateExamples"],
+      "properties": {
+        "counts": { "$ref": "#/$defs/counts" },
+        "exactDuplicateColumns": { "type": "array", "items": { "type": "string" } },
+        "severityConflictsWithinSource": { "type": "array", "maxItems": 20, "items": { "type": "object" } },
+        "duplicateExamples": { "type": "array", "maxItems": 20, "items": { "type": "object" } }
+      }
+    },
+    "substanceNames": {
+      "type": "object", "additionalProperties": false,
+      "required": ["available", "counts", "comparison"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "counts": { "$ref": "#/$defs/counts" },
+        "comparison": { "type": "string" }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "nullableText": { "type": ["string", "null"] },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "labels": { "type": "array", "maxItems": 50, "items": {
+      "type": "object", "additionalProperties": false, "required": ["value", "rows"],
+      "properties": { "value": { "$ref": "#/$defs/nullableText" }, "rows": { "type": "integer", "minimum": 0 } }
+    } }
+  }
+}

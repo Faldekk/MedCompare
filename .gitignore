@@ -54,6 +54,9 @@ appsettings.*.json
 
 # PostgreSQL local dumps / exports
 *.sql
+# Application schema only; keep database dumps/exports ignored.
+!DrugCompare/database/schema_sqlite.sql
+!DrugCompare/database/migrations/*.sql
 *.backup
 
 # =========================

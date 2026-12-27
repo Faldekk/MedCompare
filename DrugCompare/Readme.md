@@ -1,5 +1,9 @@
 # ClinicDaddy / DrugCompare
 
+> Dokument główny projektu: [MedCompare — README repozytorium](../README.md). Ten plik jest szczegółową instrukcją implementacji. MedCompare to nazwa repozytorium, ClinicDaddy pozostaje brandingiem UI, a DrugCompare nazwą techniczną projektu/EXE; nie są to oddzielne aplikacje.
+
+> Canonical project overview: [repository README](../README.md). This file contains implementation details. Dataset provenance and known gaps: [DATA_PROVENANCE.md](documentation/DATA_PROVENANCE.md).
+
 Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestru leków, ICD, interakcji i dokumentów ChPL, z wyszukiwaniem hybrydowym i opcjonalną Ollama.
 
 **Język / Language:** [Polski](#polski) · [English](#english)

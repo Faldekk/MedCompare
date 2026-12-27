@@ -7,6 +7,7 @@ public sealed class SqliteDatabaseInitializer
 {
     private static readonly (string Id, string RelativePath)[] Migrations =
     [
+        ("000_core_schema", "database/migrations/000_core_schema.sql"),
         ("001_knowledge_base", "database/schema_sqlite.sql"),
         ("002_knowledge_clinical_metadata", "database/migrations/002_knowledge_clinical_metadata.sql"),
         ("003_review_metadata", "database/migrations/003_review_metadata.sql"),
@@ -14,10 +15,12 @@ public sealed class SqliteDatabaseInitializer
     ];
 
     private readonly SqliteConnectionFactory _connectionFactory;
+    private readonly string _migrationRoot;
 
-    public SqliteDatabaseInitializer(SqliteConnectionFactory connectionFactory)
+    public SqliteDatabaseInitializer(SqliteConnectionFactory connectionFactory, string? migrationRoot = null)
     {
         _connectionFactory = connectionFactory;
+        _migrationRoot = Path.GetFullPath(migrationRoot ?? AppContext.BaseDirectory);
     }
 
     public async Task InitializeAsync()
@@ -35,7 +38,7 @@ public sealed class SqliteDatabaseInitializer
                 continue;
             }
 
-            var migrationPath = Path.Combine(AppContext.BaseDirectory, migration.RelativePath);
+            var migrationPath = Path.Combine(_migrationRoot, migration.RelativePath);
             if (!File.Exists(migrationPath))
             {
                 throw new FileNotFoundException("Nie znaleziono pliku migracji SQLite.", migrationPath);

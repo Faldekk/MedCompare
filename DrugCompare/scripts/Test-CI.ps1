@@ -1,0 +1,62 @@
+[CmdletBinding()]
+param()
+$ErrorActionPreference = 'Stop'
+$applicationRoot = Split-Path -Parent $PSScriptRoot
+$repositoryRoot = Split-Path -Parent $applicationRoot
+$solution = Join-Path $repositoryRoot 'DrugCompare.sln'
+$saved = @{}
+foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*') {
+    $saved[$entry.Name] = $entry.Value
+    [Environment]::SetEnvironmentVariable($entry.Name, $null, 'Process')
+}
+function Invoke-Dotnet([string[]]$Arguments) {
+    & dotnet @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $($Arguments -join ' ')" }
+}
+try {
+    $sdk = & dotnet --version
+    if ($LASTEXITCODE -ne 0 -or $sdk -notmatch '^10\.') { throw 'CI requires .NET SDK 10.' }
+    $sql = @('database/schema_sqlite.sql', 'database/migrations/000_core_schema.sql',
+        'database/migrations/002_knowledge_clinical_metadata.sql',
+        'database/migrations/003_review_metadata.sql', 'database/migrations/004_section_aware_chunking.sql')
+    foreach ($file in $sql) {
+        & git -c "safe.directory=$($repositoryRoot.Replace('\','/'))" -C $repositoryRoot ls-files --error-unmatch -- "DrugCompare/$file" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Required SQL is not versioned: $file" }
+    }
+    $properties = @('-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false')
+    Invoke-Dotnet (@('restore', $solution) + $properties)
+    Invoke-Dotnet (@('build', $solution, '-c', 'Release', '--no-restore') + $properties)
+    foreach ($output in @('bin/Release/net10.0-windows', 'DrugCompare.Tests/bin/Release/net10.0-windows',
+            'Backend/Snapshot/bin/Release/net10.0')) {
+        foreach ($file in $sql) {
+            if (!(Test-Path -LiteralPath (Join-Path $applicationRoot "$output/$file"))) { throw "SQL not copied to output: $output/$file" }
+        }
+    }
+    # Separate process because the common runner exits with the test runner's code.
+    & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $PSScriptRoot 'Test-Offline.ps1') -NoBuild -NoRestore
+    if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed.' }
+    $trx = Get-ChildItem (Join-Path $applicationRoot 'TestResults') -Filter '*.trx' |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (!$trx) { throw 'No TRX report produced.' }
+    [xml]$result = Get-Content -LiteralPath $trx.FullName
+    if ([int]$result.TestRun.ResultSummary.Counters.passed -lt 1) { throw 'No tests passed.' }
+    # Derive operational classes from their source directory rather than a name-prefix convention.
+    $operationalClasses = @(Get-ChildItem (Join-Path $applicationRoot 'DrugCompare.Tests/Operations') -Filter '*.cs' | ForEach-Object {
+        [regex]::Matches((Get-Content -LiteralPath $_.FullName -Raw), '\bclass\s+(\w+)') | ForEach-Object { $_.Groups[1].Value }
+    })
+    $operationalIds = @($result.TestRun.TestDefinitions.UnitTest | Where-Object {
+        ($_.TestMethod.className -split '\.')[-1] -in $operationalClasses
+    } | ForEach-Object { $_.id })
+    # Legacy test classes also contain live methods alongside ordinary unit tests.
+    $legacyLiveMethods = @('ActualOllama_InteractionQuestions_ReadOnly', 'ActualDatabase_EvidenceAssistantPairChecks_ReadOnly',
+        'RealDatabaseAndOllama_ReturnGroundedFindings', 'UnreviewedMultiProductBenchmark_WritesResultsWithoutApprovingDatabase')
+    $operational = @($result.TestRun.Results.UnitTestResult | Where-Object {
+        $_.testId -in $operationalIds -or $_.testName -in $legacyLiveMethods
+    })
+    if ($operational.Count -lt 1) { throw 'Operational-test guard found no matching test results.' }
+    if (@($operational | Where-Object outcome -ne 'NotExecuted').Count) { throw 'Operational/live test unexpectedly executed.' }
+    Write-Output "Verified $($operational.Count) operational tests were not executed."
+    Write-Output "Offline CI checks passed. TRX: $($trx.FullName)"
+} finally {
+    foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
+}

@@ -6,6 +6,7 @@ COPY Backend/Sqlite/ClinicDaddy.Backend.Sqlite.csproj Backend/Sqlite/
 RUN dotnet restore Backend/Host/ClinicDaddy.Backend.Host.csproj
 COPY Application/ Application/
 COPY Infrastructure/SQLite/ Infrastructure/SQLite/
+COPY database/ database/
 COPY Features/ChPLNavigator/Models/ Features/ChPLNavigator/Models/
 COPY Backend/ Backend/
 RUN dotnet publish Backend/Host/ClinicDaddy.Backend.Host.csproj -c Release -o /out --no-restore
