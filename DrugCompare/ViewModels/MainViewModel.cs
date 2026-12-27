@@ -28,7 +28,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ILocalDatabaseBackupService _databaseBackupService;
     private readonly IChplBatchImportService _chplBatchImportService;
 
-    private string _databaseStatusText = "Database status not loaded.";
+    private string _databaseStatusText = "Nie odczytano jeszcze stanu bazy. Użyj przycisku Odśwież stan.";
     private string _emaImportSummary = "EMA import status not loaded.";
     private string _ddinterImportSummary = "DDInter import status not loaded.";
     private string _statusMessage = "Ready.";
@@ -70,6 +70,7 @@ public sealed partial class MainViewModel : ObservableObject
 
 
         LoadDatabaseStatusCommand = new AsyncRelayCommand(LoadDatabaseStatusAsync);
+        CancelDatabaseStatusCommand = new RelayCommand(() => LoadDatabaseStatusCommand.Cancel());
         LoadDataManagementCommand = new AsyncRelayCommand(LoadDataManagementAsync);
         LoadHistoryCommand = new AsyncRelayCommand(LoadHistoryAsync, () => !IsLoadingHistory);
         LoadAuditLogsCommand = new AsyncRelayCommand(LoadAuditLogsAsync, () => !IsLoadingAuditLogs);
@@ -188,6 +189,8 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<AuditLogItem> AuditLogs { get; } = new();
 
     public IAsyncRelayCommand LoadDatabaseStatusCommand { get; }
+    public IRelayCommand CancelDatabaseStatusCommand { get; }
+    [ObservableProperty] private DatabaseStatusResult? databaseStatusDetails;
 
     public IAsyncRelayCommand LoadDataManagementCommand { get; }
 
@@ -201,36 +204,30 @@ public sealed partial class MainViewModel : ObservableObject
         return await _databaseStatusService.GetDatabaseStatusAsync();
     }
 
-    private async Task LoadDatabaseStatusAsync()
+    private async Task LoadDatabaseStatusAsync(CancellationToken cancellationToken)
     {
         IsBusy = true;
-        StatusMessage = "Loading database status...";
+        StatusMessage = "Odczytywanie stanu bazy (bez zmian danych)…";
 
         try
         {
-            var status = await _databaseStatusService.GetDatabaseStatusAsync();
+            var status = await Task.Run(() => _databaseStatusService.GetDatabaseStatusAsync(cancellationToken), cancellationToken);
+            DatabaseStatusDetails = status;
 
             DatabaseStatusText =
-                $"Drugs: {status.DrugsCount:N0} | " +
-                $"Active substances: {status.ActiveSubstancesCount:N0} | " +
-                $"Relations: {status.DrugActiveSubstancesCount:N0} | " +
-                $"Interactions: {status.SubstanceInteractionsCount:N0}";
+                $"Leki: {status.DrugsCount:N0} | " +
+                $"Substancje: {status.ActiveSubstancesCount:N0} | " +
+                $"Powiązania: {status.DrugActiveSubstancesCount:N0} | " +
+                $"Interakcje: {status.SubstanceInteractionsCount:N0}";
 
-            StatusMessage = "Database status loaded.";
-
-            await SafeAuditAsync("DatabaseStatusViewed", new
-            {
-                status.DrugsCount,
-                status.ActiveSubstancesCount,
-                status.DrugActiveSubstancesCount,
-                status.SubstanceInteractionsCount,
-                Timestamp = DateTime.Now
-            });
+            StatusMessage = "Stan bazy odczytany. Daty importu nie są datami publikacji źródeł.";
         }
+        catch (OperationCanceledException) { StatusMessage = "Odczyt stanu bazy anulowany; poprzedni odczyt może być nieaktualny."; }
         catch (Exception ex)
         {
-            DatabaseStatusText = "Database status unavailable.";
-            StatusMessage = $"Database status failed: {ex.Message}";
+            DatabaseStatusText = "Stan bazy niedostępny — nie należy odczytywać tego jako pustej bazy.";
+            DatabaseStatusDetails = null;
+            StatusMessage = $"Nie udało się odczytać stanu bazy: {ex.Message}";
         }
         finally
         {

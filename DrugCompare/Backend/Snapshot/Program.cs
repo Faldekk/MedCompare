@@ -1,4 +1,10 @@
 using DrugCompare.Infrastructure.SQLite;
+if (args.Length == 4 && args[0] == "status")
+{
+    await DatabaseStatusSnapshotCheck.ExportAsync(args[1], args[2], args[3]);
+    Console.WriteLine("Database/index status read offline; input SHA-256 unchanged.");
+    return;
+}
 if (args.Length == 3 && args[0] == "verify-interaction-names")
 {
     await InteractionNameVerification.ExportAsync(args[1], args[2]);

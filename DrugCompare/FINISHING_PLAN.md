@@ -2,7 +2,7 @@
 
 Stan weryfikacji: 2026-12-27. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-Ostatnia lokalna regresja wspólnego skryptu CI po dodaniu golden set: **191 zaliczonych, 12 operacyjnych pominiętych, 0 błędów**; build wszystkich 6 projektów bez ostrzeżeń. Nowe testy pozostają lokalne. Opublikowany `769df73` przeszedł hosted Windows CI: 172/12; wcześniejszy świeży klon potwierdził też 5 migracji pustej bazy. Szczegóły: [testy](DrugCompare.Tests/README.md), [schemat i weryfikacja](database/README.md).
+Ostatnia lokalna regresja po rozszerzeniu Database Status: **198 zaliczonych, 12 operacyjnych pominiętych, 0 błędów**; build 6 projektów bez ostrzeżeń. Zmiany P2 pozostają lokalne. Opublikowany `661fa5e` (golden set) przeszedł hosted CI: 191/12. Test nowego statusu na kopii bazy i indeksie profilu testowego: hashe obu plików bez zmian, bez Ollama. [Szczegóły](documentation/DATABASE_STATUS.md).
 
 ## Zasady wykonania
 
@@ -98,7 +98,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [ ] Rozszerzyć istniejący publish o ZIP, SHA-256, manifest wersji aplikacji/danych i kontrolę kompletności. Bez prywatnych ustawień.
 - [ ] Pakować bazę dopiero po weryfikacji praw; alternatywnie paczka bez danych z instrukcją legalnego pozyskania.
 - [ ] Test clean Windows bez SDK. Dotychczasowy lokalny test self-contained i Windows Home bez Sandbox nie zaliczają tej bramki.
-- [ ] Database Status: ścieżka aktualnej kopii/profilu, liczniki tabel, zaobserwowane importy, status manifestu i pokrycie indeksu — bez prezentowania daty importu jako daty upstream.
+- [x] Database Status: rzeczywista ścieżka/katalog danych, liczniki 12 tabel, zaobserwowane źródła/wersje/importy i jawny brak zweryfikowanego manifestu; diagnostyka indeksu bez Ollama, z partycjami/hashami i bez deklaracji zgodności z aktualnym digestem. Test kopii i indeksu: SHA-256 bez zmian; 198/12 offline. [Zakres i ograniczenia](documentation/DATABASE_STATUS.md). Zmiany lokalne, bez nowego testu ekranowego/hosted CI.
 - [ ] Jeśli importer ma wrócić: powtarzalne wejścia, manifest, raport błędów, idempotencja i lista trwałych pominięć. Nie przywracać wyłączonego importu EMA/DDInter bez osobnego zakresu.
 - [ ] Aktualny build/test API/Scout przed wydaniem; nie prezentować historycznego skanu jako bieżącego wyniku.
 

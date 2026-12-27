@@ -19,4 +19,6 @@ public sealed class DatabaseStatusService : IDatabaseStatusService
     {
         return _databaseStatusRepository.GetDatabaseStatusAsync();
     }
+    public Task<DatabaseStatusResult> GetDatabaseStatusAsync(CancellationToken cancellationToken)
+        => _databaseStatusRepository.GetDatabaseStatusAsync(cancellationToken);
 }

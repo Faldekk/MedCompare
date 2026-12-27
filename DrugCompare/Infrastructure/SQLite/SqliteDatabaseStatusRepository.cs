@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DrugCompare.Infrastructure.SQLite;
 
-public class SqliteDatabaseStatusRepository : IDatabaseStatusRepository
+public partial class SqliteDatabaseStatusRepository : IDatabaseStatusRepository
 {
     private readonly SqliteConnectionFactory _connectionFactory;
 
@@ -49,31 +49,6 @@ public class SqliteDatabaseStatusRepository : IDatabaseStatusRepository
 
     public async Task<DatabaseStatusResult> GetDatabaseStatusAsync()
     {
-        await using var connection = _connectionFactory.CreateConnection();
-        await connection.OpenAsync();
-
-        const string sql = """
-            SELECT
-                (SELECT COUNT(*) FROM drugs) AS drugs_count,
-                (SELECT COUNT(*) FROM active_substances) AS active_substances_count,
-                (SELECT COUNT(*) FROM drug_active_substances) AS drug_active_substances_count,
-                (SELECT COUNT(*) FROM substance_interactions) AS substance_interactions_count;
-            """;
-
-        await using var command = connection.CreateCommand();
-        command.CommandText = sql;
-
-        await using var reader = await command.ExecuteReaderAsync();
-
-        if (!await reader.ReadAsync())
-            return new DatabaseStatusResult();
-
-        return new DatabaseStatusResult
-        {
-            DrugsCount = reader.GetInt64(reader.GetOrdinal("drugs_count")),
-            ActiveSubstancesCount = reader.GetInt64(reader.GetOrdinal("active_substances_count")),
-            DrugActiveSubstancesCount = reader.GetInt64(reader.GetOrdinal("drug_active_substances_count")),
-            SubstanceInteractionsCount = reader.GetInt64(reader.GetOrdinal("substance_interactions_count"))
-        };
+        return await GetDatabaseStatusAsync(CancellationToken.None);
     }
 }

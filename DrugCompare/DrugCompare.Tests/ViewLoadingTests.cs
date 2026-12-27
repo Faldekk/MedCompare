@@ -60,6 +60,23 @@ public sealed class ViewLoadingTests
                     view.UpdateLayout();
                 }
 
+                var databaseView = views.OfType<DatabaseStatusView>().Single();
+                var databaseFixture = new DrugCompare.Application.Models.DatabaseStatusResult
+                {
+                    DatabasePath = @"C:\synthetic-copy\data\medcompare.db",
+                    Tables = [new() { Table = "drugs", Rows = 7 }, new() { Table = "optional_missing", Rows = null }]
+                };
+                databaseView.DataContext = new { DatabaseStatusDetails = databaseFixture, DatabaseStatusText = "Odczyt testowy" };
+                databaseView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                foreach (var size in new[] { new Size(620, 480), new Size(900, 600), new Size(1100, 760) })
+                {
+                    databaseView.Measure(size); databaseView.Arrange(new Rect(new Point(), size)); databaseView.UpdateLayout();
+                    var path = (TextBox)databaseView.FindName("DatabasePathTextBox");
+                    Assert.AreEqual(databaseFixture.DatabasePath, path.Text);
+                    Assert.IsTrue(path.ActualWidth > 0);
+                    Assert.AreEqual(2, ((DataGrid)databaseView.FindName("DatabaseTablesGrid")).Items.Count);
+                }
+
                 var evidenceView = (EvidenceAssistantView)views[0];
                 var feedbackFixture = new EvidenceAnswerFixture();
                 evidenceView.DataContext = feedbackFixture;

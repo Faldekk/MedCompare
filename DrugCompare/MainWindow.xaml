@@ -429,49 +429,7 @@
                                    Foreground="{StaticResource InkBrush}"
                                    Margin="0,0,0,18"/>
 
-                        <Border Style="{StaticResource CardStyle}">
-                            <StackPanel>
-                                <TextBlock Text="Database Status"
-                                           FontSize="18"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,12"/>
-
-                                <UniformGrid Columns="3">
-
-                                    <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="Drugs"
-                                                   Style="{StaticResource MutedTextStyle}"/>
-                                        <TextBlock Text="{Binding DrugCount}"
-                                                   FontSize="24"
-                                                   FontWeight="SemiBold"/>
-                                    </StackPanel>
-
-                                    <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="Active substances"
-                                                   Style="{StaticResource MutedTextStyle}"/>
-                                        <TextBlock Text="{Binding ActiveSubstanceCount}"
-                                                   FontSize="24"
-                                                   FontWeight="SemiBold"/>
-                                    </StackPanel>
-
-                                    <StackPanel>
-                                        <TextBlock Text="Interactions"
-                                                   Style="{StaticResource MutedTextStyle}"/>
-                                        <TextBlock Text="{Binding InteractionCount}"
-                                                   FontSize="24"
-                                                   FontWeight="SemiBold"/>
-                                    </StackPanel>
-
-                                </UniformGrid>
-
-                                <Button Content="Odśwież status bazy"
-                                        Command="{Binding LoadDatabaseStatusCommand}"
-                                        Height="34"
-                                        Width="170"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,16,0,0"/>
-                            </StackPanel>
-                        </Border>
+                        <views:DatabaseStatusView AutomationProperties.Name="Stan bazy i indeksu offline"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>

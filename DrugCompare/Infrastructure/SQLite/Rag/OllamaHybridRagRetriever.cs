@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace DrugCompare.Infrastructure.SQLite.Rag;
 
 // The clinical database remains authoritative. The separate index stores only reusable vectors.
-public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexService, IDisposable
+public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexService, IDisposable
 {
     public sealed record Coverage(string Model, int SourceCount, int UniqueTexts, int IndexedSources, int IndexedUniqueTexts, IReadOnlyDictionary<string, int> MissingBySection);
 
@@ -39,12 +39,7 @@ public sealed class OllamaHybridRagRetriever : IRagRetriever, IEmbeddingIndexSer
 
     public async Task<string> DiagnoseAsync(CancellationToken cancellationToken = default)
     {
-        var coverage = await GetCoverageAsync(cancellationToken);
-        return $"Baza źródeł: {_factory.DatabasePath}\nIndeks: {Path.GetFullPath(_indexPath)}\n" +
-            $"Model: {_model}; źródła: {coverage.SourceCount}; unikalne teksty: {coverage.UniqueTexts}; " +
-            $"z wektorem dla tej bazy i modelu: {coverage.IndexedSources} ({coverage.IndexedUniqueTexts} unikalnych).\n" +
-            "Pokrycie obejmuje również needs_review. Widoczność w odpowiedzi zależy osobno od statusu weryfikacji. " +
-            "Brak wektorów nie wyłącza wyszukiwania FTS. Kopia bazy ma osobny identyfikator indeksu.";
+        return await DiagnoseOfflineAsync(cancellationToken);
     }
 
     public OllamaHybridRagRetriever(SqliteConnectionFactory factory, IConfiguration configuration, HttpClient? client = null)
