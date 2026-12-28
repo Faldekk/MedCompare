@@ -1,5 +1,9 @@
 # Testy / Tests
 
+## API w pamięci, bez Docker
+
+`BackendApiTests` obejmuje pięć scenariuszy rzeczywistego setupu endpointów (`BackendApplication.Create`) przez ASP.NET TestHost. Nie otwiera portu ani nie uruchamia kontenera/modelu. Konfiguracja wskazuje syntetyczne SQLite i osobny content root; zapytania nie zmieniają SHA-256. Pokrycie i ograniczenia: [Backend/README.md](../Backend/README.md). Pełny runner offline automatycznie wykonuje ten zestaw.
+
 ## Golden set RAG — offline, dane syntetyczne
 
 `Fixtures/RagGoldenCases.json` zawiera 17 jawnych przypadków i oczekiwanych wyników. `RagGoldenSetTests` ładuje go jako osobne testy MSTest kategorii `Deterministic`. Fixture jest kopiowany do outputu; brak pliku, zduplikowane nazwy przypadków lub niezamierzone usunięcie przypadków zatrzymują zestaw.

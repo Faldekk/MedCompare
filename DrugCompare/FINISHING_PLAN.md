@@ -1,8 +1,8 @@
 # Plan poprawy MedCompare / Improvement plan
 
-Stan weryfikacji: 2026-12-27. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
+Stan weryfikacji: 2026-12-28. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-Ostatnia lokalna regresja po rozszerzeniu Database Status: **198 zaliczonych, 12 operacyjnych pominiętych, 0 błędów**; build 6 projektów bez ostrzeżeń. Zmiany P2 pozostają lokalne. Opublikowany `661fa5e` (golden set) przeszedł hosted CI: 191/12. Test nowego statusu na kopii bazy i indeksie profilu testowego: hashe obu plików bez zmian, bez Ollama. [Szczegóły](documentation/DATABASE_STATUS.md).
+Nowe testy API offline pozostają lokalne. Opublikowane Database Status (`c4b7c29`) i preflight (`2a040bf`) przeszły hosted CI: 198 zaliczonych, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń. Lokalna regresja po dodaniu 5 testów API: **203 zaliczone, 12 pominiętych**, bez Docker/Ollama i bez aktywnej bazy. [Testy backendu](Backend/README.md).
 
 ## Zasady wykonania
 
@@ -93,16 +93,17 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 ## P2 — DX, dystrybucja i stan bazy
 
-- [x] Lokalny read-only preflight `Start-ClinicDaddy.ps1 -Mode Check`: pliki/config/runtime/nagłówek kopii, rozróżnienie ostrzeżeń i błędów; bez uruchamiania WPF/Docker/Ollama, tworzenia plików i pobierania. Testy launchera dodane do wspólnego CI. Na wcześniejszej kopii testowej: Ready=true z ostrzeżeniem o braku cache; nie jest to dowód integralności bazy ani test modelu. Zmiany lokalne, bez nowego hosted runu.
+- [x] Read-only preflight `Start-ClinicDaddy.ps1 -Mode Check`: opublikowany `2a040bf`, hosted CI zielony (198/12 i przypadki launchera). Nie uruchamia usług ani nie tworzy plików; sprawdzenie nagłówka nie jest audytem integralności SQLite.
 
 - [x] Jeden launcher offline-first z jawnym `-Prepare`, profil kopii, API read-only, kontrola readiness i hasha.
 - [x] Istnieje skrypt publikacji portable z jawnym snapshotem; nie pisać drugiego konkurencyjnego skryptu.
 - [ ] Rozszerzyć istniejący publish o ZIP, SHA-256, manifest wersji aplikacji/danych i kontrolę kompletności. Bez prywatnych ustawień.
 - [ ] Pakować bazę dopiero po weryfikacji praw; alternatywnie paczka bez danych z instrukcją legalnego pozyskania.
 - [ ] Test clean Windows bez SDK. Dotychczasowy lokalny test self-contained i Windows Home bez Sandbox nie zaliczają tej bramki.
-- [x] Database Status: rzeczywista ścieżka/katalog danych, liczniki 12 tabel, zaobserwowane źródła/wersje/importy i jawny brak zweryfikowanego manifestu; diagnostyka indeksu bez Ollama, z partycjami/hashami i bez deklaracji zgodności z aktualnym digestem. Test kopii i indeksu: SHA-256 bez zmian; 198/12 offline. [Zakres i ograniczenia](documentation/DATABASE_STATUS.md). Zmiany lokalne, bez nowego testu ekranowego/hosted CI.
+- [x] Database Status: opublikowany `c4b7c29`, hosted CI zielony (198/12). Ścieżki, 12 tabel, obserwowane źródła/importy i jawne ograniczenia manifestu/digestu. Test kopii bazy i indeksu: SHA-256 bez zmian, bez Ollama. [Zakres i ograniczenia](documentation/DATABASE_STATUS.md). Nowy test ekranowy pozostaje osobnym krokiem.
 - [ ] Jeśli importer ma wrócić: powtarzalne wejścia, manifest, raport błędów, idempotencja i lista trwałych pominięć. Nie przywracać wyłączonego importu EMA/DDInter bez osobnego zakresu.
-- [ ] Aktualny build/test API/Scout przed wydaniem; nie prezentować historycznego skanu jako bieżącego wyniku.
+- [x] Automatyczne testy rzeczywistych endpointów API na syntetycznej kopii przez transport w pamięci: 5 scenariuszy, walidacja query, readiness, brak tras zapisu/RAG i SHA-256 bez zmian. Wspólny runner offline, bez portów/Docker/Ollama.
+- [ ] Aktualny build/test kontenera i Scout przed wydaniem; testy transportu w pamięci nie zastępują tej bramki. Nie prezentować historycznego skanu jako bieżącego wyniku.
 
 **Gotowe, gdy:** użytkownik może uruchomić przygotowaną aplikację offline i wie, jakich danych/modeli brakuje, a paczka daje się odtworzyć z kontrolowanych wejść.
 
@@ -116,6 +117,53 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [ ] Uwierzytelnianie i limity przed wystawieniem API poza localhost.
 
 ## Kolejność proponowanych PR-ów
+
+### P3.1 — docelowy układ projektów i spójna nazwa MedCompare
+
+Dopisane na podstawie handoffu o `DrugCompare.sln`, zweryfikowane odczytowo 2026-12-28. **To plan, nie rozpoczęta migracja.** Nie mieszać go z lokalnymi testami API/P2 ani przenosić ignorowanych baz, raportów, modeli i backupów razem z katalogiem aplikacji.
+
+#### Porównanie z aktualnym stanem
+
+- **Nieaktualne:** SQL-e nie są już blokadą. W Git jest pięć plików schematu/migracji, z wąskimi wyjątkami `.gitignore`; schema bootstrap i świeży klon zostały sprawdzone.
+- **Baseline istnieje, lecz trzeba go odnowić przed migracją:** opublikowany `2a040bf` przeszedł Windows CI (198 zaliczonych, 12 operacyjnych pominiętych). Bieżący lokalny kandydat z testami API przeszedł świeży klon (203/12, 0 błędów/ostrzeżeń). Najpierw zatwierdzić zakres P2 i uzyskać zielony CI; nie przedstawiać lokalnego kandydata jako opublikowanego baseline.
+- **Potwierdzone:** solution folder `Source` zawiera App/Tests i folder `Backend`; nie zmienia fizycznych ścieżek. Usunięcie go to porządek w widoku IDE, nie naprawa błędu składni/kompilacji.
+- **Potwierdzone:** mieszane nazwy DrugCompare/ClinicDaddy/MedCompare oraz zagnieżdżenie Tests/Backend wewnątrz katalogu WPF. Core/Sqlite linkują źródła z Application/Features/Infrastructure; WPF wyklucza je ręcznie.
+- **Potwierdzone pozostałości:** wpisy `data2/**` i root `PolishDrugRegistryRepositoryTests.cs` w csproj; wskazane ścieżki obecnie nie istnieją. Faktyczny plik testowy jest w `DrugCompare.Tests/`. Usunąć zbędne wpisy po weryfikacji nowego układu, nie usuwać działającego testu.
+- **Zachować:** istniejące unikalne GUID-y projektów i SolutionGuid. Wygląd identyfikatora nie jest powodem jego regenerowania.
+
+#### Docelowa struktura
+
+```text
+MedCompare.sln
+src/
+  MedCompare.App/
+  MedCompare.Core/
+  MedCompare.Sqlite/
+  MedCompare.Host/
+tools/
+  MedCompare.Snapshot/
+tests/
+  MedCompare.Tests/
+```
+
+#### Etapy — małe, osobno weryfikowane commity
+
+1. [ ] Ustalić czysty baseline na Windows dla zatwierdzonego HEAD: Debug/Release, pełne testy offline, WPF XAML/layout, API w pamięci, preflight i świeży klon. Zapisać SHA i liczniki; nie uruchamiać modeli ani używać aktywnej bazy.
+2. [ ] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików. SQL-e przypisać do `MedCompare.Sqlite` (lub jawnego wspólnego katalogu zasobów) z jednym źródłem prawdy i zachowanym `database/...` w outputach. Ustalić położenie skryptów/config examples i dokumentacji.
+3. [ ] Przenieść **wersjonowane** projekty przez `git mv` do `src/`, `tools/`, `tests/`; poprawić root solution i ProjectReference. Nie wykonywać rekurencyjnego przeniesienia całego starego katalogu z lokalnymi danymi. Usunąć wrapper `Source` albo zastąpić logicznymi folderami zgodnymi z układem. Zachować sześć projektów i ich konfiguracje/GUID-y.
+4. [ ] Przenieść fizycznie współdzielone źródła do Core/Sqlite zamiast `<Compile Include="../../..." Link=...>`. Modele/kontrakty i czyste usługi do Core, adaptery SQLite do Sqlite, UI i usługi Windows do App. Nie wprowadzać zależności Core → WPF/Host ani cykli. Usunąć ręczne wykluczenia tylko wtedy, gdy ich przyczyna faktycznie znika; outputy/raporty nadal muszą pozostać poza kompilacją.
+5. [ ] W oddzielnym kroku spójnie zmienić nazwy projektów/assembly/RootNamespace oraz przestrzenie nazw, `x:Class`, XML namespaces, URI zasobów XAML, nazwy embedded resources, friend assemblies i odwołania testów. Zmienić nazwę solution na `MedCompare.sln`; nie zostawiać drugiego konkurencyjnego głównego rozwiązania.
+6. [ ] Ustalić kompatybilność istniejącego profilu `%LocalAppData%/ClinicDaddy`, `CLINICDADDY_*`, preferencji i launcherów. Rename kodu **nie upoważnia do przeniesienia danych**. Nie zmieniać klucza korpusu indeksu opartego na ścieżce ani identyfikatorów/migracji danych tylko z powodu brandingu. Preferować zachowanie ścieżek i jawne aliasy zgodności zamiast cichej migracji profilu.
+7. [ ] Poprawić ścieżki w launcherze/Check, Test-CI/Test-Offline/Test-CleanClone, Publish-Portable, workflow GitHub Actions, Dockerfile COPY/context, Compose, `.dockerignore`/`.gitignore`, konfiguracji przykładowej i dokumentacji PL/EN. Szczególnie usunąć założenie testów CI, że App jest jednym katalogiem pod rootem.
+8. [ ] Po każdym etapie build/test offline. Na końcu świeży klon bez ignorowanych plików: Debug/Release, testy, kopiowanie SQL, bootstrap pustej bazy, WPF resources/layout, API i preflight. Osobno kontrola, że stare nazwy pozostały tylko w udokumentowanej kompatybilności/historii.
+
+**Gotowe dla refaktoryzacji kodu:** jeden `MedCompare.sln`, sześć projektów w docelowych miejscach, brak linkowanych źródeł poza projektami i zbędnych wykluczeń WPF, zielony świeży klon/CI, zachowane granice Core/Sqlite/App/Host i dotychczasowe dane użytkownika nietknięte.
+
+**Osobna bramka dystrybucji:** po aktualizacji ścieżek `Publish-Portable.ps1` musi przejść dozwolone kontrole statyczne/preflight; faktyczne publish/ZIP i test czystego Windows dopiero po osobnej zgodzie na pakowanie i wyjaśnieniu praw do seed danych. Nie oznaczać publikacji jako przetestowanej na podstawie samego builda. Wymóg handoffu „Publish-Portable works” pozostaje otwarty do tej weryfikacji.
+
+English: plan a staged layout/name migration, not an immediate move. The SQL blocker is already resolved. Preserve project GUIDs, data-profile compatibility and offline safety; move tracked sources into their owning projects before removing exclusions. Validate each stage and a fresh clone. Portable execution remains a separately authorized release gate.
+
+### Główna kolejność etapów
 
 1. **P0.1:** wersjonowane SQL + pełny bazowy DDL + testy świeżego środowiska.
 2. **P0.2:** deterministyczny wybór interakcji + zgodność normalizacji + regresja kopii.

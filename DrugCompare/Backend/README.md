@@ -1,5 +1,17 @@
 # Backend — etap 1 / Stage 1
 
+## Automatyczne testy API offline — 2026-12-28
+
+`BackendApiTests` używa `Microsoft.AspNetCore.TestHost`: tych samych mapowań endpointów co zwykły `Program`, ale transportu w pamięci, bez Kestrela na porcie, Docker i modeli. `BackendApplication.Create` wydziela jedynie konfigurację/startup do przetestowania; nie dodaje endpointów ani pisarza bazy.
+
+Pięć scenariuszy: health vs readiness bez snapshotu, ograniczone wyniki rejestru/podpowiedzi i SHA-256 kopii, niepoprawne query/limit, brak tabeli rejestru z ogólnym komunikatem 503, oraz odrzucenie standardowej aktywnej ścieżki przed dostępem do pliku. POST zwraca 405, nieistniejące `/api/rag` 404; zapytanie wyglądające jak SQL pozostaje parametrem. Fixture to nowa syntetyczna baza tymczasowa, bez datasetów i danych pacjentów; przed/po odczytach hash pliku pozostaje zgodny. Testowa konfiguracja jawnie nadpisuje ścieżkę snapshotu i nie korzysta z konfiguracji produkcyjnej bazy.
+
+Pełny przebieg: `pwsh -File scripts/Test-CI.ps1` z katalogu aplikacji. Testy API mają kategorię `Deterministic`, więc wchodzą także do runnera `Test-Offline.ps1 -ContractsOnly`. Restore zależności może wymagać sieci; same testy nie wykonują zewnętrznych żądań HTTP. Nie jest to nowy test obrazu Docker, Scout, uwierzytelniania sieciowego ani klinicznej poprawności danych. Historyczne wyniki kontenera poniżej nie zaliczają bieżącej bramki wydania.
+
+English: five offline API tests run the production route setup through an in-memory ASP.NET transport and synthetic read-only SQLite fixtures. They cover readiness, query bounds, sanitized errors, unsupported writes/routes and unchanged snapshot hashes. No Docker engine, listening port, active database or Ollama is involved. Container build/Scout verification remains separate.
+
+Weryfikacja lokalna i świeży klon kandydata: **203 zaliczone, 12 operacyjnych pominiętych; build 6 projektów: 0 błędów/ostrzeżeń**, preflight zielony. Raport: `reports/clean-clone-20261228-004104-38ed3b1b/result.json`. Nowe testy mają osobny tymczasowy content root, aby nie czytać lokalnych `appsettings.json` spoza fixture. Te zmiany nie były jeszcze commitowane/pushowane ani wykonywane przez hosted CI.
+
 ## Audyt datasetów i manifest kopii
 
 Narzędzie Snapshot obsługuje także odczytowy audyt par i manifest JSON, bez migracji i zmiany rekordów:

@@ -12,6 +12,8 @@
     <EmbeddedResource Include="..\App.xaml" LogicalName="DrugCompare.Tests.AppTheme.xaml" />
     <Using Include="System.IO" />
     <ProjectReference Include="..\DrugCompare.csproj" />
+    <ProjectReference Include="..\Backend\Host\ClinicDaddy.Backend.Host.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.9" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="MSTest.TestAdapter" Version="3.8.3" />
     <PackageReference Include="MSTest.TestFramework" Version="3.8.3" />

@@ -45,6 +45,8 @@ DrugCompare/
 
 WPF remains a Windows process. Docker exposes a **separate read-only snapshot API**, not the WPF window or the full desktop RAG workflow. The desktop retains ownership of its own database writes. Do not mount its active database into an independent writer.
 
+Five offline [API contract tests](DrugCompare/Backend/README.md) exercise the production route setup through an in-memory transport and synthetic SQLite copies, including query validation, readiness, sanitized failures and unchanged snapshot hashes. The latest local/fresh-clone run has **203 passed, 12 operational tests skipped**. This does not replace a current Docker build or Scout scan; these test changes are not yet published.
+
 See the [implementation guide](DrugCompare/Readme.md), [project layout](DrugCompare/PROJECT_LAYOUT.md) and [supporting documentation](DrugCompare/documentation/README.md).
 
 ### Running locally and offline

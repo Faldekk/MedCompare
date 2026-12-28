@@ -12,6 +12,8 @@ Pipeline wywołuje `DrugCompare/scripts/Test-CI.ps1`:
 6. Weryfikuje raport TRX: są zaliczone testy, a testy z klas katalogu `Operations` pozostały niewykonane.
 7. Uruchamia `Test-Launcher.ps1` bez `SnapshotPath`: syntetyczne pliki i negatywne przypadki preflight, bez startu aplikacji, kontenera i modeli. Fixture z samym nagłówkiem SQLite służy wyłącznie do testu kontroli plików — nie jest prawdziwą bazą kliniczną i nie przechodzi pełnej walidacji SQLite.
 
+Testy backendu `BackendApiTests` używają transportu ASP.NET w pamięci (bez portu) i syntetycznych SQLite, nie silnika Docker. Główny zestaw offline obejmuje też te testy; nie nazywamy tego testem kontenera lub skanem Scout.
+
 Workflow ma tylko `contents: read`, nie zachowuje poświadczeń checkout, nie korzysta z sekretów ani cache bazy. Oficjalne akcje są przypięte do pełnych SHA. Jedynym uploadem są raporty `*.trx` z retencją 7 dni; nie ma buildu release, portable, kontenera, ZIP-a aplikacji ani publikacji bazy. Upload raportu nie jest pakowaniem aplikacji. Nie używa się `pull_request_target` ani runnera self-hosted.
 
 „Offline” dotyczy testowanego działania aplikacji: bez realnego modelu, importów i zewnętrznych datasetów. Checkout, instalacja SDK, NuGet restore i upload TRX wymagają sieci. Błędy składni YAML, uprawnienia GitHub i działanie hostowanego runnera można ostatecznie potwierdzić dopiero po publikacji workflow; lokalny świeży klon sprawdza ten sam skrypt CI, nie udaje wykonanego runu GitHub Actions.
