@@ -403,6 +403,21 @@
                         Command="{Binding AddManualSubstanceCommand}"
                         Style="{StaticResource BaseButtonStyle}"/>
 
+                    <TextBlock x:Name="SubstanceMatchWarning"
+                               Text="{Binding SubstanceMatchMessage}"
+                               TextWrapping="Wrap" Foreground="#8A4B08" Margin="0,8,0,0"
+                               AutomationProperties.Name="Wyjaśnienie dopasowania substancji">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SubstanceMatchMessage}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
                     <Border
                         Style="{StaticResource InnerInfoBorderStyle}"
                         Margin="0,10,0,0">

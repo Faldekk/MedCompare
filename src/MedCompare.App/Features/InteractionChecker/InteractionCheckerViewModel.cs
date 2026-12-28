@@ -20,6 +20,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
     private string _manualSubstanceInput = string.Empty;
     private string _resultSummaryMessage = "Nie wykonano jeszcze sprawdzenia interakcji.";
     private string _statusMessage = "Gotowe.";
+    private string _substanceMatchMessage = string.Empty;
     private bool _isBusy;
 
     private ActiveSubstanceItem? _selectedDetectedSubstance;
@@ -59,7 +60,13 @@ public sealed class InteractionCheckerViewModel : ObservableObject
     public string ManualSubstanceInput
     {
         get => _manualSubstanceInput;
-        set => SetProperty(ref _manualSubstanceInput, value);
+        set { if (SetProperty(ref _manualSubstanceInput, value)) SubstanceMatchMessage = string.Empty; }
+    }
+
+    public string SubstanceMatchMessage
+    {
+        get => _substanceMatchMessage;
+        private set => SetProperty(ref _substanceMatchMessage, value);
     }
 
     public string ResultSummaryMessage
@@ -222,6 +229,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         IsBusy = true;
         StatusMessage = "Wyszukiwanie substancji czynnej…";
+        SubstanceMatchMessage = string.Empty;
 
         try
         {
@@ -233,6 +241,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
                 return;
             }
 
+            if (RejectUnresolvedMatch(substance)) return;
             AddAcceptedSubstance(substance);
             ManualSubstanceInput = string.Empty;
         }
@@ -257,6 +266,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         var substance = SelectedDetectedSubstance;
 
+        if (RejectUnresolvedMatch(substance)) return;
         AddAcceptedSubstance(substance);
 
         DetectedSubstances.Remove(substance);
@@ -273,6 +283,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         }
 
         var items = DetectedSubstances.ToList();
+        var unresolved = items.FirstOrDefault(item => item.RequiresDisambiguation);
+        if (unresolved is not null && RejectUnresolvedMatch(unresolved)) return;
 
         foreach (var substance in items)
         {
@@ -286,6 +298,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
     private void AddAcceptedSubstance(ActiveSubstanceItem substance)
     {
+        if (RejectUnresolvedMatch(substance)) return;
+        SubstanceMatchMessage = string.Empty;
         var alreadyExists = AcceptedSubstances.Any(x =>
             substance.DatabaseId.HasValue && x.DatabaseId == substance.DatabaseId
             || string.Equals(x.NormalizedName, substance.NormalizedName, StringComparison.OrdinalIgnoreCase));
@@ -313,7 +327,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             Name = substance.Name,
             NormalizedName = substance.NormalizedName,
             DDInterId = substance.DDInterId,
-            Source = substance.Source
+            Source = substance.Source,
+            MatchStatus = substance.MatchStatus
         });
 
         _ = SafeAuditAsync("SubstanceAccepted", new
@@ -349,6 +364,9 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         InteractionResults.Clear();
         SelectedInteraction = null;
 
+        var unresolved = AcceptedSubstances.FirstOrDefault(item => item.RequiresDisambiguation);
+        if (unresolved is not null && RejectUnresolvedMatch(unresolved)) return;
+
         if (AcceptedSubstances.Count < 2)
         {
             ResultSummaryMessage = "Do sprawdzenia interakcji wymagane są co najmniej dwie substancje czynne.";
@@ -369,7 +387,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
                 Name = substance.Name,
                 NormalizedName = substance.NormalizedName,
                 DDInterId = substance.DDInterId,
-                Source = substance.Source
+                Source = substance.Source,
+                MatchStatus = substance.MatchStatus
             }).ToList();
 
             var interactions = await _interactionCheckerService.CheckInteractionsAsync(accepted);
@@ -453,6 +472,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         DrugNameInput = string.Empty;
         ManualSubstanceInput = string.Empty;
+        SubstanceMatchMessage = string.Empty;
 
         DetectedSubstances.Clear();
         AcceptedSubstances.Clear();
@@ -584,6 +604,26 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         report.WriteLine("Every result must be clinically verified by qualified medical personnel.");
 
         return report.ToString();
+    }
+
+    private bool RejectUnresolvedMatch(ActiveSubstanceItem substance)
+    {
+        if (!substance.RequiresDisambiguation) return false;
+        var reason = substance.MatchStatus switch
+        {
+            SubstanceMatchStatus.ConflictingUpstreamIds => "rekordy o tej nazwie mają różne identyfikatory DDInter",
+            SubstanceMatchStatus.MissingUpstreamId => "wśród rekordów o tej nazwie brakuje identyfikatora DDInter potrzebnego do potwierdzenia tożsamości",
+            SubstanceMatchStatus.InvalidUpstreamId => "identyfikator DDInter wśród rekordów o tej nazwie ma nieprawidłowy format",
+            _ => "ten sam klucz wyszukiwania wskazuje różne nazwy substancji"
+        };
+        SubstanceMatchMessage = $"Nie można jednoznacznie dopasować substancji „{substance.Name}”: {reason}. " +
+            "Nie wybieramy rekordu automatycznie. Wyszukaj konkretny preparat i wybierz wykrytą substancję z lokalnym ID albo zweryfikuj dane źródłowe. " +
+            "Brak dopasowania nie oznacza braku interakcji ani bezpieczeństwa połączenia.";
+        InteractionResults.Clear();
+        SelectedInteraction = null;
+        ResultSummaryMessage = SubstanceMatchMessage;
+        StatusMessage = SubstanceMatchMessage;
+        return true;
     }
 
     private async Task SafeAuditAsync(string eventType, object details)

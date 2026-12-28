@@ -39,18 +39,15 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
         await using var connection = _connectionFactory.CreateConnection();
         await connection.OpenAsync();
         connection.CreateFunction<string?, string>("interaction_name", SqliteInteractionRepository.Normalize, isDeterministic: true);
-        var ids = await SqliteInteractionRepository.ResolveNameIdsAsync(connection, normalized);
-        if (ids.Count == 0)
+        var match = await SqliteInteractionRepository.ResolveNameMatchAsync(connection, normalized);
+        if (match.Ids.Count == 0)
         {
-            await using var exists = connection.CreateCommand();
-            exists.CommandText = "SELECT EXISTS(SELECT 1 FROM active_substances WHERE interaction_name(normalized_name)=@key)";
-            exists.Parameters.AddWithValue("@key", normalized);
-            var ambiguous = Convert.ToInt64(await exists.ExecuteScalarAsync()) != 0;
             return new ActiveSubstanceItem
             {
                 Name = query, NormalizedName = normalized,
-                Source = ambiguous
-                    ? "Niejednoznaczna nazwa — wybierz konkretną substancję z podpowiedzi"
+                MatchStatus = match.Status,
+                Source = match.Status != SubstanceMatchStatus.NotFound
+                    ? "Niejednoznaczna nazwa — wymagane doprecyzowanie tożsamości substancji"
                     : "Nie znaleziono dokładnej nazwy w lokalnej bazie — wpis ręczny"
             };
         }
@@ -58,7 +55,7 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
         await using var command = connection.CreateCommand();
         command.CommandText = sql;
         // Equivalent local IDs have already passed the shared DDInter identity guard.
-        command.Parameters.AddWithValue("@id", ids[0]);
+        command.Parameters.AddWithValue("@id", match.Ids[0]);
 
         await using var reader = await command.ExecuteReaderAsync();
 
@@ -70,6 +67,7 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
                 Name = query,
                 NormalizedName = normalized,
                 DDInterId = null,
+                MatchStatus = SubstanceMatchStatus.NotFound,
                 Source = "Nie znaleziono dokładnej nazwy w lokalnej bazie — wpis ręczny"
             };
         }
@@ -77,6 +75,7 @@ public sealed class SqliteSubstanceRepository : ISubstanceRepository
         return new ActiveSubstanceItem
         {
             DatabaseId = reader.GetInt64(reader.GetOrdinal("id")),
+            MatchStatus = SubstanceMatchStatus.Matched,
             Name = GetString(reader, "name"),
             NormalizedName = GetString(reader, "normalized_name"),
             DDInterId = GetNullableString(reader, "ddinter_id"),

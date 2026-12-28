@@ -74,7 +74,8 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Audyt kolizji 65 nazw na kopii; aktywna baza nietknięta.
 - [x] Niezależne testy myślników oraz rzeczywiste ścieżki ID/nazwy sprawdzone na kopii.
 - [x] Wyjaśniono lokalne duplikaty na kopii: 1 689 grup po dwa ID, wspólne DDInter ID/nazwy, równe liczby referencji. Nowy resolver dopuszcza równoważne ID bez scalania. 65/65 nazw i 520 prób po nazwach zgodnych z ID; 160 235 grup para-upstream/źródło bez konfliktów severity. Hash kopii bez zmian. Szczegóły w `documentation/INTERACTION_LOOKUP.md`.
-- [ ] Pozostaje osobny UX dla rzeczywiście sprzecznych/brakujących upstream ID i odtworzenie historycznego importu; nie jest to powód blokowania rozpoznanych równoważnych rekordów DDInter.
+- [x] UI pokazuje typowany powód zatrzymania dopasowania: niejednoznaczna nazwa oraz sprzeczne/brakujące/nieprawidłowe ID DDInter. Nie dodaje takiej substancji automatycznie, nie wykonuje sprawdzenia ani zapisu historii dla nierozstrzygniętego wpisu i nie sugeruje bezpieczeństwa. Zgodne aliasy DDInter i jawne lokalne ID pozostają obsługiwane. Testy obejmują repozytorium, ViewModel, raport i widoczną kontrolkę WPF.
+- [ ] Odtworzenie historycznego importu i naprawa rzeczywistych konfliktów danych wymagają osobnego zakresu oraz kontrolowanych wejść. Nowy komunikat UI nie scala rekordów ani nie zmienia upstream ID.
 
 **Gotowe, gdy:** wynik nie zależy od kolejności INSERT ani kierunku pary; testy konfliktów wybierają jawnie określony wynik; 65 wskazanych nazw ma sprawdzoną ścieżkę dopasowania bez utraty ID i bez klinicznego komunikatu „bezpieczne”.
 

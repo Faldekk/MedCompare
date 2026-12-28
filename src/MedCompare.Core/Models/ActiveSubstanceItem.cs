@@ -12,6 +12,12 @@ public sealed class ActiveSubstanceItem
 
     public string Source { get; set; } = "Manual";
 
+    public SubstanceMatchStatus MatchStatus { get; set; }
+
+    public bool RequiresDisambiguation => MatchStatus is SubstanceMatchStatus.AmbiguousName
+        or SubstanceMatchStatus.ConflictingUpstreamIds or SubstanceMatchStatus.MissingUpstreamId
+        or SubstanceMatchStatus.InvalidUpstreamId;
+
     public string DisplayName
     {
         get

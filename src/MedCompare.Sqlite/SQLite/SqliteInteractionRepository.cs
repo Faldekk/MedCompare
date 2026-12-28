@@ -202,6 +202,10 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
     }
 
     internal static async Task<List<long>> ResolveNameIdsAsync(SqliteConnection connection, string key, long? knownId = null)
+        => (await ResolveNameMatchAsync(connection, key, knownId)).Ids;
+
+    internal static async Task<(List<long> Ids, SubstanceMatchStatus Status)> ResolveNameMatchAsync(
+        SqliteConnection connection, string key, long? knownId = null)
     {
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT id,name,ddinter_id FROM active_substances WHERE interaction_name(normalized_name)=@key ORDER BY id";
@@ -209,14 +213,19 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         var candidates = new List<(long Id, string Name, string Identity)>();
         await using var reader = await command.ExecuteReaderAsync();
         while (await reader.ReadAsync()) candidates.Add((reader.GetInt64(0), reader.GetString(1), reader.IsDBNull(2) ? "" : reader.GetString(2).Trim()));
-        if (knownId.HasValue) return candidates.Any(c => c.Id == knownId.Value) ? [knownId.Value] : [];
-        if (candidates.Count <= 1) return candidates.Select(c => c.Id).ToList();
+        if (knownId.HasValue) return candidates.Any(c => c.Id == knownId.Value)
+            ? ([knownId.Value], SubstanceMatchStatus.Matched) : ([], SubstanceMatchStatus.NotFound);
+        if (candidates.Count == 0) return ([], SubstanceMatchStatus.NotFound);
+        if (candidates.Count == 1) return ([candidates[0].Id], SubstanceMatchStatus.Matched);
         // Same upstream identity is an alias between local rows, NOT a database merge.
         // A name alone, a missing upstream ID, or conflicting IDs never establishes equivalence.
-        var identity = candidates[0].Identity;
-        if (!System.Text.RegularExpressions.Regex.IsMatch(identity, @"^DDInter[0-9]+$", System.Text.RegularExpressions.RegexOptions.CultureInvariant)
-            || candidates.Any(c => c.Identity != identity || Normalize(c.Name) != key)) return [];
-        return candidates.Select(c => c.Id).ToList();
+        if (candidates.Any(c => c.Identity.Length == 0)) return ([], SubstanceMatchStatus.MissingUpstreamId);
+        if (candidates.Any(c => !System.Text.RegularExpressions.Regex.IsMatch(c.Identity, @"^DDInter[0-9]+$", System.Text.RegularExpressions.RegexOptions.CultureInvariant)))
+            return ([], SubstanceMatchStatus.InvalidUpstreamId);
+        if (candidates.Select(c => c.Identity).Distinct(StringComparer.Ordinal).Count() > 1)
+            return ([], SubstanceMatchStatus.ConflictingUpstreamIds);
+        if (candidates.Any(c => Normalize(c.Name) != key)) return ([], SubstanceMatchStatus.AmbiguousName);
+        return (candidates.Select(c => c.Id).ToList(), SubstanceMatchStatus.Matched);
     }
 
     private static InteractionResult BuildResult(SqliteDataReader reader, string matchMode)

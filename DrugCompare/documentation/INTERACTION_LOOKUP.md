@@ -23,6 +23,16 @@ Testy `InteractionDeterminismTests` używają wyłącznie syntetycznych baz tymc
 
 English: both lookup paths share a severity ranking and stable source/record-ID tie-breaker. Duplicate local rows may participate in name lookup only when their nonempty DDInter identity and normalized display names agree. Conflicting or missing upstream identifiers remain ambiguous. No rows are merged; explicit IDs remain authoritative. Missing evidence does not establish safety.
 
+## Komunikaty dopasowania / Lookup diagnostics
+
+`ActiveSubstanceItem.MatchStatus` przekazuje diagnostykę osobno od tekstu pochodzenia `Source`. Dla grupy kolidujących nazw rozróżniamy `ConflictingUpstreamIds`, `MissingUpstreamId`, `InvalidUpstreamId` i `AmbiguousName`. Zgodne duplikaty pozostają `Matched`; pojedynczy rekord może być dopasowany po lokalnym ID także bez ID upstream. `NotFound` nadal umożliwia dotychczasowy wpis ręczny i nie jest mylony z konfliktem tożsamości. Status dopasowania nie jest statusem weryfikacji klinicznej ani `review_status` źródeł RAG.
+
+Interaction Checker pokazuje przy polu nazwy konkretny powód i wskazówkę: wyszukać konkretny preparat oraz wybrać wykrytą substancję z lokalnym ID albo zweryfikować dane źródłowe. Nierozstrzygnięty wpis nie jest automatycznie dodawany; tekst zapytania pozostaje do poprawienia. Akceptacja pojedyncza/zbiorcza i sprawdzenie interakcji mają tę samą blokadę, także gdy nierozstrzygnięty model został wstawiony do listy inną ścieżką. Stary wynik jest unieważniany zamiast prezentowania go jako sprawdzenia nowego wpisu. Ostrzeżenie zawiera informację, że brak dopasowania nie oznacza braku interakcji ani bezpieczeństwa; jest zachowane także w raporcie. Poprawne ponowne dopasowanie i wyczyszczenie przypadku usuwają ostrzeżenie.
+
+Testy `SubstanceResolutionTests` używają syntetycznych SQLite i atrap usług. Sprawdzają powody konfliktu, warianty spacji/myślników, zgodne aliasy, brak zapisów i wywołań sprawdzania dla nierozstrzygniętych modeli, ponowną próbę, raport oraz SHA-256 kopii przed/po odczycie. `ViewLoadingTests` sprawdza binding, zawijanie i ukrywanie komunikatu WPF bez uruchamiania produkcyjnego App.
+
+English: typed match diagnostics distinguish identity conflicts from missing names without parsing provenance text. Unresolved collisions cannot be silently accepted or checked; the UI explains the reason and an available next step, preserves the query, invalidates old results and never implies safety. Equivalent aliases and explicit local identities remain supported. No database merge, schema migration or upstream-ID rewrite is performed.
+
 ## Pierwszy audyt 65 nazw — stan przed obsługą równoważnych ID
 
 Snapshot `docker-standalone-20261222-153104.db`, 3 628 substancji. SHA-256 przed i po: `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`. `PRAGMA integrity_check`: `ok`.

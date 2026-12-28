@@ -136,6 +136,15 @@ public sealed class ViewLoadingTests
                 ExecuteKeyBinding(icdInput, Key.Return, search);
                 ExecuteKeyBinding(icdInput, Key.Escape, clear);
                 var interaction = (InteractionCheckerView)views[2];
+                interaction.DataContext = new { SubstanceMatchMessage = "Niejednoznaczna nazwa: sprzeczne identyfikatory DDInter. Brak dopasowania nie oznacza bezpieczeństwa." };
+                interaction.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                var matchWarning = (TextBlock)interaction.FindName("SubstanceMatchWarning");
+                StringAssert.Contains(matchWarning.Text, "sprzeczne identyfikatory DDInter");
+                Assert.AreEqual(Visibility.Visible, matchWarning.Visibility);
+                Assert.AreEqual(TextWrapping.Wrap, matchWarning.TextWrapping);
+                interaction.DataContext = new { SubstanceMatchMessage = "" };
+                interaction.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                Assert.AreEqual(Visibility.Collapsed, matchWarning.Visibility);
                 interaction.DataContext = new KeyboardFixture(search, clear);
                 ExecuteKeyBinding((TextBox)interaction.FindName("DrugSearchTextBox"), Key.Return, search);
                 var registry = (PolishRegistryView)views[3];
