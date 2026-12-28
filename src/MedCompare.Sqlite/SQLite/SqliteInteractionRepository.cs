@@ -37,7 +37,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         await connection.OpenAsync();
         // Connection-local functions keep input and stored legacy keys equivalent without rewriting data.
         connection.CreateFunction<string?, string>("interaction_name", Normalize, isDeterministic: true);
-        connection.CreateFunction<string?, int>("interaction_severity", GetSeverityScore, isDeterministic: true);
+        connection.CreateFunction<string?, int>("interaction_severity", InteractionSeverity.GetRank, isDeterministic: true);
 
         System.Diagnostics.Debug.WriteLine($"INTERACTION DB: {connection.DataSource}");
         System.Diagnostics.Debug.WriteLine(
@@ -75,7 +75,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         System.Diagnostics.Debug.WriteLine($"INTERACTION RESULTS: {results.Count}");
 
         return results
-            .OrderByDescending(x => GetSeverityScore(x.Severity))
+            .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
             .ThenBy(x => x.SubstanceA, StringComparer.Ordinal)
             .ThenBy(x => x.SubstanceB, StringComparer.Ordinal)
             .ThenBy(x => x.Source, StringComparer.Ordinal)
@@ -241,26 +241,6 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
         return string.Join(" ", (value ?? "").ToLowerInvariant()
             .Replace('_', ' ').Replace('-', ' ')
             .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-    }
-
-    private static int GetSeverityScore(string? severity)
-    {
-        var value = severity?.Trim().ToLowerInvariant();
-
-        return value switch
-        {
-            "contraindicated" => 5,
-            "major" => 4,
-            "moderate" => 3,
-            "minor" => 2,
-            "unknown" => 0,
-            "x" => 5,
-            "d" => 4,
-            "c" => 3,
-            "b" => 2,
-            "a" => 1,
-            _ => 0
-        };
     }
 
     private static string GetString(SqliteDataReader reader, string column)

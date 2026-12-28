@@ -67,6 +67,7 @@ Dowód danych: [manifest audytowanej kopii](documentation/datasets/audited-snaps
 Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID, symetria i nieinwazyjna normalizacja. Początkowa blokada 64 par została wyjaśniona: duplikaty mają zgodne tożsamości DDInter. Resolver dopuszcza teraz te równoważne lokalne ID bez scalania i nadal odrzuca rzeczywiste niejednoznaczności. Sprawdzono 65/65 nazw na niezmienionej kopii (SHA-256 zgodny przed/po, integrity_check=ok): 520/520 prób po nazwach zgodnych z ID i 65 symetrycznych par po ID. Regresja: **170 zaliczonych, 12 pominiętych, 0 błędów**. [Reguły, ograniczenia i raport audytu](documentation/INTERACTION_LOOKUP.md).
 
 - [x] Wspólny ranking severity dla ID, nazw i sortowania, z case/whitespace i nieznanymi wartościami.
+- [x] Ranking wydzielony do Core (`InteractionSeverity.GetRank`) i użyty także przez podsumowania/audyt/raport UI oraz zapis historii; usunięto trzy lokalne kopie mapowania. Unknown/NULL/inne mają rangę 0, A ma 1, bez zmiany oryginalnych etykiet ani historycznych danych. Dodano testy kultur, SQL po ID/nazwach oraz UI i historii na bazach syntetycznych.
 - [x] Stabilny tie-breaker źródło/ID; nie jest klinicznym rozstrzygnięciem konfliktu.
 - [x] Fixture symetrii, konfliktów, źródeł, NULL i unknown.
 - [x] Wspólna normalizacja wejścia i zapisanych kluczy, bez zmiany danych.

@@ -1,6 +1,6 @@
 # Dobór interakcji / Interaction lookup
 
-Obie ścieżki SQLite (ID i nazwy) oraz sortowanie wyników używają tego samego rankingu, niezależnego od wielkości liter i skrajnych spacji:
+Obie ścieżki SQLite (ID i nazwy), sortowanie wyników, podsumowania/audyt/raport UI oraz zapis najwyższej severity w historii używają jednej polityki `InteractionSeverity.GetRank` z Core. Ranking jest niezależny od wielkości liter i skrajnych spacji:
 
 | Severity / alias | Ranking |
 | --- | --- |
@@ -11,7 +11,9 @@ Obie ścieżki SQLite (ID i nazwy) oraz sortowanie wyników używają tego sameg
 | A | 1 |
 | Unknown, NULL, inne | 0 |
 
-Przy remisie wybierane jest źródło w porządku ordinalnym (najpierw lowercase/trim, potem oryginalny zapis), następnie najmniejsze ID rekordu. Kierunek pary i kolejność wstawienia rekordów z tymi samymi ID nie zmieniają wyniku. Ranking to polityka prezentacji, nie kliniczne rozstrzygnięcie sprzecznych źródeł. Rekordy nie są usuwane ani scalane; oryginalna severity pozostaje widoczna.
+W zapytaniu SQLite przy remisie wybierane jest źródło w porządku ordinalnym (najpierw lowercase/trim, potem oryginalny zapis), następnie najmniejsze ID rekordu. Kierunek pary i kolejność wstawienia rekordów z tymi samymi ID nie zmieniają wyniku. Podsumowania UI i historia zachowują kolejność wejściową dla równych rang; nie wprowadzają nowej polityki rozstrzygania źródeł. Ranking to polityka prezentacji, nie kliniczne rozstrzygnięcie sprzecznych źródeł. Ranga 0 nie oznacza bezpieczeństwa. Rekordy nie są usuwane ani scalane; oryginalna severity pozostaje widoczna.
+
+`InteractionSeverityTests` niezależnie sprawdza oczekiwane rangi i aliasy, kultury tr-TR/pl-PL/en-US, SQL po ID i nazwach oraz zgodność niesortowanych wyników UI z rzeczywistym zapisem historii w syntetycznej bazie. Dotychczasową rozbieżność unknown=1 w UI/historii usunięto: wszystkie warstwy stosują unknown=0, jak repozytorium. Nie ma migracji ani przepisywania istniejących rekordów historii.
 
 Nazwy wejściowe i przechowywane klucze są porównywane wspólną funkcją: lowercase invariant, ASCII myślnik/podkreślenie na spację, redukcja whitespace. Polskie znaki pozostają znaczące. Nie zmieniamy zapisanych `normalized_name`. Wiele lokalnych ID można uwzględnić w dopasowaniu tylko wtedy, gdy wszystkie mają identyczny, niepusty identyfikator o formacie `DDInter[0-9]+` oraz zgodną z kluczem znormalizowaną nazwę wyświetlaną. Inne kolizje zatrzymują dopasowanie. Znane ID są nadrzędne: brak interakcji po dwóch ID nie uruchamia zastępowania substancji przez nazwy. Przy pojedynczym ID zapytanie pozostaje ograniczone do tego konkretnego ID.
 

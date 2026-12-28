@@ -50,7 +50,7 @@ public sealed class SqliteInteractionHistoryRepository : IInteractionHistoryRepo
         var highestSeverity = results.Count == 0
             ? "None"
             : results
-                .OrderByDescending(x => GetSeverityScore(x.Severity))
+                .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
                 .First()
                 .Severity;
 
@@ -125,26 +125,6 @@ public sealed class SqliteInteractionHistoryRepository : IInteractionHistoryRepo
         await using var command = connection.CreateCommand();
         command.CommandText = sql;
         await command.ExecuteNonQueryAsync();
-    }
-
-    private static int GetSeverityScore(string severity)
-    {
-        var value = severity.Trim().ToLowerInvariant();
-
-        return value switch
-        {
-            "contraindicated" => 5,
-            "major" => 4,
-            "moderate" => 3,
-            "minor" => 2,
-            "unknown" => 1,
-            "x" => 5,
-            "d" => 4,
-            "c" => 3,
-            "b" => 2,
-            "a" => 1,
-            _ => 0
-        };
     }
 
     private static string GetString(SqliteDataReader reader, string column)

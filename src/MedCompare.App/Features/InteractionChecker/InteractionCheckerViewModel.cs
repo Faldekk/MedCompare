@@ -389,7 +389,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             else
             {
                 var highestSeverity = InteractionResults
-                    .OrderByDescending(x => GetSeverityScore(x.Severity))
+                    .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
                     .First()
                     .Severity;
 
@@ -429,7 +429,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
                 HighestSeverity = InteractionResults.Count == 0
                     ? "None"
                     : InteractionResults
-                        .OrderByDescending(x => GetSeverityScore(x.Severity))
+                        .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
                         .First()
                         .Severity,
                 Timestamp = DateTime.Now
@@ -501,7 +501,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
                 HighestSeverity = InteractionResults.Count == 0
                     ? "None"
                     : InteractionResults
-                        .OrderByDescending(x => GetSeverityScore(x.Severity))
+                        .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
                         .First()
                         .Severity,
                 Timestamp = DateTime.Now
@@ -529,7 +529,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         var highestSeverity = InteractionResults.Count == 0
             ? "None"
             : InteractionResults
-                .OrderByDescending(x => GetSeverityScore(x.Severity))
+                .OrderByDescending(x => InteractionSeverity.GetRank(x.Severity))
                 .First()
                 .Severity;
 
@@ -584,26 +584,6 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         report.WriteLine("Every result must be clinically verified by qualified medical personnel.");
 
         return report.ToString();
-    }
-
-    private static int GetSeverityScore(string severity)
-    {
-        var value = severity.Trim().ToLowerInvariant();
-
-        return value switch
-        {
-            "contraindicated" => 5,
-            "major" => 4,
-            "moderate" => 3,
-            "minor" => 2,
-            "unknown" => 1,
-            "x" => 5,
-            "d" => 4,
-            "c" => 3,
-            "b" => 2,
-            "a" => 1,
-            _ => 0
-        };
     }
 
     private async Task SafeAuditAsync(string eventType, object details)
