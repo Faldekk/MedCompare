@@ -73,7 +73,7 @@ Wykluczenia `Backend\**` i `DrugCompare.Tests\**` znikną naturalnie po wyniesie
 | `DrugCompare/scripts/Publish-Portable.ps1` | Wywołuje `DrugCompare.csproj`, `Backend/Snapshot/ClinicDaddy.Snapshot.csproj`, sprawdza `DrugCompare.exe` i 5 plików SQL. |
 | `DrugCompare/scripts/Test-PublishPortable.ps1` | Ścieżka `artifacts` względem nowego położenia skryptów. |
 | `DrugCompare/Start-ClinicDaddy.ps1` | Buduje `DrugCompare.csproj`, uruchamia `DrugCompare.exe`, wskazuje `compose.backend.yaml` / `compose.yaml` / `compose.snapshot.yaml`. |
-| `DrugCompare/Backend/Dockerfile` | `COPY Backend/Core/...`, `Backend/Host/...`, `Backend/Sqlite/...`, `dotnet restore/publish`, `ENTRYPOINT ["dotnet", "ClinicDaddy.Backend.Host.dll"]`. |
+| `DrugCompare/Backend/Dockerfile` | `COPY Backend/Core/...`, `Backend/Host/...`, `Backend/Sqlite/...`, `Application/`, `Infrastructure/SQLite/`, `database/`, `Features/ChPLNavigator/Models/`, `Backend/`, `dotnet restore/publish`, `ENTRYPOINT ["dotnet", "ClinicDaddy.Backend.Host.dll"]`. |
 | `DrugCompare/compose*.yaml`, `.dockerignore`, `.gitignore` | Konteksty builda Dockera i wąskie wyjątki `*.sql` dla nowej ścieżki `src/MedCompare.Sqlite/database/`. |
 | Dokumentacja | `README.md`, `DrugCompare/Readme.md`, `PROJECT_LAYOUT.md`, `QUICKSTART.md`, `Backend/README.md`, `documentation/OFFLINE_CI.md`, `FINISHING_PLAN.md`. |
 

@@ -36,14 +36,15 @@ try {
         [IO.File]::WriteAllText((Join-Path $app $file), 'synthetic marker, never executed')
     }
     $configuration = Join-Path $app 'appsettings.json'
-    $valid = '{"Database":{"Provider":"SQLite"},"ConnectionStrings":{"DefaultConnection":"Data Source=data/medcompare.db"}}'
-    [IO.File]::WriteAllText($configuration, $valid)
+    $exampleConfig = Join-Path (Split-Path -Parent $PSScriptRoot) 'appsettings.example.json'
+    Copy-Item -LiteralPath $exampleConfig -Destination $configuration
+    $valid = Get-Content -LiteralPath $exampleConfig -Raw
     $before = (Get-FileHash -LiteralPath $database).Hash
     $result = & $launcher -Mode Check -DataRoot $profile -AppDirectory $app
-    if (!$result.Ready) { throw 'Synthetic complete fixture should pass file-level preflight.' }
+    if (!$result.Ready) { throw 'Synthetic complete fixture using real appsettings.example.json should pass file-level preflight.' }
     if ((Get-FileHash -LiteralPath $database).Hash -ne $before) { throw 'Check changed database fixture.' }
     if (Test-Path -LiteralPath (Join-Path $profile 'search')) { throw 'Check created an index directory.' }
-    Write-Output 'PASS read-only preflight and missing-index warning'
+    Write-Output 'PASS read-only preflight with real appsettings.example.json and missing-index warning'
     foreach ($case in @('invalid-provider', 'custom-connection', 'malformed-json', 'missing-config', 'missing-schema', 'invalid-header', 'preferences-override', 'active-index')) {
         [IO.File]::WriteAllText($configuration, $valid)
         [IO.File]::WriteAllBytes($database, $bytes)

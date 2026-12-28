@@ -22,12 +22,12 @@ function Resolve-FullPath([string]$Path, [string]$BasePath) {
 
 function Assert-NoReparsePointAncestors([string]$TargetPath, [string]$StopAtRoot) {
     $checkedPath = $TargetPath
-    while ($checkedPath -and $checkedPath.Length -ge $StopAtRoot.Length) {
-        if ((Test-Path -LiteralPath $checkedPath) -and ((Get-Item -LiteralPath $checkedPath).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw "Katalog docelowy nie może prowadzić przez dowiązanie: $checkedPath"
+    while ($checkedPath -and ($StopAtRoot.Length -eq 0 -or $checkedPath.Length -ge $StopAtRoot.Length)) {
+        if ((Test-Path -LiteralPath $checkedPath) -and ((Get-Item -LiteralPath $checkedPath -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "Ścieżka nie może prowadzić przez dowiązanie lub junction: $checkedPath"
         }
         $parent = [IO.Path]::GetDirectoryName($checkedPath)
-        if ($parent -eq $checkedPath) { break }
+        if ([string]::IsNullOrEmpty($parent) -or $parent -eq $checkedPath) { break }
         $checkedPath = $parent
     }
 }
@@ -37,14 +37,16 @@ $rawSeedCandidate = Resolve-FullPath -Path $SeedDatabasePath -BasePath (Get-Loca
 if ($rawSeedCandidate.Equals($activePath, [StringComparison]::OrdinalIgnoreCase)) {
     throw 'Nie publikuj aktywnej bazy. Wskaż zweryfikowany snapshot.'
 }
+Assert-NoReparsePointAncestors -TargetPath $rawSeedCandidate -StopAtRoot ''
 $seedPath = (Resolve-Path -LiteralPath $SeedDatabasePath).Path
 if ($seedPath.Equals($activePath, [StringComparison]::OrdinalIgnoreCase)) {
     throw 'Nie publikuj aktywnej bazy. Wskaż zweryfikowany snapshot.'
 }
-if ((Get-Item -LiteralPath $seedPath).Attributes -band [IO.FileAttributes]::ReparsePoint) {
-    throw 'Snapshot nie może być dowiązaniem.'
+if (-not (Test-Path -LiteralPath $seedPath -PathType Leaf)) {
+    throw 'Snapshot musi być istniejącym plikiem, nie katalogiem.'
 }
-foreach ($sidecar in @('-wal', '-shm')) {
+Assert-NoReparsePointAncestors -TargetPath $seedPath -StopAtRoot ''
+foreach ($sidecar in @('-wal', '-shm', '-journal')) {
     if (Test-Path -LiteralPath ($seedPath + $sidecar)) {
         throw "Snapshot nie może mieć aktywnych plików sidecar ($sidecar)."
     }
@@ -72,8 +74,10 @@ if (-not $SkipZip) {
     if (-not $resolvedZipPath.StartsWith($artifactsRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'Archiwum ZIP musi znajdować się wyłącznie w podkatalogu artifacts.'
     }
-    if ($resolvedZipPath.StartsWith($resolvedOutputPath + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-        throw 'Archiwum ZIP nie może być zapisywane wewnątrz pakowanego katalogu.'
+    $normalizedOutput = $resolvedOutputPath.TrimEnd('\', '/')
+    if ($resolvedZipPath.TrimEnd('\', '/').Equals($normalizedOutput, [StringComparison]::OrdinalIgnoreCase) -or
+        $resolvedZipPath.StartsWith($normalizedOutput + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Archiwum ZIP nie może pokrywać się z pakowanym katalogiem ani znajdować wewnątrz niego.'
     }
     Assert-NoReparsePointAncestors -TargetPath $resolvedZipPath -StopAtRoot $artifactsRoot
     $resolvedManifestPath = $resolvedZipPath + '.manifest.json'
@@ -90,9 +94,17 @@ foreach ($existing in @($resolvedOutputPath, $resolvedZipPath, $resolvedManifest
 }
 
 $gitCommit = $null
+$gitDirty = $null
 if (Get-Command git -ErrorAction SilentlyContinue) {
-    $detectedCommit = & git -C $repositoryRoot rev-parse HEAD 2>$null
-    if ($LASTEXITCODE -eq 0 -and $detectedCommit) { $gitCommit = $detectedCommit.Trim() }
+    $safeRepo = $repositoryRoot.Replace('\', '/')
+    $detectedCommit = & git -c "safe.directory=$safeRepo" -C $repositoryRoot rev-parse HEAD 2>$null
+    if ($LASTEXITCODE -eq 0 -and $detectedCommit) {
+        $gitCommit = $detectedCommit.Trim()
+        $statusOutput = & git -c "safe.directory=$safeRepo" -C $repositoryRoot status --porcelain 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $gitDirty = -not [string]::IsNullOrWhiteSpace(($statusOutput -join ''))
+        }
+    }
 }
 $appVersion = if (-not [string]::IsNullOrWhiteSpace($Version)) {
     $Version.Trim()
@@ -137,7 +149,7 @@ foreach ($requiredFile in $requiredFiles) {
     }
 }
 
-$forbiddenPatterns = @('user-settings.json', 'appsettings.local.json', 'appsettings.Development.json', '*.db-wal', '*.db-shm', '*.bak')
+$forbiddenPatterns = @('user-settings.json', 'appsettings.local.json', 'appsettings.Development.json', '.env', '*.db-wal', '*.db-shm', '*.db-journal', '*.bak')
 foreach ($file in (Get-ChildItem -LiteralPath $resolvedOutputPath -Recurse -File)) {
     foreach ($pattern in $forbiddenPatterns) {
         if ($file.Name -like $pattern) {
@@ -167,6 +179,7 @@ $manifest = [ordered]@{
         name = 'DrugCompare'
         version = $appVersion
         gitCommit = $gitCommit
+        gitDirty = $gitDirty
         configuration = 'Release'
         runtime = 'win-x64'
         selfContained = $true
@@ -195,9 +208,10 @@ $manifest = [ordered]@{
     archive = $null
 }
 
+$utf8NoBom = [Text.UTF8Encoding]::new($false)
 $manifestJson = $manifest | ConvertTo-Json -Depth 6
 $packageManifestPath = Join-Path $resolvedOutputPath 'release-manifest.json'
-Set-Content -LiteralPath $packageManifestPath -Value $manifestJson -Encoding utf8
+[IO.File]::WriteAllText($packageManifestPath, $manifestJson, $utf8NoBom)
 
 if (-not $SkipZip) {
     $zipParent = [IO.Path]::GetDirectoryName($resolvedZipPath)
@@ -219,8 +233,8 @@ if (-not $SkipZip) {
         sha256 = $zipHash
     }
     $externalManifestJson = $manifest | ConvertTo-Json -Depth 6
-    Set-Content -LiteralPath $resolvedManifestPath -Value $externalManifestJson -Encoding utf8
-    Set-Content -LiteralPath $resolvedChecksumPath -Value "$zipHash  $($zipItem.Name)" -Encoding ascii
+    [IO.File]::WriteAllText($resolvedManifestPath, $externalManifestJson, $utf8NoBom)
+    [IO.File]::WriteAllText($resolvedChecksumPath, "$zipHash  $($zipItem.Name)", [Text.Encoding]::ASCII)
     Write-Host "Gotowe archiwum ZIP: $resolvedZipPath"
     Write-Host "SHA-256: $zipHash ($resolvedChecksumPath)"
     Write-Host "Manifest wydania: $resolvedManifestPath"

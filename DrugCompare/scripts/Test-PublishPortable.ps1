@@ -46,6 +46,11 @@ try {
         $out = Join-Path (Split-Path -Parent $PSScriptRoot) 'artifacts\guard-check-nonexistent'
         & $scriptPath -SeedDatabasePath $fakeSeed -OutputPath $out -ZipPath (Join-Path $out 'nested.zip')
     }
+    Assert-Rejected 'seed-is-directory' { & $scriptPath -SeedDatabasePath $tempDir }
+    Assert-Rejected 'zip-equals-output' {
+        $out = Join-Path (Split-Path -Parent $PSScriptRoot) 'artifacts\guard-check-nonexistent'
+        & $scriptPath -SeedDatabasePath $fakeSeed -OutputPath $out -ZipPath $out
+    }
     Assert-Rejected 'seed-with-wal-sidecar' {
         [IO.File]::WriteAllText($fakeSeed + '-wal', 'marker')
         try {
@@ -54,6 +59,21 @@ try {
             [IO.File]::Delete($fakeSeed + '-wal')
         }
     }
+    $junctionPath = Join-Path ([IO.Path]::GetTempPath()) ('publish-junction-' + [Guid]::NewGuid().ToString('N'))
+    $null = New-Item -ItemType Junction -Path $junctionPath -Target $tempDir
+    try {
+        Assert-Rejected 'seed-via-junction' {
+            & $scriptPath -SeedDatabasePath (Join-Path $junctionPath 'synthetic.db')
+        }
+    } finally {
+        # Delete the junction itself without recursing into its target directory.
+        [IO.Directory]::Delete($junctionPath)
+    }
+    $exampleConfig = Get-Content -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'appsettings.example.json') -Raw | ConvertFrom-Json
+    if ($exampleConfig.Database.Provider -ne 'SQLite') {
+        throw 'DrugCompare/appsettings.example.json must declare Database.Provider=SQLite for launcher preflight compatibility.'
+    }
+    Write-Output 'PASS check: appsettings.example.json declares SQLite provider'
 } finally {
     if (Test-Path -LiteralPath $tempDir) { Remove-Item -LiteralPath $tempDir -Recurse -Force }
 }
