@@ -2,9 +2,24 @@
 
 Stan weryfikacji: 2026-12-28. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-Nowe testy API offline zostały zatwierdzone jako `718a95d`; seria do `e4e716b` (wraz z poprawką PS 5.1 w `Start-ClinicDaddy.ps1`, `Publish-Portable.ps1` i mapą P3.1) przeszła hostowane Windows CI [52192937578](https://github.com/Faldekk/MedCompare/actions/runs/52192937578): build **0 błędów/ostrzeżeń**, **203 zaliczone, 0 błędów, 12 operacyjnych pominiętych**, `Test-Launcher.ps1` i `Test-PublishPortable.ps1` zielone ([Testy backendu](Backend/README.md)). Poprawka zgodności PowerShell 5.1 w `Start-ClinicDaddy.ps1` i CWD w `Test-CI.ps1`: `3bda81b`. Rozszerzenie `Publish-Portable.ps1` (ZIP, SHA-256, manifest, kontrole kompletności + test strażników bez pakowania): `9fec7ea`. Mapa migracji P3.1 (tylko odczyt): `2e3cbd8` (`documentation/MIGRATION_MAP_P31.md`).
+**Aktualny stan lokalny P3.1:** ukończono układ src/tests/tools oraz rename do `MedCompare.sln`, MedCompare.* assembly i namespace, z poprawionymi XAML, friend assemblies, zasobem testów, launcherem i Docker entrypointem. Nie ma drugiego głównego rozwiązania. Profil ClinicDaddy, CLINICDADDY_* i identyfikatory danych/migracji pozostają bez zmian. Naprawiono również odtworzony błąd restore: host widział SDK 8/11, a SDK 10 było tylko w ignorowanym katalogu; global.json obsługuje teraz opcjonalne lokalne SDK, host i dotychczasową lokalizację zgodności, bez przejścia na .NET 11 i bez zmiany PATH/systemu. Poniższe starsze checkpointy dokumentują przebieg; nie są twierdzeniem, że rename nadal czeka. Commit/push/hosted CI i bramki wydania nie zostały wykonane przez samą migrację kodu.
 
-> **Uwaga środowiskowa (2026-12-28):** lokalnie `dotnet --list-sdks` zwraca wyłącznie `8.0.418` i `11.0.101` (katalogi `10.0.202` / `10.0.301` zawierają tylko pozostałości `Roslyn`), a `global.json` celowo blokuje przejście do SDK 11. Silnik Docker Desktop nie był uruchomiony (`dockerDesktopLinuxEngine`). Z tego powodu nie modyfikowano źródeł C#/XAML bez lokalnego builda .NET 10; weryfikacja zmian skryptów odbyła się na Windows PowerShell 5.1.
+**Końcowa weryfikacja kodu P3.1:** kandydat `8ee7903cdf4e558418afb7fb4334a19b3411b09a`, raport `reports/clean-clone-20261228-015056-f89d2c8c/result.json`, Debug TRX w `debug-test-results/`. Świeży klon MedCompare.sln: Release/Debug po **203 zaliczone, 12 operacyjnych pominiętych, 0 błędów testów**; Release build 0 ostrzeżeń/błędów. Testy obejmują XAML/view loading, motyw embedded po rename, API w pamięci, bootstrap pustej syntetycznej bazy i integralność, 5 wersjonowanych SQL-i/outputy, preflight nowego EXE i guardy publikacji. Odrębnie w oryginalnym repo zwykłe systemowe `dotnet --version` wybiera 10.0.405, a restore/build/test przechodzą bez ustawiania PATH; SDK nadal nie jest globalnie instalowane ani wersjonowane. Końcowy klon korzystał z jawnego procesowego SDK 10, jak środowisko CI — nie zawiera ignorowanych SDK/danych/configów. Późniejsze zmiany dotyczą wyłącznie opisów/checkpointu. Nie wykonano startu produkcyjnego UI, modelu, kontenera ani publish/ZIP. W edytorze otworzyć MedCompare.sln i przeładować workspace po wcześniejszym błędzie SDK.
+
+Opublikowany baseline: **`e6f59a4`**, seria `2a040bf..e6f59a4`, zweryfikowany czysty HEAD przed bieżącymi poprawkami dokumentacji/szablonu. [Hosted Windows CI 52193420924](https://github.com/Faldekk/MedCompare/actions/runs/52193420924): success, **203 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń**. Wynik nie oznacza wykonanego pakowania, testu modelu ani aktualnego skanu Docker Scout.
+
+| Commit | Zweryfikowany zakres |
+| --- | --- |
+| `718a95d` | Testy endpointów przez TestHost w pamięci, bez portów/Docker/modeli, na syntetycznej SQLite. |
+| `3bda81b` | Helper ścieżek zgodny z PS 5.1/7 oraz CWD Test-CI ustawiony na repo root dla global.json. |
+| `9fec7ea` | Istniejący Publish-Portable rozszerzony o ZIP/SHA-256/manifest i strażników; testy nie wykonują publish/ZIP. |
+| `2e3cbd8` | [Mapa migracji P3.1](documentation/MIGRATION_MAP_P31.md), etap 2, bez przenosin kodu. |
+| `e4e716b` | Stan planu i opis środowiska; [ówczesny CI](https://github.com/Faldekk/MedCompare/actions/runs/52192937578) zielony. |
+| `e6f59a4` | SQLite provider w kanonicznym example, test prawdziwego example, blokady seed/junction/ZIP, UTF-8 bez BOM, gitDirty i brak prywatnych/sidecar plików. |
+
+> **Środowisko:** stabilne SDK 10.0.405 jest lokalnie w ignorowanym reports/dotnet10. global.json obsługuje opcjonalne .dotnet/, instalację hosta i dotychczasową lokalizację zgodności, bez przejścia na SDK 11. Zwykły restore/build działa bez ręcznej zmiany PATH w repo. Izolowane świeże klony otrzymują SDK 10 procesowo, jak runner CI. Obecna sesja używa PS 7.7.0; powtórkę PS 5.1 blokowała polityka wykonywania, której nie zmieniano. Nie sprawdzano silnika Docker.
+
+**Bieżące poprawki uzgodnienia (lokalne):** rootowy `appsettings.example.json` nie zawiera już PostgreSQL i odpowiada kanonicznemu example aplikacji; nowy test wymusza zgodność. Świeży klon kandydata `dc763a9bc49143798b863960eee692ffc913b53f` przeszedł weryfikację opisaną w `reports/clean-clone-20261228-012125-a7fed65e/result.json`. Release i Debug: po **203 zaliczone / 12 operacyjnych pominiętych**, build Release 0 błędów/ostrzeżeń, preflight i strażnicy publikacji w PS 7 zielone. Debug TRX: ten sam katalog, `debug-test-results/`. Powtórka PS 5.1 była zablokowana przez politykę wykonywania, bez jej obchodzenia; nie nazywać jej zaliczonym rerunem. Nie uruchomiono pakowania, aplikacji/modelu ani aktywnej bazy.
 
 ## Zasady wykonania
 
@@ -20,19 +35,19 @@ Nowe testy API offline zostały zatwierdzone jako `718a95d`; seria do `e4e716b` 
 
 | Twierdzenie / zadanie | Weryfikacja obecnego stanu |
 | --- | --- |
-| SQL nie jest wersjonowany | Naprawione lokalnie: wąskie wyjątki `.gitignore`, pięć SQL-i sprawdzonych w świeżym klonie kandydata. |
+| SQL nie jest wersjonowany | Nieaktualne: pięć SQL-i jest w Git; schema/bootstrap i dystrybucja do outputów są kontrolowane w CI. |
 | Schemat pozwala odtworzyć wszystkie tabele | Tak dla nowej pustej bazy: migracja `000_core_schema` uzupełnia tabele podstawowe; brak seed danych pozostaje jawny. |
-| `LIMIT 1` po ID jest niedeterministyczny | **Potwierdzone w kodzie.** Brak `ORDER BY`; ścieżka po nazwach ma ranking severity, ale także wymaga stabilnego tie-breakera i spójnej obsługi zapisu severity. |
-| Duplikaty w rzeczywistych danych | **Nie znaleziono w audytowanej kopii.** 627 553 rekordy = 627 553 nieukierunkowane pary; wszystkie a&lt;b; duplikatów, konfliktów, par własnych, NULL i brakujących substancji: 0. |
+| `LIMIT 1` po ID jest niedeterministyczny | Naprawione i opublikowane: wspólny ranking severity oraz stabilny tie-breaker źródło/ID w obu ścieżkach. To polityka prezentacji, nie kliniczne rozstrzyganie konfliktu. |
+| Duplikaty w rzeczywistych danych | Historyczna kopia: 627 553 unikalne pary lokalnych ID, ale 1 689 zdublowanych lokalnych tożsamości substancji. Po upstream ID/źródle: 160 235 grup i 0 konfliktów severity. Nie utożsamiać braku powtórzonych par lokalnych ID z brakiem duplikatów tożsamości. |
 | Symetria zapytań | Zapis kanoniczny nie wymaga osobnych rekordów B–A. Próba 100 par przez rzeczywiste repozytorium: 0 różnic między A–B i B–A. |
-| Normalizacja myślników | **Potwierdzony problem P0.** 65/3 628 zapisanych `normalized_name` nie odpowiada transformacji fallbacku; wszystkie 65 zawierają myślnik zamieniany na spację. Nie oznacza to awarii ścieżki po ID. |
-| README root jest nieaktualny / pusty `select` | Poprawione **lokalnie**: root README PL/EN opisuje .NET 10, SQLite, RAG i Docker; pusty plik usunięto. Pozostaje commit i weryfikacja opublikowanej gałęzi. |
+| Normalizacja myślników | Naprawiona w kodzie bez przepisywania bazy: wspólna normalizacja po obu stronach i rozpoznawanie równoważnych DDInter ID. Audyt 65 nazw / 520 wariantów przeszedł na kopii; rzeczywiste niejednoznaczności nadal wymagają osobnego UX. |
+| README root jest nieaktualny / pusty `select` | Poprawione i opublikowane w serii od 39bd1a1: README PL/EN, SECURITY/DISCLAIMER, usunięty pusty select. Bieżące uzupełnienia planu są lokalne. |
 | Dwa rozwiązania / brak summary | Już rozwiązane w `41247ee`: jeden główny `DrugCompare.sln`, 6 projektów, krótkie summary [1]/[2], źródła poniżej i DDInter osobno. |
-| Wersjonowanie bazy nie istnieje | Częściowo błędne: istnieje `schema_migrations`. Brakowało kompletnego manifestu pochodzenia datasetów; narzędzie i manifest odczytowy dodano lokalnie. |
+| Wersjonowanie bazy nie istnieje | Istnieje schema_migrations; opublikowano narzędzie audytu, historyczny manifest snapshotu i rejestr lokalnych CSV. Pełny łańcuch upstream/importu oraz prawa do redystrybucji pozostają niepotwierdzone. |
 | Należy deduplikować PostgreSQL/SQLite | **Nieaktualne.** SQLite jest runtime aplikacji; nie znaleziono obecnych repozytoriów PostgreSQL. |
 | Licencja DDInter znana wyłącznie z third party | Sprawdzono pierwotne [warunki DDInter 2.0](https://ddinter2.scbdd.com/terms/): CC BY-NC-SA 4.0. Pochodzenie konkretnego eksportu i pozostałe licencje nadal wymagają weryfikacji. |
 | Duże pliki historyczne | Potwierdzono 3 bloby: EXE 71 960 313 B i dwa ZIP-y 97 680 055 B / 87 509 787 B. Lokalne loose objects to ok. 244 MiB, nie potwierdzono wartości 153 MB z handoffu. Historia nie została zmieniona. |
-| CI / licencja kodu | Dodano lokalnie Windows/.NET 10 workflow i wspólny skrypt CI; świeży klon przechodzi 172 testy, 12 live pominiętych. Pierwszy run hostowany czeka na publikację. Wybór licencji kodu nadal należy do autora. |
+| CI / licencja kodu | Windows/.NET 10 CI działa; baseline e6f59a4: 203/12, 0 błędów/ostrzeżeń. Licencja kodu i prywatny kanał bezpieczeństwa nadal wymagają decyzji autora. |
 
 Dowód danych: [manifest audytowanej kopii](documentation/datasets/audited-snapshot.manifest.json), [format i powtórzenie audytu](documentation/datasets/README.md). Hash przed/po: `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`. To wynik tej kopii, nie gwarancja dotycząca przyszłych importów ani aktywnej bazy użytkownika.
 
@@ -64,10 +79,10 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 ## P0.3 — pochodzenie, uprawnienia i dokumentacja portfolio
 
-- [x] Root README poprawiony lokalnie; dokument implementacyjny wskazuje dokument główny.
+- [x] Root README PL/EN poprawiony i opublikowany; dokument implementacyjny wskazuje dokument główny.
 - [x] Dodano jawne ograniczenia, rozróżnienie importu/weryfikacji oraz zakresu offline.
 - [x] Audyt snapshotu i zewnętrzny manifest v1 z checksumą, migracjami, licznikami i etykietami źródeł; bez dopisywania danych do SQLite.
-- [x] Zmiany P0/P1 zatwierdzone i wypchnięte jako `39bd1a1`; hosted Windows CI zielony (172/12). Bieżące uzupełnienia P0.3 są lokalne do osobnej publikacji.
+- [x] P0/P1 i dokumentacja P0.3 opublikowane; obecny baseline e6f59a4 obejmuje SECURITY.md, DISCLAIMER.md i przegląd pochodzenia/licencji. Bieżące poprawki uzgodnienia handoffu pozostają lokalne.
 - [ ] Potwierdzić konkretne pliki wejściowe: źródło, upstream release/dump date, hash, importer i warunki redystrybucji.
 - [ ] Uzupełnić brakujące metadane importu w nowym przepływie. `schema_migrations` nadal służy wyłącznie wersji schematu.
 - [x] Przejrzano warunki DDInter, WHO ICD-11, polskiego tłumaczenia i EMA. Dla RPL potwierdzono publikację rejestru, ale nie warunki konkretnego zasobu. Rozdzielono potwierdzone warunki rodziny źródła od niepotwierdzonego pochodzenia lokalnego artefaktu; rejestr CSV zawiera hashe i liczniki. Szczegóły: `documentation/DATA_PROVENANCE.md`.
@@ -75,20 +90,20 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Dodano root SECURITY.md i DISCLAIMER.md PL/EN: granice WPF/API/RAG, zasady danych pacjentów i raportowania, brak obietnic klinicznych/regulacyjnych. Skill define-security-policy wskazał wymóg jawnego opisu invariants i ograniczeń; nie dodano wykluczeń klas podatności.
 - [ ] Autor wybiera prywatny kanał zgłoszeń; GitHub private vulnerability reporting było wyłączone w czasie odczytu. Nie publikować exploit details i nie deklarować nieistniejącego kanału/SLA.
 - [ ] Wstawić 1–2 zanonimizowane screenshoty rzeczywistego UI, bez fikcyjnych odpowiedzi, danych pacjentów i prywatnych ścieżek.
-- [ ] Uzgodnić branding. Do czasu technicznego rename'u dokumentować różnicę MedCompare / ClinicDaddy / DrugCompare; nie robić masowej zmiany namespace'ów w PR ze schematem.
+- [x] Ujednolicono nazwę kodu/UI/solution do MedCompare. ClinicDaddy/CLINICDADDY_* i operacyjny katalog DrugCompare/ pozostają jawnie opisaną kompatybilnością istniejących danych, nie otwartym zadaniem rename.
 - [ ] About GitHub: krótki opis prototypu/offline WPF, bez deklaracji uniwersalnego narzędzia dla lekarzy.
 
 **Gotowe, gdy:** świeży odbiorca widzi zgodne z kodem możliwości i ograniczenia, a każdy dataset ma sprawdzalne pochodzenie albo jawny status nieustalony. Brak uprawnień jest bramką blokującą dystrybucję bazy.
 
 ## P1 — CI i powtarzalne testy
 
-- [x] Windows runner + .NET 10, root `DrugCompare.sln`, restore/build/test; `global.json` blokuje niejawne przejście do SDK 11.
+- [x] Windows runner + .NET 10, root `MedCompare.sln` po migracji, restore/build/test; `global.json` blokuje niejawne przejście do SDK 11.
 - [x] Wszystkie `CLINICDADDY_*` flagi operacyjne wyłączone; bez Ollama, produkcyjnej bazy, modeli i sekretów.
 - [x] Testy fixture/temp SQLite; test WPF nie uruchamia produkcyjnego App/startupu.
 - [x] Wymagane SQL-e wersjonowane i sprawdzane w outputach WPF, testów i Snapshot.
 - [x] TRX jako jedyny artifact, uprawnienie contents:read, pełne SHA akcji, brak importów/pakowania/publikacji.
 - [x] Workflow opublikowany; pierwszy hosted run [52165098144](https://github.com/Faldekk/MedCompare/actions/runs/52165098144) dla `39bd1a1` zielony: 172 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń.
-- [x] Golden set kontraktów RAG: 17 niezależnie opisanych przypadków JSON (ID/statusy/cytaty/negacja/brak dowodów) i 2 scenariusze ViewModelu DDInter osobno. Wyłącznie syntetyczne źródła i atrapy. Nie jest to kliniczny benchmark ani dowód rozumienia znaczenia przez model. Szczegóły w `DrugCompare.Tests/README.md`.
+- [x] Golden set kontraktów RAG: 17 niezależnie opisanych przypadków JSON (ID/statusy/cytaty/negacja/brak dowodów) i 2 scenariusze ViewModelu DDInter osobno. Wyłącznie syntetyczne źródła i atrapy. Nie jest to kliniczny benchmark ani dowód rozumienia znaczenia przez model. Szczegóły w `../tests/MedCompare.Tests/README.md`.
 - [x] Testy live pozostają opt-in; wspólny skrypt CI czyści flagi i sprawdza TRX, że 12 testów operacyjnych nie wykonano. Nowych testów nie uzależniono od Ollama/snapshotu.
 
 **Gotowe, gdy:** czysty checkout przechodzi powtarzalny Windows CI bez lokalnych danych autora. Zielony test cytatów nie jest określany jako walidacja kliniczna.
@@ -113,7 +128,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 - [ ] Duże bloby Git: najpierw backup/bundle, lista dotkniętych refs i uzgodnienie z użytkownikami klonów.
 - [ ] Dopiero po osobnej zgodzie rozważyć filter-repo/force push i instrukcję ponownego klonowania. Brak tej operacji nie blokuje naprawy logiki ani CI.
-- [ ] Techniczny rename w oddzielnym etapie: assembly, namespace, XAML, skrypty, Docker i kompatybilność istniejącego katalogu danych. Nie przenosić automatycznie aktywnej bazy.
+- [x] Techniczny rename zakończony lokalnie: assembly, namespace, XAML, skrypty i Docker entrypoint używają MedCompare; profil danych i zmienne CLINICDADDY_* zachowano bez migracji.
 - [ ] Nowy Drug Explorer / RPL → Interaction Checker po P0/P1, z testami niejednoznacznych składów.
 - [ ] Dalsze wydzielanie API/workerów: trwałe zadania, retry, limity, anulowanie, jeden właściciel zapisu. Nie uruchamiać niezależnych pisarzy SQLite.
 - [ ] Uwierzytelnianie i limity przed wystawieniem API poza localhost.
@@ -122,15 +137,15 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 ### P3.1 — docelowy układ projektów i spójna nazwa MedCompare
 
-Dopisane na podstawie handoffu o `DrugCompare.sln`, zweryfikowane odczytowo 2026-12-28. **To plan, nie rozpoczęta migracja.** Nie mieszać go z lokalnymi testami API/P2 ani przenosić ignorowanych baz, raportów, modeli i backupów razem z katalogiem aplikacji.
+Dopisane na podstawie handoffu o `DrugCompare.sln`, zaktualizowane 2026-12-28 po serii do e6f59a4. **Układ projektów wdrożony lokalnie:** sześć projektów w `src/`, `tests/`, `tools/`, ze źródłami fizycznie przypisanymi do właścicieli. Wszystkie pięć SQL-i należy do Sqlite. Nazwy projektów/assembly i namespace są ujednolicone do MedCompare; jedyny solution to MedCompare.sln. API/P2 jest już opublikowane; migracja układu jeszcze nie. Nie przenoszono ignorowanych baz, raportów, modeli ani backupów.
 
 #### Porównanie z aktualnym stanem
 
 - **Nieaktualne:** SQL-e nie są już blokadą. W Git jest pięć plików schematu/migracji, z wąskimi wyjątkami `.gitignore`; schema bootstrap i świeży klon zostały sprawdzone.
-- **Baseline istnieje, lecz trzeba go odnowić przed migracją:** opublikowany `2a040bf` przeszedł Windows CI (198 zaliczonych, 12 operacyjnych pominiętych). Bieżący lokalny kandydat z testami API przeszedł świeży klon (203/12, 0 błędów/ostrzeżeń). Najpierw zatwierdzić zakres P2 i uzyskać zielony CI; nie przedstawiać lokalnego kandydata jako opublikowanego baseline.
-- **Potwierdzone:** solution folder `Source` zawiera App/Tests i folder `Backend`; nie zmienia fizycznych ścieżek. Usunięcie go to porządek w widoku IDE, nie naprawa błędu składni/kompilacji.
-- **Potwierdzone:** mieszane nazwy DrugCompare/ClinicDaddy/MedCompare oraz zagnieżdżenie Tests/Backend wewnątrz katalogu WPF. Core/Sqlite linkują źródła z Application/Features/Infrastructure; WPF wyklucza je ręcznie.
-- **Potwierdzone pozostałości:** wpisy `data2/**` i root `PolishDrugRegistryRepositoryTests.cs` w csproj; wskazane ścieżki obecnie nie istnieją. Faktyczny plik testowy jest w `DrugCompare.Tests/`. Usunąć zbędne wpisy po weryfikacji nowego układu, nie usuwać działającego testu.
+- **Baseline przed publikacją migracji:** e6f59a4 ma zielony hosted Windows CI (203/12). Migracja ma osobny zielony świeży klon Debug/Release (203/12); publikacja i hosted run nowego SHA są osobną kontrolą poniżej.
+- **Naprawione:** usunięto logiczne wrappery Source/Backend z rozwiązania; GUID-y sześciu projektów i SolutionGuid zachowano.
+- **Naprawione:** projekty znajdują się w src/tests/tools; C# jest fizycznie w projektach właścicielach, bez linkowania Core/Sqlite i dawnych wykluczeń WPF. Solution/assembly/namespace używają MedCompare.
+- **Usunięte pozostałości:** martwe wykluczenia data2/** i root PolishDrugRegistryRepositoryTests.cs; działający test jest w tests/MedCompare.Tests i pozostał w regresji.
 - **Zachować:** istniejące unikalne GUID-y projektów i SolutionGuid. Wygląd identyfikatora nie jest powodem jego regenerowania.
 
 #### Docelowa struktura
@@ -150,20 +165,26 @@ tests/
 
 #### Etapy — małe, osobno weryfikowane commity
 
-1. [ ] Ustalić czysty baseline na Windows dla zatwierdzonego HEAD: Debug/Release, pełne testy offline, WPF XAML/layout, API w pamięci, preflight i świeży klon. Zapisać SHA i liczniki; nie uruchamiać modeli ani używać aktywnej bazy.
+**Historyczny checkpoint — układ przed rename:** kandydat `e8e545503ec3dc309b1cf6f913bff534c7d1c372`, raport `reports/clean-clone-20261228-014057-f65e72eb/result.json`; Debug TRX w `debug-test-results/`. Świeży klon: Release i Debug po **203 zaliczone / 12 operacyjnych pominiętych / 0 błędów testów**, build Release 0 ostrzeżeń/błędów. Wersjonowane 5 SQL-i znajduje się w nowej lokalizacji i wymaganych outputach; nowy pusty schemat i jego integralność, API w pamięci, XAML/view-loading, preflight, strażnicy publikacji i sześć projektów/referencji przeszły. Naprawiono wykrytą przez świeży klon kolizję maski `*.sqlite` z katalogiem `MedCompare.Sqlite`. Nie wykonano testu kontenera, publish/ZIP, wywołań modelu ani operacji na aktywnej bazie. Kod migracji pozostaje lokalny; końcowe poprawki opisów/checkpointu nastąpiły po tym kandydacie. Dalszy rename został już wykonany i opisany w końcowym checkpoincie na początku dokumentu; ten raport zachowuje wynik etapu pośredniego. Nie usuwać starych ignorowanych bin/obj/danych przy zatwierdzaniu przenosin.
+
+**Checkpoint lokalny — własność źródeł:** świeży klon kandydata `6fe0fe0c615b698790a7a90b4aaf6e56f88da264` przeszedł Test-CI/Release oraz Debug: po 203 zaliczone, 12 pominiętych, 0 błędów testów. Build Release: 0 ostrzeżeń/błędów; wszystkie 5 SQL-i w outputach, bootstrap pustej syntetycznej bazy i audyt integralności zaliczone. Raport: `reports/clean-clone-20261228-013016-99b2a19d/result.json`, Debug: `debug-test-results/`. Test własności źródeł i strażnicy launchera/publikacji zielone w PS 7. Porównanie 101 przeniesionych plików z HEAD potwierdziło niezmienioną treść kodu poza kodowaniem/końcami linii. Nie testowano kontenera Docker ani pakowania; aktywna baza i Ollama nietknięte. Kandydat to lokalny obiekt weryfikacyjny, nie commit na main ani nowy hosted CI. Użytkownik polecił kontynuację po lokalnym baseline; commit/push i hosted CI pozostają do wykonania przed kolejnym etapem.
+
+1. [x] Zweryfikowano baseline e6f59a4 i czysty klon kandydata migracji na Windows: Debug/Release po 203/12, XAML/view-loading, API w pamięci, SQL/bootstrap i preflight. Wyniki lokalne nie zastępują runu GitHub Actions dla publikowanego SHA.
 2. [x] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików ([documentation/MIGRATION_MAP_P31.md](documentation/MIGRATION_MAP_P31.md), commit `2e3cbd8`). SQL-e przypisać do `MedCompare.Sqlite` z jednym źródłem prawdy i zachowanym `database/...` w outputach; zapisano GUID-y, `InternalsVisibleTo`, nieaktualne wykluczenia `.csproj` oraz wszystkie ścieżki skryptów/CI/Docker/dokumentacji.
-3. [ ] Przenieść **wersjonowane** projekty przez `git mv` do `src/`, `tools/`, `tests/`; poprawić root solution i ProjectReference. Nie wykonywać rekurencyjnego przeniesienia całego starego katalogu z lokalnymi danymi. Usunąć wrapper `Source` albo zastąpić logicznymi folderami zgodnymi z układem. Zachować sześć projektów i ich konfiguracje/GUID-y.
-4. [ ] Przenieść fizycznie współdzielone źródła do Core/Sqlite zamiast `<Compile Include="../../..." Link=...>`. Modele/kontrakty i czyste usługi do Core, adaptery SQLite do Sqlite, UI i usługi Windows do App. Nie wprowadzać zależności Core → WPF/Host ani cykli. Usunąć ręczne wykluczenia tylko wtedy, gdy ich przyczyna faktycznie znika; outputy/raporty nadal muszą pozostać poza kompilacją.
-5. [ ] W oddzielnym kroku spójnie zmienić nazwy projektów/assembly/RootNamespace oraz przestrzenie nazw, `x:Class`, XML namespaces, URI zasobów XAML, nazwy embedded resources, friend assemblies i odwołania testów. Zmienić nazwę solution na `MedCompare.sln`; nie zostawiać drugiego konkurencyjnego głównego rozwiązania.
-6. [ ] Ustalić kompatybilność istniejącego profilu `%LocalAppData%/ClinicDaddy`, `CLINICDADDY_*`, preferencji i launcherów. Rename kodu **nie upoważnia do przeniesienia danych**. Nie zmieniać klucza korpusu indeksu opartego na ścieżce ani identyfikatorów/migracji danych tylko z powodu brandingu. Preferować zachowanie ścieżek i jawne aliasy zgodności zamiast cichej migracji profilu.
-7. [ ] Poprawić ścieżki w launcherze/Check, Test-CI/Test-Offline/Test-CleanClone, Publish-Portable, workflow GitHub Actions, Dockerfile COPY/context, Compose, `.dockerignore`/`.gitignore`, konfiguracji przykładowej i dokumentacji PL/EN. Szczególnie usunąć założenie testów CI, że App jest jednym katalogiem pod rootem.
-8. [ ] Po każdym etapie build/test offline. Na końcu świeży klon bez ignorowanych plików: Debug/Release, testy, kopiowanie SQL, bootstrap pustej bazy, WPF resources/layout, API i preflight. Osobno kontrola, że stare nazwy pozostały tylko w udokumentowanej kompatybilności/historii.
+3. [x] Lokalnie przenieść wybrane pliki projektów do `src/`, `tools/`, `tests/`; poprawić root solution i ProjectReference. Przeniesiono 214 jawnie wybranych plików, bez rekurencyjnego przenoszenia lokalnych danych/bin/obj. Zachowano sześć projektów, konfiguracje i GUID-y; usunięto wrappery Source/Backend. Nie zmieniano indeksu użytkownika; Git wykrywa przenosiny w kandydacie świeżego klonu.
+4. [x] Lokalnie przypisać fizycznie źródła do Core/Sqlite zamiast zewnętrznych Compile Include. Modele/kontrakty i czyste usługi są w Core, adaptery i SQL w Sqlite, UI i usługi Windows w App; bez nowych zależności/cykli. Zniknęły ręczne wykluczenia WPF (Tests/Backend/reports są już poza projektem). SQL zachowuje `database/...` w outputach.
+   - [x] Lokalny krok pośredni: fizyczna własność 101 plików C# w istniejących Core/Sqlite, bez zmian namespace/assembly; usunięte zewnętrzne Compile Include i odpowiadające wykluczenia WPF oraz martwe data2/root-test. Strażnik `Test-SourceOwnership.ps1` dołączony do Test-CI. Ten krok pośredni został następnie zastąpiony ukończonym układem i własnością SQL z punktów 3–4.
+5. [x] Lokalnie zmieniono assembly/namespace na MedCompare.*, x:Class/XML namespaces, zasób motywu testów, friend assemblies i odwołania testów. Jedyny solution to MedCompare.sln, klient to MedCompare.App.exe, a Docker uruchamia MedCompare.Host.dll. Strażnik sprawdza zgodność nazw assembly z sześcioma projektami oraz brak drugiego rozwiązania.
+6. [x] Zachowano profil `%LocalAppData%/ClinicDaddy`, CLINICDADDY_*, preferencje i operacyjne entrypointy launchera. Nie zmieniano klucza korpusu, identyfikatorów ani migracji danych i nie przenoszono żadnej bazy/configu. Testy ścieżek/preflight używają fixture; działanie na aktywnych danych pozostaje poza zakresem.
+7. [x] Lokalnie: Poprawić ścieżki w launcherze/Check, Test-CI/Test-Offline/Test-CleanClone, Publish-Portable, workflow GitHub Actions, Dockerfile COPY/context, Compose, `.dockerignore`/`.gitignore`, konfiguracji przykładowej i dokumentacji PL/EN. Szczególnie usunąć założenie testów CI, że App jest jednym katalogiem pod rootem.
+   - [x] Etap układu: ProjectReference, zasób App.xaml w testach, launcher Prepare, Publish-Portable, Test-CI, Test-CleanClone, kontrola sześciu projektów i referencji, Docker COPY/Compose context oraz root `.dockerignore` z allowlistą backendu. Poprawiono kolizję Windows `.gitignore`: `*.sqlite` ignorowało katalog `MedCompare.Sqlite`, więc dodano wąski wyjątek katalogu i pięciu SQL-i. README PL/EN i instrukcje uruchomienia zaktualizowane. Workflow nadal wywołuje istniejący `DrugCompare/scripts/Test-CI.ps1` i zbiera te same TRX — zmiana jego ścieżek nie była potrzebna. Finalny rename z punktu 5 i nazwy wynikowe zostały już zaktualizowane; nie jest to otwarte zadanie.
+8. [x] Lokalnie: Po każdym etapie build/test offline. Na końcu świeży klon bez ignorowanych plików: Debug/Release, testy, kopiowanie SQL, bootstrap pustej bazy, WPF resources/layout, API i preflight. Osobno kontrola, że stare nazwy pozostały tylko w udokumentowanej kompatybilności/historii.
 
 **Gotowe dla refaktoryzacji kodu:** jeden `MedCompare.sln`, sześć projektów w docelowych miejscach, brak linkowanych źródeł poza projektami i zbędnych wykluczeń WPF, zielony świeży klon/CI, zachowane granice Core/Sqlite/App/Host i dotychczasowe dane użytkownika nietknięte.
 
 **Osobna bramka dystrybucji:** po aktualizacji ścieżek `Publish-Portable.ps1` musi przejść dozwolone kontrole statyczne/preflight; faktyczne publish/ZIP i test czystego Windows dopiero po osobnej zgodzie na pakowanie i wyjaśnieniu praw do seed danych. Nie oznaczać publikacji jako przetestowanej na podstawie samego builda. Wymóg handoffu „Publish-Portable works” pozostaje otwarty do tej weryfikacji.
 
-English: plan a staged layout/name migration, not an immediate move. The SQL blocker is already resolved. Preserve project GUIDs, data-profile compatibility and offline safety; move tracked sources into their owning projects before removing exclusions. Validate each stage and a fresh clone. Portable execution remains a separately authorized release gate.
+English: the six-project src/tools/tests layout, SQL ownership and MedCompare assembly/namespace/solution rename are implemented locally. Project GUIDs, data-profile compatibility and offline safety remain intact. Normal SDK resolution is fixed without switching to .NET 11 or editing system settings. Publication/hosted CI, portable execution and Docker container testing are separate gates.
 
 ### Główna kolejność etapów
 
@@ -176,6 +197,6 @@ English: plan a staged layout/name migration, not an immediate move. The SQL blo
 
 ## English summary
 
-The handoff correctly identifies missing tracked SQL and nondeterministic ID lookup. The snapshot audit found 627,553 canonical, unique pairs with no duplicate/conflicting/self/orphan rows and no direction mismatch in a 100-pair repository sample. However, 65 stored substance keys conflict with the current hyphen-to-space input normalization. Treat schema reproducibility and name/selection semantics as P0.
+Published baseline e6f59a4 passes Windows CI: 203 tests passed, 12 live tests skipped, zero build warnings/errors. SQL tracking/bootstrap, deterministic severity selection and separator-normalized substance lookup are implemented. The historical snapshot has unique local-ID interaction pairs but duplicated upstream substance identities; their non-destructive resolution is documented, not a new audit of active data.
 
-Root README cleanup and a read-only external dataset manifest are local changes, not yet proof of an updated published branch. Published DDInter 2.0 terms specify CC BY-NC-SA 4.0; specific dump provenance, other data licences and the author's code licence are separate decisions. Windows CI follows schema repair. Packaging, history rewrite, force push, technical renaming and new product features are not authorized merely by this plan.
+API tests, read-only preflight, publish-script safeguards and the P3.1 migration map are published. Locally, projects and their 214 selected files now live in src/tools/tests, with one SQL owner and no external C# links. Fresh-clone offline verification passes 203 tests with 12 skipped; the MedCompare assembly/namespace/solution rename is complete locally. Publish guards are not proof that a package was built. Specific dataset lineage/rights, the author's code licence and a private reporting channel remain unresolved. An isolated SDK 10.0.405 is locally available despite the system-wide SDK list. No user data migration, packaging, history rewrite or force push was performed.

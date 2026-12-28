@@ -17,7 +17,7 @@ Weryfikacja lokalna i świeży klon kandydata: **203 zaliczone, 12 operacyjnych 
 Narzędzie Snapshot obsługuje także odczytowy audyt par i manifest JSON, bez migracji i zmiany rekordów:
 
 ```powershell
-dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- audit C:\Copies\snapshot.db C:\Reports\new-manifest.json
+dotnet run --project ../tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- audit C:\Copies\snapshot.db C:\Reports\new-manifest.json
 ```
 
 Polecenie wykonuj z katalogu aplikacji. Wymaga samodzielnej kopii bez WAL/SHM oraz nowego pliku wyjściowego. Porównuje hash przed/po i nie uruchamia produkcyjnego inicjalizatora. [Format manifestu, wyniki i ograniczenia](../documentation/datasets/README.md). To nie jest narzędzie deduplikacji ani zatwierdzania danych klinicznych.
@@ -38,14 +38,14 @@ Image build and Compose project `clinicdaddy` startup passed. Container HTTP che
 
 ## Etap 2 — adaptery SQLite i API odczytowe / SQLite adapters and read API
 
-`Backend/Sqlite` kompiluje teraz wszystkie adaptery z `Infrastructure/SQLite` jako niezależną bibliotekę `net8.0`. Źródła są linkowane, nie skopiowane. WPF referencjonuje tę bibliotekę; zachowuje lokalną konfigurację, migracje i wyłączne zarządzanie zapisami aktywnej bazy. Host nie rejestruje migracji, importu, historii zapisu ani restore.
+`../src/MedCompare.Sqlite` zawiera fizyczne źródła adapterów w `SQLite/`, jedyne źródło SQL w `database/` i buduje niezależną bibliotekę `net10.0`. `../src/MedCompare.Core` zawiera modele, kontrakty, dokumenty i logikę RAG. Żaden z tych projektów nie linkuje plików C# spoza swojego katalogu. WPF referencjonuje biblioteki; zachowuje lokalną konfigurację, migracje i wyłączne zarządzanie zapisami aktywnej bazy. Host nie rejestruje migracji, importu, historii zapisu ani restore. Polecenia poniżej nadal uruchamia się z katalogu `DrugCompare/`; kontekst Docker jest poziom wyżej, z allowlistą backendu w root `.dockerignore`.
 
 `SnapshotExport` używa SQLite Backup API ze źródłem `Mode=ReadOnly`, tworzy wyłącznie nowy plik (istniejący cel powoduje błąd) i sprawdza jego integralność. Nie używaj zwykłego kopiowania aktywnej bazy z pominięciem WAL.
 
 ```powershell
-dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- C:/absolute/source.db C:/absolute/new-snapshot.db
+dotnet run --project ../tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- C:/absolute/source.db C:/absolute/new-snapshot.db
 $env:Snapshot__Path = 'C:/absolute/new-snapshot.db'
-dotnet run --project Backend/Host/ClinicDaddy.Backend.Host.csproj -c Release --urls http://127.0.0.1:18080
+dotnet run --project ../src/MedCompare.Host/MedCompare.Host.csproj -c Release --urls http://127.0.0.1:18080
 ```
 
 API wymaga absolutnej ścieżki do istniejącej kopii. Fabryka snapshotów nie tworzy ani nie seeduje bazy; odrzuca standardową ścieżkę aktywnej bazy i symlinki oraz wymusza `ReadOnly`, prywatny cache i brak poolingu. Dla niestandardowej aktywnej bazy ustaw również `Snapshot__ActiveDatabasePath`, aby jawnie ją wykluczyć. Samą inną nazwą pliku nie można dowieść, że nie jest hardlinkiem aktywnej bazy — używaj eksportera i read-only mountu, nie aliasów tego samego pliku.
@@ -63,7 +63,7 @@ Brak konfiguracji snapshotu: odczyt API zwraca 503. Nieprawidłowy filtr: 400. B
 Docker:
 
 ```powershell
-docker build -f Backend/Dockerfile -t clinicdaddy-backend:local .
+docker build -f Backend/Dockerfile -t clinicdaddy-backend:local ..
 $env:SNAPSHOT_FILE = 'C:/absolute/new-snapshot.db'
 docker compose -f compose.yaml -f compose.backend.yaml -f compose.snapshot.yaml config
 docker compose -f compose.yaml -f compose.backend.yaml -f compose.snapshot.yaml up --build -d
@@ -73,7 +73,7 @@ Snapshot jest montowany tylko do odczytu; brak automatycznego tworzenia ścieżk
 
 ### English — stage 2
 
-SQLite adapters now compile in the independent net8.0 `Backend/Sqlite` assembly, referenced by WPF and Host. The desktop retains active-database write ownership. Host only exposes bounded GET registry/suggestion queries; it never initializes, migrates or writes the clinical database.
+SQLite adapters and SQL assets now belong to the independent net10.0 project `../src/MedCompare.Sqlite`, referenced by WPF and Host. Assembly identities now follow MedCompare.*; user-profile compatibility remains unchanged. The desktop retains active-database write ownership. Host only exposes bounded GET registry/suggestion queries; it never initializes, migrates or writes the clinical database.
 
 Use the snapshot exporter above: SQLite Backup API reads the source in read-only mode, reserves a new destination without overwriting and checks integrity. Configure an absolute `Snapshot__Path`, optionally `Snapshot__ActiveDatabasePath` for a custom desktop location. The snapshot factory never falls back to the desktop database; symlinks and the configured active path are rejected. SQLite read-only mode and the read-only Docker mount are independent safeguards. Do not substitute a hardlink or the live database.
 
@@ -88,8 +88,8 @@ SQLite, import i ViewModele pozostają w procesie desktopowym. Core nie referenc
 `Host` jest niezależnym ASP.NET Core hostem: `/healthz` i `/api/capabilities`. Nie ma dostępu do bazy ani klinicznych endpointów. WPF nadal działa lokalnie i nie wymaga uruchomienia hosta. Celowo nie dodano otwartego HTTP API przyjmującego dowolne źródła lub wykonującego import/restore.
 
 ```powershell
-dotnet build ../DrugCompare.sln -c Release
-dotnet run --project Backend/Host/ClinicDaddy.Backend.Host.csproj --urls http://127.0.0.1:18080
+dotnet build ../MedCompare.sln -c Release
+dotnet run --project ../src/MedCompare.Host/MedCompare.Host.csproj --urls http://127.0.0.1:18080
 docker compose -f compose.yaml -f compose.backend.yaml config
 docker compose -f compose.yaml -f compose.backend.yaml up --build -d
 ```

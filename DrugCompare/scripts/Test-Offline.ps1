@@ -1,7 +1,7 @@
 param([switch]$ContractsOnly, [switch]$NoBuild, [switch]$NoRestore)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$solutionPath = Join-Path (Split-Path -Parent $projectRoot) 'DrugCompare.sln'
+$solutionPath = Join-Path (Split-Path -Parent $projectRoot) 'MedCompare.sln'
 $saved = @{}
 # Prevent inherited operational flags from triggering local imports/live tests.
 foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*') {

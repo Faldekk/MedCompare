@@ -30,7 +30,7 @@ try {
     $bytes = [byte[]]::new(1024)
     [Text.Encoding]::ASCII.GetBytes("SQLite format 3`0").CopyTo($bytes, 0)
     [IO.File]::WriteAllBytes($database, $bytes)
-    foreach ($file in @('DrugCompare.exe', 'coreclr.dll', 'database/schema_sqlite.sql',
+    foreach ($file in @('MedCompare.App.exe', 'coreclr.dll', 'database/schema_sqlite.sql',
         'database/migrations/000_core_schema.sql', 'database/migrations/002_knowledge_clinical_metadata.sql',
         'database/migrations/003_review_metadata.sql', 'database/migrations/004_section_aware_chunking.sql')) {
         [IO.File]::WriteAllText((Join-Path $app $file), 'synthetic marker, never executed')

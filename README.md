@@ -29,29 +29,34 @@ Summaries are **extractive**, not unchecked medical paraphrases. They preserve c
 The stack is **.NET 10, WPF, MVVM, SQLite/FTS5 and local Ollama**. SQLite is the current application database; PostgreSQL belongs to the project's history and is not a supported runtime provider in the present code.
 
 ```text
-DrugCompare.sln                         One solution, six projects
+MedCompare.sln                         One solution, six projects
+src/
+  MedCompare.App/                       Windows WPF client
+  MedCompare.Core/                      Models, contracts and RAG services
+  MedCompare.Sqlite/                    SQLite adapters and database/*.sql
+  MedCompare.Host/                      Read-only HTTP API for a separate snapshot
+tools/MedCompare.Snapshot/              Consistent standalone snapshot exporter
+tests/MedCompare.Tests/                 Deterministic and opt-in operational tests
 DrugCompare/
-  DrugCompare.csproj                    Windows WPF client
-  Backend/Core/                         Shared models, contracts and RAG services
-  Backend/Sqlite/                       Shared SQLite adapters
-  Backend/Host/                         Read-only HTTP API for a separate snapshot
-  Backend/Snapshot/                     Consistent standalone snapshot exporter
-  DrugCompare.Tests/                    Deterministic and opt-in operational tests
-  Features/, Application/, Infrastructure/
   Start-ClinicDaddy.ps1                  Offline-first launcher
+  scripts/, documentation/              Operational entrypoints and documentation
 ```
 
-**MedCompare** is the repository/portfolio name. **ClinicDaddy** remains the desktop branding and local-data directory; **DrugCompare** remains the solution, project, executable and namespace name. These identify the same project, not three separate applications. A technical rename is planned separately; no namespace migration is implied by this README.
+**MedCompare** is now the solution, project, assembly and UI name: open `MedCompare.sln`, and the desktop executable is `MedCompare.App.exe`. Code namespaces use `MedCompare.*`. The old `DrugCompare/` directory remains an operational compatibility location for scripts, documentation and ignored local configuration/data. The existing `%LocalAppData%\ClinicDaddy` profile and `CLINICDADDY_*` variables remain supported without data migration; Docker image/Compose names also remain compatible.
 
 WPF remains a Windows process. Docker exposes a **separate read-only snapshot API**, not the WPF window or the full desktop RAG workflow. The desktop retains ownership of its own database writes. Do not mount its active database into an independent writer.
 
-Five offline [API contract tests](DrugCompare/Backend/README.md) exercise the production route setup through an in-memory transport and synthetic SQLite copies, including query validation, readiness, sanitized failures and unchanged snapshot hashes. The latest local/fresh-clone run has **203 passed, 12 operational tests skipped**. This does not replace a current Docker build or Scout scan; these test changes are not yet published.
+Five offline [API contract tests](DrugCompare/Backend/README.md) exercise the production route setup through an in-memory transport and synthetic SQLite copies, including query validation, readiness, sanitized failures and unchanged snapshot hashes. Fresh-clone Debug and Release checks of the local src/tools/tests layout have **203 passed, 12 operational tests skipped** each. The layout migration is not yet published; these checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
 
 See the [implementation guide](DrugCompare/Readme.md), [project layout](DrugCompare/PROJECT_LAYOUT.md) and [supporting documentation](DrugCompare/documentation/README.md).
 
 ### Running locally and offline
 
-Open the single root [DrugCompare.sln](DrugCompare.sln). The following commands run from repository root.
+Open the single root [MedCompare.sln](MedCompare.sln). The following commands run from repository root.
+
+The canonical configuration template is [DrugCompare/appsettings.example.json](DrugCompare/appsettings.example.json); the root example is a compatibility mirror checked by CI. Both use SQLite, not the historical PostgreSQL setup. Examples are not personal configuration files and must not contain credentials.
+
+**SDK resolution:** `global.json` requires a stable .NET 10 SDK (SDK 8 or 11 alone is insufficient). With a .NET 10+ host, SDK search uses the repository-local `.dotnet/`, the running host's installation, then the existing ignored `DrugCompare/reports/dotnet10/` compatibility location. No SDK binaries are committed. A fresh clone normally uses an installed .NET 10 SDK; alternatively install it in `.dotnet/`. Run `dotnet --version` and `dotnet restore MedCompare.sln` from repository root before reopening the solution. If an IDE cached a failed restore, reload its workspace after the SDK check succeeds. This uses the documented [global.json SDK paths mechanism](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json#paths), not a roll-forward to .NET 11.
 
 Prepare a **separate copied profile** containing `data/medcompare.db`. The launcher does not discover or copy your active database, create a complete dataset from nothing, or change script execution policy.
 
@@ -107,13 +112,13 @@ See [data provenance and limitations](DrugCompare/documentation/DATA_PROVENANCE.
 ### Tests and project status
 
 ```powershell
-dotnet build .\DrugCompare.sln -c Release -p:IncludeBundledDatabase=false -p:IncludeLocalConfiguration=false
+dotnet build .\MedCompare.sln -c Release -p:IncludeBundledDatabase=false -p:IncludeLocalConfiguration=false
 pwsh -File .\DrugCompare\scripts\Test-Offline.ps1
 ```
 
 The routine runner clears operational flags and uses fixtures/temp databases, without production App startup or real model/import/index operations. Fresh local clone and the [first hosted Windows/.NET 10 CI run](https://github.com/Faldekk/MedCompare/actions/runs/52165098144) for commit `39bd1a1`: **172 passed, 12 operational tests skipped; build: 0 warnings/errors**. Five migrations initialize an empty schema, not a clinical dataset. The [workflow](.github/workflows/windows-offline.yml) verifies SQL tracking/output and uploads only TRX. [CI details](DrugCompare/documentation/OFFLINE_CI.md). This P0.3 documentation review did not rerun live diagnostics or open a database.
 
-Five explicitly enabled Ollama scenarios on an isolated copy passed their technical expectations: three cited answers and two unresolved-name requests correctly stopped before model invocation. This is not a clinical validation or a guarantee about all questions. See [test documentation](DrugCompare/DrugCompare.Tests/README.md).
+Five explicitly enabled Ollama scenarios on an isolated copy previously passed their technical expectations: three cited answers and two unresolved-name requests correctly stopped before model invocation. This is a historical result, not a model rerun during the layout migration, clinical validation or a guarantee about all questions. See [test documentation](tests/MedCompare.Tests/README.md).
 
 Remaining work includes upstream artifact/import-chain evidence and rights clearance, selecting a code licence and private reporting channel, screenshots, broader negative cases, consistent branding and clean-Windows portable acceptance. The [portable script](DrugCompare/scripts/Publish-Portable.ps1) already exists; packaging requires an explicitly approved snapshot. Portable releases are not automatically produced by the launcher. No packaging was performed during this review.
 
@@ -123,9 +128,11 @@ Remaining work includes upstream artifact/import-chain evidence and rights clear
 
 MedCompare to edukacyjny prototyp aplikacji Windows WPF na .NET 10. Umożliwia lokalne przeglądanie leków, RPL, kodów ICD, znanych interakcji i dokumentów ChPL. SQLite jest aktualną bazą aplikacji; PostgreSQL nie jest obecnie obsługiwanym trybem uruchomienia.
 
+Do kompilacji wymagane jest stabilne **SDK .NET 10**; samo SDK 8 lub 11 nie wystarcza. `global.json` obsługuje lokalne SDK w `.dotnet/`, SDK hosta i dotychczasowe ignorowane `DrugCompare/reports/dotnet10/`. Z hostem .NET 10+ zwykłe `dotnet --version` oraz `dotnet restore MedCompare.sln` nie wymagają ręcznej zmiany PATH. Świeży klon wymaga własnej instalacji SDK 10 lub lokalnego SDK w `.dotnet/`; repo nie zawiera binariów SDK. Po wcześniejszym błędzie przywracania przeładuj workspace IDE, gdy kontrola wersji i restore już przejdą.
+
 Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymalnie dwa kompletne fragmenty do krótkiego podsumowania z odnośnikami [1], [2]. Niżej znajdują się cytowane źródła z sekcją, statusem i linkiem. To podsumowanie ekstrakcyjne, nie swobodna interpretacja medyczna. DDInter pozostaje w osobnym panelu. Źródła `needs_review` wymagają jawnego trybu roboczego i zachowują ostrzeżenie.
 
-**Nazwy:** MedCompare to nazwa repozytorium; ClinicDaddy to obecny branding UI i katalog danych; DrugCompare to nazwy techniczne projektu, EXE i namespace'ów. Jedno główne [DrugCompare.sln](DrugCompare.sln) zawiera wszystkie 6 projektów.
+**Nazwy:** MedCompare to nazwa repozytorium; ClinicDaddy to obecny branding UI i katalog danych; DrugCompare to nazwy techniczne projektu, EXE i namespace'ów. Jedno główne [MedCompare.sln](MedCompare.sln) zawiera wszystkie 6 projektów.
 
 Po wcześniejszym przygotowaniu zależności, modeli i indeksu aplikacja może działać offline. WPF pozostaje aplikacją Windows, a Docker uruchamia tylko osobne API odczytowe na kopii bazy. Launcher bez `-Prepare` niczego nie buduje ani nie pobiera. [Instrukcja uruchomienia](DrugCompare/QUICKSTART.md).
 

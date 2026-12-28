@@ -2,13 +2,13 @@
 
 | Katalog | Odpowiedzialność |
 | --- | --- |
-| `Application/` | Modele, kontrakty i logika aplikacyjna. |
-| `Backend/` | Core i Sqlite współdzielone przez WPF; odczytowy Host oraz eksporter Snapshot. |
-| `Features/` | Widoki i ViewModele modułów funkcjonalnych. |
-| `Infrastructure/` | SQLite, integracje i trwałe ustawienia. |
-| `Presentation/`, `Views/`, `ViewModels/` | Wspólne elementy WPF oraz ekran główny. |
-| `database/` | Schemat i migracje SQLite. |
-| `DrugCompare.Tests/` | Regresja i jawnie włączane testy operacyjne. |
+| `../src/MedCompare.App/` | WPF: Features, Application, Infrastructure, Presentation, Views i ViewModels. |
+| `../src/MedCompare.Core/` | Fizyczne źródła modeli, kontraktów, dokumentów i logiki RAG; bez linkowania spoza projektu. |
+| `../src/MedCompare.Sqlite/` | Adaptery SQLite oraz jedyne źródło schematu i migracji w `database/`. |
+| `../src/MedCompare.Host/` | API odczytowe na osobnym snapshocie. |
+| `../tools/MedCompare.Snapshot/` | Eksporter, jawny bootstrap i audyt kopii. |
+| `../tests/MedCompare.Tests/` | Regresja i jawnie włączane testy operacyjne. |
+| `Backend/` | Instrukcje backendu i Dockerfile; projekty znajdują się już w `../src/` i `../tools/`. |
 | `scripts/` | Skrypty budowania i publikowania. |
 | `documentation/` | Indeks dokumentacji oraz raporty i checkpointy techniczne. |
 | `reports/launcher/desktop/` | Bieżący developerski build uruchamiany launcherem. |
@@ -18,7 +18,7 @@
 | `reports/archive/database/` | Zakończone audyty bazy. |
 | `reports/archive/inventory/` | Historyczne eksporty list leków. |
 
-`App.xaml`, `MainWindow.xaml` i `DrugCompare.csproj` pozostają w katalogu aplikacji. Jedyny `DrugCompare.sln` jest poziom wyżej, w katalogu repozytorium, i zawiera wszystkie 6 projektów. Nie ma drugiego rozwiązania wewnątrz katalogu aplikacji. Foldery `Source` i `Backend` w rozwiązaniu są logiczne; nie zmieniają ścieżek plików.
+`App.xaml`, `MainWindow.xaml` i `MedCompare.App.csproj` znajdują się w `../src/MedCompare.App/`. Jedyny `MedCompare.sln` jest poziom wyżej, w katalogu repozytorium, i zawiera wszystkie 6 projektów. Usunięto logiczne wrappery Source/Backend z rozwiązania; GUID-y pozostały bez zmian. Assembly i namespace są ujednolicone do MedCompare; klient to `MedCompare.App.exe`. Lokalne dane/config, raporty i stare bin/obj pozostały w dotychczasowym miejscu — nie przenoszono ich razem z kodem. Skrypty/launcher w `DrugCompare/`, profil ClinicDaddy i zmienne CLINICDADDY_* nadal stanowią warstwę zgodności.
 
 Główne instrukcje (`Readme.md`, `QUICKSTART.md`, `DOCKER_SETUP.md`) pozostają w katalogu głównym. Historyczne kontrole RAG, UI, portable i Scout znajdują się w `documentation/checkpoints/`; pełny indeks: [documentation/README.md](documentation/README.md). Istniejący lokalny `docs/` zawiera starsze niewersjonowane notatki — nie przenoszono ani nie usuwano ich automatycznie.
 

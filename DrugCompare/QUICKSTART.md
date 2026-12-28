@@ -2,7 +2,7 @@
 
 ## Polski
 
-W Visual Studio otwieraj wyłącznie [główne DrugCompare.sln](../DrugCompare.sln) w katalogu repozytorium. Zawiera WPF, testy, Core, Sqlite, Host i Snapshot. Polecenia launchera wykonuj z katalogu aplikacji `DrugCompare/`; ścieżki jego projektów nie uległy zmianie.
+W Visual Studio otwieraj wyłącznie [główne MedCompare.sln](../MedCompare.sln) w katalogu repozytorium. Zawiera WPF, testy, Core, Sqlite, Host i Snapshot. Polecenia launchera wykonuj z katalogu aplikacji `DrugCompare/`; ścieżki jego projektów nie uległy zmianie.
 
 Przykłady można uruchamiać poleceniem `pwsh -File` w PowerShell 7 zamiast `powershell -File`. Nie zmieniaj polityki wykonywania skryptów; launcher jej nie obchodzi.
 
@@ -44,7 +44,7 @@ Nowa konfiguracja desktopu powstaje z `appsettings.example.json`, domyślnie bez
 
 ### Docker — API na kopii
 
-Wymagany uruchomiony silnik Docker Desktop. Wskaż samodzielny snapshot wyeksportowany narzędziem `Backend/Snapshot` (bez WAL/SHM), nie bazę otwartego WPF.
+Wymagany uruchomiony silnik Docker Desktop. Wskaż samodzielny snapshot wyeksportowany narzędziem `../tools/MedCompare.Snapshot` (bez WAL/SHM), nie bazę otwartego WPF.
 
 Pierwsze przygotowanie obrazu (może wymagać internetu):
 

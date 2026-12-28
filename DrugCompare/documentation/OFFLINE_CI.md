@@ -4,6 +4,8 @@ Workflow: `.github/workflows/windows-offline.yml` w katalogu głównym repozytor
 
 Pipeline wywołuje `DrugCompare/scripts/Test-CI.ps1`:
 
+Po migracji układu projekty znajdują się w `src/MedCompare.*`, `tools/MedCompare.Snapshot` i `tests/MedCompare.Tests`. Entry pointy skryptów i TRX nadal są w `DrugCompare/`, więc polecenie workflow pozostaje bez zmian. Strażnik sprawdza sześć wpisów solution i referencje projektów, własność C# oraz SQL-e w `src/MedCompare.Sqlite/database/`. Namespace/assembly oraz jedyny solution są już ujednolicone do MedCompare; profile danych pozostają bez zmian. Root `.gitignore` zawiera wąski wyjątek katalogu `MedCompare.Sqlite`, który na Windows kolidował z maską plików `*.sqlite`.
+
 1. Weryfikuje SDK 10 i pięć wymaganych SQL-i w Git.
 2. Czyści wszystkie procesowe flagi `CLINICDADDY_*`, aby nie dziedziczyć opt-in importu, indeksowania ani testów live.
 3. Przywraca zależności NuGet i buduje wszystkie sześć projektów root solution w Release, z `IncludeBundledDatabase=false` i `IncludeLocalConfiguration=false`.

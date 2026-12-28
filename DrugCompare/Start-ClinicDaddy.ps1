@@ -68,7 +68,7 @@ if ($Mode -eq 'Check') {
     try {
         $app = Resolve-IsolatedPath $AppDirectory
         if (!(Test-Path -LiteralPath $app -PathType Container)) { throw 'AppDirectory must be a directory.' }
-        foreach ($file in @('DrugCompare.exe', 'appsettings.json', 'database/schema_sqlite.sql',
+        foreach ($file in @('MedCompare.App.exe', 'appsettings.json', 'database/schema_sqlite.sql',
             'database/migrations/000_core_schema.sql', 'database/migrations/002_knowledge_clinical_metadata.sql',
             'database/migrations/003_review_metadata.sql', 'database/migrations/004_section_aware_chunking.sql')) {
             if (!(Test-Path -LiteralPath (Join-Path $app $file) -PathType Leaf)) { throw "Required application file missing: $file. Check does not build or create configuration." }
@@ -130,10 +130,10 @@ if ($Mode -eq 'Desktop') {
     $AppDirectory = [IO.Path]::GetFullPath($AppDirectory)
     if ($Prepare) {
         if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Install the .NET 10 SDK for -Prepare. Normal startup only needs the Desktop Runtime.' }
-        Invoke-Checked dotnet @('build', (Join-Path $projectRoot 'DrugCompare.csproj'), '-c', 'Release', '-o', $AppDirectory,
+        Invoke-Checked dotnet @('build', (Join-Path $projectRoot '../src/MedCompare.App/MedCompare.App.csproj'), '-c', 'Release', '-o', $AppDirectory,
             '-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false')
     }
-    $exe = Join-Path $AppDirectory 'DrugCompare.exe'
+    $exe = Join-Path $AppDirectory 'MedCompare.App.exe'
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Desktop build missing. Run once with -Prepare, then launch without it offline.' }
     if (!(Test-Path -LiteralPath (Join-Path $AppDirectory 'coreclr.dll'))) {
         if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Install .NET 10 Desktop Runtime for this framework-dependent build.' }
@@ -153,7 +153,7 @@ if ($Mode -eq 'Desktop') {
         $settings = Get-Content -LiteralPath $preferences -Raw | ConvertFrom-Json
         if ($settings.ConnectionStrings) { throw 'Profile preferences must not override the isolated database connection.' }
     }
-    $running = @(Get-Process DrugCompare -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })
+    $running = @(Get-Process 'MedCompare.App' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })
     if ($running.Count) {
         Write-Output "This desktop build is already running (PID $($running[0].Id)). Use its open window; no second writer was started."
         return

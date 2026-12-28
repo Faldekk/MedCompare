@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MedCompare.Tests</AssemblyName>
+    <RootNamespace>MedCompare.Tests</RootNamespace>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="Fixtures\RagGoldenCases.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\src\MedCompare.App\App.xaml" LogicalName="MedCompare.Tests.AppTheme.xaml" />
+    <Using Include="System.IO" />
+    <ProjectReference Include="..\..\src\MedCompare.App\MedCompare.App.csproj" />
+    <ProjectReference Include="..\..\src\MedCompare.Host\MedCompare.Host.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.9" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.8.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.8.3" />
+  </ItemGroup>
+</Project>

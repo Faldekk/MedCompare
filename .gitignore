@@ -1,6 +1,7 @@
 ﻿# =========================
 # Visual Studio / .NET
 # =========================
+.dotnet/
 .vs/
 bin/
 obj/
@@ -47,6 +48,8 @@ appsettings.*.json
 *.db
 *.sqlite
 *.sqlite3
+# Project directory is code, not a SQLite database (Windows matching is case-insensitive).
+!src/MedCompare.Sqlite/
 *.mdf
 *.ldf
 *.bak
@@ -55,8 +58,8 @@ appsettings.*.json
 # PostgreSQL local dumps / exports
 *.sql
 # Application schema only; keep database dumps/exports ignored.
-!DrugCompare/database/schema_sqlite.sql
-!DrugCompare/database/migrations/*.sql
+!src/MedCompare.Sqlite/database/schema_sqlite.sql
+!src/MedCompare.Sqlite/database/migrations/*.sql
 *.backup
 
 # =========================

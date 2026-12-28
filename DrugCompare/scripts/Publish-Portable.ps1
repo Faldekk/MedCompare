@@ -115,7 +115,7 @@ $appVersion = if (-not [string]::IsNullOrWhiteSpace($Version)) {
 }
 
 $dotnetArgs = @(
-    'publish', (Join-Path $projectRoot 'DrugCompare.csproj'),
+    'publish', (Join-Path $repositoryRoot 'src/MedCompare.App/MedCompare.App.csproj'),
     '--configuration', 'Release',
     '--runtime', 'win-x64',
     '--self-contained', 'true',
@@ -129,11 +129,11 @@ if ($LASTEXITCODE -ne 0) { throw "Publikacja nie powiodła się (kod $LASTEXITCO
 Copy-Item -LiteralPath (Join-Path $projectRoot 'appsettings.example.json') -Destination (Join-Path $resolvedOutputPath 'appsettings.json')
 $seedDirectory = Join-Path $resolvedOutputPath 'data'
 New-Item -ItemType Directory -Path $seedDirectory -Force | Out-Null
-& dotnet run --project (Join-Path $projectRoot 'Backend/Snapshot/ClinicDaddy.Snapshot.csproj') -c Release -- $seedPath (Join-Path $seedDirectory 'medcompare.db')
+& dotnet run --project (Join-Path $repositoryRoot 'tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj') -c Release -- $seedPath (Join-Path $seedDirectory 'medcompare.db')
 if ($LASTEXITCODE -ne 0) { throw 'Eksport bazy startowej lub kontrola integralności nie powiodły się.' }
 
 $requiredFiles = @(
-    'DrugCompare.exe',
+    'MedCompare.App.exe',
     'appsettings.json',
     'data/medcompare.db',
     'database/schema_sqlite.sql',
@@ -158,7 +158,7 @@ foreach ($file in (Get-ChildItem -LiteralPath $resolvedOutputPath -Recurse -File
     }
 }
 
-$exeItem = Get-Item -LiteralPath (Join-Path $resolvedOutputPath 'DrugCompare.exe')
+$exeItem = Get-Item -LiteralPath (Join-Path $resolvedOutputPath 'MedCompare.App.exe')
 $dbItem = Get-Item -LiteralPath (Join-Path $resolvedOutputPath 'data\medcompare.db')
 $cfgItem = Get-Item -LiteralPath (Join-Path $resolvedOutputPath 'appsettings.json')
 $sqlEntries = @(
@@ -176,7 +176,7 @@ $manifest = [ordered]@{
     schemaVersion = 1
     createdUtc = [DateTime]::UtcNow.ToString('o')
     app = [ordered]@{
-        name = 'DrugCompare'
+        name = 'MedCompare'
         version = $appVersion
         gitCommit = $gitCommit
         gitDirty = $gitDirty
@@ -185,7 +185,7 @@ $manifest = [ordered]@{
         selfContained = $true
     }
     executable = [ordered]@{
-        path = 'DrugCompare.exe'
+        path = 'MedCompare.App.exe'
         sizeBytes = $exeItem.Length
         sha256 = (Get-FileHash -LiteralPath $exeItem.FullName -Algorithm SHA256).Hash
     }

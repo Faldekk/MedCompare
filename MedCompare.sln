@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.App", "src\MedCompare.App\MedCompare.App.csproj", "{741F2E8B-BB2E-4A92-8020-AF3AC901850F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Tests", "tests\MedCompare.Tests\MedCompare.Tests.csproj", "{BB24DDE9-801E-4F27-9ACF-4E25928C2634}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Core", "src\MedCompare.Core\MedCompare.Core.csproj", "{AA328ED1-9A57-41A2-9FD4-01C70792411A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Host", "src\MedCompare.Host\MedCompare.Host.csproj", "{ACE10A00-8221-4412-9123-111111111102}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Sqlite", "src\MedCompare.Sqlite\MedCompare.Sqlite.csproj", "{ACE10A00-8221-4412-9123-111111111103}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Snapshot", "tools\MedCompare.Snapshot\MedCompare.Snapshot.csproj", "{ACE10A00-8221-4412-9123-111111111104}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ACE10A00-8221-4412-9123-111111111103}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111103}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111103}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACE10A00-8221-4412-9123-111111111103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACE10A00-8221-4412-9123-111111111104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACE10A00-8221-4412-9123-111111111104}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA328ED1-9A57-41A2-9FD4-01C70792411A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA328ED1-9A57-41A2-9FD4-01C70792411A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA328ED1-9A57-41A2-9FD4-01C70792411A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA328ED1-9A57-41A2-9FD4-01C70792411A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACE10A00-8221-4412-9123-111111111102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111102}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACE10A00-8221-4412-9123-111111111102}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACE10A00-8221-4412-9123-111111111102}.Release|Any CPU.Build.0 = Release|Any CPU
+		{741F2E8B-BB2E-4A92-8020-AF3AC901850F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{741F2E8B-BB2E-4A92-8020-AF3AC901850F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{741F2E8B-BB2E-4A92-8020-AF3AC901850F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{741F2E8B-BB2E-4A92-8020-AF3AC901850F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB24DDE9-801E-4F27-9ACF-4E25928C2634}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB24DDE9-801E-4F27-9ACF-4E25928C2634}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB24DDE9-801E-4F27-9ACF-4E25928C2634}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB24DDE9-801E-4F27-9ACF-4E25928C2634}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7B8AC85-AD6C-401C-AE1A-46207BB0140D}
+	EndGlobalSection
+EndGlobal

@@ -49,7 +49,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Fresh-clone regression failed.' }
     $emptyDatabase = Join-Path $verificationRoot 'empty-schema.db'
     $emptyManifest = Join-Path $verificationRoot 'empty-schema.manifest.json'
-    $snapshotProject = Join-Path $clonedApplication 'Backend/Snapshot/ClinicDaddy.Snapshot.csproj'
+    $snapshotProject = Join-Path $clone 'tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj'
     Invoke-Dotnet @('run', '--project', $snapshotProject, '-c', 'Release', '--no-build', '--', 'schema', $emptyDatabase)
     Invoke-Dotnet @('run', '--project', $snapshotProject, '-c', 'Release', '--no-build', '--', 'audit', $emptyDatabase, $emptyManifest)
     $manifest = Get-Content -LiteralPath $emptyManifest -Raw | ConvertFrom-Json

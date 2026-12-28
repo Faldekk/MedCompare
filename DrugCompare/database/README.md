@@ -10,14 +10,14 @@ Kolejność migracji:
 
 Każda migracja i jej wpis do `schema_migrations` są zatwierdzane w tej samej transakcji. Powtórny start pomija zastosowane migracje. `000` używa `CREATE ... IF NOT EXISTS`, nie kopiuje, nie normalizuje ani nie deduplikuje istniejących danych. Nie naprawia arbitralnego uszkodzonego/starszego schematu pozbawionego wymaganych kolumn.
 
-`Backend/Sqlite` kopiuje SQL-e do wyjścia zależnych projektów: WPF, testów i narzędzia Snapshot. Obraz backendu otrzymuje je przez `COPY database/`, ale host odczytowy nadal nie uruchamia migracji.
+Jedyne źródło SQL to `../src/MedCompare.Sqlite/database/` (ścieżka względem operacyjnego katalogu `DrugCompare/`). Projekt Sqlite kopiuje SQL-e do wyjścia zależnych projektów: WPF, testów i narzędzia Snapshot. Obraz backendu otrzymuje je z projektu Sqlite, ale host odczytowy nadal nie uruchamia migracji. Ten katalog zawiera wyłącznie dokumentację zgodności, nie drugą kopię schematu.
 
 ## Jawne utworzenie pustej bazy — tylko narzędzie developerskie/testowe
 
 Z katalogu aplikacji:
 
 ```powershell
-dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- schema C:\Temp\new-empty.db
+dotnet run --project ../tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- schema C:\Temp\new-empty.db
 ```
 
 Wymagana jest nowa ścieżka bezwzględna poza standardowym aktywnym profilem. Narzędzie odmawia nadpisania i przejścia przez dowiązania. Buduje schemat w unikalnym pliku tymczasowym, sprawdza integralność i przenosi go dopiero po sukcesie. Baza nie ma datasetów ani wektorów. Zwykły start WPF nadal wymaga poprawnej bazy startowej i nie tworzy pustej bazy w zastępstwie brakujących danych.

@@ -3,7 +3,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $applicationRoot = Split-Path -Parent $PSScriptRoot
 $repositoryRoot = Split-Path -Parent $applicationRoot
-$solution = Join-Path $repositoryRoot 'DrugCompare.sln'
+$solution = Join-Path $repositoryRoot 'MedCompare.sln'
 $saved = @{}
 foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*') {
     $saved[$entry.Name] = $entry.Value
@@ -23,16 +23,17 @@ try {
         'database/migrations/002_knowledge_clinical_metadata.sql',
         'database/migrations/003_review_metadata.sql', 'database/migrations/004_section_aware_chunking.sql')
     foreach ($file in $sql) {
-        & git -c "safe.directory=$($repositoryRoot.Replace('\','/'))" -C $repositoryRoot ls-files --error-unmatch -- "DrugCompare/$file" | Out-Null
+        & git -c "safe.directory=$($repositoryRoot.Replace('\','/'))" -C $repositoryRoot ls-files --error-unmatch -- "src/MedCompare.Sqlite/$file" | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "Required SQL is not versioned: $file" }
     }
     $properties = @('-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false')
+    & (Join-Path $PSScriptRoot 'Test-SourceOwnership.ps1')
     Invoke-Dotnet (@('restore', $solution) + $properties)
     Invoke-Dotnet (@('build', $solution, '-c', 'Release', '--no-restore') + $properties)
-    foreach ($output in @('bin/Release/net10.0-windows', 'DrugCompare.Tests/bin/Release/net10.0-windows',
-            'Backend/Snapshot/bin/Release/net10.0')) {
+    foreach ($output in @('src/MedCompare.App/bin/Release/net10.0-windows', 'tests/MedCompare.Tests/bin/Release/net10.0-windows',
+            'tools/MedCompare.Snapshot/bin/Release/net10.0')) {
         foreach ($file in $sql) {
-            if (!(Test-Path -LiteralPath (Join-Path $applicationRoot "$output/$file"))) { throw "SQL not copied to output: $output/$file" }
+            if (!(Test-Path -LiteralPath (Join-Path $repositoryRoot "$output/$file"))) { throw "SQL not copied to output: $output/$file" }
         }
     }
     # Separate process because the common runner exits with the test runner's code.
@@ -44,7 +45,7 @@ try {
     [xml]$result = Get-Content -LiteralPath $trx.FullName
     if ([int]$result.TestRun.ResultSummary.Counters.passed -lt 1) { throw 'No tests passed.' }
     # Derive operational classes from their source directory rather than a name-prefix convention.
-    $operationalClasses = @(Get-ChildItem (Join-Path $applicationRoot 'DrugCompare.Tests/Operations') -Filter '*.cs' | ForEach-Object {
+    $operationalClasses = @(Get-ChildItem (Join-Path $repositoryRoot 'tests/MedCompare.Tests/Operations') -Filter '*.cs' | ForEach-Object {
         [regex]::Matches((Get-Content -LiteralPath $_.FullName -Raw), '\bclass\s+(\w+)') | ForEach-Object { $_.Groups[1].Value }
     })
     $operationalIds = @($result.TestRun.TestDefinitions.UnitTest | Where-Object {
