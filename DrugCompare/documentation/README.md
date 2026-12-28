@@ -6,6 +6,7 @@ Instrukcje bieżącej pracy pozostają łatwo dostępne w katalogu głównym:
 - [Architektura / Architecture](../Readme.md)
 - [Docker](../DOCKER_SETUP.md)
 - [Plan dalszych prac / Remaining work](../FINISHING_PLAN.md)
+- [Drug Explorer / RPL → Checker, wspólne API i historia Git](DRUG_EXPLORER_API_ROADMAP.md)
 - [Układ projektu / Project layout](../PROJECT_LAYOUT.md)
 - [Pochodzenie danych i ograniczenia / Data provenance & limitations](DATA_PROVENANCE.md)
 - [Manifest audytowanej kopii i narzędzie audytu](datasets/README.md)

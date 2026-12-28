@@ -1,4 +1,23 @@
 using MedCompare.Infrastructure.SQLite;
+if (args.Length == 4 && args[0] == "resolve-rpl")
+{
+    var factory = SqliteConnectionFactory.ForReadOnlySnapshot(args[1]);
+    static string HashSnapshot(string path)
+    {
+        using var input = File.OpenRead(path);
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(input));
+    }
+    var before = HashSnapshot(factory.DatabasePath);
+    var result = await new SqliteRegistryMedicationResolver(factory).ResolveAsync(long.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
+    var after = HashSnapshot(factory.DatabasePath);
+    if (before != after) throw new InvalidOperationException("Snapshot changed during verification.");
+    var options = new System.Text.Json.JsonSerializerOptions { WriteIndented = true };
+    options.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    await using var output = new FileStream(args[3], FileMode.CreateNew, FileAccess.Write);
+    await System.Text.Json.JsonSerializer.SerializeAsync(output, new { SnapshotSha256 = before, Unchanged = true, Result = result }, options);
+    Console.WriteLine($"{result.Product?.ProductName}: {result.Status}; components={result.Components.Count}; canTransfer={result.CanTransfer}");
+    return;
+}
 if (args.Length == 4 && args[0] == "status")
 {
     await DatabaseStatusSnapshotCheck.ExportAsync(args[1], args[2], args[3]);

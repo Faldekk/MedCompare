@@ -131,7 +131,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [ ] Duże bloby Git: najpierw backup/bundle, lista dotkniętych refs i uzgodnienie z użytkownikami klonów.
 - [ ] Dopiero po osobnej zgodzie rozważyć filter-repo/force push i instrukcję ponownego klonowania. Brak tej operacji nie blokuje naprawy logiki ani CI.
 - [x] Techniczny rename zakończony lokalnie: assembly, namespace, XAML, skrypty i Docker entrypoint używają MedCompare; profil danych i zmienne CLINICDADDY_* zachowano bez migracji.
-- [ ] Nowy Drug Explorer / RPL → Interaction Checker po P0/P1, z testami niejednoznacznych składów.
+- [ ] Drug Explorer / RPL → Interaction Checker: [szczegółowa lista etapów i bramek](documentation/DRUG_EXPLORER_API_ROADMAP.md), od typowanego wyboru i tożsamości datasetu przez resolver składu do wspólnych przypadków użycia API. Sama lista nie oznacza wdrożonego przekazania między widokami.
 - [ ] Dalsze wydzielanie API/workerów: trwałe zadania, retry, limity, anulowanie, jeden właściciel zapisu. Nie uruchamiać niezależnych pisarzy SQLite.
 - [ ] Uwierzytelnianie i limity przed wystawieniem API poza localhost.
 
@@ -198,6 +198,8 @@ English: the six-project src/tools/tests layout, SQL ownership and MedCompare as
 6. **P3:** historia Git i branding jako osobne, kontrolowane operacje.
 
 ## English summary
+
+Resolver milestone: Core selection contract and read-only RPL composition resolver completed; 282 offline tests passed, 12 operational tests skipped. Three products verified on an existing snapshot with unchanged SHA-256. Explicit Latin-name aliases are still missing in that snapshot; UI handoff/API wiring remain next. See `documentation/DRUG_EXPLORER_API_ROADMAP.md`. No active database, Ollama or packaging used.
 
 Published baseline e6f59a4 passes Windows CI: 203 tests passed, 12 live tests skipped, zero build warnings/errors. SQL tracking/bootstrap, deterministic severity selection and separator-normalized substance lookup are implemented. The historical snapshot has unique local-ID interaction pairs but duplicated upstream substance identities; their non-destructive resolution is documented, not a new audit of active data.
 
