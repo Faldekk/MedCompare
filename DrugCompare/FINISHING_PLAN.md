@@ -2,7 +2,9 @@
 
 Stan weryfikacji: 2026-12-28. Punkt odniesienia handoffu: commit `41247ee`. Poniższe rozróżnia zatwierdzony kod, bieżące zmiany lokalne i wyniki uruchomienia na konkretnej kopii. Nie jest potwierdzeniem, że zmiany lokalne zostały już wypchnięte na GitHub.
 
-Nowe testy API offline pozostają lokalne. Opublikowane Database Status (`c4b7c29`) i preflight (`2a040bf`) przeszły hosted CI: 198 zaliczonych, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń. Lokalna regresja po dodaniu 5 testów API: **203 zaliczone, 12 pominiętych**, bez Docker/Ollama i bez aktywnej bazy. [Testy backendu](Backend/README.md).
+Nowe testy API offline zostały zatwierdzone jako `718a95d` (lokalny/świeży klon: **203 zaliczone, 12 operacyjnych pominiętych, 0 błędów**, bez Docker/Ollama i bez aktywnej bazy; [Testy backendu](Backend/README.md)). Opublikowane Database Status (`c4b7c29`) i preflight (`2a040bf`) przeszły hosted CI (198/12). Poprawka zgodności PowerShell 5.1 w `Start-ClinicDaddy.ps1` i CWD w `Test-CI.ps1`: `3bda81b`. Rozszerzenie `Publish-Portable.ps1` (ZIP, SHA-256, manifest, kontrole kompletności + test strażników bez pakowania): `9fec7ea`. Mapa migracji P3.1 (tylko odczyt): `2e3cbd8` (`documentation/MIGRATION_MAP_P31.md`).
+
+> **Uwaga środowiskowa (2026-12-28):** lokalnie `dotnet --list-sdks` zwraca wyłącznie `8.0.418` i `11.0.101` (katalogi `10.0.202` / `10.0.301` zawierają tylko pozostałości `Roslyn`), a `global.json` celowo blokuje przejście do SDK 11. Silnik Docker Desktop nie był uruchomiony (`dockerDesktopLinuxEngine`). Z tego powodu nie modyfikowano źródeł C#/XAML bez lokalnego builda .NET 10; weryfikacja zmian skryptów odbyła się na Windows PowerShell 5.1.
 
 ## Zasady wykonania
 
@@ -93,11 +95,11 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 
 ## P2 — DX, dystrybucja i stan bazy
 
-- [x] Read-only preflight `Start-ClinicDaddy.ps1 -Mode Check`: opublikowany `2a040bf`, hosted CI zielony (198/12 i przypadki launchera). Nie uruchamia usług ani nie tworzy plików; sprawdzenie nagłówka nie jest audytem integralności SQLite.
+- [x] Read-only preflight `Start-ClinicDaddy.ps1 -Mode Check`: opublikowany `2a040bf`, hosted CI zielony (198/12 i przypadki launchera); poprawka zgodności Windows PowerShell 5.1 (`Test-FullyQualifiedPath`) zatwierdzona w `3bda81b`, wszystkie przypadki `Test-Launcher.ps1` zielone na PS 5.1. Nie uruchamia usług ani nie tworzy plików; sprawdzenie nagłówka nie jest audytem integralności SQLite.
 
 - [x] Jeden launcher offline-first z jawnym `-Prepare`, profil kopii, API read-only, kontrola readiness i hasha.
 - [x] Istnieje skrypt publikacji portable z jawnym snapshotem; nie pisać drugiego konkurencyjnego skryptu.
-- [ ] Rozszerzyć istniejący publish o ZIP, SHA-256, manifest wersji aplikacji/danych i kontrolę kompletności. Bez prywatnych ustawień.
+- [x] Rozszerzono istniejący `Publish-Portable.ps1` (`9fec7ea`) o archiwum ZIP, `.sha256`, `release-manifest.json` (wersja/commit, hashe EXE, konfiguracji, SQL i bazy, jawny `sourceLicenseStatus: "unverified"`), kontrolę kompletności oraz blokadę plików prywatnych/sidecarów i zgodność PS 5.1/7. Testy składni i strażników (`Test-PublishPortable.ps1`) podpięto do `Test-CI.ps1`. **Nie wykonano faktycznego pakowania ani publikacji bazy.**
 - [ ] Pakować bazę dopiero po weryfikacji praw; alternatywnie paczka bez danych z instrukcją legalnego pozyskania.
 - [ ] Test clean Windows bez SDK. Dotychczasowy lokalny test self-contained i Windows Home bez Sandbox nie zaliczają tej bramki.
 - [x] Database Status: opublikowany `c4b7c29`, hosted CI zielony (198/12). Ścieżki, 12 tabel, obserwowane źródła/importy i jawne ograniczenia manifestu/digestu. Test kopii bazy i indeksu: SHA-256 bez zmian, bez Ollama. [Zakres i ograniczenia](documentation/DATABASE_STATUS.md). Nowy test ekranowy pozostaje osobnym krokiem.
@@ -149,7 +151,7 @@ tests/
 #### Etapy — małe, osobno weryfikowane commity
 
 1. [ ] Ustalić czysty baseline na Windows dla zatwierdzonego HEAD: Debug/Release, pełne testy offline, WPF XAML/layout, API w pamięci, preflight i świeży klon. Zapisać SHA i liczniki; nie uruchamiać modeli ani używać aktywnej bazy.
-2. [ ] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików. SQL-e przypisać do `MedCompare.Sqlite` (lub jawnego wspólnego katalogu zasobów) z jednym źródłem prawdy i zachowanym `database/...` w outputach. Ustalić położenie skryptów/config examples i dokumentacji.
+2. [x] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików ([documentation/MIGRATION_MAP_P31.md](documentation/MIGRATION_MAP_P31.md), commit `2e3cbd8`). SQL-e przypisać do `MedCompare.Sqlite` z jednym źródłem prawdy i zachowanym `database/...` w outputach; zapisano GUID-y, `InternalsVisibleTo`, nieaktualne wykluczenia `.csproj` oraz wszystkie ścieżki skryptów/CI/Docker/dokumentacji.
 3. [ ] Przenieść **wersjonowane** projekty przez `git mv` do `src/`, `tools/`, `tests/`; poprawić root solution i ProjectReference. Nie wykonywać rekurencyjnego przeniesienia całego starego katalogu z lokalnymi danymi. Usunąć wrapper `Source` albo zastąpić logicznymi folderami zgodnymi z układem. Zachować sześć projektów i ich konfiguracje/GUID-y.
 4. [ ] Przenieść fizycznie współdzielone źródła do Core/Sqlite zamiast `<Compile Include="../../..." Link=...>`. Modele/kontrakty i czyste usługi do Core, adaptery SQLite do Sqlite, UI i usługi Windows do App. Nie wprowadzać zależności Core → WPF/Host ani cykli. Usunąć ręczne wykluczenia tylko wtedy, gdy ich przyczyna faktycznie znika; outputy/raporty nadal muszą pozostać poza kompilacją.
 5. [ ] W oddzielnym kroku spójnie zmienić nazwy projektów/assembly/RootNamespace oraz przestrzenie nazw, `x:Class`, XML namespaces, URI zasobów XAML, nazwy embedded resources, friend assemblies i odwołania testów. Zmienić nazwę solution na `MedCompare.sln`; nie zostawiać drugiego konkurencyjnego głównego rozwiązania.
