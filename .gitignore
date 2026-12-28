@@ -55,7 +55,7 @@ appsettings.*.json
 *.bak
 *.dump
 
-# PostgreSQL local dumps / exports
+# Local SQL dumps / exports (regardless of database provider)
 *.sql
 # Application schema only; keep database dumps/exports ignored.
 !src/MedCompare.Sqlite/database/schema_sqlite.sql

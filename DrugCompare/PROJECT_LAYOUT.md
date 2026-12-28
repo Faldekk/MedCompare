@@ -29,6 +29,10 @@ Podczas trwającego importu katalogi `chpl-import-*` muszą pozostać w katalogu
 proces odczytuje poprzednie raporty błędów przed każdą następną partią.
 Także bieżących plików `rag-after-complete-import-*` nie należy przenosić do zakończenia procesu.
 
-Porządkowanie archiwum nie usuwa raportów. Nie przenosi baz, backupów, migracji,
-konfiguracji ani aktywnych katalogów `bin`/`obj`. `artifacts` i `sqlite_export`
-pozostawiono bez zmian do osobnego sprawdzenia zawartości i powiązań.
+Nie usuwać raportów, aktywnych baz, migracji ani używanych katalogów `bin`/`obj`
+przy porządkowaniu kodu. `artifacts/` pozostaje ignorowanym wyjściem przyszłych
+publikacji, nie magazynem źródeł: stare buildy i ZIP-y przeniesiono do Kosza.
+Trzy różne historyczne zestawy danych portable zachowano osobno w ignorowanym
+`reports/archive/portable-data-cleanup-*/`, z konfiguracją, plikami WAL/SHM
+i manifestem sum kontrolnych. Nie otwierano ani nie przenoszono aktywnego profilu.
+`sqlite_export/` zawiera wejściowe CSV i pozostaje bez zmian; nie jest kodem PostgreSQL.
