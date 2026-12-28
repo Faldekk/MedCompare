@@ -51,8 +51,11 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     [ObservableProperty] private string secondMedication = string.Empty;
     [ObservableProperty] private string interactionAssessment = string.Empty;
     partial void OnQueryChanged(string value) => InvalidatePairAnswer();
-    partial void OnFirstMedicationChanged(string value) { InvalidatePairAnswer(); _ = RefreshMedicationSuggestionsAsync(value, true); }
-    partial void OnSecondMedicationChanged(string value) { InvalidatePairAnswer(); _ = RefreshMedicationSuggestionsAsync(value, false); }
+    // Track the whole operation, including cancellation/stale-response handling.
+    internal Task FirstSuggestionsRefreshTask { get; private set; } = Task.CompletedTask;
+    internal Task SecondSuggestionsRefreshTask { get; private set; } = Task.CompletedTask;
+    partial void OnFirstMedicationChanged(string value) { InvalidatePairAnswer(); FirstSuggestionsRefreshTask = RefreshMedicationSuggestionsAsync(value, true); }
+    partial void OnSecondMedicationChanged(string value) { InvalidatePairAnswer(); SecondSuggestionsRefreshTask = RefreshMedicationSuggestionsAsync(value, false); }
 
     public ObservableCollection<MedicationSuggestion> FirstMedicationSuggestions { get; } = [];
     public ObservableCollection<MedicationSuggestion> SecondMedicationSuggestions { get; } = [];

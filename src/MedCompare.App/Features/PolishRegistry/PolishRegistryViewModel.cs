@@ -22,7 +22,9 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     private CancellationTokenSource? _suggestionCancellation;
     private bool _choosingSuggestion;
 
-    partial void OnSearchTextChanged(string value) => _ = RefreshSuggestionsAsync(value);
+    // Track completion through stale-result handling, not only service completion.
+    internal Task SuggestionsRefreshTask { get; private set; } = Task.CompletedTask;
+    partial void OnSearchTextChanged(string value) => SuggestionsRefreshTask = RefreshSuggestionsAsync(value);
 
     private async Task RefreshSuggestionsAsync(string value)
     {

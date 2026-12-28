@@ -12,6 +12,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<InternalsVisibleTo Include="MedCompare.Tests" />
 		<ProjectReference Include="..\MedCompare.Sqlite\MedCompare.Sqlite.csproj" />
 		<ProjectReference Include="..\MedCompare.Core\MedCompare.Core.csproj" />
 	</ItemGroup>

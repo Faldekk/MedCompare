@@ -112,22 +112,42 @@ public class HybridSearchTests
         });
     }
 
-    [TestMethod]
-    public async Task Suggestions_IgnoreLateReplyForPreviousInput()
+    [DataTestMethod]
+    [DataRow(true, true)]
+    [DataRow(true, false)]
+    [DataRow(false, true)]
+    [DataRow(false, false)]
+    public async Task Suggestions_IgnoreLateReplyForPreviousInput(bool firstField, bool staleReplyFirst)
     {
-        var service = new DelayedSuggestions();
+        var service = new ControlledSuggestions();
         var vm = new EvidenceAssistantViewModel(null!, null!, null!, null!, medicationSuggestions: service);
-        vm.FirstMedication = "ibu";
-        await service.FirstCalled.Task.WaitAsync(TimeSpan.FromSeconds(3));
-        vm.FirstMedication = "dic";
-        await service.SecondCalled.Task.WaitAsync(TimeSpan.FromSeconds(3));
-        var populated = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        vm.FirstMedicationSuggestions.CollectionChanged += (_, _) => { if (vm.FirstMedicationSuggestions.Count > 0) populated.TrySetResult(); };
+        void SetInput(string value) { if (firstField) vm.FirstMedication = value; else vm.SecondMedication = value; }
+        Task RefreshTask() => firstField ? vm.FirstSuggestionsRefreshTask : vm.SecondSuggestionsRefreshTask;
+        var suggestions = firstField ? vm.FirstMedicationSuggestions : vm.SecondMedicationSuggestions;
+        SetInput("ibu");
+        var staleRefresh = RefreshTask();
+        await service.FirstCalled.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        SetInput("dic");
+        var currentRefresh = RefreshTask();
+        await service.SecondCalled.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        if (staleReplyFirst)
+        {
+            service.FirstResult.SetResult([new("Ibuprofen", "substancja czynna", "")]);
+            await staleRefresh.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.AreEqual(0, suggestions.Count, "A cancelled response must not populate suggestions.");
+        }
         service.SecondResult.SetResult([new("Diclofenac", "substancja czynna", "")]);
-        await populated.Task.WaitAsync(TimeSpan.FromSeconds(3));
-        service.FirstResult.SetResult([new("Ibuprofen", "substancja czynna", "")]);
-        await Task.Delay(50);
-        Assert.AreEqual("Diclofenac", vm.FirstMedicationSuggestions.Single().Name);
+        await currentRefresh.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.AreEqual("Diclofenac", suggestions.Single().Name);
+        if (!staleReplyFirst)
+        {
+            service.FirstResult.SetResult([new("Ibuprofen", "substancja czynna", "")]);
+            await staleRefresh.WaitAsync(TimeSpan.FromSeconds(10));
+        }
+        Assert.AreEqual("Diclofenac", suggestions.Single().Name);
+        SetInput("");
+        await RefreshTask().WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.AreEqual(0, suggestions.Count);
     }
 
     [TestMethod]
@@ -209,7 +229,7 @@ public class HybridSearchTests
         }
     }
 
-    private sealed class DelayedSuggestions : IMedicationSuggestionService
+    private sealed class ControlledSuggestions : IMedicationSuggestionService
     {
         public TaskCompletionSource FirstCalled { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource SecondCalled { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -218,7 +238,8 @@ public class HybridSearchTests
         public Task<IReadOnlyList<MedicationSuggestion>> SearchAsync(string text, CancellationToken cancellationToken = default)
         {
             if (text == "ibu") { FirstCalled.TrySetResult(); return FirstResult.Task; }
-            SecondCalled.TrySetResult(); return SecondResult.Task;
+            if (text == "dic") { SecondCalled.TrySetResult(); return SecondResult.Task; }
+            throw new InvalidOperationException($"Unexpected fixture query: {text}");
         }
     }
 }

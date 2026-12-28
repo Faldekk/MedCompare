@@ -1,5 +1,11 @@
 # Testy / Tests
 
+## Synchronizacja podpowiedzi / Suggestion synchronization
+
+Testy RPL i Evidence Assistant nie używają `Task.Delay` do zgadywania, kiedy odpowiedź jest gotowa. Atrapy usług udostępniają sygnały rozpoczęcia i sterowane przez test wyniki (`TaskCompletionSource`); test czeka na zakończenie całego zadania ViewModelu, także po odrzuceniu starej odpowiedzi. Sześć wariantów pokrywa obie kolejności odpowiedzi, oba pola Evidence Assistant i czyszczenie listy. Produkcyjny debounce pozostaje bez zmian. `WaitAsync` ma limit 10 sekund wyłącznie jako ochronę przed zawieszeniem — nie służy do ustalania kolejności operacji ani momentu asercji. Brak wywołań sieci, Ollama i bazy.
+
+English: controlled service completions replace fixed sleeps. Tests await full ViewModel refresh completion, including stale-response rejection, for both reply orders and both Evidence Assistant fields. Ten-second watchdogs only bound hangs; the production debounce is unchanged.
+
 Projekt: `tests/MedCompare.Tests/MedCompare.Tests.csproj` względem root repo. Poniższe polecenia zachowują operacyjny katalog roboczy `DrugCompare/`, tak jak główny README i skrypty; nie uruchamiaj testów live bez jawnej, osobnej kopii bazy. Assembly/namespace to `MedCompare.Tests`; zasób motywu XAML ma zgodną nazwę logiczną.
 
 ## API w pamięci, bez Docker
