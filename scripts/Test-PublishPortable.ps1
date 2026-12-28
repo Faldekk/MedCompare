@@ -71,15 +71,10 @@ try {
     }
     $exampleConfig = Get-Content -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'appsettings.example.json') -Raw | ConvertFrom-Json
     if ($exampleConfig.Database.Provider -ne 'SQLite') {
-        throw 'DrugCompare/appsettings.example.json must declare Database.Provider=SQLite for launcher preflight compatibility.'
+        throw 'appsettings.example.json must declare Database.Provider=SQLite for launcher preflight compatibility.'
     }
     Write-Output 'PASS check: appsettings.example.json declares SQLite provider'
-    $rootExample = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'appsettings.example.json'
-    $rootConfig = Get-Content -LiteralPath $rootExample -Raw | ConvertFrom-Json
-    if (($rootConfig | ConvertTo-Json -Depth 20 -Compress) -ne ($exampleConfig | ConvertTo-Json -Depth 20 -Compress)) {
-        throw 'Root appsettings.example.json must mirror the canonical SQLite application example; do not restore obsolete provider settings.'
-    }
-    Write-Output 'PASS check: root configuration example matches canonical SQLite example'
+    Write-Output 'PASS check: one canonical root configuration example'
 } finally {
     if (Test-Path -LiteralPath $tempDir) { Remove-Item -LiteralPath $tempDir -Recurse -Force }
 }

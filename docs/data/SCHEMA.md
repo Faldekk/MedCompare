@@ -10,14 +10,14 @@ Kolejność migracji:
 
 Każda migracja i jej wpis do `schema_migrations` są zatwierdzane w tej samej transakcji. Powtórny start pomija zastosowane migracje. `000` używa `CREATE ... IF NOT EXISTS`, nie kopiuje, nie normalizuje ani nie deduplikuje istniejących danych. Nie naprawia arbitralnego uszkodzonego/starszego schematu pozbawionego wymaganych kolumn.
 
-Jedyne źródło SQL to `../src/MedCompare.Sqlite/database/` (ścieżka względem operacyjnego katalogu `DrugCompare/`). Projekt Sqlite kopiuje SQL-e do wyjścia zależnych projektów: WPF, testów i narzędzia Snapshot. Obraz backendu otrzymuje je z projektu Sqlite, ale host odczytowy nadal nie uruchamia migracji. Ten katalog zawiera wyłącznie dokumentację zgodności, nie drugą kopię schematu.
+Jedyne źródło SQL to `src/MedCompare.Sqlite/database/` względem root repo. Projekt Sqlite kopiuje SQL-e do wyjścia WPF, testów i Snapshot. Host odczytowy nie uruchamia migracji. `docs/data/` zawiera dokumentację, nie drugą kopię schematu.
 
 ## Jawne utworzenie pustej bazy — tylko narzędzie developerskie/testowe
 
-Z katalogu aplikacji:
+Z katalogu repozytorium:
 
 ```powershell
-dotnet run --project ../tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- schema C:\Temp\new-empty.db
+dotnet run --project tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- schema C:\Temp\new-empty.db
 ```
 
 Wymagana jest nowa ścieżka bezwzględna poza standardowym aktywnym profilem. Narzędzie odmawia nadpisania i przejścia przez dowiązania. Buduje schemat w unikalnym pliku tymczasowym, sprawdza integralność i przenosi go dopiero po sukcesie. Baza nie ma datasetów ani wektorów. Zwykły start WPF nadal wymaga poprawnej bazy startowej i nie tworzy pustej bazy w zastępstwie brakujących danych.
@@ -28,7 +28,7 @@ Wymagana jest nowa ścieżka bezwzględna poza standardowym aktywnym profilem. N
 pwsh -File scripts/Test-CleanClone.ps1
 ```
 
-Skrypt tworzy prywatny indeks Git z bieżącym stanem źródeł i tymczasowy commit/ref, nie zmienia `main` ani indeksu użytkownika. Następnie wykonuje prawdziwy płytki klon lokalnego repozytorium i sprawdza build, testy oraz komendy schema/audit. Nie kopiuje ignorowanych baz, konfiguracji, eksportów ani `bin/obj`. Wynik i klon zostają w ignorowanym `reports/clean-clone-*`; tymczasowy ref źródłowy jest usuwany z kontrolą jego wartości. To nie jest commit wydania ani push. NuGet przy pierwszym restore może wymagać internetu.
+Skrypt tworzy prywatny indeks Git z bieżącym stanem źródeł i tymczasowy commit/ref, nie zmienia `main` ani indeksu użytkownika. Następnie wykonuje prawdziwy płytki klon lokalnego repozytorium i sprawdza build, testy oraz komendy schema/audit. Nie kopiuje ignorowanych baz, konfiguracji, eksportów ani `bin/obj`. Wynik i klon zostają w ignorowanym `.local/reports/clean-clone-*`; tymczasowy ref źródłowy jest usuwany z kontrolą jego wartości. To nie jest commit wydania ani push. NuGet przy pierwszym restore może wymagać internetu.
 
 ## English
 

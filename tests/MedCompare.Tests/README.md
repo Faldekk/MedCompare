@@ -6,11 +6,11 @@ Testy RPL i Evidence Assistant nie używają `Task.Delay` do zgadywania, kiedy o
 
 English: controlled service completions replace fixed sleeps. Tests await full ViewModel refresh completion, including stale-response rejection, for both reply orders and both Evidence Assistant fields. Ten-second watchdogs only bound hangs; the production debounce is unchanged.
 
-Projekt: `tests/MedCompare.Tests/MedCompare.Tests.csproj` względem root repo. Poniższe polecenia zachowują operacyjny katalog roboczy `DrugCompare/`, tak jak główny README i skrypty; nie uruchamiaj testów live bez jawnej, osobnej kopii bazy. Assembly/namespace to `MedCompare.Tests`; zasób motywu XAML ma zgodną nazwę logiczną.
+Projekt: `tests/MedCompare.Tests/MedCompare.Tests.csproj`. Wszystkie polecenia wykonuj z root repo; runner: `scripts/Test-Offline.ps1`. Nie uruchamiaj testów live bez jawnej, osobnej kopii bazy. Assembly/namespace to `MedCompare.Tests`.
 
 ## API w pamięci, bez Docker
 
-`BackendApiTests` obejmuje pięć scenariuszy rzeczywistego setupu endpointów (`BackendApplication.Create`) przez ASP.NET TestHost. Nie otwiera portu ani nie uruchamia kontenera/modelu. Konfiguracja wskazuje syntetyczne SQLite i osobny content root; zapytania nie zmieniają SHA-256. Pokrycie i ograniczenia: [Backend/README.md](../../DrugCompare/Backend/README.md). Pełny runner offline automatycznie wykonuje ten zestaw.
+`BackendApiTests` obejmuje pięć scenariuszy rzeczywistego setupu endpointów (`BackendApplication.Create`) przez ASP.NET TestHost. Nie otwiera portu ani nie uruchamia kontenera/modelu. Konfiguracja wskazuje syntetyczne SQLite i osobny content root; zapytania nie zmieniają SHA-256. Pokrycie i ograniczenia: [Backend/README.md](../../docs/architecture/BACKEND.md). Pełny runner offline automatycznie wykonuje ten zestaw.
 
 ## Golden set RAG — offline, dane syntetyczne
 
@@ -23,7 +23,7 @@ Dwa scenariusze `CheckerEvidenceStaysSeparateFromSourceSummaryEvenWithoutRagEvid
 English: 17 versioned JSON cases exercise review/citation contracts and extractive formatting, with two mocked ViewModel cases keeping DDInter separate. Tests use synthetic wording and fake services, not live model calls or patient data. Passing does not establish semantic entailment or clinical validity.
 
 ```powershell
-pwsh -File DrugCompare/scripts/Test-Offline.ps1 -ContractsOnly
+pwsh -File scripts/Test-Offline.ps1 -ContractsOnly
 ```
 
 Polecenie powyżej wykonuje się z root repo; pełny `Test-CI.ps1` obejmuje te same nowe przypadki bez filtra.
@@ -35,10 +35,10 @@ Polecenie powyżej wykonuje się z root repo; pełny `Test-CI.ps1` obejmuje te s
 ```powershell
 $env:CLINICDADDY_TEST_DATABASE = (Resolve-Path './reports/snapshots/docker-standalone-20261222-153104.db').Path
 $env:CLINICDADDY_GROUP_AUDIT = Join-Path (Get-Location) 'reports/database-new-audit.json'
-dotnet test ../tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~InspectLocalGroupEvidenceAndDatabase_ReadOnly'
+dotnet test tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~InspectLocalGroupEvidenceAndDatabase_ReadOnly'
 $env:CLINICDADDY_INTERACTION_OLLAMA_REPORT = Join-Path (Get-Location) 'reports/rag-new-live.json'
 $env:CLINICDADDY_EXPECT_CLASS = '1'
-dotnet test ../tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~ActualOllama_InteractionQuestions_ReadOnly'
+dotnet test tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter 'FullyQualifiedName~ActualOllama_InteractionQuestions_ReadOnly'
 ```
 
 Drugi test wywołuje prawdziwą lokalną Ollama i jawnie dopuszcza `needs_review` tylko w konfiguracji testu. To nie zmienia statusów w bazie ani konfiguracji aplikacji. Bez flagi HYBRID sprawdza samodzielny retrieval FTS i generowanie, bez budowania embeddingów. Nie ustawiaj `CLINICDADDY_BUILD_EMBEDDINGS` podczas tej kontroli. Po zakończeniu usuń flagi operacyjne przed zwykłą regresją lub użyj runnera offline. Inne starsze narzędzia operacyjne mogą mieć odrębne kontrakty — nie uruchamiaj ich masowo.
@@ -50,7 +50,7 @@ English: the database audit and EvidenceInteraction live tests now require an ex
 Najprostszy niezależny zestaw, również gdy polityka Windows blokuje skrypty:
 
 ```powershell
-dotnet test ../tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter "TestCategory=Deterministic" --logger trx --results-directory TestResults
+dotnet test tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter "TestCategory=Deterministic" --logger trx --results-directory TestResults
 ```
 
 Jeżeli system blokuje `.ps1`, nie zmieniaj automatycznie jego polityki. / If Windows blocks scripts, use the direct contract-test command above without changing execution policy.

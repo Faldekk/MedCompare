@@ -2,7 +2,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 $applicationRoot = Split-Path -Parent $PSScriptRoot
-$repositoryRoot = Split-Path -Parent $applicationRoot
+$repositoryRoot = $applicationRoot
 $solution = Join-Path $repositoryRoot 'MedCompare.sln'
 $saved = @{}
 foreach ($entry in Get-ChildItem Env: | Where-Object Name -Like 'CLINICDADDY_*') {
@@ -28,6 +28,7 @@ try {
     }
     $properties = @('-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false')
     & (Join-Path $PSScriptRoot 'Test-SourceOwnership.ps1')
+    & (Join-Path $PSScriptRoot 'Test-RepositoryLayout.ps1')
     Invoke-Dotnet (@('restore', $solution) + $properties)
     Invoke-Dotnet (@('build', $solution, '-c', 'Release', '--no-restore') + $properties)
     foreach ($output in @('src/MedCompare.App/bin/Release/net10.0-windows', 'tests/MedCompare.Tests/bin/Release/net10.0-windows',

@@ -13,7 +13,7 @@ Opublikowany baseline: **`e6f59a4`**, seria `2a040bf..e6f59a4`, zweryfikowany cz
 | `718a95d` | Testy endpointów przez TestHost w pamięci, bez portów/Docker/modeli, na syntetycznej SQLite. |
 | `3bda81b` | Helper ścieżek zgodny z PS 5.1/7 oraz CWD Test-CI ustawiony na repo root dla global.json. |
 | `9fec7ea` | Istniejący Publish-Portable rozszerzony o ZIP/SHA-256/manifest i strażników; testy nie wykonują publish/ZIP. |
-| `2e3cbd8` | [Mapa migracji P3.1](documentation/MIGRATION_MAP_P31.md), etap 2, bez przenosin kodu. |
+| `2e3cbd8` | [Mapa migracji P3.1](MIGRATION_MAP_P31.md), etap 2, bez przenosin kodu. |
 | `e4e716b` | Stan planu i opis środowiska; [ówczesny CI](https://github.com/Faldekk/MedCompare/actions/runs/52192937578) zielony. |
 | `e6f59a4` | SQLite provider w kanonicznym example, test prawdziwego example, blokady seed/junction/ZIP, UTF-8 bez BOM, gitDirty i brak prywatnych/sidecar plików. |
 
@@ -49,7 +49,7 @@ Opublikowany baseline: **`e6f59a4`**, seria `2a040bf..e6f59a4`, zweryfikowany cz
 | Duże pliki historyczne | Potwierdzono 3 bloby: EXE 71 960 313 B i dwa ZIP-y 97 680 055 B / 87 509 787 B. Lokalne loose objects to ok. 244 MiB, nie potwierdzono wartości 153 MB z handoffu. Historia nie została zmieniona. |
 | CI / licencja kodu | Windows/.NET 10 CI działa; baseline e6f59a4: 203/12, 0 błędów/ostrzeżeń. Licencja kodu i prywatny kanał bezpieczeństwa nadal wymagają decyzji autora. |
 
-Dowód danych: [manifest audytowanej kopii](documentation/datasets/audited-snapshot.manifest.json), [format i powtórzenie audytu](documentation/datasets/README.md). Hash przed/po: `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`. To wynik tej kopii, nie gwarancja dotycząca przyszłych importów ani aktywnej bazy użytkownika.
+Dowód danych: [manifest audytowanej kopii](../data/datasets/audited-snapshot.manifest.json), [format i powtórzenie audytu](../data/datasets/README.md). Hash przed/po: `8C94DD68B3E7B2B95D2C542FDE4A3D2E2D6CBF5C9230F60B9C33EED3D1D31A73`. To wynik tej kopii, nie gwarancja dotycząca przyszłych importów ani aktywnej bazy użytkownika.
 
 ## P0.1 — odtwarzalny schemat i świeży clone
 
@@ -64,7 +64,7 @@ Dowód danych: [manifest audytowanej kopii](documentation/datasets/audited-snaps
 
 ## P0.2 — deterministyczne interakcje i zgodność nazw
 
-Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID, symetria i nieinwazyjna normalizacja. Początkowa blokada 64 par została wyjaśniona: duplikaty mają zgodne tożsamości DDInter. Resolver dopuszcza teraz te równoważne lokalne ID bez scalania i nadal odrzuca rzeczywiste niejednoznaczności. Sprawdzono 65/65 nazw na niezmienionej kopii (SHA-256 zgodny przed/po, integrity_check=ok): 520/520 prób po nazwach zgodnych z ID i 65 symetrycznych par po ID. Regresja: **170 zaliczonych, 12 pominiętych, 0 błędów**. [Reguły, ograniczenia i raport audytu](documentation/INTERACTION_LOOKUP.md).
+Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID, symetria i nieinwazyjna normalizacja. Początkowa blokada 64 par została wyjaśniona: duplikaty mają zgodne tożsamości DDInter. Resolver dopuszcza teraz te równoważne lokalne ID bez scalania i nadal odrzuca rzeczywiste niejednoznaczności. Sprawdzono 65/65 nazw na niezmienionej kopii (SHA-256 zgodny przed/po, integrity_check=ok): 520/520 prób po nazwach zgodnych z ID i 65 symetrycznych par po ID. Regresja: **170 zaliczonych, 12 pominiętych, 0 błędów**. [Reguły, ograniczenia i raport audytu](../development/INTERACTION_LOOKUP.md).
 
 - [x] Wspólny ranking severity dla ID, nazw i sortowania, z case/whitespace i nieznanymi wartościami.
 - [x] Ranking wydzielony do Core (`InteractionSeverity.GetRank`) i użyty także przez podsumowania/audyt/raport UI oraz zapis historii; usunięto trzy lokalne kopie mapowania. Unknown/NULL/inne mają rangę 0, A ma 1, bez zmiany oryginalnych etykiet ani historycznych danych. Dodano testy kultur, SQL po ID/nazwach oraz UI i historii na bazach syntetycznych.
@@ -119,7 +119,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [x] Rozszerzono istniejący `Publish-Portable.ps1` (`9fec7ea`) o archiwum ZIP, `.sha256`, `release-manifest.json` (wersja/commit, hashe EXE, konfiguracji, SQL i bazy, jawny `sourceLicenseStatus: "unverified"`), kontrolę kompletności oraz blokadę plików prywatnych/sidecarów i zgodność PS 5.1/7. Testy składni i strażników (`Test-PublishPortable.ps1`) podpięto do `Test-CI.ps1`. **Nie wykonano faktycznego pakowania ani publikacji bazy.**
 - [ ] Pakować bazę dopiero po weryfikacji praw; alternatywnie paczka bez danych z instrukcją legalnego pozyskania.
 - [ ] Test clean Windows bez SDK. Dotychczasowy lokalny test self-contained i Windows Home bez Sandbox nie zaliczają tej bramki.
-- [x] Database Status: opublikowany `c4b7c29`, hosted CI zielony (198/12). Ścieżki, 12 tabel, obserwowane źródła/importy i jawne ograniczenia manifestu/digestu. Test kopii bazy i indeksu: SHA-256 bez zmian, bez Ollama. [Zakres i ograniczenia](documentation/DATABASE_STATUS.md). Nowy test ekranowy pozostaje osobnym krokiem.
+- [x] Database Status: opublikowany `c4b7c29`, hosted CI zielony (198/12). Ścieżki, 12 tabel, obserwowane źródła/importy i jawne ograniczenia manifestu/digestu. Test kopii bazy i indeksu: SHA-256 bez zmian, bez Ollama. [Zakres i ograniczenia](../development/DATABASE_STATUS.md). Nowy test ekranowy pozostaje osobnym krokiem.
 - [ ] Jeśli importer ma wrócić: powtarzalne wejścia, manifest, raport błędów, idempotencja i lista trwałych pominięć. Nie przywracać wyłączonego importu EMA/DDInter bez osobnego zakresu.
 - [x] Automatyczne testy rzeczywistych endpointów API na syntetycznej kopii przez transport w pamięci: 5 scenariuszy, walidacja query, readiness, brak tras zapisu/RAG i SHA-256 bez zmian. Wspólny runner offline, bez portów/Docker/Ollama.
 - [ ] Aktualny build/test kontenera i Scout przed wydaniem; testy transportu w pamięci nie zastępują tej bramki. Nie prezentować historycznego skanu jako bieżącego wyniku.
@@ -131,7 +131,7 @@ Kod i audyt P0.2 domknięte lokalnie: wspólny ranking, tie-breaker źródło/ID
 - [ ] Duże bloby Git: najpierw backup/bundle, lista dotkniętych refs i uzgodnienie z użytkownikami klonów.
 - [ ] Dopiero po osobnej zgodzie rozważyć filter-repo/force push i instrukcję ponownego klonowania. Brak tej operacji nie blokuje naprawy logiki ani CI.
 - [x] Techniczny rename zakończony lokalnie: assembly, namespace, XAML, skrypty i Docker entrypoint używają MedCompare; profil danych i zmienne CLINICDADDY_* zachowano bez migracji.
-- [ ] Drug Explorer / RPL → Interaction Checker: [szczegółowa lista etapów i bramek](documentation/DRUG_EXPLORER_API_ROADMAP.md), od typowanego wyboru i tożsamości datasetu przez resolver składu do wspólnych przypadków użycia API. Sama lista nie oznacza wdrożonego przekazania między widokami.
+- [ ] Drug Explorer / RPL → Interaction Checker: [szczegółowa lista etapów i bramek](DRUG_EXPLORER_API_ROADMAP.md), od typowanego wyboru i tożsamości datasetu przez resolver składu do wspólnych przypadków użycia API. Sama lista nie oznacza wdrożonego przekazania między widokami.
 - [ ] Dalsze wydzielanie API/workerów: trwałe zadania, retry, limity, anulowanie, jeden właściciel zapisu. Nie uruchamiać niezależnych pisarzy SQLite.
 - [ ] Uwierzytelnianie i limity przed wystawieniem API poza localhost.
 
@@ -172,7 +172,7 @@ tests/
 **Checkpoint lokalny — własność źródeł:** świeży klon kandydata `6fe0fe0c615b698790a7a90b4aaf6e56f88da264` przeszedł Test-CI/Release oraz Debug: po 203 zaliczone, 12 pominiętych, 0 błędów testów. Build Release: 0 ostrzeżeń/błędów; wszystkie 5 SQL-i w outputach, bootstrap pustej syntetycznej bazy i audyt integralności zaliczone. Raport: `reports/clean-clone-20261228-013016-99b2a19d/result.json`, Debug: `debug-test-results/`. Test własności źródeł i strażnicy launchera/publikacji zielone w PS 7. Porównanie 101 przeniesionych plików z HEAD potwierdziło niezmienioną treść kodu poza kodowaniem/końcami linii. Nie testowano kontenera Docker ani pakowania; aktywna baza i Ollama nietknięte. Kandydat to lokalny obiekt weryfikacyjny, nie commit na main ani nowy hosted CI. Użytkownik polecił kontynuację po lokalnym baseline; commit/push i hosted CI pozostają do wykonania przed kolejnym etapem.
 
 1. [x] Zweryfikowano baseline e6f59a4 i czysty klon kandydata migracji na Windows: Debug/Release po 203/12, XAML/view-loading, API w pamięci, SQL/bootstrap i preflight. Wyniki lokalne nie zastępują runu GitHub Actions dla publikowanego SHA.
-2. [x] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików ([documentation/MIGRATION_MAP_P31.md](documentation/MIGRATION_MAP_P31.md), commit `2e3cbd8`). SQL-e przypisać do `MedCompare.Sqlite` z jednym źródłem prawdy i zachowanym `database/...` w outputach; zapisano GUID-y, `InternalsVisibleTo`, nieaktualne wykluczenia `.csproj` oraz wszystkie ścieżki skryptów/CI/Docker/dokumentacji.
+2. [x] Spisać mapę starych → nowych ścieżek, zależności i właścicieli plików ([documentation/MIGRATION_MAP_P31.md](MIGRATION_MAP_P31.md), commit `2e3cbd8`). SQL-e przypisać do `MedCompare.Sqlite` z jednym źródłem prawdy i zachowanym `database/...` w outputach; zapisano GUID-y, `InternalsVisibleTo`, nieaktualne wykluczenia `.csproj` oraz wszystkie ścieżki skryptów/CI/Docker/dokumentacji.
 3. [x] Lokalnie przenieść wybrane pliki projektów do `src/`, `tools/`, `tests/`; poprawić root solution i ProjectReference. Przeniesiono 214 jawnie wybranych plików, bez rekurencyjnego przenoszenia lokalnych danych/bin/obj. Zachowano sześć projektów, konfiguracje i GUID-y; usunięto wrappery Source/Backend. Nie zmieniano indeksu użytkownika; Git wykrywa przenosiny w kandydacie świeżego klonu.
 4. [x] Lokalnie przypisać fizycznie źródła do Core/Sqlite zamiast zewnętrznych Compile Include. Modele/kontrakty i czyste usługi są w Core, adaptery i SQL w Sqlite, UI i usługi Windows w App; bez nowych zależności/cykli. Zniknęły ręczne wykluczenia WPF (Tests/Backend/reports są już poza projektem). SQL zachowuje `database/...` w outputach.
    - [x] Lokalny krok pośredni: fizyczna własność 101 plików C# w istniejących Core/Sqlite, bez zmian namespace/assembly; usunięte zewnętrzne Compile Include i odpowiadające wykluczenia WPF oraz martwe data2/root-test. Strażnik `Test-SourceOwnership.ps1` dołączony do Test-CI. Ten krok pośredni został następnie zastąpiony ukończonym układem i własnością SQL z punktów 3–4.
@@ -198,6 +198,8 @@ English: the six-project src/tools/tests layout, SQL ownership and MedCompare as
 6. **P3:** historia Git i branding jako osobne, kontrolowane operacje.
 
 ## English summary
+
+Repository cleanup: scripts now belong to root `scripts/`, Docker assets to `deploy/docker/`, product documentation to `docs/architecture`, `docs/guides`, `docs/data`, `docs/development`; agent plans/checkpoints are separated under `docs/plans` and `docs/checkpoints`. The retired `DrugCompare/` directory was removed, local files preserved under ignored `.local/`, SDK moved to `.dotnet/`. CI checks the layout, script syntax and current-documentation links. No active-profile access or packaging.
 
 Resolver milestone: Core selection contract and read-only RPL composition resolver completed; 282 offline tests passed, 12 operational tests skipped. Three products verified on an existing snapshot with unchanged SHA-256. Explicit Latin-name aliases are still missing in that snapshot; UI handoff/API wiring remain next. See `documentation/DRUG_EXPLORER_API_ROADMAP.md`. No active database, Ollama or packaging used.
 

@@ -2,8 +2,8 @@ services:
   backend:
     image: clinicdaddy-backend:latest
     build:
-      context: ..
-      dockerfile: DrugCompare/Backend/Dockerfile
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
     ports:
       - "127.0.0.1:${BACKEND_PORT:-18080}:8080"
     read_only: true

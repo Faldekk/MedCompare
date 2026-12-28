@@ -5,8 +5,7 @@
     "allowPrerelease": false,
     "paths": [
       ".dotnet",
-      "$host$",
-      "DrugCompare/reports/dotnet10"
+      "$host$"
     ],
     "errorMessage": "MedCompare requires .NET SDK 10. Install a stable .NET 10 SDK or place it in the repository-local .dotnet directory. See README.md."
   }

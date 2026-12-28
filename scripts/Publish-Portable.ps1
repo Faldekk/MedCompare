@@ -11,7 +11,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$repositoryRoot = Split-Path -Parent $projectRoot
+$repositoryRoot = $projectRoot
 
 function Resolve-FullPath([string]$Path, [string]$BasePath) {
     if ([IO.Path]::IsPathRooted($Path) -and ($Path -match '^[A-Za-z]:[\\/]' -or $Path -match '^[\\/]{2}')) {

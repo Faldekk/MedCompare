@@ -1,6 +1,6 @@
 param([string]$SnapshotPath)
 $ErrorActionPreference = 'Stop'
-$launcher = Join-Path (Split-Path -Parent $PSScriptRoot) 'Start-ClinicDaddy.ps1'
+$launcher = Join-Path $PSScriptRoot 'Start-ClinicDaddy.ps1'
 $tokens = $null
 $parseErrors = $null
 $null = [Management.Automation.Language.Parser]::ParseFile($launcher, [ref]$tokens, [ref]$parseErrors)

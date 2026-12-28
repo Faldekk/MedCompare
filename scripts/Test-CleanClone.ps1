@@ -2,10 +2,10 @@
 param()
 $ErrorActionPreference = 'Stop'
 $applicationRoot = Split-Path -Parent $PSScriptRoot
-$repositoryRoot = Split-Path -Parent $applicationRoot
+$repositoryRoot = $applicationRoot
 $safeRepository = $repositoryRoot.Replace('\', '/')
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
-$verificationRoot = Join-Path $applicationRoot "reports/clean-clone-$stamp"
+$verificationRoot = Join-Path $applicationRoot ".local/reports/clean-clone-$stamp"
 $clone = Join-Path $verificationRoot 'repository'
 $privateIndex = Join-Path $verificationRoot 'verification.index'
 $branch = "codex-verify-p0-$stamp"
@@ -38,8 +38,8 @@ try {
     $createdRef = $true
     & git clone --no-local --depth 1 --single-branch --branch $branch $repositoryRoot $clone
     if ($LASTEXITCODE -ne 0) { throw 'Fresh local clone failed.' }
-    $clonedApplication = Join-Path $clone 'DrugCompare'
-    foreach ($unexpected in @('appsettings.json', 'data/medcompare.db', 'bin', 'obj', 'reports', 'sqlite_export')) {
+    $clonedApplication = $clone
+    foreach ($unexpected in @('DrugCompare', '.local', '.dotnet', 'appsettings.json', 'data/medcompare.db', 'bin', 'obj', 'reports', 'sqlite_export')) {
         if (Test-Path -LiteralPath (Join-Path $clonedApplication $unexpected)) { throw "Clone includes ignored local material: $unexpected" }
     }
     $sql = @(& git -C $clone ls-files '*.sql')

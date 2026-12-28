@@ -38,7 +38,7 @@ Checksumę końcowego pliku SQLite należy umieszczać w **zewnętrznym manifeś
 
 ## Kierunek par, duplikaty i konflikty
 
-W audytowanej kopii: 627 553 rekordy = 627 553 unikalne pary **lokalnych ID**; wszystkie mają mniejszy ID jako pierwsze. Dokładne powtórzenia, konflikty severity w tej granicy, pary własne/NULL i brakujące substancje: 0. Nie jest to dowód dotyczący przyszłych importów ani dowód braku zdublowanych tożsamości substancji: późniejszy audyt wykazał 1 689 grup po dwa lokalne ID z tym samym DDInter ID. Po grupowaniu upstream ID/źródło pozostaje 160 235 grup i 0 konfliktów severity. Resolver obsługuje zgodne tożsamości bez scalania bazy. Wszystkie 65 nazw z myślnikiem przeszły próby; [szczegóły P0.2](INTERACTION_LOOKUP.md). Danych nie przepisywano.
+W audytowanej kopii: 627 553 rekordy = 627 553 unikalne pary **lokalnych ID**; wszystkie mają mniejszy ID jako pierwsze. Dokładne powtórzenia, konflikty severity w tej granicy, pary własne/NULL i brakujące substancje: 0. Nie jest to dowód dotyczący przyszłych importów ani dowód braku zdublowanych tożsamości substancji: późniejszy audyt wykazał 1 689 grup po dwa lokalne ID z tym samym DDInter ID. Po grupowaniu upstream ID/źródło pozostaje 160 235 grup i 0 konfliktów severity. Resolver obsługuje zgodne tożsamości bez scalania bazy. Wszystkie 65 nazw z myślnikiem przeszły próby; [szczegóły P0.2](../development/INTERACTION_LOOKUP.md). Danych nie przepisywano.
 
 Zapytanie obsługuje oba kierunki, ale nie potwierdza normalizacji przechowywanych danych. Audyt na jawnej kopii powinien osobno policzyć:
 

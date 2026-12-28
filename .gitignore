@@ -2,6 +2,10 @@
 # Visual Studio / .NET
 # =========================
 .dotnet/
+.local/
+artifacts/
+reports/
+*.trx
 .vs/
 bin/
 obj/

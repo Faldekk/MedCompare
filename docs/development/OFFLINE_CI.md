@@ -2,9 +2,9 @@
 
 Workflow: `.github/workflows/windows-offline.yml` w katalogu głównym repozytorium. Zdarzenia: push, pull request i ręczne workflow_dispatch. Runner: `windows-2025`. SDK: stabilne `10.0.x`; `global.json` pozwala na najnowszy stabilny feature band w obrębie .NET 10, bez przejścia do .NET 11.
 
-Pipeline wywołuje `DrugCompare/scripts/Test-CI.ps1`:
+Pipeline wywołuje `scripts/Test-CI.ps1`:
 
-Po migracji układu projekty znajdują się w `src/MedCompare.*`, `tools/MedCompare.Snapshot` i `tests/MedCompare.Tests`. Entry pointy skryptów i TRX nadal są w `DrugCompare/`, więc polecenie workflow pozostaje bez zmian. Strażnik sprawdza sześć wpisów solution i referencje projektów, własność C# oraz SQL-e w `src/MedCompare.Sqlite/database/`. Namespace/assembly oraz jedyny solution są już ujednolicone do MedCompare; profile danych pozostają bez zmian. Root `.gitignore` zawiera wąski wyjątek katalogu `MedCompare.Sqlite`, który na Windows kolidował z maską plików `*.sqlite`.
+Projekty są w `src/`, `tools/` i `tests/`; entry point to `scripts/Test-CI.ps1`, raporty workflow to root `TestResults/*.trx`. Strażniki sprawdzają projekty, własność C#/SQL i układ dokumentacji. Skrypty uruchamiaj z root repo. `DrugCompare/` usunięto; `.local/` nie trafia do Git ani świeżego klonu.
 
 1. Weryfikuje SDK 10 i pięć wymaganych SQL-i w Git.
 2. Czyści wszystkie procesowe flagi `CLINICDADDY_*`, aby nie dziedziczyć opt-in importu, indeksowania ani testów live.
@@ -23,11 +23,11 @@ Workflow ma tylko `contents: read`, nie zachowuje poświadczeń checkout, nie ko
 Lokalnie z root repo, z zainstalowanym SDK .NET 10:
 
 ```powershell
-pwsh -NoProfile -File DrugCompare/scripts/Test-CI.ps1
-pwsh -NoProfile -File DrugCompare/scripts/Test-CleanClone.ps1
+pwsh -NoProfile -File scripts/Test-CI.ps1
+pwsh -NoProfile -File scripts/Test-CleanClone.ps1
 ```
 
-Fresh-clone verifier tworzy prywatny indeks i tymczasowy commit kandydata z bieżących zmian; nie zmienia main ani indeksu użytkownika. Klon nie zawiera ignorowanych danych/configów. Po przebiegu sprawdza też jawne utworzenie pustego schematu i read-only audyt tej pustej bazy. Raporty zostają w ignorowanym `DrugCompare/reports/clean-clone-*`; tymczasowy ref jest usuwany z kontrolą oczekiwanego SHA.
+Fresh-clone verifier tworzy prywatny indeks i tymczasowy commit kandydata, bez zmiany main ani indeksu użytkownika. Sprawdza też bootstrap i audyt pustego schematu. Raporty: `.local/reports/clean-clone-*`; tymczasowy ref jest usuwany z kontrolą SHA. Gdy SDK jest tylko w lokalnym `.dotnet/`, ustaw PATH i DOTNET_ROOT procesu na ten katalog dla izolowanego klonu.
 
 Źródła konfiguracji: [GitHub: build and test .NET](https://docs.github.com/en/actions/tutorials/build-and-test-code/net), [setup-dotnet](https://github.com/actions/setup-dotnet), [Microsoft dotnet-install](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script). Nie ma zależności od aktywnej bazy użytkownika ani lokalnej instalacji Ollama.
 

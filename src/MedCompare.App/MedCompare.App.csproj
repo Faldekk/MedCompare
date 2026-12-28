@@ -28,10 +28,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\..\DrugCompare\appsettings.json" Link="appsettings.json" Condition="'$(IncludeLocalConfiguration)' != 'false' And Exists('..\..\DrugCompare\appsettings.json')">
+		<None Include="..\..\.local\appsettings.json" Link="appsettings.json" Condition="'$(IncludeLocalConfiguration)' != 'false' And Exists('..\..\.local\appsettings.json')">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
-		<None Include="..\..\DrugCompare\data\medcompare.db" Link="data\medcompare.db" Condition="'$(IncludeBundledDatabase)' != 'false' And Exists('..\..\DrugCompare\data\medcompare.db')">
+		<None Include="..\..\.local\data\medcompare.db" Link="data\medcompare.db" Condition="'$(IncludeBundledDatabase)' != 'false' And Exists('..\..\.local\data\medcompare.db')">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</None>

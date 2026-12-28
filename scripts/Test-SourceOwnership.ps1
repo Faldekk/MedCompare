@@ -2,7 +2,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 $applicationRoot = Split-Path -Parent $PSScriptRoot
-$repositoryRoot = Split-Path -Parent $applicationRoot
+$repositoryRoot = $applicationRoot
 $projects = @('src/MedCompare.App/MedCompare.App.csproj',
     'src/MedCompare.Core/MedCompare.Core.csproj', 'src/MedCompare.Sqlite/MedCompare.Sqlite.csproj',
     'src/MedCompare.Host/MedCompare.Host.csproj', 'tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj',

@@ -1,8 +1,8 @@
 # MedCompare
 
-> Dokument główny projektu: [MedCompare — README repozytorium](../README.md). Ten plik jest szczegółową instrukcją implementacji. Solution to MedCompare.sln, assembly i namespace używają MedCompare, a klient uruchamia się jako MedCompare.App.exe. ClinicDaddy/CLINICDADDY_* pozostają wyłącznie warstwą zgodności istniejących profili, zmiennych i nazw operacyjnych; katalog DrugCompare/ zachowuje skrypty i dokumentację.
+> Dokument główny: [README](../../README.md). Szczegóły implementacji i wyniki historyczne poniżej. Aktualny układ: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md). Polecenia wykonuj z root repo; launcher jest w `scripts/`, Docker w `deploy/docker/`, a starego katalogu `DrugCompare/` już nie ma. ClinicDaddy/CLINICDADDY_* pozostają warstwą zgodności profili.
 
-> Canonical project overview: [repository README](../README.md). This file contains implementation details. Dataset provenance and known gaps: [DATA_PROVENANCE.md](documentation/DATA_PROVENANCE.md).
+> Canonical project overview: [repository README](../../README.md). This file contains implementation details. Dataset provenance and known gaps: [DATA_PROVENANCE.md](../data/DATA_PROVENANCE.md).
 
 Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestru leków, ICD, interakcji i dokumentów ChPL, z wyszukiwaniem hybrydowym i opcjonalną Ollama.
 
@@ -12,21 +12,21 @@ Lokalna aplikacja desktopowa WPF (.NET 10 LTS, Windows) do przeglądania rejestr
 
 ## Polski
 
-Dokumentacja uzupełniająca i checkpointy: [documentation/README.md](documentation/README.md).
+Dokumentacja uzupełniająca i checkpointy: [documentation/README.md](../README.md).
 
 ### Szybki start offline
 
-Jeden launcher dla WPF, odczytowego API Docker i opcjonalnej Ollama: [QUICKSTART.md](QUICKSTART.md). `Start-ClinicDaddy.ps1` domyślnie nie pobiera ani nie buduje; jednorazowe przygotowanie wymaga jawnego `-Prepare`. Testuj na osobnym profilu/snapshotcie, nie aktywnej bazie.
+Jeden launcher dla WPF, odczytowego API Docker i opcjonalnej Ollama: [QUICKSTART.md](../guides/QUICKSTART.md). `Start-ClinicDaddy.ps1` domyślnie nie pobiera ani nie buduje; jednorazowe przygotowanie wymaga jawnego `-Prepare`. Testuj na osobnym profilu/snapshotcie, nie aktywnej bazie.
 
 ### Wydzielenie backendu — aktualizacja
 
-Etap 2: adaptery SQLite kompiluje osobny `../src/MedCompare.Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `../tools/MedCompare.Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](Backend/README.md), [checkpoint Scout](documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
+Etap 2: adaptery SQLite kompiluje osobny `src/MedCompare.Sqlite`; korzystają z niego WPF oraz Host. API odczytuje wyłącznie wskazany snapshot (`Snapshot__Path`, `Mode=ReadOnly`), bez migracji i endpointów zapisu. Narzędzie `tools/MedCompare.Snapshot` tworzy nową spójną kopię przez SQLite Backup API, bez nadpisywania, z trybem DELETE dla samodzielnego pliku. Build .NET 10: bez ostrzeżeń; regresja 149 zaliczonych, 9 pominiętych. Build Dockera, test API na kopii i restart przeszły; hash kopii jest niezmieniony. Scout: 0 Critical, 0 High, 21 Medium, 3 Low (nie zero CVE). Szczegóły: [Backend/README.md](BACKEND.md), [checkpoint Scout](../checkpoints/DOCKER_SCOUT_FIXES.md).
 
-Modele, kontrakty i implementacje RAG znajdują się fizycznie w `../src/MedCompare.Core` (`net10.0`, bez WPF), a adaptery w `../src/MedCompare.Sqlite/SQLite`. Nie ma linkowania źródeł C# spoza tych projektów; pilnuje tego test CI. WPF i testy używają `net10.0-windows`, biblioteki i narzędzia backendu `net10.0`; Docker używa SDK/ASP.NET 10. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
+Modele, kontrakty i implementacje RAG znajdują się fizycznie w `src/MedCompare.Core` (`net10.0`, bez WPF), a adaptery w `src/MedCompare.Sqlite/SQLite`. Nie ma linkowania źródeł C# spoza tych projektów; pilnuje tego test CI. WPF i testy używają `net10.0-windows`, biblioteki i narzędzia backendu `net10.0`; Docker używa SDK/ASP.NET 10. WPF zachowuje UI oraz własność zapisów aktywnej bazy; host odczytuje osobny snapshot przez bibliotekę adapterów. Pełny zakres operacji aplikacji nie został jeszcze udostępniony przez API.
 
 ### Status projektu
 
-Projekt jest przygotowywany do MVP. Nazwa produktu to ClinicDaddy; projekt, namespace i EXE nadal nazywają się DrugCompare. Dokumentacja opisuje bieżącą architekturę, nie dziennik kolejnych prób.
+Projekt jest przygotowywany do MVP. Produkt, solution i assembly to MedCompare; klient: MedCompare.App.exe. Historyczne wyniki korpusu i Dockera poniżej nie oznaczają ponownego testu live przy porządkowaniu katalogów.
 
 Ostatni potwierdzony stan lokalnego korpusu: **6255 dokumentów ChPL, 282678 chunków, 195816 unikalnych wektorów**. Indeks pokrył wszystkie zaimportowane chunki; `integrity_check` indeksu zwrócił `ok`. To lokalny snapshot, nie gwarancja kompletności ani aktualności całego rejestru. Dokumenty robocze nadal wymagają przeglądu.
 
@@ -44,7 +44,7 @@ Ogólny import EMA/DDInter pozostaje wyłączony przez implementacje `DisabledDa
 
 ### Architektura
 
-Jedno główne rozwiązanie znajduje się w katalogu repozytorium: [MedCompare.sln](../MedCompare.sln). Zawiera wszystkie 6 projektów w `../src/`, `../tests/` i `../tools/`; wrappery Source/Backend usunięto z Solution Explorer. Polecenia w tej dokumentacji wykonuj nadal z operacyjnego katalogu `DrugCompare/`, dlatego ścieżka rozwiązania to `../MedCompare.sln`. Nazwy assembly to MedCompare.*, namespace używają MedCompare.*, a klient uruchamia się jako `MedCompare.App.exe`. Odwołania XAML, zasób motywu testów i friend assemblies zostały zaktualizowane razem. Zachowano profil `%LocalAppData%/ClinicDaddy`, zmienne CLINICDADDY_* i dotychczasowe lokalne dane/config; nie przenoszono danych ani raportów.
+Jedno [MedCompare.sln](../../MedCompare.sln) zawiera sześć projektów w `src/`, `tests/` i `tools/`. Wszystkie polecenia wykonuj z root repo. Lokalne dane/config i stare pliki zachowano w ignorowanym `.local/`; aktywny profil `%LocalAppData%/ClinicDaddy` i zmienne CLINICDADDY_* nie zostały zmienione.
 
 Rozwiązanie zawiera WPF, testy oraz cztery projekty backendu: Core, Sqlite, Host i Snapshot. Współdzielone biblioteki zachowują jeden zestaw źródeł. Warstwy są podziałem odpowiedzialności, nie osobnymi mikroserwisami.
 
@@ -61,15 +61,15 @@ MainWindow / XAML → ViewModele / polecenia MVVM
 
 | Katalog | Odpowiedzialność |
 | --- | --- |
-| `../src/MedCompare.App/Features/` | Widoki i ViewModele modułów. |
-| `../src/MedCompare.App/` | Wspólne widoki, stan, zachowania WPF i usługi desktopowe. |
-| `../src/MedCompare.Host/` | Odczytowy Host HTTP. |
-| `../tools/MedCompare.Snapshot/` | Eksporter, jawny bootstrap i audyt kopii. |
-| `../src/MedCompare.Core/` | Modele, kontrakty, dokumenty, polityka źródeł i walidacja RAG. |
-| `../src/MedCompare.Sqlite/SQLite/` | Repozytoria, migracje, backup i baza wiedzy. |
-| `../src/MedCompare.Sqlite/SQLite/Rag/` | FTS5, cache wektorów, ranking, rozpoznawanie par i podpowiedzi. |
-| `../src/MedCompare.Sqlite/database/` | Jedyne źródło schematu i migracji. |
-| `../tests/MedCompare.Tests/` | Testy kontraktów, integracji i stanów; `Operations/` zawiera narzędzia operacyjne. |
+| `src/MedCompare.App/Features/` | Widoki i ViewModele modułów. |
+| `src/MedCompare.App/` | Wspólne widoki, stan, zachowania WPF i usługi desktopowe. |
+| `src/MedCompare.Host/` | Odczytowy Host HTTP. |
+| `tools/MedCompare.Snapshot/` | Eksporter, jawny bootstrap i audyt kopii. |
+| `src/MedCompare.Core/` | Modele, kontrakty, dokumenty, polityka źródeł i walidacja RAG. |
+| `src/MedCompare.Sqlite/SQLite/` | Repozytoria, migracje, backup i baza wiedzy. |
+| `src/MedCompare.Sqlite/SQLite/Rag/` | FTS5, cache wektorów, ranking, rozpoznawanie par i podpowiedzi. |
+| `src/MedCompare.Sqlite/database/` | Jedyne źródło schematu i migracji. |
+| `tests/MedCompare.Tests/` | Testy kontraktów, integracji i stanów; `Operations/` zawiera narzędzia operacyjne. |
 | `scripts/` | Publikacja i uruchamianie testów. |
 
 `App.xaml.cs` składa zależności przez DI. Startup wczytuje konfigurację i preferencje, rozwiązuje ścieżkę bazy, wykonuje migracje, następnie pokazuje okno. Repozytoria otwierają połączenia dla operacji; singleton fabryki nie jest jednym wspólnym połączeniem. Część ViewModeli zależy od WPF — logika nie jest jeszcze gotową biblioteką serwerową Linux.
@@ -104,8 +104,8 @@ Wymagany Windows i SDK obsługujące .NET 10 do budowania (zalecane SDK 10). Dla
 Skopiuj `appsettings.example.json` do `appsettings.json` przed pierwszym uruchomieniem. Przykład nie zawiera sekretów; domyślnie odrzuca źródła `needs_review`. Ich użycie wymaga świadomego włączenia `Rag:AllowNeedsReview`, nie zmiany statusów w bazie.
 
 ```powershell
-dotnet restore ../MedCompare.sln
-dotnet build ../MedCompare.sln -c Release
+dotnet restore MedCompare.sln
+dotnet build MedCompare.sln -c Release
 ollama pull embeddinggemma
 ollama pull qwen3:8b
 ```
@@ -117,14 +117,14 @@ Indeksowanie uruchamiaj po imporcie z Evidence Assistant; można anulować i wzn
 ### Testy
 
 ```powershell
-dotnet test ../tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter "TestCategory=Deterministic" --logger trx --results-directory TestResults
+dotnet test tests/MedCompare.Tests/MedCompare.Tests.csproj -c Release --filter "TestCategory=Deterministic" --logger trx --results-directory TestResults
 powershell -File scripts/Test-Offline.ps1
 powershell -File scripts/Test-Offline.ps1 -ContractsOnly
 ```
 
 Pierwsze polecenie uruchamia wyłącznie niezależne kontrakty i działa również przy zablokowanych skryptach PowerShell. Nie zmieniaj polityki wykonywania tylko na potrzeby runnera. Ostatnia pełna regresja: 149 zaliczonych, 9 testów środowiskowych pominiętych; raport TRX jest lokalnym wynikiem wykonania, nie oceną asystenta.
 
-Skrypt izoluje testy od odziedziczonych flag operacyjnych. Testy używają fixture, atrap HTTP i tymczasowych baz, nie oceny przez model. Wynik zapisuje MSTest w `TestResults/*.trx`; kod wyjścia informuje o powodzeniu. Pierwszy restore NuGet może wymagać sieci. Testy live/operacyjne są domyślnie pomijane; ich jawne włączenie może uruchomić sieć lub zapis do lokalnej bazy. Szczegóły: [testy PL/EN](../tests/MedCompare.Tests/README.md).
+Skrypt izoluje testy od odziedziczonych flag operacyjnych. Testy używają fixture, atrap HTTP i tymczasowych baz, nie oceny przez model. Wynik zapisuje MSTest w `TestResults/*.trx`; kod wyjścia informuje o powodzeniu. Pierwszy restore NuGet może wymagać sieci. Testy live/operacyjne są domyślnie pomijane; ich jawne włączenie może uruchomić sieć lub zapis do lokalnej bazy. Szczegóły: [testy PL/EN](../../tests/MedCompare.Tests/README.md).
 
 Testy techniczne sprawdzają kontrakty, cytaty, filtry, ranking, anulowanie, historię, ustawienia, backupy, parser i układ WPF. Nie dowodzą poprawności klinicznej wniosków ani kompletności danych.
 
@@ -132,11 +132,11 @@ Testy techniczne sprawdzają kontrakty, cytaty, filtry, ranking, anulowanie, his
 
 Kontynuacja importu objęła 20 partii: +3789 dokumentów, 5466 pominięć (niekoniecznie unikalnych), 745 błędów — 615 odpowiedzi bez PDF, 129 bez sekcji, 1 błąd dekodowania. Każda partia miała backup i raport; import nie został utożsamiony z ukończeniem rejestru. Brak OCR i niedostępne źródła wymagają osobnej obsługi. Zachowuj manifesty również przy archiwizacji, żeby nie ponawiać stale tych samych pozycji.
 
-Publikacja: `scripts/Publish-Portable.ps1` — najpierw sprawdź jego parametry. Nadal wymagany jest test gotowej paczki na czystym Windows. Pełny plan: [FINISHING_PLAN.md](FINISHING_PLAN.md); układ plików: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md).
+Publikacja: `scripts/Publish-Portable.ps1` — najpierw sprawdź jego parametry. Nadal wymagany jest test gotowej paczki na czystym Windows. Pełny plan: [FINISHING_PLAN.md](../plans/FINISHING_PLAN.md); układ plików: [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md).
 
-Pakowanie wymaga teraz `-SeedDatabasePath` ze zweryfikowaną kopią, nie aktywną bazą; do paczki trafia konfiguracja przykładowa bez lokalnych preferencji. Lokalny test ZIP .NET 10 przeszedł na izolowanym profilu (APAP 22 wyniki, exit 0). Szczegóły i hash: [PORTABLE_ACCEPTANCE.md](documentation/checkpoints/PORTABLE_ACCEPTANCE.md). `CLINICDADDY_DATA_ROOT` pozwala przekierować domyślne ścieżki danych w osobnym procesie testowym, bez zmiany standardowego profilu.
+Pakowanie wymaga teraz `-SeedDatabasePath` ze zweryfikowaną kopią, nie aktywną bazą; do paczki trafia konfiguracja przykładowa bez lokalnych preferencji. Lokalny test ZIP .NET 10 przeszedł na izolowanym profilu (APAP 22 wyniki, exit 0). Szczegóły i hash: [PORTABLE_ACCEPTANCE.md](../checkpoints/PORTABLE_ACCEPTANCE.md). `CLINICDADDY_DATA_ROOT` pozwala przekierować domyślne ścieżki danych w osobnym procesie testowym, bez zmiany standardowego profilu.
 
-Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają API na localhost:18080 i osobny snapshot montowany read-only. WPF pozostaje na Windows i jest jedynym właścicielem zapisów aktywnej bazy. Build/runtime kontenera wymaga jeszcze weryfikacji; publiczne API i worker zapisu nie są gotowe. Instrukcja: [DOCKER_SETUP.md](DOCKER_SETUP.md).
+Podstawowy Docker Compose uruchamia Ollama na localhost:11435. Nakładki dodają API na localhost:18080 i osobny snapshot montowany read-only. WPF pozostaje na Windows i jest jedynym właścicielem zapisów aktywnej bazy. Build/runtime kontenera wymaga jeszcze weryfikacji; publiczne API i worker zapisu nie są gotowe. Instrukcja: [DOCKER_SETUP.md](../guides/DOCKER_SETUP.md).
 
 ### Ograniczenia bezpieczeństwa
 
@@ -144,17 +144,17 @@ Nie wysyłaj danych identyfikujących pacjenta do niezatwierdzonego endpointu. K
 
 ## English
 
-Supporting documentation and checkpoints: [documentation/README.md](documentation/README.md).
+Supporting documentation and checkpoints: [documentation/README.md](../README.md).
 
 ### Offline-first quick start
 
-See [QUICKSTART.md](QUICKSTART.md) for a single Desktop/Docker launcher. Normal startup uses existing binaries/images without downloads or builds; initial setup explicitly uses `-Prepare`. WPF stays on Windows and the Docker API reads only a separate snapshot.
+See [QUICKSTART.md](../guides/QUICKSTART.md) for a single Desktop/Docker launcher. Normal startup uses existing binaries/images without downloads or builds; initial setup explicitly uses `-Prepare`. WPF stays on Windows and the Docker API reads only a separate snapshot.
 
 ### Backend extraction update
 
-Stage 2: SQLite adapters now compile in `../src/MedCompare.Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `../tools/MedCompare.Snapshot` creates a consistent new standalone DELETE-mode copy through SQLite Backup API without overwriting. .NET 10 build, 149 regression tests (9 skipped), Docker build, HTTP checks and restart passed; the snapshot hash remained unchanged. Scout reports 0 Critical, 0 High, 21 Medium and 3 Low, not zero CVEs. See [backend documentation](Backend/README.md) and [Scout checkpoint](documentation/checkpoints/DOCKER_SCOUT_FIXES.md).
+Stage 2: SQLite adapters now compile in `src/MedCompare.Sqlite`. WPF keeps active-database writes; Host exposes GET registry/suggestion endpoints against an explicitly configured read-only snapshot, without migrations or write APIs. `tools/MedCompare.Snapshot` creates a consistent new standalone DELETE-mode copy through SQLite Backup API without overwriting. .NET 10 build, 149 regression tests (9 skipped), Docker build, HTTP checks and restart passed; the snapshot hash remained unchanged. Scout reports 0 Critical, 0 High, 21 Medium and 3 Low, not zero CVEs. See [backend documentation](BACKEND.md) and [Scout checkpoint](../checkpoints/DOCKER_SCOUT_FIXES.md).
 
-Models, contracts and RAG implementations physically belong to WPF-free `../src/MedCompare.Core`; adapters belong to `../src/MedCompare.Sqlite/SQLite`. Neither project links external C# sources, and CI guards this boundary. The desktop retains its UI and active-database write ownership; Host reads a separate snapshot through the extracted adapters. Not all desktop operations are exposed through APIs yet.
+Models, contracts and RAG implementations physically belong to WPF-free `src/MedCompare.Core`; adapters belong to `src/MedCompare.Sqlite/SQLite`. Neither project links external C# sources, and CI guards this boundary. The desktop retains its UI and active-database write ownership; Host reads a separate snapshot through the extracted adapters. Not all desktop operations are exposed through APIs yet.
 
 ### Project status and features
 
@@ -164,7 +164,7 @@ The last verified local snapshot contains **6,255 documents, 282,678 chunks and 
 
 ### Architecture
 
-The only solution is [MedCompare.sln](../MedCompare.sln) at repository root and contains all six projects. Commands here run from the application directory, using `../MedCompare.sln`. Solution Explorer folders are logical; project files remain in their existing directories.
+The only solution is [MedCompare.sln](../../MedCompare.sln) at repository root and contains all six projects. Commands here run from the application directory, using `MedCompare.sln`. Solution Explorer folders are logical; project files remain in their existing directories.
 
 The solution contains WPF, tests and four backend projects: Core, Sqlite, Host and Snapshot. Shared libraries compile one source set, organized by responsibility rather than separate microservices. `App.xaml.cs` is the desktop DI composition root: configuration, database resolution and migrations precede window creation. Repositories open connections per operation.
 
@@ -173,9 +173,9 @@ The solution contains WPF, tests and four backend projects: Core, Sqlite, Host a
 | `Features`, `Views`, `ViewModels`, `Presentation` | XAML modules, MVVM state and shared WPF behavior. |
 | `Application` | Models, contracts, orchestration, source policy and validation. |
 | `Backend` | Core/Sqlite libraries, read-only HTTP Host and Snapshot exporter. |
-| `../src/MedCompare.Core` | Shared models, contracts, documents and RAG policy/validation. |
-| `../src/MedCompare.Sqlite/SQLite` | SQL repositories, migrations, backup and knowledge ingestion. |
-| `../src/MedCompare.Sqlite/SQLite/Rag` | FTS5, vector cache, hybrid ranking, pair resolution and name suggestions. |
+| `src/MedCompare.Core` | Shared models, contracts, documents and RAG policy/validation. |
+| `src/MedCompare.Sqlite/SQLite` | SQL repositories, migrations, backup and knowledge ingestion. |
+| `src/MedCompare.Sqlite/SQLite/Rag` | FTS5, vector cache, hybrid ranking, pair resolution and name suggestions. |
 | `MedCompare.Tests` | Deterministic contracts, integration/state tests and opt-in operations. |
 
 The corpus is `chpl_documents → chpl_sections → knowledge_chunks`, with FTS5 alongside it. The clinical database remains authoritative. Embeddings are stored in a separate SQLite cache under the user's ClinicDaddy search directory.
@@ -202,7 +202,7 @@ Use Windows and an SDK supporting .NET 10 (SDK 10 recommended). Framework-depend
 
 Copy `appsettings.example.json` to local `appsettings.json` before first startup. The example contains no secrets and rejects `needs_review` by default; enabling working sources is an explicit operator decision, not a database status promotion.
 
-Run `scripts/Test-Offline.ps1` for routine regression or add `-ContractsOnly` for general deterministic contracts. The runner temporarily removes inherited operational flags, then restores them. Fixtures, HTTP doubles and temporary databases replace live dependencies; no AI judge is used. NuGet restore may need network initially. MSTest emits TRX results and a nonzero exit code on failure. See [test documentation](../tests/MedCompare.Tests/README.md).
+Run `scripts/Test-Offline.ps1` for routine regression or add `-ContractsOnly` for general deterministic contracts. The runner temporarily removes inherited operational flags, then restores them. Fixtures, HTTP doubles and temporary databases replace live dependencies; no AI judge is used. NuGet restore may need network initially. MSTest emits TRX results and a nonzero exit code on failure. See [test documentation](../../tests/MedCompare.Tests/README.md).
 
 The continued import added 3,789 documents over 20 batches, with backups and individual reports; 745 attempts failed and 5,466 skips may include repeated records. Do not equate that loop with full registry coverage. OCR, source availability, clinical review and currency remain separate work.
 
@@ -210,10 +210,10 @@ The continued import added 3,789 documents over 20 batches, with backups and ind
 
 If Windows blocks PowerShell scripts, use the direct `dotnet test` command with `TestCategory=Deterministic` shown above. Do not change execution policy just to run the wrapper. The latest full regression produced 149 passes and 9 environment-dependent skips, recorded in a local TRX file.
 
-Portable publishing uses `scripts/Publish-Portable.ps1`; inspect its parameters and test the package on a clean Windows system. [FINISHING_PLAN.md](FINISHING_PLAN.md) records remaining acceptance work. [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) describes directory ownership.
+Portable publishing uses `scripts/Publish-Portable.ps1`; inspect its parameters and test the package on a clean Windows system. [FINISHING_PLAN.md](../plans/FINISHING_PLAN.md) records remaining acceptance work. [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) describes directory ownership.
 
-Packaging requires `-SeedDatabasePath` pointing to a verified copy, never the active database, and ships sanitized example configuration. The extracted .NET 10 ZIP passed a local isolated-profile WPF smoke test (APAP: 22 products; exit 0). See [portable acceptance](documentation/checkpoints/PORTABLE_ACCEPTANCE.md) for hashes and the remaining clean-Windows gate. `CLINICDADDY_DATA_ROOT` redirects default data locations for an explicitly isolated process without changing standard profile behavior.
+Packaging requires `-SeedDatabasePath` pointing to a verified copy, never the active database, and ships sanitized example configuration. The extracted .NET 10 ZIP passed a local isolated-profile WPF smoke test (APAP: 22 products; exit 0). See [portable acceptance](../checkpoints/PORTABLE_ACCEPTANCE.md) for hashes and the remaining clean-Windows gate. `CLINICDADDY_DATA_ROOT` redirects default data locations for an explicitly isolated process without changing standard profile behavior.
 
-Base Compose runs Ollama on localhost:11435; overlays add a read-only snapshot API on localhost:18080. WPF remains on Windows and owns active database writes. Container build/runtime validation is outstanding; public APIs and write workers require further controls. See [Docker setup](DOCKER_SETUP.md). Do not mount the live desktop SQLite file into an independent writer.
+Base Compose runs Ollama on localhost:11435; overlays add a read-only snapshot API on localhost:18080. WPF remains on Windows and owns active database writes. Container build/runtime validation is outstanding; public APIs and write workers require further controls. See [Docker setup](../guides/DOCKER_SETUP.md). Do not mount the live desktop SQLite file into an independent writer.
 
 No missing result proves a combination safe. Technical tests are not clinical validation. Do not transmit identifiable patient data to unapproved endpoints. Review local paths and sensitive information before publishing reports or logs; preserve databases and backups during cleanup.

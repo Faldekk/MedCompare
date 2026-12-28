@@ -13,7 +13,7 @@ param(
     [switch]$Prepare
 )
 $ErrorActionPreference = 'Stop'
-$projectRoot = $PSScriptRoot
+$projectRoot = Split-Path -Parent $PSScriptRoot
 
 function Invoke-Checked([string]$Command, [string[]]$Arguments) {
     & $Command @Arguments
@@ -44,7 +44,7 @@ function Resolve-IsolatedPath([string]$Path) {
 if ($Mode -eq 'Check') {
     if ($Prepare) { throw 'Check is read-only and cannot be combined with -Prepare.' }
     $profile = Resolve-IsolatedPath $DataRoot
-    if (!$AppDirectory) { $AppDirectory = Join-Path $projectRoot 'reports/launcher/desktop' }
+    if (!$AppDirectory) { $AppDirectory = Join-Path $projectRoot '.local/reports/launcher/desktop' }
     $checks = [Collections.Generic.List[object]]::new()
     $config = $null
     $settings = $null
@@ -126,11 +126,11 @@ if ($Mode -eq 'Desktop') {
     $profile = Resolve-IsolatedPath $DataRoot
     $database = Resolve-IsolatedPath (Join-Path $profile 'data/medcompare.db')
     if ((Get-Item -LiteralPath $database).Length -lt 1024) { throw 'The copied database is empty or invalid.' }
-    if (!$AppDirectory) { $AppDirectory = Join-Path $projectRoot 'reports/launcher/desktop' }
+    if (!$AppDirectory) { $AppDirectory = Join-Path $projectRoot '.local/reports/launcher/desktop' }
     $AppDirectory = [IO.Path]::GetFullPath($AppDirectory)
     if ($Prepare) {
         if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Install the .NET 10 SDK for -Prepare. Normal startup only needs the Desktop Runtime.' }
-        Invoke-Checked dotnet @('build', (Join-Path $projectRoot '../src/MedCompare.App/MedCompare.App.csproj'), '-c', 'Release', '-o', $AppDirectory,
+        Invoke-Checked dotnet @('build', (Join-Path $projectRoot 'src/MedCompare.App/MedCompare.App.csproj'), '-c', 'Release', '-o', $AppDirectory,
             '-p:IncludeBundledDatabase=false', '-p:IncludeLocalConfiguration=false')
     }
     $exe = Join-Path $AppDirectory 'MedCompare.App.exe'
@@ -172,8 +172,8 @@ if ($Mode -eq 'Desktop') {
 if (!(Get-Command docker -ErrorAction SilentlyContinue)) { throw 'Docker CLI missing. Install Docker Desktop first.' }
 & docker info --format '{{.ServerVersion}}' 2>$null
 if ($LASTEXITCODE -ne 0) { throw 'Docker engine unavailable. Start Docker Desktop and retry; no automatic installation or download was attempted.' }
-$backend = @('compose', '-p', 'clinicdaddy', '-f', (Join-Path $projectRoot 'compose.backend.yaml'))
-$ollama = @('compose', '-p', 'clinicdaddy', '-f', (Join-Path $projectRoot 'compose.yaml'))
+$backend = @('compose', '-p', 'clinicdaddy', '-f', (Join-Path $projectRoot 'deploy/docker/compose.backend.yaml'))
+$ollama = @('compose', '-p', 'clinicdaddy', '-f', (Join-Path $projectRoot 'deploy/docker/compose.yaml'))
 if ($Mode -eq 'Status') {
     Invoke-Checked docker ($backend + @('ps', '-a'))
     Invoke-Checked docker ($ollama + @('ps', '-a'))
@@ -203,7 +203,7 @@ $savedPort = $env:BACKEND_PORT
 try {
     $env:SNAPSHOT_FILE = $snapshot
     $env:BACKEND_PORT = [string]$Port
-    $compose = $backend + @('-f', (Join-Path $projectRoot 'compose.snapshot.yaml'))
+    $compose = $backend + @('-f', (Join-Path $projectRoot 'deploy/docker/compose.snapshot.yaml'))
     if ($Prepare) { Invoke-Checked docker ($compose + @('build', 'backend')) }
     Invoke-Checked docker ($compose + @('up', '-d', '--no-build', '--pull', 'never', 'backend'))
     $ready = $false
@@ -214,7 +214,7 @@ try {
             break
         } catch { Start-Sleep -Seconds 1 }
     }
-    if (!$ready) { throw 'API did not become ready. Check: docker compose -p clinicdaddy -f compose.backend.yaml logs backend' }
+    if (!$ready) { throw 'API did not become ready. Check: docker compose -p clinicdaddy -f deploy/docker/compose.backend.yaml logs backend' }
     $results = Invoke-RestMethod "http://127.0.0.1:$Port/api/registry?q=APAP&limit=5" -TimeoutSec 10
     if ((Get-FileHash -LiteralPath $snapshot -Algorithm SHA256).Hash -ne $before) { throw 'Snapshot hash changed unexpectedly.' }
     Write-Output "API ready: http://127.0.0.1:$Port/healthz ; APAP smoke test: $(@($results).Count) results. Snapshot hash unchanged."

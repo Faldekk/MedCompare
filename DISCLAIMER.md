@@ -11,7 +11,7 @@ MedCompare (desktop branding ClinicDaddy, technical project name DrugCompare) is
 - **Privacy:** do not submit identifiable patient information. Optional remote model endpoints and document links may transmit data; local profiles, history, PDFs, logs, backups and vector caches may retain information. Offline availability is not a privacy or security certification.
 - **Licences and affiliation:** source data, code, dependencies and model weights have separate terms. The combined database is not cleared for unrestricted redistribution or commercial use. Public availability is not a licence. No WHO, EMA, CeZ, URPL or DDInter endorsement is claimed; do not use their logos to imply one.
 
-The software and reviewed datasets carry no project promise of accuracy, completeness, fitness for clinical use or uninterrupted availability. This statement does not waive rights or liabilities that cannot lawfully be excluded, and does not create a code/data licence or provide legal advice. See [data provenance and rights review](DrugCompare/documentation/DATA_PROVENANCE.md) and [security policy](SECURITY.md).
+The software and reviewed datasets carry no project promise of accuracy, completeness, fitness for clinical use or uninterrupted availability. This statement does not waive rights or liabilities that cannot lawfully be excluded, and does not create a code/data licence or provide legal advice. See [data provenance and rights review](docs/data/DATA_PROVENANCE.md) and [security policy](SECURITY.md).
 
 ## Polski
 
@@ -24,4 +24,4 @@ MedCompare (branding ClinicDaddy, projekt techniczny DrugCompare) to **prototyp 
 - Nie wpisuj danych pozwalających zidentyfikować pacjenta. Zdalny endpoint i linki mogą przesyłać informacje; lokalna historia, dokumenty, logi, kopie i indeks mogą je zachować. Offline nie oznacza certyfikowanej prywatności.
 - Licencje danych, kodu, zależności i modeli są odrębne. Nie zatwierdzono swobodnej dystrybucji ani komercyjnego użycia połączonej bazy. Nie deklarujemy poparcia WHO, EMA, CeZ, URPL ani DDInter.
 
-Projekt nie gwarantuje kompletności, poprawności klinicznej ani dostępności. Dokument nie wyłącza praw i odpowiedzialności, których nie można wyłączyć zgodnie z prawem; nie jest licencją ani poradą prawną. [Pochodzenie danych](DrugCompare/documentation/DATA_PROVENANCE.md) · [Bezpieczeństwo](SECURITY.md).
+Projekt nie gwarantuje kompletności, poprawności klinicznej ani dostępności. Dokument nie wyłącza praw i odpowiedzialności, których nie można wyłączyć zgodnie z prawem; nie jest licencją ani poradą prawną. [Pochodzenie danych](docs/data/DATA_PROVENANCE.md) · [Bezpieczeństwo](SECURITY.md).

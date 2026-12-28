@@ -2,7 +2,7 @@
 
 ## Polski
 
-W Visual Studio otwieraj wyłącznie [główne MedCompare.sln](../MedCompare.sln) w katalogu repozytorium. Zawiera WPF, testy, Core, Sqlite, Host i Snapshot. Polecenia launchera wykonuj z katalogu aplikacji `DrugCompare/`; ścieżki jego projektów nie uległy zmianie.
+W Visual Studio otwieraj [MedCompare.sln](../../MedCompare.sln). Wszystkie polecenia wykonuj z katalogu repozytorium, nie z `docs/`. Launcher: `scripts/Start-ClinicDaddy.ps1`; Compose: `deploy/docker/`.
 
 Przykłady można uruchamiać poleceniem `pwsh -File` w PowerShell 7 zamiast `powershell -File`. Nie zmieniaj polityki wykonywania skryptów; launcher jej nie obchodzi.
 
@@ -13,12 +13,12 @@ WPF działa na Windows. Docker uruchamia **oddzielne API odczytowe**, nie okno W
 Najpierw można wykonać **kontrolę tylko do odczytu**, bez uruchamiania WPF, Docker i Ollama:
 
 ```powershell
-$check = .\Start-ClinicDaddy.ps1 -Mode Check -DataRoot C:\ClinicDaddyCopy -AppDirectory C:\MedCompareBuild
+$check = .\scripts\Start-ClinicDaddy.ps1 -Mode Check -DataRoot C:\ClinicDaddyCopy -AppDirectory C:\MedCompareBuild
 $check.Checks | Format-Table Name, State, Message -Wrap
 if (!$check.Ready) { Write-Warning 'Popraw zgłoszone błędy przed uruchomieniem.' }
 ```
 
-Tryb `Check` niczego nie buduje, nie pobiera, nie tworzy konfiguracji/bazy/indeksu i nie przyjmuje `-Prepare`. Zwraca `Ready` i listę `pass`/`warning`/`error`; błędne lub niedozwolone ścieżki mogą rzucić wyjątek. Sam kod wyjścia nie zastępuje odczytu `Ready`. Sprawdza nagłówek pliku SQLite, wymagane pliki SQL/EXE/config i runtime — **nie** integralność/schemat bazy, kompletność wszystkich DLL, działanie modelu ani poprawność kliniczną. Obecność `coreclr.dll` jest tylko ostrzeżeniem o lokalnym runtime, nie testem jego sprawności. Brak cache jest ostrzeżeniem, nie zakazem korzystania z FTS. Pełne liczniki i hashe cache sprawdzaj w [Database Status](documentation/DATABASE_STATUS.md).
+Tryb `Check` niczego nie buduje, nie pobiera, nie tworzy konfiguracji/bazy/indeksu i nie przyjmuje `-Prepare`. Zwraca `Ready` i listę `pass`/`warning`/`error`; błędne lub niedozwolone ścieżki mogą rzucić wyjątek. Sam kod wyjścia nie zastępuje odczytu `Ready`. Sprawdza nagłówek pliku SQLite, wymagane pliki SQL/EXE/config i runtime — **nie** integralność/schemat bazy, kompletność wszystkich DLL, działanie modelu ani poprawność kliniczną. Obecność `coreclr.dll` jest tylko ostrzeżeniem o lokalnym runtime, nie testem jego sprawności. Brak cache jest ostrzeżeniem, nie zakazem korzystania z FTS. Pełne liczniki i hashe cache sprawdzaj w [Database Status](../development/DATABASE_STATUS.md).
 
 English: `-Mode Check` is a read-only prerequisite check with a structured `Ready` result and per-check states. It never starts the app/services, creates files or downloads dependencies. It is not a SQLite integrity audit, binary-completeness test or model check. Inspect `Ready`; a zero shell exit code alone is not proof of readiness. Unsafe active-profile paths are rejected. `-Prepare` is not allowed in this mode.
 
@@ -27,16 +27,16 @@ Profil musi zawierać `data/medcompare.db` z kopią bazy. Launcher odrzuca stand
 Jednorazowe przygotowanie developerskiego buildu (SDK .NET 10; restore może wymagać internetu):
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Desktop -DataRoot C:\ClinicDaddyCopy -Prepare
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Desktop -DataRoot C:\ClinicDaddyCopy -Prepare
 ```
 
 Kolejne uruchomienia **offline, bez builda i pobierania**:
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Desktop -DataRoot C:\ClinicDaddyCopy
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Desktop -DataRoot C:\ClinicDaddyCopy
 ```
 
-Domyślny build: `reports/launcher/desktop`. Można użyć istniejącego developerskiego buildu przez `-AppDirectory`. Dla buildu framework-dependent wymagany .NET 10 Desktop Runtime; SDK jest potrzebne tylko z `-Prepare`. Skrypt nie tworzy ZIP-a ani instalatora.
+Domyślny build: `.local/reports/launcher/desktop`. Można użyć istniejącego developerskiego buildu przez `-AppDirectory`. Dla buildu framework-dependent wymagany .NET 10 Desktop Runtime; SDK jest potrzebne tylko z `-Prepare`. Skrypt nie tworzy ZIP-a ani instalatora.
 
 Modele `qwen3:8b` i `embeddinggemma` trzeba wcześniej pobrać w Ollama. Przy kolejnym starcie nie są pobierane. Bez Ollama nadal działają funkcje bazy i checker. Indeks jest przypisany również do ścieżki korpusu oraz endpointu/modelu; przeniesienie profilu może wymagać nowego indeksowania. Nie zmieniaj endpointu tylko po to, aby skorzystać z Dockera, jeśli lokalna Ollama już działa.
 
@@ -44,25 +44,25 @@ Nowa konfiguracja desktopu powstaje z `appsettings.example.json`, domyślnie bez
 
 ### Docker — API na kopii
 
-Wymagany uruchomiony silnik Docker Desktop. Wskaż samodzielny snapshot wyeksportowany narzędziem `../tools/MedCompare.Snapshot` (bez WAL/SHM), nie bazę otwartego WPF.
+Wymagany uruchomiony silnik Docker Desktop. Wskaż samodzielny snapshot wyeksportowany narzędziem `tools/MedCompare.Snapshot` (bez WAL/SHM), nie bazę otwartego WPF.
 
 Pierwsze przygotowanie obrazu (może wymagać internetu):
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Backend -SnapshotPath C:\Copies\snapshot.db -Prepare
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Backend -SnapshotPath C:\Copies\snapshot.db -Prepare
 ```
 
 Kolejne uruchomienie offline, tylko z lokalnym obrazem:
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Backend -SnapshotPath C:\Copies\snapshot.db
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Backend -SnapshotPath C:\Copies\snapshot.db
 ```
 
 Skrypt czeka na `/readyz`, odpytuje APAP i porównuje SHA-256 kopii. API: `http://127.0.0.1:18080/healthz`; opcjonalnie `-Port 18081`. Kopia jest montowana read-only. Projekt w Docker Desktop: `clinicdaddy`. Nie ma endpointów importu/zapisu ani montowania aktywnej bazy.
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Status
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Stop
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Status
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Stop
 ```
 
 Stop zachowuje bazy, obrazy i wolumeny. Nie używa `down -v`. Brak obrazu lub niedziałający silnik kończy się komunikatem; zwykły start nigdy nie wywołuje builda/pull.
@@ -70,15 +70,15 @@ Stop zachowuje bazy, obrazy i wolumeny. Nie używa `down -v`. Brak obrazu lub ni
 ### Opcjonalna Ollama w Dockerze
 
 ```powershell
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Ollama -Prepare
-docker compose -p clinicdaddy exec ollama ollama pull embeddinggemma
-docker compose -p clinicdaddy exec ollama ollama pull qwen3:8b
-powershell -File .\Start-ClinicDaddy.ps1 -Mode Ollama
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Ollama -Prepare
+docker compose -p clinicdaddy -f deploy/docker/compose.yaml exec ollama ollama pull embeddinggemma
+docker compose -p clinicdaddy -f deploy/docker/compose.yaml exec ollama ollama pull qwen3:8b
+powershell -File .\scripts\Start-ClinicDaddy.ps1 -Mode Ollama
 ```
 
 Tylko jawne `-Prepare`/`pull` wymagają sieci. Kontenerowa Ollama ma oddzielne modele i endpoint `http://127.0.0.1:11435/`; nie korzysta automatycznie z modeli hosta. Zmiana endpointu zmienia tożsamość indeksu. Nie pobieraj ani nie zmieniaj modeli podczas indeksowania.
 
-Jeśli Windows blokuje skrypty, nie obchodź automatycznie polityki bezpieczeństwa. Użyj zatwierdzonego środowiska PowerShell lub ręcznych poleceń opisanych w [DOCKER_SETUP.md](DOCKER_SETUP.md) i [Readme.md](Readme.md).
+Jeśli Windows blokuje skrypty, nie obchodź automatycznie polityki bezpieczeństwa. Użyj zatwierdzonego środowiska PowerShell lub ręcznych poleceń opisanych w [DOCKER_SETUP.md](DOCKER_SETUP.md) i [Readme.md](../architecture/IMPLEMENTATION.md).
 
 ## English
 

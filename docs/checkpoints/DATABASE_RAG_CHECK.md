@@ -54,6 +54,6 @@ Dodatkowy test pięciu pytań: wszystkie oczekiwania techniczne spełnione (`rep
 - Pełny Release build: 0 błędów i ostrzeżeń.
 - Regresja offline: 152 zaliczone, 9 operacyjnych pominiętych; `TestResults/jmiku_STUDYCOMPY_2026-12-26_13_16_31_net10.0.trx`.
 
-Raporty i TRX są lokalne i ignorowane przez Git. Instrukcja odtworzenia: [DrugCompare.Tests/README.md](../../DrugCompare.Tests/README.md). Poprawka jest w źródłach/buildzie; wcześniej utworzony ZIP portable i działający obraz Dockera nie zostały automatycznie zastąpione.
+Raporty i TRX są lokalne i ignorowane przez Git. Instrukcja odtworzenia: [DrugCompare.Tests/README.md](../../DrugCompare/DrugCompare.Tests/README.md). Poprawka jest w źródłach/buildzie; wcześniej utworzony ZIP portable i działający obraz Dockera nie zostały automatycznie zastąpione.
 
 English: snapshot integrity/FK/FTS checks passed. Standalone FTS incorrectly applied top-K before pair evidence qualification, preventing two live questions from reaching Ollama. A failing synthetic regression reproduced the issue; the fixed test and all three real qwen3:8b questions passed. Unreviewed sources were explicitly permitted only in the test configuration; statuses were not changed. Embedding service smoke test passed, but the user's full vector cache was not re-audited. Full build is clean, with 152 regression passes and 9 opt-in skips. Clinical validation and dataset completion remain separate work.
