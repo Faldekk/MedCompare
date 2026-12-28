@@ -13,7 +13,10 @@ function Invoke-Dotnet([string[]]$Arguments) {
     & dotnet @Arguments
     if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $($Arguments -join ' ')" }
 }
+$pushedLocation = $false
 try {
+    Push-Location -LiteralPath $repositoryRoot
+    $pushedLocation = $true
     $sdk = & dotnet --version
     if ($LASTEXITCODE -ne 0 -or $sdk -notmatch '^10\.') { throw 'CI requires .NET SDK 10.' }
     $sql = @('database/schema_sqlite.sql', 'database/migrations/000_core_schema.sql',
@@ -60,5 +63,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Read-only launcher checks failed.' }
     Write-Output "Offline CI checks passed. TRX: $($trx.FullName)"
 } finally {
+    if ($pushedLocation) { Pop-Location }
     foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
 }

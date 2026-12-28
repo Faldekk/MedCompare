@@ -20,6 +20,10 @@ function Invoke-Checked([string]$Command, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Command failed (exit $LASTEXITCODE)." }
 }
 
+function Test-FullyQualifiedPath([string]$Path) {
+    return [IO.Path]::IsPathRooted($Path) -and ($Path -match '^[A-Za-z]:[\\/]' -or $Path -match '^[\\/]{2}')
+}
+
 function Resolve-IsolatedPath([string]$Path) {
     if ([string]::IsNullOrWhiteSpace($Path)) { throw 'Specify an explicit database copy/profile path. See QUICKSTART.md.' }
     $resolved = [IO.Path]::GetFullPath($Path)
@@ -96,11 +100,11 @@ if ($Mode -eq 'Check') {
     $index = Join-Path $profile 'search/embeddings.db'
     if ($config.Rag.Embeddings.IndexPath) {
         $index = [string]$config.Rag.Embeddings.IndexPath
-        if (![IO.Path]::IsPathFullyQualified($index)) { $index = Join-Path $app $index }
+        if (!(Test-FullyQualifiedPath $index)) { $index = Join-Path $app $index }
     }
     if ($settings.Rag.Embeddings.IndexPath) {
         $index = [string]$settings.Rag.Embeddings.IndexPath
-        if (![IO.Path]::IsPathFullyQualified($index)) { $index = Join-Path $app $index }
+        if (!(Test-FullyQualifiedPath $index)) { $index = Join-Path $app $index }
     }
     try {
         $index = [IO.Path]::GetFullPath($index)
