@@ -61,6 +61,8 @@ try {
     Write-Output "Verified $($operational.Count) operational tests were not executed."
     & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $PSScriptRoot 'Test-Launcher.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'Read-only launcher checks failed.' }
+    & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $PSScriptRoot 'Test-PublishPortable.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Publish-Portable guardrail checks failed.' }
     Write-Output "Offline CI checks passed. TRX: $($trx.FullName)"
 } finally {
     if ($pushedLocation) { Pop-Location }
