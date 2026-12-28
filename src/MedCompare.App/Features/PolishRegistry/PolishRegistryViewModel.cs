@@ -68,8 +68,8 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
 
     [ObservableProperty]
     private bool isBusy;
-    public bool CanWork => !IsBusy;
-    public bool IsWorking => IsBusy;
+    public bool CanWork => !IsBusy && !IsResolvingComposition;
+    public bool IsWorking => IsBusy || IsResolvingComposition;
     partial void OnIsBusyChanged(bool value)
     {
         OnPropertyChanged(nameof(CanWork));
@@ -77,6 +77,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
         SearchCommand.NotifyCanExecuteChanged();
         ClearCommand.NotifyCanExecuteChanged();
         ChooseSuggestionCommand.NotifyCanExecuteChanged();
+        NotifyCompositionCommands();
     }
 
     public ObservableCollection<PolishDrugRegistryItem> Results { get; } = new();
@@ -103,11 +104,17 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     public PolishDrugRegistryViewModel(
         IPolishDrugRegistryService polishDrugRegistryService,
         ChPLNavigatorViewModel chplNavigator,
-        WebDocumentLauncher? documentLauncher = null)
+        WebDocumentLauncher? documentLauncher = null,
+        IRegistryMedicationResolver? medicationResolver = null,
+        MedCompare.ViewModels.Interaction.InteractionCheckerViewModel? interactionChecker = null)
     {
         _polishDrugRegistryService = polishDrugRegistryService;
         _chplNavigator = chplNavigator;
         _documentLauncher = documentLauncher ?? new WebDocumentLauncher();
+        _medicationResolver = medicationResolver;
+        _interactionChecker = interactionChecker;
+        if (_interactionChecker is not null)
+            _interactionChecker.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(_interactionChecker.IsBusy)) NotifyCompositionCommands(); };
     }
     [RelayCommand]
     private void OpenChpl()
@@ -153,8 +160,12 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
 
             Results.Clear();
             SelectedResult = null;
-
+            _searchDatasetId = null;
+            var before = _medicationResolver is null ? null : await Task.Run(() => _medicationResolver.GetDatasetIdAsync());
             var items = await _polishDrugRegistryService.SearchAsync(query, limit: 100);
+            var after = _medicationResolver is null ? null : await Task.Run(() => _medicationResolver.GetDatasetIdAsync());
+            if (before != after) { StatusMessage = "Katalog zmienił się podczas wyszukiwania. Wyszukaj produkt ponownie."; return; }
+            _searchDatasetId = after;
 
             foreach (var item in items)
             {

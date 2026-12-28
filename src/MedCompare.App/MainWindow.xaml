@@ -330,6 +330,7 @@
 
         <!-- MAIN CONTENT -->
         <TabControl x:Name="MainTabs"
+                    SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                     SelectionChanged="MainTabs_SelectionChanged"
                     Grid.Column="1"
                     Margin="28,24"

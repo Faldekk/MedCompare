@@ -37,7 +37,7 @@ public class DatabaseStatusTests
     }
 
     private static MedCompare.ViewModels.MainViewModel CreateMainViewModel(StatusService service)
-        => new(null!, null!, null!, null!, service, null!, null!, null!, null!, null!, null!, null!, null!);
+        => new(null!, null!, new MedCompare.Features.PolishRegistry.PolishDrugRegistryViewModel(null!, null!), null!, service, null!, null!, null!, null!, null!, null!, null!, null!);
 
     private sealed class StatusService : MedCompare.Application.Services.Contracts.IDatabaseStatusService
     {

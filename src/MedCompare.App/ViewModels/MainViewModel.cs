@@ -32,6 +32,7 @@ public sealed partial class MainViewModel : ObservableObject
     private string _emaImportSummary = "EMA import status not loaded.";
     private string _ddinterImportSummary = "DDInter import status not loaded.";
     private string _statusMessage = "Ready.";
+    [ObservableProperty] private int selectedTabIndex;
     private bool _isBusy;
 
     private AuditLogItem? _selectedAuditLog;
@@ -55,6 +56,7 @@ public sealed partial class MainViewModel : ObservableObject
         InteractionChecker = interactionChecker;
         IcdLooker = icdLooker;
         PolishDrugRegistry = polishDrugRegistry;
+        PolishDrugRegistry.InteractionCheckerRequested += () => SelectedTabIndex = 2;
         ChPLNavigator = chPLNavigator;
         EvidenceAssistant = evidenceAssistant;
         Settings = settings;

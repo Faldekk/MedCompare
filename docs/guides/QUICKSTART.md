@@ -80,6 +80,17 @@ Tylko jawne `-Prepare`/`pull` wymagają sieci. Kontenerowa Ollama ma oddzielne m
 
 Jeśli Windows blokuje skrypty, nie obchodź automatycznie polityki bezpieczeństwa. Użyj zatwierdzonego środowiska PowerShell lub ręcznych poleceń opisanych w [DOCKER_SETUP.md](DOCKER_SETUP.md) i [Readme.md](../architecture/IMPLEMENTATION.md).
 
+## RPL → Interaction Checker / Podgląd składu
+
+1. Wyszukaj produkt w RPL i zaznacz właściwą moc/postać.
+2. Wybierz „Podgląd składu → Checker”. Sprawdź każdy składnik, rozpoznaną nazwę, ID i diagnostykę. To nie jest ocena bezpieczeństwa terapii.
+3. „Potwierdź i dodaj pełny skład” jest dostępne tylko dla kompletnego rozpoznania i wolnego Checkera. Potwierdzenie ponownie sprawdza katalog, potem przechodzi do Checkera. Zmiana produktu lub anulowanie odrzuca podgląd, również gdy odczyt kończy się później.
+4. Sprawdź listę substancji i dopiero osobno uruchom interakcje. W expanderze Checkera widać potwierdzone wybory produktów; po ręcznym usunięciu substancji bieżącą listą jest lista substancji, nie historyczny skład wyboru. „Wyczyść przypadek” usuwa także te pochodzenia.
+
+Brak mapowania (np. łacińskiej nazwy bez jawnego synonimu) nie pozwala dodać tylko rozpoznanego podzbioru. Komunikat o zmianie katalogu wymaga ponownego wyszukania; mieszanie produktów z różnych wersji wymaga wyczyszczenia przypadku. Dodanie nie zapisuje historii ani danych klinicznych.
+
+English: select the exact RPL product/strength, preview every component, then explicitly confirm. Only fully resolved products transfer; catalog changes, ambiguous identities, cancellation or a busy Checker prevent adding. Shared local substance IDs appear once while product origins remain in the current case. Check interactions separately. This does not add a persistent product-history schema.
+
 ## English
 
 WPF remains a Windows desktop app; Docker exposes a separate read-only snapshot API, not the desktop UI or a complete RAG server. `Start-ClinicDaddy.ps1` provides Desktop, Backend, Ollama, Status and Stop modes.

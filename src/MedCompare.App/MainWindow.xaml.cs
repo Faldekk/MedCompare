@@ -16,7 +16,6 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         DataContext = viewModel;
-        MainTabs.SelectedIndex = 0;
         UpdateNavigationState();
         Loaded += FitInitialWindowToScreen;
         SizeChanged += (_, e) => ApplyResponsiveLayout(e.NewSize.Width);
@@ -70,7 +69,7 @@ public partial class MainWindow : Window
         }
 
         if (tabIndex >= 0 && tabIndex < MainTabs.Items.Count)
-            MainTabs.SelectedIndex = tabIndex;
+            MainTabs.SetCurrentValue(Selector.SelectedIndexProperty, tabIndex);
     }
 
     private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)

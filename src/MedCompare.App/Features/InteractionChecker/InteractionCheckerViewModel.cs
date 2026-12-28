@@ -131,6 +131,30 @@ public sealed class InteractionCheckerViewModel : ObservableObject
     public ObservableCollection<ActiveSubstanceItem> DetectedSubstances { get; } = new();
     public ObservableCollection<ActiveSubstanceItem> AcceptedSubstances { get; } = new();
     public ObservableCollection<InteractionResult> InteractionResults { get; } = new();
+    public ObservableCollection<RegistryMedicationResolution> RegistryMedications { get; } = new();
+
+    internal bool TryAddRegistryMedication(RegistryMedicationResolution resolution)
+    {
+        if (!CanWork) { StatusMessage = "Checker jest zajęty. Spróbuj ponownie po zakończeniu operacji."; return false; }
+        if (!resolution.CanTransfer || resolution.Selection is null)
+        { StatusMessage = "Nie dodano niepełnego lub niejednoznacznego składu."; return false; }
+        var selection = resolution.Selection;
+        if (RegistryMedications.Any(item => item.DatasetId != resolution.DatasetId))
+        { StatusMessage = "Zmieniono katalog. Wyczyść przypadek i wybierz produkty ponownie."; return false; }
+        if (RegistryMedications.Any(item => item.Selection?.ProductId == selection.ProductId))
+        { StatusMessage = "Ten produkt jest już dodany. Nie powielono składu."; return false; }
+        foreach (var substance in selection.Substances)
+        {
+            if (AcceptedSubstances.Any(item => item.DatabaseId == substance.LocalSubstanceId)) continue;
+            AcceptedSubstances.Add(new ActiveSubstanceItem { DatabaseId = substance.LocalSubstanceId, Name = substance.Name,
+                NormalizedName = SubstanceIdentityRules.Normalize(substance.Name), DDInterId = substance.UpstreamId,
+                Source = $"RPL: {selection.ProductName}", MatchStatus = substance.MatchStatus });
+        }
+        RegistryMedications.Add(resolution);
+        InvalidateResults();
+        StatusMessage = $"Dodano skład: {selection.ProductName}. Sprawdź interakcje osobnym przyciskiem.";
+        return true;
+    }
 
     public IAsyncRelayCommand FindDrugCommand { get; }
     public IRelayCommand AcceptDetectedSubstanceCommand { get; }
@@ -476,6 +500,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         DetectedSubstances.Clear();
         AcceptedSubstances.Clear();
+        RegistryMedications.Clear();
         InteractionResults.Clear();
 
         SelectedDetectedSubstance = null;

@@ -522,6 +522,21 @@
                 </ListBox>
 
                 <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                    <Expander Header="Potwierdzone wybory produktów RPL" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Pochodzenie wyborów; bieżąca lista substancji jest powyżej." TextWrapping="Wrap"/>
+                            <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding RegistryMedications}">
+                                    <ItemsControl.ItemTemplate><DataTemplate>
+                                        <StackPanel Margin="0,4"><TextBlock Text="{Binding Product.ProductName}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Product.Strength}"/>
+                                            <TextBlock Text="{Binding RawComposition}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </DataTemplate></ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Expander>
                     <Button
                         Content="Sprawdź interakcje"
                         Command="{Binding CheckInteractionsCommand}"

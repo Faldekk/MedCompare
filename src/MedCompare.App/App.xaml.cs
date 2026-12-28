@@ -133,6 +133,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IInteractionRepository, SqliteInteractionRepository>();
         services.AddSingleton<IInteractionHistoryRepository, SqliteInteractionHistoryRepository>();
         services.AddSingleton<IPolishDrugRegistryRepository, SqlitePolishDrugRegistryRepository>();
+        services.AddSingleton<IRegistryMedicationResolver, SqliteRegistryMedicationResolver>();
         services.AddSingleton<IIcdCodeRepository, SqliteIcdCodeRepository>();
         services.AddSingleton<IAuditLogRepository, SqliteAuditLogRepository>();
         services.AddSingleton<IChplDocumentRepository, SqliteChplDocumentRepository>();

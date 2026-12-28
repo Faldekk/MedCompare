@@ -60,6 +60,25 @@ public sealed class ViewLoadingTests
                     view.UpdateLayout();
                 }
 
+                var registryView = views.OfType<PolishRegistryView>().Single();
+                var registryFixture = new PolishDrugRegistryViewModel(null!, null!);
+                registryFixture.CompositionPreview = RegistryCompositionUiTests.Result(10);
+                registryView.DataContext = registryFixture;
+                registryView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                foreach (var size in new[] { new Size(620, 480), new Size(900, 600), new Size(1100, 760) })
+                {
+                    registryView.Measure(size); registryView.Arrange(new Rect(new Point(), size)); registryView.UpdateLayout();
+                    var page = (ScrollViewer)registryView.FindName("RegistryPageScroll");
+                    Assert.IsTrue(page.ScrollableHeight > 0, "Small windows must scroll instead of overlapping the preview/results.");
+                    var components = (ScrollViewer)registryView.FindName("CompositionComponentsScroll");
+                    // This is a detached visual tree, so IsVisible is false until attached to a window.
+                    Assert.AreEqual(Visibility.Visible, ((FrameworkElement)components.Parent).Visibility);
+                    Assert.IsTrue(components.ActualHeight > 0 && components.ActualHeight <= 180,
+                        $"Preview height must be bounded and nonzero: {components.ActualHeight}");
+                    Assert.IsFalse(((Button)registryView.FindName("ConfirmCompositionButton")).IsEnabled,
+                        "A visual preview alone must not enable an unconfigured handoff.");
+                }
+
                 var databaseView = views.OfType<DatabaseStatusView>().Single();
                 var databaseFixture = new MedCompare.Application.Models.DatabaseStatusResult
                 {

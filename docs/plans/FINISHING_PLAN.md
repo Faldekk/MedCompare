@@ -199,6 +199,8 @@ English: the six-project src/tools/tests layout, SQL ownership and MedCompare as
 
 ## English summary
 
+RPL UI milestone: composition preview, explicit confirmation with catalog recheck, cancellation/stale-result protection and navigation to Checker implemented. Product origins stay in the current case; repeated product additions are rejected and shared local IDs are not duplicated. Synthetic tests plus four real snapshot product/strength cases passed without changing snapshot SHA-256. No active database, model call, automatic interaction/history write or packaging. Manual visual acceptance and broader Explorer/API remain separate tasks.
+
 Repository cleanup: scripts now belong to root `scripts/`, Docker assets to `deploy/docker/`, product documentation to `docs/architecture`, `docs/guides`, `docs/data`, `docs/development`; agent plans/checkpoints are separated under `docs/plans` and `docs/checkpoints`. The retired `DrugCompare/` directory was removed, local files preserved under ignored `.local/`, SDK moved to `.dotnet/`. CI checks the layout, script syntax and current-documentation links. No active-profile access or packaging.
 
 Resolver milestone: Core selection contract and read-only RPL composition resolver completed; 282 offline tests passed, 12 operational tests skipped. Three products verified on an existing snapshot with unchanged SHA-256. Explicit Latin-name aliases are still missing in that snapshot; UI handoff/API wiring remain next. See `documentation/DRUG_EXPLORER_API_ROADMAP.md`. No active database, Ollama or packaging used.

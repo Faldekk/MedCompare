@@ -15,7 +15,7 @@ Built as an educational C#/.NET project, not a clinically validated decision-sup
 ### What is implemented
 
 - **Interaction Checker:** active-substance lookup, known interaction severity, case history and audit. DDInter results remain separate from model output.
-- **Polish Drug Registry:** product/substance autocomplete, registry details and links to ChPL documents and leaflets.
+- **Polish Drug Registry:** autocomplete, registry details and document links. Full-composition preview and explicit confirmation can transfer a resolved product into Interaction Checker. Ambiguous/unmapped components block transfer; confirmation rechecks catalog identity. Interaction checks still require a separate click.
 - **ICD Looker:** lookup against an imported local code dataset.
 - **ChPL Navigator:** document text extraction, section/chunk ingestion and product context.
 - **Evidence Assistant:** FTS5 plus local embeddings, medication-name suggestions and optional Ollama generation.
@@ -49,7 +49,7 @@ docs/plans/, checkpoints/              Roadmaps and historical agent notes
 
 WPF remains a Windows process. Docker exposes a **separate read-only snapshot API**, not the WPF window or the full desktop RAG workflow. The desktop retains ownership of its own database writes. Do not mount its active database into an independent writer.
 
-Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **282 passed, 12 operational tests skipped**, with no build warnings/errors. These checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
+Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **295 passed, 13 operational tests skipped**, with no build warnings/errors. These checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
 
 See the [implementation guide](docs/architecture/IMPLEMENTATION.md), [project layout](docs/architecture/PROJECT_LAYOUT.md) and [supporting documentation](docs/README.md).
 

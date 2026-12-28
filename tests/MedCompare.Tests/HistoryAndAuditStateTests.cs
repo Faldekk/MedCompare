@@ -86,7 +86,7 @@ public sealed class HistoryAndAuditStateTests
     }
 
     private static MainViewModel Create(Services s) => new(
-        null!, null!, null!, null!, null!, null!, s, s, null!, null!, null!, null!, null!);
+        null!, null!, new MedCompare.Features.PolishRegistry.PolishDrugRegistryViewModel(null!, null!), null!, null!, null!, s, s, null!, null!, null!, null!, null!);
 
     private sealed class Services : IInteractionHistoryService, IAuditLogService
     {

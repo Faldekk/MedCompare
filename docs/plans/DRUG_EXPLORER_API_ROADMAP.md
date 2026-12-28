@@ -1,6 +1,6 @@
 # Drug Explorer / RPL → Interaction Checker → API
 
-Status: kontrakt Core i odczytowy resolver SQLite wdrożone oraz przetestowane. Przekazanie między ekranami i nowe endpointy nadal oczekują wdrożenia. WPF pozostaje działającym klientem; API pracuje na oddzielnym snapshocie.
+Status: kontrakt Core, resolver SQLite i potwierdzane przekazanie RPL → Checker wdrożone. Nowe endpointy i szerszy Drug Explorer nadal oczekują wdrożenia. WPF pozostaje klientem; API pracuje na oddzielnym snapshocie.
 
 ## Zasady architektury
 
@@ -18,7 +18,7 @@ Status: kontrakt Core i odczytowy resolver SQLite wdrożone oraz przetestowane. 
 - [x] Zdefiniować `MedicationSelection` w Core: identyfikator datasetu, lokalne ID produktu RPL, nazwa produktu, zewnętrzne RPL ID i niemutowalna lista substancji.
 - [x] Każda substancja zachowuje lokalne ID, nazwę, ID upstream oraz status dopasowania. Przekazanie kompletnego składu dopuszcza tylko jawnie rozpoznane substancje z poprawnym lokalnym ID.
 - [x] Kontrakt kopiuje kolekcję; późniejsze zmiany listy UI nie zmieniają już przygotowanego wyboru. Nie wybiera kandydatów i nie scala duplikatów.
-- [ ] Podłączyć resolver i oba widoki dopiero po ustaleniu rzeczywistej tożsamości datasetu oraz mapowania składu.
+- [x] Podłączyć resolver i widoki z kontrolą tożsamości katalogu oraz diagnostyką składu.
 
 ### DatasetId i SnapshotId
 
@@ -50,15 +50,16 @@ Gramatyka importowanego pola v1 rozdziela wyłącznie średniki. Plus, przecinek
 Narzędzie offline: `MedCompare.Snapshot resolve-rpl <absolute-copy> <RPL-ID> <new-report.json>` — odczytowa fabryka, kontrola SHA-256, raport bez nadpisywania.
 Przy podłączaniu UI token musi pochodzić z tej samej wersji katalogu co wynik wyszukiwania; pobranie nowego tokenu dopiero po kliknięciu starego wyniku nie zabezpiecza przed zmianą ID.
 
-English: the read-only resolver and immutable Core selection are implemented. Exact normalized names and explicit aliases preserve all components and ambiguity evidence; incomplete compositions cannot transfer. Catalog identity excludes history/path. Snapshot checks resolve Advagraf but explicitly reject unmapped Latin APAP components. UI handoff and HTTP endpoints remain pending.
+English: the read-only resolver, immutable Core selection and preview/confirmation UI handoff are implemented. Exact names and explicit aliases preserve all components; incomplete compositions cannot transfer. Catalog identity excludes history/path. Search checks the token before/after its query; confirmation resolves again against that token. Snapshot ViewModel tests confirm two Advagraf strengths with one shared ingredient and preserve both product origins; APAP components remain blocked without explicit mappings. HTTP endpoints remain pending. Product origins are kept in the current UI case, not a new persistent history schema.
 
-- [ ] Dodać przycisk „Dodaj do sprawdzania” dla zaznaczonego produktu RPL; nie przekazywać samego tekstu nazwy.
-- [ ] Pokazać produkt, moc/postać i rozpoznany skład do potwierdzenia. Przekazanie nie uruchamia automatycznie sprawdzenia interakcji.
-- [ ] Obsłużyć anulowanie, zajęty Checker i zmianę zaznaczenia podczas resolvera bez stałych opóźnień w testach.
-- [ ] Zachować pochodzenie substancji z każdego preparatu. Ewentualna deduplikacja obliczeń po zweryfikowanym ID nie może gubić informacji o produktach ani zmieniać rekordów bazy.
-- [ ] Po przyjęciu wyboru przejść do Checkera przez nawigację App, nie przez zależność Core → WPF.
+- [x] Przyciski podglądu i potwierdzenia dla zaznaczonego produktu RPL; nie przekazują samej nazwy.
+- [x] Produkt, moc/postać, pełny skład, kandydaci i diagnostyka przed potwierdzeniem. Bez automatycznego sprawdzania interakcji.
+- [x] Anulowanie, zajęty Checker, zmiana zaznaczenia i spóźnione wyniki podczas podglądu/potwierdzania; testy z sygnałami, bez opóźnień czasowych.
+- [x] Pochodzenie każdego preparatu w bieżącym przypadku; deduplikacja listy po lokalnym ID, bez zmian danych. Nie jest to migracja historii produktów.
+- [x] Po dodaniu nawigacja App przechodzi do Checkera; Core bez WPF.
 - [ ] Drug Explorer rozbudowuje te same szczegóły produktu; korzysta z istniejących repozytoriów i przypadków użycia.
-- [ ] Testy ViewModeli i ekranowe: komplet/konflikt składu, dwa produkty ze wspólną substancją, duplikat kliknięcia, inny dataset, małe okno.
+- [x] Testy ViewModeli i kopii: pełny/częściowy skład, duplikaty, wspólne substancje, token katalogu, anulowanie, błędy. Automatyczny layout WPF: 620×480, 900×600 i 1100×760, przewijany podgląd.
+- [ ] Osobny ręczny odbiór ekranowy z użytkownikiem; automatyczny layout nie zastępuje oceny wizualnej.
 
 ## 3. Wspólne przypadki użycia WPF/API
 

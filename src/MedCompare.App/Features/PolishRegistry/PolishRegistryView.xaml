@@ -11,6 +11,7 @@
     Background="White">
 
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <Style x:Key="CardBorderStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
@@ -62,11 +63,13 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Background="{StaticResource PageBackgroundBrush}" >
+    <ScrollViewer x:Name="RegistryPageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid Background="{StaticResource PageBackgroundBrush}" MinHeight="850">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"  />
-            <RowDefinition Height="331*"/>
-            <RowDefinition Height="319*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="260"/>
+            <RowDefinition Height="360"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -154,7 +157,7 @@
         </Border>
 
         <!-- Wyniki -->
-        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -222,7 +225,7 @@
         </Border>
 
         <!-- Szczegóły -->
-        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
+        <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -489,5 +492,40 @@
 
         <!-- Pasek statusu -->
 
+        <StackPanel Grid.Row="1" Margin="18,8">
+            <WrapPanel>
+                <Button x:Name="PreviewCompositionButton" Content="Podgląd składu → Checker" Command="{Binding PreviewCompositionCommand}" Margin="0,0,8,6"/>
+                <Button x:Name="ConfirmCompositionButton" Content="Potwierdź i dodaj pełny skład" Command="{Binding ConfirmCompositionCommand}" Margin="0,0,8,6"/>
+                <Button Content="Anuluj podgląd" Command="{Binding CancelCompositionCommand}" Margin="0,0,0,6"/>
+            </WrapPanel>
+            <TextBlock Text="{Binding CompositionMessage}" TextWrapping="Wrap" Margin="0,4"/>
+            <StackPanel Visibility="{Binding HasCompositionPreview, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{Binding CompositionPreview.Product.ProductName}" FontWeight="SemiBold"/>
+                <WrapPanel><TextBlock Text="{Binding CompositionPreview.Product.Strength}" Margin="0,0,12,0"/>
+                    <TextBlock Text="{Binding CompositionPreview.Product.PharmaceuticalForm}" TextWrapping="Wrap"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding CompositionPreview.RawComposition, StringFormat=Skład RPL: {0}}" TextWrapping="Wrap"/>
+                <ScrollViewer x:Name="CompositionComponentsScroll" MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CompositionPreview.Components}">
+                        <ItemsControl.ItemTemplate><DataTemplate>
+                            <StackPanel Margin="0,6">
+                                <WrapPanel><TextBlock Text="{Binding SourceName}" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                    <TextBlock Text="{Binding Substance.Name}" Margin="0,0,12,0"/>
+                                    <TextBlock Text="{Binding Substance.MatchStatus}"/>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+                                <ItemsControl ItemsSource="{Binding Candidates}"><ItemsControl.ItemTemplate><DataTemplate>
+                                    <WrapPanel><TextBlock Text="{Binding Name}" Margin="0,0,10,0"/>
+                                        <TextBlock Text="{Binding UpstreamId}" Margin="0,0,10,0"/>
+                                        <TextBlock Text="{Binding LocalId, StringFormat=Lokalne ID: {0}}"/>
+                                    </WrapPanel>
+                                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                            </StackPanel>
+                        </DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </StackPanel>
     </Grid>
+    </ScrollViewer>
 </UserControl>
