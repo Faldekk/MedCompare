@@ -199,6 +199,8 @@ English: the six-project src/tools/tests layout, SQL ownership and MedCompare as
 
 ## English summary
 
+Global catalog work: [ChEBI workflow](../guides/RPL_CHEBI_MAPPING.md) processed all 22,785 products and added 355 names / 691 aliases on a new copy. Full coverage rose from 83 to 4,709 products; 1,594 are partial and the remaining names stay explicit. ChEBI 258 source, CC BY 4.0 attribution and checksums are recorded. Original backup unchanged; integrity/FK and APAP/Aspirin ViewModel checks passed. Offline regression: 301 passed / 14 operational skipped. No active-profile replacement, OCR, Ollama or packaging. Further vocabulary coverage must not weaken salt/ambiguity rules.
+
 RPL UI milestone: composition preview, explicit confirmation with catalog recheck, cancellation/stale-result protection and navigation to Checker implemented. Product origins stay in the current case; repeated product additions are rejected and shared local IDs are not duplicated. Synthetic tests plus four real snapshot product/strength cases passed without changing snapshot SHA-256. No active database, model call, automatic interaction/history write or packaging. Manual visual acceptance and broader Explorer/API remain separate tasks.
 
 Repository cleanup: scripts now belong to root `scripts/`, Docker assets to `deploy/docker/`, product documentation to `docs/architecture`, `docs/guides`, `docs/data`, `docs/development`; agent plans/checkpoints are separated under `docs/plans` and `docs/checkpoints`. The retired `DrugCompare/` directory was removed, local files preserved under ignored `.local/`, SDK moved to `.dotnet/`. CI checks the layout, script syntax and current-documentation links. No active-profile access or packaging.

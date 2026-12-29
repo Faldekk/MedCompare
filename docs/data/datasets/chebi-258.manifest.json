@@ -1,0 +1,35 @@
+{
+  "schema": "medcompare-vocabulary-source-v1",
+  "provider": "EMBL-EBI ChEBI",
+  "release": "258",
+  "upstreamUpdateDate": "2026-12-17",
+  "upstreamUpdateEvidence": "ChEBI flat_files/README",
+  "baseUrl": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://www.ebi.ac.uk/chebi/about",
+  "attribution": "ChEBI data from EMBL-EBI, https://www.ebi.ac.uk/chebi, release 258. MedCompare extracts exact checked name correspondences; this derivative is not clinical validation.",
+  "filesSha256": {
+    "README": "B9BE68FF9E05B2EAF3B5E0A23AD20CA428B2847B9AFF57502A8E50CB0EA099FB",
+    "LICENSE": "FE7B4CE83B8381CC5B216BBB4AF73C570688D1B819C73BBAED8CA401F4677CD6",
+    "compounds.tsv.gz": "BACB7E05011B92B7BE4384D6378456273D07493EF7DE203E49DED199474BB520",
+    "names.tsv.gz": "63967F8AEF539E7E667486C2086CFB599A314716C7C5E81DA0FE5C77D33289F4",
+    "status.tsv.gz": "4CC8B2D6A67F7B485E5531C59D8681AFA2BD788A7E2213E440195CF4FE5FC9C3"
+  },
+  "method": "exact-checked-v1",
+  "policy": "Same unique ChEBI ID for registry and local name, checked 3-star entity and checked synonym; active unchecked competitors still block uniqueness. No parent/salt/stereo inference, fuzzy/suffix rules, brand-name joins or local-ID merging.",
+  "observedSnapshotRun": {
+    "productsScanned": 22785,
+    "uniqueComponentKeys": 4429,
+    "mappedNewComponentKeys": 355,
+    "aliasRowsInserted": 691,
+    "fullyResolvedBefore": 83,
+    "fullyResolvedAfter": 4709,
+    "partiallyResolvedAfter": 1594,
+    "unresolvedAfter": 16471,
+    "missingComposition": 11,
+    "originalBackupUnchanged": true,
+    "integrityCheck": "ok",
+    "foreignKeyViolations": 0
+  },
+  "distribution": "Metadata and transformation policy only. Raw ChEBI downloads, detailed mapping report and combined database are not committed. ChEBI licence does not clear rights to other combined datasets. Global processing does not imply 100% substance coverage."
+}

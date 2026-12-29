@@ -163,6 +163,58 @@ public sealed class RegistryMedicationResolverTests
         });
     }
 
+    [TestMethod]
+    public async Task WholeCatalogUsesTheSameRulesAndDatasetAsIndividualResolution()
+    {
+        await Fixture(async (path, resolver) =>
+        {
+            await AddProduct(path, "Alpha; Unknown");
+            await Execute(path, """
+                INSERT INTO polish_drug_registry_items(id,product_name,active_substance_text) VALUES
+                (11,'Complete','Alpha; Beta'),(12,'Missing',NULL),(13,'Invalid','Alpha;;Beta'),(14,'Alias','Latinum');
+                INSERT INTO active_substance_synonyms(active_substance_id,synonym,normalized_synonym,source,created_at)
+                VALUES(1,'Latinum','latinum','fixture','fixture');
+                """);
+            var all = await resolver.ResolveAllAsync();
+            Assert.AreEqual(5, all.Count);
+            Assert.AreEqual(1, all.Select(result => result.DatasetId).Distinct().Count());
+            foreach (var result in all)
+            {
+                var individual = await resolver.ResolveAsync(result.Product!.ProductId);
+                Assert.AreEqual(System.Text.Json.JsonSerializer.Serialize(individual), System.Text.Json.JsonSerializer.Serialize(result));
+            }
+            using var cancellation = new CancellationTokenSource(); cancellation.Cancel();
+            await Assert.ThrowsExceptionAsync<OperationCanceledException>(() => resolver.ResolveAllAsync(cancellation.Token));
+        });
+    }
+
+    [TestMethod]
+    public async Task GlobalAuditExportsUnapprovedCandidatesWithoutChangingAliasesOrSnapshot()
+    {
+        await Fixture(async (path, resolver) =>
+        {
+            await AddProduct(path, "Unknown Latin Name");
+            await Execute(path, """
+                INSERT INTO drugs(id,name,normalized_name) VALUES(10,'Synthetic product','synthetic product');
+                INSERT INTO drug_active_substances(drug_id,active_substance_id) VALUES(10,1),(10,2);
+                """);
+            var before = await resolver.ResolveAsync(10);
+            var reportPath = Path.Combine(Path.GetDirectoryName(path)!, "mapping.json");
+            await RegistryMappingAudit.ExportAsync(path, reportPath);
+            using var report = System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(reportPath));
+            Assert.AreEqual(1, report.RootElement.GetProperty("ProductCount").GetInt32());
+            Assert.IsTrue(report.RootElement.GetProperty("SnapshotUnchanged").GetBoolean());
+            var component = report.RootElement.GetProperty("Components")[0];
+            Assert.AreEqual(2, component.GetProperty("ProposedCandidates").GetArrayLength());
+            StringAssert.Contains(component.GetProperty("ProposalEvidence").GetString()!, "NOT proof");
+            var after = await resolver.ResolveAsync(10);
+            Assert.AreEqual(before.DatasetId, after.DatasetId);
+            Assert.IsFalse(after.CanTransfer, "Advisory proposals must never silently become accepted synonyms.");
+            await Assert.ThrowsExceptionAsync<IOException>(() => RegistryMappingAudit.ExportAsync(path, reportPath));
+            await Assert.ThrowsExceptionAsync<ArgumentException>(() => RegistryMappingAudit.ExportAsync(path, "relative.json"));
+        });
+    }
+
     private static Task AddProduct(string path, string? composition) => Execute(path,
         "INSERT INTO polish_drug_registry_items(id,rpl_id,product_name,active_substance_text,strength) VALUES(10,'RPL-10','Synthetic product',$composition,'fixture strength')",
         ("$composition", composition));

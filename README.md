@@ -49,7 +49,9 @@ docs/plans/, checkpoints/              Roadmaps and historical agent notes
 
 WPF remains a Windows process. Docker exposes a **separate read-only snapshot API**, not the WPF window or the full desktop RAG workflow. The desktop retains ownership of its own database writes. Do not mount its active database into an independent writer.
 
-Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **295 passed, 13 operational tests skipped**, with no build warnings/errors. These checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
+Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **301 passed, 14 operational tests skipped**, with no build warnings/errors. These checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
+
+**Ingredient mapping is incomplete:** a full audit found 83 of 22,785 RPL products fully resolvable in the baseline snapshot. The [ChEBI 258 exact-identity import](docs/guides/RPL_CHEBI_MAPPING.md) added 355 names / 691 alias rows on a **new copy**, increasing fully resolved products to 4,709, with 1,594 partial. The original source remains an unchanged backup; the active desktop profile was not replaced. Unreviewed, ambiguous and unsupported names remain explicit. Ingredient-identity coverage is separate from document/vector coverage. ChEBI attribution: EMBL-EBI, release 258, CC BY 4.0; [source metadata](docs/data/datasets/chebi-258.manifest.json).
 
 See the [implementation guide](docs/architecture/IMPLEMENTATION.md), [project layout](docs/architecture/PROJECT_LAYOUT.md) and [supporting documentation](docs/README.md).
 
@@ -136,6 +138,8 @@ Do kompilacji wymagane jest stabilne **SDK .NET 10**. `global.json` obsługuje i
 Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymalnie dwa kompletne fragmenty do krótkiego podsumowania z odnośnikami [1], [2]. Niżej znajdują się cytowane źródła z sekcją, statusem i linkiem. To podsumowanie ekstrakcyjne, nie swobodna interpretacja medyczna. DDInter pozostaje w osobnym panelu. Źródła `needs_review` wymagają jawnego trybu roboczego i zachowują ostrzeżenie.
 
 **Nazwy:** MedCompare to repozytorium, solution, projekty, namespace i UI; klient to `MedCompare.App.exe`. ClinicDaddy pozostało w ścieżce profilu i zmiennych zgodności. Jedno [MedCompare.sln](MedCompare.sln) zawiera sześć projektów.
+
+**Mapowanie składu jest niekompletne:** przetworzono cały katalog 22 785 produktów. Import dokładnych tożsamości ChEBI 258 dodał 355 nazw / 691 aliasów wyłącznie do **nowej kopii**; pełne rozpoznanie wzrosło z 83 do 4 709 produktów, częściowe wynosi 1 594. Pozostałe braki i konflikty są jawne, bez zgadywania ani scalania soli z substancją macierzystą. [Instrukcja, reguły i wyniki](docs/guides/RPL_CHEBI_MAPPING.md). Źródłowa kopia-backup i aktywny profil pozostały bez zmian. Pokrycie substancji nie jest pokryciem dokumentów/wektorów. Atrybucja: EMBL-EBI ChEBI, release 258, CC BY 4.0; [manifest źródła](docs/data/datasets/chebi-258.manifest.json).
 
 Po wcześniejszym przygotowaniu zależności, modeli i indeksu aplikacja może działać offline. WPF pozostaje aplikacją Windows, a Docker uruchamia tylko osobne API odczytowe na kopii bazy. Launcher bez `-Prepare` niczego nie buduje ani nie pobiera. [Instrukcja uruchomienia](docs/guides/QUICKSTART.md).
 

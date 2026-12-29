@@ -2,15 +2,16 @@
 
 - [audited-snapshot.manifest.json](audited-snapshot.manifest.json): metadane konkretnej sprawdzonej kopii, bez danych pacjentów, haseł, ścieżek profilu ani pełnych tabel.
 - [manifest.schema.json](manifest.schema.json): kontrakt formatu v1.
+- [chebi-258.manifest.json](chebi-258.manifest.json): oficjalny słownik ChEBI 258, CC BY 4.0, sumy pobranych plików i wynik kontrolowanego importu wyłącznie na nowej kopii. Nie zmienia historycznego manifestu ani praw do innych datasetów.
 
 Manifest nie zmienia bazy. `snapshot.sha256` opisuje cały zamknięty plik i jest przechowywany poza nim. `schemaMigrations` opisuje zaobserwowany stan schematu. Wersja formatu JSON nie jest wersją wydania DDInter/RPL/ICD.
 
 `observedSources` i `observedSourceVersions` pokazują dosłowne etykiety zastane w bazie (maks. 50 wartości). `observedImportLexicalMin/Max` to porządek tekstowy SQL, nie zweryfikowany zakres chronologiczny — występują różne formaty dat. Żadne z tych pól nie jest potwierdzeniem daty publikacji upstream. Nieznane wersje, daty wydań, checksumy plików wejściowych i prawa do redystrybucji pozostają `null`, a pochodzenie ma status `unverified`.
 
-## Powtórzenie audytu — z katalogu aplikacji
+## Powtórzenie audytu — z katalogu repozytorium
 
 ```powershell
-dotnet run --project Backend/Snapshot/ClinicDaddy.Snapshot.csproj -c Release -- audit C:\Copies\snapshot.db C:\Reports\new-manifest.json
+dotnet run --project tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj -c Release -- audit C:\Copies\snapshot.db C:\Reports\new-manifest.json
 ```
 
 Wymagana jest jawna, samodzielna kopia (bez WAL/SHM), nigdy aktywna baza. Narzędzie używa `Mode=ReadOnly` i `query_only`, nie uruchamia inicjalizatora/migracji, odmawia nadpisania istniejącego manifestu i porównuje hash przed/po. Znane pary sprawdza agregatami całej tabeli; dodatkowo testuje oba kierunki zapytań repozytorium dla próby do 100 różnych par z pierwszych 100 poprawnie powiązanych rekordów. Próba zapytań nie zastępuje walidacji wszystkich wariantów nazw.

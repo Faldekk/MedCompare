@@ -79,6 +79,16 @@ Przed dołączeniem jakiegokolwiek datasetu do wydania trzeba powiązać lokalny
 
 ## English
 
+## ChEBI — źródło dodatkowego słownika nazw / vocabulary source
+
+EMBL-EBI ChEBI release 258: [oficjalne informacje i CC BY 4.0](https://www.ebi.ac.uk/chebi/about), [plik README wydania](https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/README), aktualizacja wskazana w nim: 2026-12-17. [Manifest pobranych plików i sum SHA-256](datasets/chebi-258.manifest.json) oraz [reguły importera](../guides/RPL_CHEBI_MAPPING.md) dokumentują pochodzenie. Użyto wyłącznie dokładnej tożsamości jednego sprawdzonego rekordu po obu stronach; zachowano dowody nazw i ChEBI ID. Brak wywodzenia równoważności soli/rodzica lub leczenia na podstawie wspólnej nazwy handlowej.
+
+Atrybucja: ChEBI data from EMBL-EBI, https://www.ebi.ac.uk/chebi, release 258, CC BY 4.0. MedCompare tworzy ograniczony, konserwatywny wyciąg mapowań nazw; nie jest to kliniczna walidacja ani rekomendacja ChEBI dla tej aplikacji. Pobrania i szczegółowy raport pozostają lokalne. Licencja tego słownika nie zamyka praw do DDInter/RPL/EMA ani dystrybucji scalonej bazy.
+
+English: ChEBI 258 is a pinned, attributed external vocabulary source, not a licence for the combined database or project code. Source hashes, exact checked-name policy and per-entry evidence are recorded. Only a new snapshot was modified; original backup and active desktop data were not replaced.
+
+## Earlier provenance review — English
+
 This review identifies four local CSV artifacts by SHA-256 and parsed row count, but does not establish their original download URLs, release dates, importer revisions or row-level lineage into SQLite. P0.3 did not open any database. The earlier snapshot manifest remains historical evidence and is not retroactively marked verified. Combined-database distribution remains gated pending rights and artifact-chain clearance; the author has not selected a code licence.
 
 Schema migrations are already tracked separately from dataset releases. Extend and verify existing metadata before designing an additional manifest. Keep source-file checksums distinct from a final SQLite snapshot hash: the latter belongs in an external manifest, not inside the file whose checksum it describes.

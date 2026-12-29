@@ -1,4 +1,22 @@
 using MedCompare.Infrastructure.SQLite;
+if (args.Length == 4 && args[0] == "plan-rpl-chebi")
+{
+    await ChebiRegistryMapping.RunAsync(args[1], null, args[2], args[3]);
+    Console.WriteLine("Exact checked-ChEBI plan exported; no database written.");
+    return;
+}
+if (args.Length == 5 && args[0] == "map-rpl-chebi")
+{
+    await ChebiRegistryMapping.RunAsync(args[1], args[2], args[3], args[4]);
+    Console.WriteLine("ChEBI aliases applied to a NEW snapshot only; original backup SHA-256 unchanged.");
+    return;
+}
+if (args.Length == 3 && args[0] == "audit-rpl-mapping")
+{
+    await RegistryMappingAudit.ExportAsync(args[1], args[2]);
+    Console.WriteLine("Full RPL catalog audited; advisory mapping queue exported; snapshot SHA-256 unchanged. No aliases imported.");
+    return;
+}
 if (args.Length == 4 && args[0] == "resolve-rpl")
 {
     var factory = SqliteConnectionFactory.ForReadOnlySnapshot(args[1]);

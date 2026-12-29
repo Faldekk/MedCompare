@@ -16,6 +16,8 @@ Current product documentation is separate from agent roadmaps/checkpoints. Start
 - [Docker](guides/DOCKER_SETUP.md)
 - [Plan dalszych prac / Remaining work](plans/FINISHING_PLAN.md)
 - [Drug Explorer / RPL → Checker, wspólne API i historia Git](plans/DRUG_EXPLORER_API_ROADMAP.md)
+- [Globalne mapowanie RPL i jakość PDF / OCR](plans/GLOBAL_MAPPING_AND_PDF_QUALITY.md)
+- [Import słownika ChEBI na nowej kopii / ChEBI mapping workflow](guides/RPL_CHEBI_MAPPING.md)
 - [Układ projektu / Project layout](architecture/PROJECT_LAYOUT.md)
 - [Pochodzenie danych i ograniczenia / Data provenance & limitations](data/DATA_PROVENANCE.md)
 - [Manifest audytowanej kopii i narzędzie audytu](data/datasets/README.md)
