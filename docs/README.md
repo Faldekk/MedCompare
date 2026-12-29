@@ -19,6 +19,7 @@ Current product documentation is separate from agent roadmaps/checkpoints. Start
 - [Globalne mapowanie RPL i jakość PDF / OCR](plans/GLOBAL_MAPPING_AND_PDF_QUALITY.md)
 - [Import słownika ChEBI na nowej kopii / ChEBI mapping workflow](guides/RPL_CHEBI_MAPPING.md)
 - [Klasyfikacja braków i URPL/FDA UNII / Additional exact ingredient mappings](guides/RPL_URPL_UNII_MAPPING.md)
+- [PubChem/FDA: pełna zgodność struktur / Exact structure mapping](guides/RPL_PUBCHEM_MAPPING.md)
 - [Układ projektu / Project layout](architecture/PROJECT_LAYOUT.md)
 - [Pochodzenie danych i ograniczenia / Data provenance & limitations](data/DATA_PROVENANCE.md)
 - [Manifest audytowanej kopii i narzędzie audytu](data/datasets/README.md)

@@ -1,4 +1,14 @@
 using MedCompare.Infrastructure.SQLite;
+if (args.Length == 7 && args[0] == "map-rpl-pubchem")
+{
+    await PubChemRegistryMapping.RunAsync(args[1], args[2], args[3], args[4], args[5], args[6]);
+    Console.WriteLine("Exact PubChem/FDA identities applied to NEW snapshot; backup unchanged."); return;
+}
+if (args.Length == 6 && args[0] == "plan-rpl-pubchem")
+{
+    await PubChemRegistryMapping.RunAsync(args[1], null, args[2], args[3], args[4], args[5]);
+    Console.WriteLine("PubChem/FDA exact identity plan exported; no database written."); return;
+}
 if(args.Length==5 && args[0]=="plan-rpl-urpl-unii")
 {
     await UrplUnIIRegistryMapping.RunAsync(args[1],null,args[2],args[3],args[4]);

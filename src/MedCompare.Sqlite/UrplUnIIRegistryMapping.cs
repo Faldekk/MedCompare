@@ -175,7 +175,7 @@ public static class UrplUnIIRegistryMapping
         if (Regex.IsMatch(value, @"extract|herba|folium|radix|fructus|cortex|oleum")) tags.Add("NaturalMaterialOrExtractCandidate");
         return tags.Count == 0 ? ["OtherNameRequiresIdentityLookup"] : tags.ToArray();
     }
-    private static IEnumerable<(Dictionary<string, string> Row, long Line)> ReadArchive(string path, string entryName, CancellationToken token)
+    internal static IEnumerable<(Dictionary<string, string> Row, long Line)> ReadArchive(string path, string entryName, CancellationToken token)
     {
         using var zip = ZipFile.OpenRead(path); var entry = zip.GetEntry(entryName) ?? throw new InvalidDataException("Missing pinned archive entry.");
         if (entry.Length > 200_000_000) throw new InvalidDataException("Vocabulary entry exceeds preparation limit.");
