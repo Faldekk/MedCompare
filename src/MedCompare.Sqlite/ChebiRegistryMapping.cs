@@ -89,42 +89,10 @@ public static class ChebiRegistryMapping
         var inserted = 0;
         if (newDestination is not null)
         {
-            SnapshotExport.Create(source.DatabasePath, newDestination); // Retain original source as the pre-change backup.
-            await using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder
-            { DataSource = newDestination, Mode = SqliteOpenMode.ReadWrite, Pooling = false, ForeignKeys = true }.ToString()))
-            {
-                await connection.OpenAsync(token);
-                using var transaction = connection.BeginTransaction();
-                foreach (var mapping in decisions.Where(row => row.Status == "ExactDictionaryIdentity"))
-                foreach (var localId in mapping.LocalIds)
-                {
-                    token.ThrowIfCancellationRequested();
-                    await using var command = connection.CreateCommand(); command.Transaction = transaction;
-                    command.CommandText = """
-                        INSERT INTO active_substance_synonyms(active_substance_id,synonym,normalized_synonym,source,created_at)
-                        VALUES($id,$alias,$normalized,$source,$created)
-                        """;
-                    command.Parameters.AddWithValue("$id", localId);
-                    command.Parameters.AddWithValue("$alias", mapping.Alias);
-                    command.Parameters.AddWithValue("$normalized", mapping.NormalizedAlias);
-                    command.Parameters.AddWithValue("$source", $"ChEBI:{mapping.ChebiId}; release={vocabulary.Release}; exact-checked-v1; names-sha256={vocabulary.Hashes["names.tsv.gz"]}");
-                    command.Parameters.AddWithValue("$created", DateTime.UtcNow.ToString("O"));
-                    inserted += await command.ExecuteNonQueryAsync(token);
-                }
-                // Commit only this new disposable copy. The original source is the retained backup.
-                transaction.Commit();
-            }
-            var destination = SqliteConnectionFactory.ForReadOnlySnapshot(newDestination);
-            after = await new SqliteRegistryMedicationResolver(destination).ResolveAllAsync(token);
-            var previousResolved = baseline.Where(row => row.CanTransfer).Select(row => row.Product!.ProductId).ToHashSet();
-            if (after.Any(row => previousResolved.Contains(row.Product!.ProductId) && !row.CanTransfer))
-                throw new InvalidOperationException("Coverage regression in the new copy. Do not promote this snapshot.");
-            await using var verify = destination.CreateConnection(); await verify.OpenAsync(token);
-            await using var integrity = verify.CreateCommand(); integrity.CommandText = "PRAGMA integrity_check";
-            if (!string.Equals(await integrity.ExecuteScalarAsync(token) as string, "ok", StringComparison.Ordinal)) throw new IOException("Mapped snapshot integrity failed.");
-            await using var foreignKeys = verify.CreateCommand(); foreignKeys.CommandText = "PRAGMA foreign_key_check";
-            await using var rows = await foreignKeys.ExecuteReaderAsync(token);
-            if (await rows.ReadAsync(token)) throw new IOException("Mapped snapshot has foreign-key violations.");
+            var aliases = decisions.Where(row => row.Status == "ExactDictionaryIdentity").SelectMany(mapping => mapping.LocalIds.Select(id =>
+                new MappingSnapshotSafety.Alias(id, mapping.Alias, mapping.NormalizedAlias,
+                    $"ChEBI:{mapping.ChebiId}; release={vocabulary.Release}; exact-checked-v1; names-sha256={vocabulary.Hashes["names.tsv.gz"]}")));
+            (inserted, after) = await MappingSnapshotSafety.ApplyAsync(source.DatabasePath, newDestination, baseline, aliases, token);
         }
         if (Hash(source.DatabasePath) != sourceHash) throw new IOException("Original backup changed; reject this run.");
         var report = new
@@ -204,19 +172,6 @@ public static class ChebiRegistryMapping
             yield return header.Select((column, index) => (column, index)).ToDictionary(item => item.column, item => values[item.index], StringComparer.Ordinal);
         }
     }
-    private static string Hash(string path) { using var file = File.OpenRead(path); return Convert.ToHexString(SHA256.HashData(file)); }
-    private static void RequireIsolatedPath(string path)
-    {
-        if (!Path.IsPathFullyQualified(path)) throw new ArgumentException("Absolute isolated path required.");
-        var full = Path.GetFullPath(path);
-        var activeRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClinicDaddy");
-        if (full.Equals(activeRoot, StringComparison.OrdinalIgnoreCase) || full.StartsWith(activeRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("The active desktop profile is excluded from mapping operations.");
-        FileSystemInfo? entry = File.Exists(full) ? new FileInfo(full) : new DirectoryInfo(full);
-        while (entry is not null)
-        {
-            if (entry.Exists && (entry.Attributes & FileAttributes.ReparsePoint) != 0) throw new ArgumentException("Symlink/junction paths are excluded.");
-            entry = entry is FileInfo file ? file.Directory : ((DirectoryInfo)entry).Parent;
-        }
-    }
+    private static string Hash(string path) => MappingSnapshotSafety.Hash(path);
+    private static void RequireIsolatedPath(string path) => MappingSnapshotSafety.RequireIsolatedPath(path);
 }

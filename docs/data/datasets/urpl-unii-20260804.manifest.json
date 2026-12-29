@@ -1,0 +1,31 @@
+{
+  "Version": "FDA-UNII-2026-08-04+URPL-PhEur-12.1-native-v1",
+  "NamesEntry": "UNII_Names_4Aug2026.txt",
+  "RecordsEntry": "UNII_Records_4Aug2026.txt",
+  "FilesSha256": {
+    "entries.json": "2A05CE858B357FAE2798170CB5BACFD89152807D00C64E44D9C77F342BFAF8C3",
+    "titles.pdf": "333862E081C55809D9CD7CD7E577219330970CFA33788F0D541064551189E809",
+    "UNII_Data.zip": "E768525350D17E0EEDFA179E62563226E9DA0A3D5BDA006D27B7B94600A76EE9",
+    "UNIIs.zip": "C63082F452EED6A172BC90A9A09EF54E298373EDFCA790C82237997B5EDF874E"
+  },
+  "Sources": [
+    "https://precision.fda.gov/uniisearch/archive/2026-08-04/UNIIs_20260804.zip",
+    "https://precision.fda.gov/uniisearch/archive/2026-08-04/UNII_Data_20260804.zip",
+    "https://www.gov.pl/attachment/02a54d5e-1a74-4c4a-88ba-52d17ad84d64"
+  ],
+  "Rights": "FDA UNII: public domain/CC0 per openFDA. URPL: official auxiliary nomenclature list; no blanket redistribution clearance asserted. Raw source files and extracted full tables are not committed. Combined database rights remain separately gated.",
+  "Acceptance": {
+    "Products": 22785,
+    "OutstandingNamesBefore": 4034,
+    "NamesAdded": 104,
+    "AliasRowsAdded": 198,
+    "OutstandingNamesAfter": 3930,
+    "FullyResolvedBefore": 4709,
+    "FullyResolvedAfter": 6983,
+    "PartiallyResolvedAfter": 1734,
+    "UnresolvedAfter": 14057,
+    "MissingComposition": 11,
+    "OriginalBackupUnchanged": true,
+    "OriginalBackupSha256": "A377F763BA97A13C8438C3F3D60ECFEE115E9A568E63F08A7FA9EAD85779E15A"
+  }
+}

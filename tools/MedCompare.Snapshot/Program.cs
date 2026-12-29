@@ -1,4 +1,14 @@
 using MedCompare.Infrastructure.SQLite;
+if(args.Length==5 && args[0]=="plan-rpl-urpl-unii")
+{
+    await UrplUnIIRegistryMapping.RunAsync(args[1],null,args[2],args[3],args[4]);
+    Console.WriteLine("Remaining names classified; URPL/UNII exact plan exported; no database written."); return;
+}
+if(args.Length==6 && args[0]=="map-rpl-urpl-unii")
+{
+    await UrplUnIIRegistryMapping.RunAsync(args[1],args[2],args[3],args[4],args[5]);
+    Console.WriteLine("URPL/UNII exact mappings applied to a NEW copy; original backup unchanged."); return;
+}
 if (args.Length == 4 && args[0] == "plan-rpl-chebi")
 {
     await ChebiRegistryMapping.RunAsync(args[1], null, args[2], args[3]);

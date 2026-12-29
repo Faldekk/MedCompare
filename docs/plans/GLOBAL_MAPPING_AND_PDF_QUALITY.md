@@ -27,7 +27,8 @@ Zbiorczy audyt potwierdził, że lokalne nazwy handlowe mogą generować sprzecz
 - [x] Oddzielne wyniki przyjęte/pominięte, brak domniemania bezpieczeństwa.
 - [x] Dry-run i importer do nowego pliku, źródłowa kopia jako backup, transakcja, testy rollback/idempotencji i brak scalania ID.
 - [x] Cały katalog przed/po, testy ViewModeli na kopii: APAP i Aspirin, integralność i FK. Bez podmiany aktywnego profilu.
-- [ ] Kolejne wiarygodne źródła dla 4 034 pozostałych nazw, bez osłabiania reguł soli/niejednoznaczności. Osobna decyzja o użyciu nowej kopii w UI i dystrybucji.
+- [x] Sklasyfikowano 4034 braki; URPL/FDA UNII dodały 104 nazwy / 198 aliasów na kolejnej nowej kopii. Pełne produkty: 4709 → 6983, częściowe: 1734. Integralność/FK i hash backupu sprawdzone. [Reguły i źródła](../guides/RPL_URPL_UNII_MAPPING.md).
+- [ ] Pozostałe 3930 nazw wymagają kolejnych dowodów; nie osłabiać zasad soli/niejednoznaczności. Osobna decyzja o użyciu nowej kopii w UI i dystrybucji.
 
 ## 3. PDF: OCR nie zastępuje wektorów
 

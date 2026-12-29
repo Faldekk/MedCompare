@@ -89,6 +89,10 @@ English: ChEBI 258 is a pinned, attributed external vocabulary source, not a lic
 
 ## Earlier provenance review — English
 
+### Additional URPL/FDA identity bridge
+
+[Mapping guide](../guides/RPL_URPL_UNII_MAPPING.md) and [pinned metadata](datasets/urpl-unii-20260804.manifest.json): native URPL Ph.Eur.12.1 bilingual nomenclature rows plus FDA UNII archives dated 2026-08-04. FDA UNII public-domain/CC0 status is described by [openFDA](https://open.fda.gov/data/unii/). The URPL list is auxiliary official nomenclature, not a licence for the complete pharmacopoeia or transformed database. No blanket redistribution permission is asserted. Raw PDFs, ZIPs and extracted full tables are not committed. UNII existence is not regulatory approval. Exact chemical identity and qualified-form safeguards are data-linkage checks, not clinical validation. Only a new snapshot gained 104 ingredient names / 198 aliases; backup hash and all previously resolved products were preserved.
+
 This review identifies four local CSV artifacts by SHA-256 and parsed row count, but does not establish their original download URLs, release dates, importer revisions or row-level lineage into SQLite. P0.3 did not open any database. The earlier snapshot manifest remains historical evidence and is not retroactively marked verified. Combined-database distribution remains gated pending rights and artifact-chain clearance; the author has not selected a code licence.
 
 Schema migrations are already tracked separately from dataset releases. Extend and verify existing metadata before designing an additional manifest. Keep source-file checksums distinct from a final SQLite snapshot hash: the latter belongs in an external manifest, not inside the file whose checksum it describes.

@@ -26,6 +26,8 @@ Summaries are **extractive**, not unchecked medical paraphrases. They preserve c
 
 ### Architecture and names
 
+**Latest separate-copy mapping:** [URPL + FDA UNII](docs/guides/RPL_URPL_UNII_MAPPING.md) classifies all 4,034 outstanding ingredient names and adds 104 names / 198 aliases. Fully resolved products increase from 4,709 to **6,983** (+2,274); 1,734 remain partial and 3,930 ingredient names remain unmapped. Backup hash, integrity and foreign keys are checked. No active-profile replacement, OCR, model call or vector rebuild; no clinical completeness claim.
+
 The stack is **.NET 10, WPF, MVVM, SQLite/FTS5 and local Ollama**. SQLite is the current application database; PostgreSQL belongs to the project's history and is not a supported runtime provider in the present code.
 
 ```text
@@ -139,7 +141,7 @@ Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymal
 
 **Nazwy:** MedCompare to repozytorium, solution, projekty, namespace i UI; klient to `MedCompare.App.exe`. ClinicDaddy pozostało w ścieżce profilu i zmiennych zgodności. Jedno [MedCompare.sln](MedCompare.sln) zawiera sześć projektów.
 
-**Mapowanie składu jest niekompletne:** przetworzono cały katalog 22 785 produktów. Import dokładnych tożsamości ChEBI 258 dodał 355 nazw / 691 aliasów wyłącznie do **nowej kopii**; pełne rozpoznanie wzrosło z 83 do 4 709 produktów, częściowe wynosi 1 594. Pozostałe braki i konflikty są jawne, bez zgadywania ani scalania soli z substancją macierzystą. [Instrukcja, reguły i wyniki](docs/guides/RPL_CHEBI_MAPPING.md). Źródłowa kopia-backup i aktywny profil pozostały bez zmian. Pokrycie substancji nie jest pokryciem dokumentów/wektorów. Atrybucja: EMBL-EBI ChEBI, release 258, CC BY 4.0; [manifest źródła](docs/data/datasets/chebi-258.manifest.json).
+**Mapowanie składu jest niekompletne:** przetworzono cały katalog 22 785 produktów. Po [ChEBI 258](docs/guides/RPL_CHEBI_MAPPING.md) kolejna **nowa kopia** z [URPL i FDA UNII](docs/guides/RPL_URPL_UNII_MAPPING.md) zyskała 104 nazwy / 198 aliasów. Pełne rozpoznanie wzrosło z 4 709 do **6 983 produktów** (+2274); częściowe wynosi 1734. Sklasyfikowano wszystkie 4034 wcześniejsze braki; zostało 3930 nazw składników. Bez zgadywania, scalania soli z rodzicem, OCR, modelu ani przebudowy wektorów. Integralność, FK i niezmienność backupu sprawdzone; aktywny profil bez zmian. Pokrycie substancji nie jest pokryciem dokumentów/wektorów ani walidacją kliniczną. Licencje poszczególnych źródeł nie uprawniają automatycznie do dystrybucji całej bazy.
 
 Po wcześniejszym przygotowaniu zależności, modeli i indeksu aplikacja może działać offline. WPF pozostaje aplikacją Windows, a Docker uruchamia tylko osobne API odczytowe na kopii bazy. Launcher bez `-Prepare` niczego nie buduje ani nie pobiera. [Instrukcja uruchomienia](docs/guides/QUICKSTART.md).
 
