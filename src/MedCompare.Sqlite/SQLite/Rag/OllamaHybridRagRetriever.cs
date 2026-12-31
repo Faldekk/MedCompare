@@ -35,7 +35,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
     private readonly string _indexPath;
     private readonly bool _enabled;
     private readonly SemaphoreSlim _buildGate = new(1, 1);
-    public string SearchStatus { get; private set; } = "FTS; indeks embeddingów nie został jeszcze sprawdzony.";
+    public string SearchStatus { get; private set; } = MedCompare.Localization.DiagnosticText.Get("FTS; indeks embeddingów nie został jeszcze sprawdzony.");
 
     public async Task<string> DiagnoseAsync(CancellationToken cancellationToken = default)
     {
@@ -50,11 +50,11 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
         _model = configuration["Rag:Embeddings:Model"] ?? "embeddinggemma";
         _enabled = !bool.TryParse(configuration["Rag:Embeddings:Enabled"], out var enabled) || enabled;
         _endpoint = new Uri(configuration["Rag:Embeddings:Endpoint"] ?? "http://127.0.0.1:11434/");
-        if (_endpoint.Scheme is not ("http" or "https")) throw new ArgumentException("Invalid embedding endpoint.");
+        if (_endpoint.Scheme is not ("http" or "https")) throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Invalid embedding endpoint."));
         _indexPath = configuration["Rag:Embeddings:IndexPath"] ?? Path.Combine(
             MedCompare.Application.Models.LocalDataPaths.Root, "search", "embeddings.db");
         if (Path.GetFullPath(_indexPath).Equals(Path.GetFullPath(factory.DatabasePath), StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Embedding index must be separate from the clinical database.");
+            throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Embedding index must be separate from the clinical database."));
     }
 
     public async Task<IReadOnlyList<KnowledgeChunkResult>> RetrieveAsync(string query, RagRetrievalOptions options, CancellationToken cancellationToken = default)
@@ -62,7 +62,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
         var lexical = FilterEvidence(await _fts.RetrieveAsync(query, options, cancellationToken), options.RequiredInteractionSubstances);
         if (!_enabled || !File.Exists(_indexPath) || string.IsNullOrWhiteSpace(query))
         {
-            SearchStatus = "FTS: brak indeksu embeddingów lub tryb wektorowy wyłączony.";
+            SearchStatus = MedCompare.Localization.DiagnosticText.Get("FTS: brak indeksu embeddingów lub tryb wektorowy wyłączony.");
             return lexical;
         }
         try
@@ -80,7 +80,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
             var candidates = await Task.Run(async () => FilterEvidence(await ReadSourcesAsync(semanticOptions, token), options.RequiredInteractionSubstances), token);
             var hashes = candidates.Select(Hash).Distinct().ToArray();
             var vectors = await Task.Run(() => ReadVectorsAsync(modelKey, token, hashes), token);
-            if (vectors.Count == 0) { SearchStatus = "FTS: brak wektorów dla aktualnego modelu i filtrów. Zbuduj lub uaktualnij indeks."; return lexical; }
+            if (vectors.Count == 0) { SearchStatus = MedCompare.Localization.DiagnosticText.Get("FTS: brak wektorów dla aktualnego modelu i filtrów. Zbuduj lub uaktualnij indeks."); return lexical; }
             var queryVector = (await EmbedAsync(["task: search result | query: " + query], token))[0];
             var semantic = await Task.Run(() =>
             {
@@ -91,13 +91,13 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
                     .OrderByDescending(item => item.score).ThenBy(item => item.source.Id)
                     .Take(Math.Clamp(options.Limit * 3, 10, 50)).Select(item => item.source).ToList();
             }, token);
-            SearchStatus = $"Hybrydowe FTS + {_model}: FTS {lexical.Count}, wektorowe {semantic.Count}; aktualne filtry i statusy zachowane.";
+            SearchStatus = MedCompare.Localization.DiagnosticText.Get("Hybrydowe FTS + {0}: FTS {1}, wektorowe {2}; aktualne filtry i statusy zachowane.", _model, lexical.Count, semantic.Count);
             return Fuse(lexical, semantic, options.Limit);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or SqliteException or IOException or UnauthorizedAccessException or OperationCanceledException)
         {
-            SearchStatus = $"FTS awaryjne: embeddingi niedostępne ({ex.GetType().Name}). Sprawdź model {_model} i indeks.";
+            SearchStatus = MedCompare.Localization.DiagnosticText.Get("FTS awaryjne: embeddingi niedostępne ({0}). Sprawdź model {1} i indeks.", ex.GetType().Name, _model);
             return lexical;
         }
     }
@@ -121,7 +121,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
             var existing = await ReadHashesAsync(modelKey, cancellationToken);
             var pending = distinct.Where(s => !existing.Contains(Hash(s))).ToList();
             var completed = distinct.Count - pending.Count;
-            progress?.Report(new(completed, distinct.Count, $"Indeks: {completed}/{distinct.Count} unikalnych fragmentów (źródeł: {sources.Count})."));
+            progress?.Report(new(completed, distinct.Count, MedCompare.Localization.DiagnosticText.Get("Indeks: {0}/{1} unikalnych fragmentów (źródeł: {2}).", completed, distinct.Count, sources.Count)));
             foreach (var batch in pending.Chunk(32))
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -140,9 +140,9 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
                 }
                 transaction.Commit();
                 completed += batch.Length;
-                progress?.Report(new(completed, distinct.Count, $"Indeks: {completed}/{distinct.Count} unikalnych fragmentów."));
+                progress?.Report(new(completed, distinct.Count, MedCompare.Localization.DiagnosticText.Get("Indeks: {0}/{1} unikalnych fragmentów.", completed, distinct.Count)));
             }
-            SearchStatus = $"Indeks {_model} gotowy: {distinct.Count} unikalnych fragmentów, {sources.Count} źródeł; sekcja {section ?? "wszystkie"}.";
+            SearchStatus = MedCompare.Localization.DiagnosticText.Get("Indeks {0} gotowy: {1} unikalnych fragmentów, {2} źródeł; sekcja {3}.", _model, distinct.Count, sources.Count, section ?? MedCompare.Localization.DiagnosticText.Get("wszystkie"));
             progress?.Report(new(completed, distinct.Count, SearchStatus));
         }
         finally { _buildGate.Release(); }
@@ -165,7 +165,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
     {
         var tags = await _client.GetFromJsonAsync<Tags>(new Uri(_endpoint, "api/tags"), token);
         var model = tags?.Models?.FirstOrDefault(m => m.Name == _model || m.Name == _model + ":latest");
-        if (model is null || string.IsNullOrEmpty(model.Digest)) throw new InvalidDataException($"Missing embedding model {_model}; run ollama pull {_model}.");
+        if (model is null || string.IsNullOrEmpty(model.Digest)) throw new InvalidDataException(MedCompare.Localization.DiagnosticText.Get("Missing embedding model {0}; run ollama pull {1}.", _model, _model));
         return _endpoint + "|" + model.Digest + "|v1";
     }
 
@@ -176,7 +176,7 @@ public sealed partial class OllamaHybridRagRetriever : IRagRetriever, IEmbedding
         var result = await response.Content.ReadFromJsonAsync<EmbeddingResponse>(cancellationToken: token);
         if (result?.Embeddings is not { Length: > 0 } vectors || vectors.Length != input.Length
             || vectors.Any(v => v.Length == 0 || v.Length != vectors[0].Length || v.Any(x => !float.IsFinite(x)) || v.All(x => x == 0)))
-            throw new InvalidDataException("Invalid embedding dimensions/values.");
+            throw new InvalidDataException(MedCompare.Localization.DiagnosticText.Get("Invalid embedding dimensions/values."));
         return vectors;
     }
 

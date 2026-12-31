@@ -29,7 +29,7 @@ public sealed class ChplPdfDownloader
         if (!Uri.TryCreate(sourceUrl, UriKind.Absolute, out var sourceUri) ||
             (sourceUri.Scheme != Uri.UriSchemeHttp && sourceUri.Scheme != Uri.UriSchemeHttps))
         {
-            throw new InvalidOperationException("Link ChPL musi być prawidłowym adresem HTTP lub HTTPS.");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Link ChPL musi być prawidłowym adresem HTTP lub HTTPS."));
         }
 
         using var response = await _httpClient.GetAsync(
@@ -40,7 +40,7 @@ public sealed class ChplPdfDownloader
 
         if (response.StatusCode != HttpStatusCode.OK)
         {
-            throw new InvalidOperationException($"Serwer ChPL zwrócił HTTP {(int)response.StatusCode} ({response.ReasonPhrase}).");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Serwer ChPL zwrócił HTTP {0} ({1}).", (int)response.StatusCode, response.ReasonPhrase));
         }
 
         if (response.Content.Headers.ContentLength is > MaxPdfSizeBytes)
@@ -102,7 +102,7 @@ public sealed class ChplPdfDownloader
             if (!HasPdfHeader(firstBytes, firstBytesCount))
             {
                 throw new InvalidOperationException(
-                    "Link nie zwrócił pliku PDF ChPL. Wklej bezpośredni link do PDF, a nie stronę internetową.");
+                    MedCompare.Localization.DiagnosticText.Get("Link nie zwrócił pliku PDF ChPL. Wklej bezpośredni link do PDF, a nie stronę internetową."));
             }
 
             await target.FlushAsync(cancellationToken);

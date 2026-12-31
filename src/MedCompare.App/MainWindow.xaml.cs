@@ -19,6 +19,8 @@ public partial class MainWindow : Window
         UpdateNavigationState();
         Loaded += FitInitialWindowToScreen;
         SizeChanged += (_, e) => ApplyResponsiveLayout(e.NewSize.Width);
+        Presentation.UiLanguage.Current.PropertyChanged += OnLanguageChanged;
+        Closed += (_, _) => Presentation.UiLanguage.Current.PropertyChanged -= OnLanguageChanged;
     }
 
     protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
@@ -104,8 +106,7 @@ public partial class MainWindow : Window
     {
         _isNavigationCollapsed = collapsed;
         NavigationToggle.Focus();
-        NavigationToggle.ToolTip = _isNavigationCollapsed ? "Rozwiń menu" : "Zwiń menu";
-        AutomationProperties.SetName(NavigationToggle, _isNavigationCollapsed ? "Rozwiń menu nawigacyjne" : "Zwiń menu nawigacyjne");
+        UpdateNavigationLanguage();
         NavigationNotice.Visibility = _isNavigationCollapsed ? Visibility.Collapsed : Visibility.Visible;
 
         NavigationColumn.Width = _isNavigationCollapsed
@@ -119,5 +120,16 @@ public partial class MainWindow : Window
         CollapsedNavigation.Visibility = _isNavigationCollapsed
             ? Visibility.Visible
             : Visibility.Collapsed;
+    }
+
+    private void OnLanguageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(Presentation.UiLanguage.Language)) UpdateNavigationLanguage();
+    }
+
+    private void UpdateNavigationLanguage()
+    {
+        NavigationToggle.ToolTip = _isNavigationCollapsed ? MedCompare.Localization.DiagnosticText.Get("Rozwiń menu") : MedCompare.Localization.DiagnosticText.Get("Zwiń menu");
+        AutomationProperties.SetName(NavigationToggle, _isNavigationCollapsed ? MedCompare.Localization.DiagnosticText.Get("Rozwiń menu nawigacyjne") : MedCompare.Localization.DiagnosticText.Get("Zwiń menu nawigacyjne"));
     }
 }

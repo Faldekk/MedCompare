@@ -7,6 +7,7 @@
         xmlns:icdLooker="clr-namespace:MedCompare.Features.IcdLooker"
         xmlns:evidenceAssistant="clr-namespace:MedCompare.Features.EvidenceAssistant"
         xmlns:views="clr-namespace:MedCompare.Views"
+        xmlns:ui="clr-namespace:MedCompare.Presentation"
         Title="MedCompare"
         Height="900"
         Width="1400"
@@ -159,8 +160,8 @@
                 </Grid.RowDefinitions>
 
                 <Button x:Name="NavigationToggle" Grid.Row="0"
-                        ToolTip="Zwiń menu"
-                        AutomationProperties.Name="Zwiń menu nawigacyjne"
+                        ToolTip="{ui:UiText 'Zwiń menu'}"
+                        AutomationProperties.Name="{ui:UiText 'Zwiń menu nawigacyjne'}"
                         Height="42"
                         Margin="10"
                         FontSize="18"
@@ -182,38 +183,38 @@
                                    Foreground="{StaticResource InkBrush}"
                                    Margin="0,0,0,4"/>
 
-                        <TextBlock Text="Offline Clinical Decision Support"
+                        <TextBlock Text="{ui:UiText 'Offline Clinical Decision Support'}"
                                    FontSize="12"
                                    Foreground="{StaticResource MutedBrush}"
                                    Margin="0,0,0,20"/>
 
-                        <Expander Header="Narzędzia kliniczne"
+                        <Expander Header="{ui:UiText 'Narzędzia kliniczne'}"
           IsExpanded="True"
           Margin="0,0,0,8">
                             <StackPanel Margin="0,8,0,0">
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                Content="Evidence Assistant"
+                Content="{ui:UiText 'Evidence Assistant'}"
                 Tag="0"
                 Click="Navigate_Click"/>
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                Content="ChPL Navigator"
+                Content="{ui:UiText 'ChPL Navigator'}"
                 Tag="1"
                 Click="Navigate_Click"/>
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                Content="Interaction Checker"
+                Content="{ui:UiText 'Interaction Checker'}"
                 Tag="2"
                 Click="Navigate_Click"/>
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                Content="Polski Rejestr Leków"
+                Content="{ui:UiText 'Polski Rejestr Leków'}"
                 Tag="3"
                 Click="Navigate_Click"/>
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                Content="ICD Looker"
+                Content="{ui:UiText 'ICD Looker'}"
                 Tag="4"
                 Click="Navigate_Click"/>
 
@@ -222,35 +223,35 @@
 
                     
 
-                        <Expander Header="Dane"
+                        <Expander Header="{ui:UiText 'Dane'}"
                                   IsExpanded="True"
                                   Margin="0,0,0,8">
                             <StackPanel Margin="0,8,0,0">
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                                        Content="Zarządzanie danymi"
+                                        Content="{ui:UiText 'Zarządzanie danymi'}"
                                         Tag="5"
                                         Click="Navigate_Click"/>
 
                             </StackPanel>
                         </Expander>
 
-                        <Expander Header="System"
+                        <Expander Header="{ui:UiText 'System'}"
                                   IsExpanded="False"
                                   Margin="0,0,0,8">
                             <StackPanel Margin="0,8,0,0">
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                                        Content="Dziennik operacji"
+                                        Content="{ui:UiText 'Dziennik operacji'}"
                                         Tag="6"
                                         Click="Navigate_Click"/>
 
                                 <Button Style="{StaticResource NavButtonStyle}"
-                                        Content="Historia"
+                                        Content="{ui:UiText 'Historia'}"
                                         Tag="7"
                                         Click="Navigate_Click"/>
                                 <Button Style="{StaticResource NavButtonStyle}"
-                                        Content="Ustawienia"
+                                        Content="{ui:UiText 'Ustawienia'}"
                                         Tag="8"
                                         Click="Navigate_Click"/>
 
@@ -268,58 +269,58 @@
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="EA"
-        ToolTip="Evidence Assistant"
+        ToolTip="{ui:UiText 'Evidence Assistant'}"
         Tag="0"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="ChPL"
-        ToolTip="ChPL Navigator"
+        ToolTip="{ui:UiText 'ChPL Navigator'}"
         Tag="1"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="INT"
-        ToolTip="Interaction Checker"
+        ToolTip="{ui:UiText 'Interaction Checker'}"
         Tag="2"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="R"
-        ToolTip="Polski Rejestr Leków"
+        ToolTip="{ui:UiText 'Polski Rejestr Leków'}"
         Tag="3"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="ICD"
-        ToolTip="ICD Looker"
+        ToolTip="{ui:UiText 'ICD Looker'}"
         Tag="4"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="D"
-        ToolTip="Zarządzanie danymi"
+        ToolTip="{ui:UiText 'Zarządzanie danymi'}"
         Tag="5"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="LOG"
-        ToolTip="Dziennik operacji"
+        ToolTip="{ui:UiText 'Dziennik operacji'}"
         Tag="6"
         Click="Navigate_Click"/>
 
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
         Content="H"
-        ToolTip="Historia"
+        ToolTip="{ui:UiText 'Historia'}"
         Tag="7"
         Click="Navigate_Click"/>
                     <Button Style="{StaticResource CollapsedNavButtonStyle}"
-                            Content="UST" ToolTip="Ustawienia" Tag="8" Click="Navigate_Click"/>
+                            Content="{ui:UiText 'UST'}" ToolTip="{ui:UiText 'Ustawienia'}" Tag="8" Click="Navigate_Click"/>
 
                 </StackPanel>
 
                 <TextBlock x:Name="NavigationNotice" Grid.Row="2"
-                           Text="Brak danych nie oznacza bezpieczeństwa klinicznego."
+                           Text="{ui:UiText 'Brak danych nie oznacza bezpieczeństwa klinicznego.'}"
                            TextWrapping="Wrap"
                            FontSize="11"
                            Foreground="{StaticResource MutedBrush}"
@@ -375,13 +376,13 @@
                     <StackPanel>
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="Knowledge Base Search"
+                                <TextBlock Text="{ui:UiText 'Knowledge Base Search'}"
                    FontSize="18"
                    FontWeight="SemiBold"
                    Margin="0,0,0,12"/>
 
                                 <DockPanel Margin="0,0,0,12">
-                                    <Button Content="Szukaj"
+                                    <Button Content="{ui:UiText 'Szukaj'}"
                     Command="{Binding SearchKnowledgeBaseCommand}"
                     Height="34"
                     Width="90"
@@ -393,7 +394,7 @@
                      VerticalContentAlignment="Center"/>
                                 </DockPanel>
 
-                                <TextBlock Text="{Binding KnowledgeSearchStatus}"
+                                <TextBlock Text="{ui:UiMessage 'KnowledgeSearchStatus'}"
                    Foreground="{StaticResource MutedBrush}"
                    Margin="0,0,0,12"/>
 
@@ -404,19 +405,19 @@
                   CanUserAddRows="False"
                   MaxHeight="360">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Source"
+                                        <DataGridTextColumn Header="{ui:UiText 'Source'}"
                                     Binding="{Binding SourceTitle}"
                                     Width="220"/>
 
-                                        <DataGridTextColumn Header="Section"
+                                        <DataGridTextColumn Header="{ui:UiText 'Section'}"
                                     Binding="{Binding SectionNumber}"
                                     Width="80"/>
 
-                                        <DataGridTextColumn Header="Status"
+                                        <DataGridTextColumn Header="{ui:UiText 'Status'}"
                                     Binding="{Binding ReviewStatus}"
                                     Width="120"/>
 
-                                        <DataGridTextColumn Header="Text"
+                                        <DataGridTextColumn Header="{ui:UiText 'Text'}"
                                     Binding="{Binding ChunkText}"
                                     Width="*"/>
                                     </DataGrid.Columns>
@@ -424,17 +425,17 @@
                             </StackPanel>
                         </Border>
 
-                        <TextBlock Text="Data Management"
+                        <TextBlock Text="{ui:UiText 'Data Management'}"
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="{StaticResource InkBrush}"
                                    Margin="0,0,0,18"/>
 
-                        <views:DatabaseStatusView AutomationProperties.Name="Stan bazy i indeksu offline"/>
+                        <views:DatabaseStatusView AutomationProperties.Name="{ui:UiText 'Stan bazy i indeksu offline'}"/>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="Knowledge Base"
+                                <TextBlock Text="{ui:UiText 'Knowledge Base'}"
                                            FontSize="18"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,12"/>
@@ -442,7 +443,7 @@
                                 <UniformGrid Columns="3">
 
                                     <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="ChPL documents"
+                                        <TextBlock Text="{ui:UiText 'ChPL documents'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding ChplDocumentCount}"
                                                    FontSize="24"
@@ -450,7 +451,7 @@
                                     </StackPanel>
 
                                     <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="ChPL sections"
+                                        <TextBlock Text="{ui:UiText 'ChPL sections'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding ChplSectionCount}"
                                                    FontSize="24"
@@ -458,7 +459,7 @@
                                     </StackPanel>
 
                                     <StackPanel>
-                                        <TextBlock Text="Knowledge chunks"
+                                        <TextBlock Text="{ui:UiText 'Knowledge chunks'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding KnowledgeChunkCount}"
                                                    FontSize="24"
@@ -471,7 +472,7 @@
                                              Margin="0,16,0,0">
 
                                     <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="Needs review"
+                                        <TextBlock Text="{ui:UiText 'Needs review'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding NeedsReviewChunkCount}"
                                                    FontSize="24"
@@ -479,7 +480,7 @@
                                     </StackPanel>
 
                                     <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="Reviewed"
+                                        <TextBlock Text="{ui:UiText 'Reviewed'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding ReviewedChunkCount}"
                                                    FontSize="24"
@@ -487,7 +488,7 @@
                                     </StackPanel>
 
                                     <StackPanel>
-                                        <TextBlock Text="Verified"
+                                        <TextBlock Text="{ui:UiText 'Verified'}"
                                                    Style="{StaticResource MutedTextStyle}"/>
                                         <TextBlock Text="{Binding VerifiedChunkCount}"
                                                    FontSize="24"
@@ -496,7 +497,7 @@
 
                                 </UniformGrid>
 
-                                <Button Content="Odśwież Knowledge Base"
+                                <Button Content="{ui:UiText 'Odśwież Knowledge Base'}"
                                         Command="{Binding LoadKnowledgeBaseStatsCommand}"
                                         Height="34"
                                         Width="190"
@@ -507,47 +508,47 @@
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="Pobieranie dokumentów ChPL"
+                                <TextBlock Text="{ui:UiText 'Pobieranie dokumentów ChPL'}"
                                            FontSize="18"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,12"/>
 
-                                <TextBlock Text="Pobiera brakujące ChPL z linków zapisanych w polskim rejestrze. Przed importem powstaje kopia bazy. Nowe źródła wymagają weryfikacji."
+                                <TextBlock Text="{ui:UiText 'Pobiera brakujące ChPL z linków zapisanych w polskim rejestrze. Przed importem powstaje kopia bazy. Nowe źródła wymagają weryfikacji.'}"
                                            TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"/>
                                 <WrapPanel>
-                                    <TextBlock Text="Liczba produktów w partii:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{ui:UiText 'Liczba produktów w partii:'}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <ComboBox ItemsSource="{Binding ChplBatchSizes}" SelectedItem="{Binding ChplBatchSize}"
                                               Width="80" Margin="0,0,12,0"/>
-                                    <Button Content="Pobierz brakujące ChPL" Command="{Binding ImportChplBatchCommand}" Margin="0,0,8,0"/>
-                                    <Button Content="Anuluj" Command="{Binding CancelChplImportCommand}" Margin="0,0,8,0"/>
-                                    <Button Content="Ponów błędy" Command="{Binding RetryChplImportCommand}"/>
+                                    <Button Content="{ui:UiText 'Pobierz brakujące ChPL'}" Command="{Binding ImportChplBatchCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="{ui:UiText 'Anuluj'}" Command="{Binding CancelChplImportCommand}" Margin="0,0,8,0"/>
+                                    <Button Content="{ui:UiText 'Ponów błędy'}" Command="{Binding RetryChplImportCommand}"/>
                                 </WrapPanel>
                                 <ProgressBar Value="{Binding ChplImportCompleted}" Maximum="{Binding ChplImportTotal}"
                                              Minimum="0" Height="8" Margin="0,12,0,8"
                                              Foreground="{StaticResource AccentBrush}" Background="{StaticResource SoftAccentBrush}"/>
-                                <TextBlock Text="{Binding ChplImportStatus}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{ui:UiMessage 'ChplImportStatus'}" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding ChplImportBackupPath}" Foreground="{StaticResource MutedBrush}"
                                            TextWrapping="Wrap" Margin="0,4,0,8"/>
                                 <DataGrid ItemsSource="{Binding ChplImportFailures}" AutoGenerateColumns="False" IsReadOnly="True"
                                           CanUserAddRows="False" HeadersVisibility="Column" MaxHeight="220">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="ID produktu" Binding="{Binding ProductId}" Width="100"/>
-                                        <DataGridTextColumn Header="Produkt" Binding="{Binding ProductName}" Width="220"/>
-                                        <DataGridTextColumn Header="Przyczyna błędu" Binding="{Binding Message}" Width="*" MinWidth="260"/>
+                                        <DataGridTextColumn Header="{ui:UiText 'ID produktu'}" Binding="{Binding ProductId}" Width="100"/>
+                                        <DataGridTextColumn Header="{ui:UiText 'Produkt'}" Binding="{Binding ProductName}" Width="220"/>
+                                        <DataGridTextColumn Header="{ui:UiText 'Przyczyna błędu'}" Binding="{ui:UiMessage 'Message'}" Width="*" MinWidth="260"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
-                                <Button Content="Odśwież Data Management"
+                                <Button Content="{ui:UiText 'Odśwież Data Management'}"
                                         Command="{Binding LoadDataManagementCommand}"
                                         Height="34"
                                         Width="200"
                                         HorizontalAlignment="Left"
                                         Margin="0,16,0,0"/>
                                 <WrapPanel Margin="0,10,0,0">
-                                    <Button Content="Utwórz kopię bazy"
+                                    <Button Content="{ui:UiText 'Utwórz kopię bazy'}"
                                             Command="{Binding CreateDatabaseBackupCommand}"
                                             Height="34" Margin="0,0,8,0"/>
-                                    <Button Content="Przywróć kopię bazy"
+                                    <Button Content="{ui:UiText 'Przywróć kopię bazy'}"
                                             Command="{Binding RestoreDatabaseBackupCommand}"
                                             Height="34"/>
                                 </WrapPanel>
@@ -563,7 +564,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
 
-                        <TextBlock Text="Audit Log"
+                        <TextBlock Text="{ui:UiText 'Audit Log'}"
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="{StaticResource InkBrush}"
@@ -572,7 +573,7 @@
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
 
-                                <Button Content="Odśwież Audit Log"
+                                <Button Content="{ui:UiText 'Odśwież Audit Log'}"
                                         Command="{Binding LoadAuditLogsCommand}"
                                         Height="34"
                                         Width="160"
@@ -585,13 +586,13 @@
                                           HeadersVisibility="Column"
                                           CanUserAddRows="False">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Time"
+                                        <DataGridTextColumn Header="{ui:UiText 'Time'}"
                                                             Binding="{Binding CreatedAt}"
                                                             Width="180"/>
-                                        <DataGridTextColumn Header="Action"
+                                        <DataGridTextColumn Header="{ui:UiText 'Action'}"
                                                             Binding="{Binding Action}"
                                                             Width="180"/>
-                                        <DataGridTextColumn Header="Details"
+                                        <DataGridTextColumn Header="{ui:UiText 'Details'}"
                                                             Binding="{Binding Details}"
                                                             Width="*"/>
                                     </DataGrid.Columns>
@@ -609,7 +610,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
 
-                        <TextBlock Text="Interaction History"
+                        <TextBlock Text="{ui:UiText 'Interaction History'}"
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="{StaticResource InkBrush}"
@@ -618,7 +619,7 @@
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
 
-                                <Button Content="Odśwież historię"
+                                <Button Content="{ui:UiText 'Odśwież historię'}"
                                         Command="{Binding LoadHistoryCommand}"
                                         Height="34"
                                         Width="150"
@@ -631,13 +632,13 @@
                                           HeadersVisibility="Column"
                                           CanUserAddRows="False">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Time"
+                                        <DataGridTextColumn Header="{ui:UiText 'Time'}"
                                                             Binding="{Binding CheckedAt}"
                                                             Width="180"/>
-                                        <DataGridTextColumn Header="Substances"
+                                        <DataGridTextColumn Header="{ui:UiText 'Substances'}"
                                                             Binding="{Binding SubstanceNames}"
                                                             Width="*"/>
-                                        <DataGridTextColumn Header="Result"
+                                        <DataGridTextColumn Header="{ui:UiText 'Result'}"
                                                             Binding="{Binding ResultSummary}"
                                                             Width="260"/>
                                     </DataGrid.Columns>

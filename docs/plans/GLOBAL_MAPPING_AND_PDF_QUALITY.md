@@ -30,6 +30,8 @@ Zbiorczy audyt potwierdził, że lokalne nazwy handlowe mogą generować sprzecz
 - [x] Sklasyfikowano 4034 braki; URPL/FDA UNII dodały 104 nazwy / 198 aliasów na kolejnej nowej kopii. Pełne produkty: 4709 → 6983, częściowe: 1734. Integralność/FK i hash backupu sprawdzone. [Reguły i źródła](../guides/RPL_URPL_UNII_MAPPING.md).
 - [x] PubChem/FDA: 183 kolejne nazwy / 353 aliasy; pełne produkty 6983 → 8695. Cały katalog i integralność/FK sprawdzone na nowej kopii. [Dowody, ograniczenia i instrukcja](../guides/RPL_PUBCHEM_MAPPING.md).
 - [ ] Pozostałe 3747 nazw wymagają kolejnych dowodów; nie osłabiać zasad soli/niejednoznaczności. Osobna decyzja o użyciu nowej kopii w UI i dystrybucji.
+- [x] Lokalna partia soli/hydratów: 40 rekordów GSRS, 37 odrębnych postaci na nowej kopii, 22 nazwy / 43 powiązania lokalnych ID wyłącznie do przeglądu. [Zakres i ograniczenia](../guides/RPL_CHEMICAL_FORMS.md). Bez nowych aliasów i bez zwiększania deklarowanego pokrycia.
+- [x] Jawny transfer postać → zakres DDInter: osobny stan resolvera, podgląd postaci/rodzica/źródła, checkbox i przycisk potwierdzenia, ponowna kontrola fingerprintu, zachowanie pochodzenia w Checkerze. Test wszystkich 22 nazw i Bisocard/Metformax/Foradil na osobnej kopii; 1339 kompletnych produktów czeka na potwierdzenie. Bez zwykłych aliasów, bez klinicznej równoważności i bez automatycznych migracji aktywnej bazy.
 
 ## 3. PDF: OCR nie zastępuje wektorów
 

@@ -1,0 +1,6 @@
+{
+  "DesktopProfile": ".local/dev/profile",
+  "DesktopBuild": ".local/dev/app",
+  "BackendSnapshot": ".local/dev/snapshot.db",
+  "BackendPort": 18080
+}

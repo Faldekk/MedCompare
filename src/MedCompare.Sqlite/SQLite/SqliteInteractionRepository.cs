@@ -130,7 +130,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             return null;
         }
 
-        return BuildResult(reader, "ID match");
+        return BuildResult(reader, MedCompare.Localization.DiagnosticText.Get("ID match"));
     }
 
     private static async Task<InteractionResult?> FindInteractionByNormalizedNameAsync(
@@ -198,7 +198,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             return null;
         }
 
-        return BuildResult(reader, "name fallback");
+        return BuildResult(reader, MedCompare.Localization.DiagnosticText.Get("name fallback"));
     }
 
     internal static async Task<List<long>> ResolveNameIdsAsync(SqliteConnection connection, string key, long? knownId = null)
@@ -233,7 +233,7 @@ public sealed class SqliteInteractionRepository : IInteractionRepository
             SubstanceA = substanceA,
             SubstanceB = substanceB,
             Severity = severity,
-            Message = $"Interaction found between {substanceA} and {substanceB}. Severity: {severity}. Match: {matchMode}. Verify clinically.",
+            Message = MedCompare.Localization.DiagnosticText.Get("Interaction found between {0} and {1}. Severity: {2}. Match: {3}. Verify clinically.", substanceA, substanceB, severity, matchMode),
             Source = source
         };
     }

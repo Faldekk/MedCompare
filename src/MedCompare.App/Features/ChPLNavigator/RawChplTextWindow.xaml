@@ -1,7 +1,8 @@
 ﻿<Window x:Class="MedCompare.Features.ChPLNavigator.RawChplTextWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Surowy tekst z PDF"
+    xmlns:ui="clr-namespace:MedCompare.Presentation"
+        Title="{ui:UiText 'Surowy tekst z PDF'}"
         Height="760"
         Width="1100"
         MinHeight="560"
@@ -25,12 +26,12 @@
                 Margin="0,0,0,12">
 
             <StackPanel>
-                <TextBlock Text="Surowy tekst z PDF"
+                <TextBlock Text="{ui:UiText 'Surowy tekst z PDF'}"
                            FontSize="24"
                            FontWeight="Bold"
                            Foreground="{StaticResource InkBrush}"/>
 
-                <TextBlock Text="Podgląd tekstu odczytanego bezpośrednio z dokumentu PDF. Ten widok służy do diagnostyki parsera sekcji ChPL."
+                <TextBlock Text="{ui:UiText 'Podgląd tekstu odczytanego bezpośrednio z dokumentu PDF. Ten widok służy do diagnostyki parsera sekcji ChPL.'}"
                            FontSize="13"
                            Foreground="{StaticResource MutedBrush}"
                            TextWrapping="Wrap"
@@ -56,13 +57,13 @@
                     HorizontalAlignment="Right"
                     Margin="0,12,0,0">
 
-            <Button Content="Kopiuj całość"
+            <Button Content="{ui:UiText 'Kopiuj całość'}"
                     Width="120"
                     Height="34"
                     Margin="0,0,8,0"
                     Click="CopyAll_Click"/>
 
-            <Button Content="Zamknij"
+            <Button Content="{ui:UiText 'Zamknij'}"
                     Width="100"
                     Height="34"
                     Click="Close_Click"/>

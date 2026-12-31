@@ -41,7 +41,7 @@ public sealed class SqliteDatabaseInitializer
             var migrationPath = Path.Combine(_migrationRoot, migration.RelativePath);
             if (!File.Exists(migrationPath))
             {
-                throw new FileNotFoundException("Nie znaleziono pliku migracji SQLite.", migrationPath);
+                throw new FileNotFoundException(MedCompare.Localization.DiagnosticText.Get("Nie znaleziono pliku migracji SQLite."), migrationPath);
             }
 
             var migrationSql = await File.ReadAllTextAsync(migrationPath);

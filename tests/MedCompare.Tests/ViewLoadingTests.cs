@@ -79,6 +79,19 @@ public sealed class ViewLoadingTests
                         "A visual preview alone must not enable an unconfigured handoff.");
                 }
 
+                registryFixture.CompositionPreview = RegistryCompositionUiTests.FormResult(10);
+                registryView.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                foreach (var size in new[] { new Size(620, 480), new Size(900, 600) })
+                {
+                    registryView.Measure(size); registryView.Arrange(new Rect(new Point(), size)); registryView.UpdateLayout();
+                    var acknowledgement = (CheckBox)registryView.FindName("ChemicalFormAcknowledgement");
+                    Assert.AreEqual(Visibility.Visible, acknowledgement.Visibility);
+                    Assert.AreEqual(false, acknowledgement.IsChecked);
+                    Assert.IsTrue(acknowledgement.ActualHeight > 0);
+                    Assert.IsTrue(acknowledgement.ActualWidth <= size.Width, "Form acknowledgement must stay within the small-window width.");
+                    Assert.IsFalse(((Button)registryView.FindName("ConfirmCompositionButton")).IsEnabled);
+                }
+
                 var databaseView = views.OfType<DatabaseStatusView>().Single();
                 var databaseFixture = new MedCompare.Application.Models.DatabaseStatusResult
                 {

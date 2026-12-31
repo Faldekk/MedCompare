@@ -112,12 +112,13 @@ public sealed class OllamaServiceTests
     }
 
     [TestMethod]
-    public async Task Generate_NeverCallsModelForUnreviewedProductionSources()
+    public async Task ExplicitStrictPolicy_NeverCallsModelForUnreviewedSources()
     {
         var sources = Sources(1);
         sources[0].ReviewStatus = "needs_review";
         using var client = Client(_ => throw new AssertFailedException("Unreviewed production evidence must not be sent to Ollama."));
-        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+        var config=Config();config["Rag:AllowNeedsReview"]="false";
+        var answer = await new OllamaRagAnswerService(client, config, new RagAnswerValidator(config))
             .GenerateAsync("Pytanie", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
         Assert.AreEqual(0, answer.Findings.Count);
@@ -247,11 +248,11 @@ public sealed class OllamaServiceTests
         sources[0].SectionNumber = "4.5";
         sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Ketorolac"];
         sources[0].ChunkText = text;
-        using var client = Client(_ => throw new AssertFailedException("Unrelated class text is not pair evidence."));
+        using var client = Client(request => LimitationAnswer(request));
         var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
             .GenerateAsync("Czy można łączyć ibuprofen z ketorolac?", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
-        Assert.IsFalse(answer.ModelWasCalled);
+        AssertLimitationOnly(answer);
     }
 
     [TestMethod]
@@ -265,10 +266,11 @@ public sealed class OllamaServiceTests
         sources[0].SectionNumber = "4.5";
         sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
         sources[0].ChunkText = text;
-        using var client = Client(_ => throw new AssertFailedException("Systemic class mapping must not reuse topical evidence."));
+        using var client = Client(request => LimitationAnswer(request));
         var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
             .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
+        AssertLimitationOnly(answer);
     }
 
     [TestMethod]
@@ -286,11 +288,11 @@ public sealed class OllamaServiceTests
         sources[0].ChunkText = "ego stosowania ibuprofenu i diklofenaku ze względu na ryzyko";
         sources[0].SectionNumber = "4.5";
         sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
-        using var client = Client(_ => throw new AssertFailedException("Clipped evidence must not be sent."));
+        using var client = Client(request => LimitationAnswer(request));
         var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
             .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
-        Assert.IsFalse(answer.ModelWasCalled);
+        AssertLimitationOnly(answer);
     }
 
     [TestMethod]
@@ -314,10 +316,11 @@ public sealed class OllamaServiceTests
         sources[0].ChunkText = "Ibuprofen może wpływać na działanie kwasu acetylosalicylowego.";
         sources[0].SectionNumber = "4.5";
         sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
-        using var client = Client(_ => throw new AssertFailedException("No evidence about this pair."));
+        using var client = Client(request => LimitationAnswer(request));
         var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
             .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
+        AssertLimitationOnly(answer);
     }
 
     [TestMethod]
@@ -330,6 +333,30 @@ public sealed class OllamaServiceTests
             .GenerateAsync("Czy można łączyć amlodipine z clarithromycin?", sources);
         Assert.IsTrue(answer.InsufficientEvidence);
         Assert.AreEqual(0, answer.Findings.Count);
+    }
+
+    [TestMethod]
+    [DataRow(false, false, "No pair evidence found.")]
+    [DataRow(true, true, "No pair evidence found.")]
+    [DataRow(true, false, " ")]
+    public async Task Limitation_RejectsDecisionFindingsOrMissingSummary(bool insufficient, bool hasFinding, string summary)
+    {
+        var sources = Sources(1);
+        sources[0].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Ibuprofen", "Diclofenac"];
+        using var client = Client(request =>
+        {
+            AssertLimitationRequest(request);
+            return Json(JsonSerializer.Serialize(new { message = new { content = JsonSerializer.Serialize(new
+            {
+                summary, insufficientEvidence = insufficient,
+                findings = hasFinding ? new[] { new { claim = "Unsupported finding", sourceIds = new[] { 1 }, evidenceId = 1 } } : []
+            }) } }));
+        });
+        var error = await Assert.ThrowsExceptionAsync<RagServiceException>(() =>
+            new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+                .GenerateAsync("Czy można łączyć ibuprofen z diclofenac?", sources));
+        Assert.AreEqual(RagFailureKind.InvalidAnswer, error.Kind);
     }
 
     [TestMethod]
@@ -357,6 +384,44 @@ public sealed class OllamaServiceTests
         Assert.AreEqual(1, answer.Findings.Count);
     }
 
+    [TestMethod]
+    public async Task PairContextIsExplicitInPromptAndCannotBeDroppedByAnUnannotatedSourceOrSpoofedResponse()
+    {
+        var sources = Sources(2);
+        sources[0].SectionNumber = sources[1].SectionNumber = "4.5";
+        sources[0].RequiredInteractionSubstances = ["Warfarin", "Ibuprofen"];
+        sources[0].ChunkText = "Warfarin i Ibuprofen występują razem w tym syntetycznym fragmencie testowym.";
+        using var client = Client(request =>
+        {
+            using var body = JsonDocument.Parse(request.Content!.ReadAsStringAsync().GetAwaiter().GetResult());
+            using var content = JsonDocument.Parse(body.RootElement.GetProperty("messages")[1].GetProperty("content").GetString()!);
+            CollectionAssert.AreEquivalent(new[] { "Warfarin", "Ibuprofen" }, content.RootElement.GetProperty("requiredInteractionSubstances")
+                .EnumerateArray().Select(value => value.GetString()).ToArray());
+            Assert.AreEqual(1, content.RootElement.GetProperty("sources").GetArrayLength(), "Unannotated single-drug content must not bypass the pair evidence filter.");
+            return Json(JsonSerializer.Serialize(new { message = new { content =
+                """{"findings":[{"claim":"fixture","sourceIds":[1],"evidenceId":1}],"insufficientEvidence":false,"analyzedSubstances":["Invented"]}""" } }));
+        });
+        var answer = await new OllamaRagAnswerService(client, Config(), new RagAnswerValidator())
+            .GenerateAsync("Opisz Ibuprofen", sources);
+        CollectionAssert.AreEquivalent(new[] { "Warfarin", "Ibuprofen" }, answer.AnalyzedSubstances.ToArray());
+        var formatted = RagAnswerFormatter.Format(answer, sources);
+        StringAssert.Contains(formatted, "Warfarin");
+        StringAssert.Contains(formatted, "Ibuprofen");
+        Assert.IsFalse(formatted.Contains("Invented"));
+    }
+
+    [TestMethod]
+    public async Task ConflictingPairSetsStopBeforeModelCall()
+    {
+        var sources = Sources(2);
+        sources[0].RequiredInteractionSubstances = ["Warfarin", "Ibuprofen"];
+        sources[1].RequiredInteractionSubstances = ["Warfarin", "Diclofenac"];
+        using var client = Client(_ => throw new AssertFailedException("Conflicting pair contexts must never be submitted."));
+        var error = await Assert.ThrowsExceptionAsync<RagServiceException>(() =>
+            new OllamaRagAnswerService(client, Config(), new RagAnswerValidator()).GenerateAsync("Porównaj oba", sources));
+        Assert.AreEqual(RagFailureKind.InvalidAnswer, error.Kind);
+    }
+
     private static IConfiguration Config() => new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
     {
         ["Rag:Ollama:Enabled"] = "true", ["Rag:Ollama:Model"] = "qwen3:8b",
@@ -372,6 +437,48 @@ public sealed class OllamaServiceTests
             insufficientEvidence = false
         }) }
     }));
+    private const string LimitationSummary = "The supplied documents do not establish an assessment of this drug pair.";
+
+    private static HttpResponseMessage LimitationAnswer(HttpRequestMessage request)
+    {
+        AssertLimitationRequest(request);
+        return Json(JsonSerializer.Serialize(new { message = new { content = JsonSerializer.Serialize(new
+        {
+            summary = LimitationSummary, insufficientEvidence = true, findings = Array.Empty<object>()
+        }) } }));
+    }
+
+    private static void AssertLimitationRequest(HttpRequestMessage request)
+    {
+        using var body = JsonDocument.Parse(request.Content!.ReadAsStringAsync().GetAwaiter().GetResult());
+        var properties = body.RootElement.GetProperty("format").GetProperty("properties");
+        Assert.AreEqual(0, properties.GetProperty("findings").GetProperty("maxItems").GetInt32(),
+            "Rejected pair evidence may only enter the no-findings limitation schema.");
+        Assert.IsTrue(properties.GetProperty("insufficientEvidence").GetProperty("const").GetBoolean());
+        Assert.AreEqual(600, properties.GetProperty("summary").GetProperty("maxLength").GetInt32());
+        var content = body.RootElement.GetProperty("messages")[1].GetProperty("content").GetString()!;
+        using var context = JsonDocument.Parse(content);
+        Assert.IsTrue(context.RootElement.GetProperty("contextOnly").GetBoolean());
+        Assert.IsTrue(context.RootElement.GetProperty("requiredInteractionSubstances").GetArrayLength() >= 2);
+        var contextSources = context.RootElement.GetProperty("sources");
+        Assert.IsTrue(contextSources.GetArrayLength() is > 0 and <= 4);
+        foreach (var source in contextSources.EnumerateArray())
+        {
+            Assert.IsFalse(source.TryGetProperty("Evidence", out _), "Context is not approved clinical pair evidence.");
+            Assert.IsTrue(source.GetProperty("Text").GetString()!.Length <= 1800);
+        }
+    }
+
+    private static void AssertLimitationOnly(RagAnswer answer)
+    {
+        Assert.IsTrue(answer.InsufficientEvidence);
+        Assert.IsTrue(answer.ModelWasCalled);
+        Assert.IsFalse(answer.ExtractiveEvidence);
+        Assert.AreEqual(0, answer.Findings.Count, "A limitation response must never promote rejected text to a clinical finding.");
+        Assert.IsTrue(answer.ContextSources.Count > 0, "Rejected passages may be listed as context only, never as findings.");
+        Assert.AreEqual(LimitationSummary, answer.ModelLimitationSummary);
+        StringAssert.Contains(answer.Summary, LimitationSummary);
+    }
     private static HttpResponseMessage Json(string content, HttpStatusCode status = HttpStatusCode.OK) =>
         new(status) { Content = new StringContent(content, Encoding.UTF8, "application/json") };
     private static HttpClient Client(Func<HttpRequestMessage, HttpResponseMessage> response) => new(new Handler(response));

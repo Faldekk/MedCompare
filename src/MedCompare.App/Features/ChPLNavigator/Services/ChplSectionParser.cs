@@ -222,6 +222,11 @@ public sealed class ChplSectionParser
                 var escapedNumber = Regex.Escape(section.Key);
                 var escapedHint = Regex.Escape(hint);
 
+                // Official SmPC headings also use "4.5. Interakcje...".
+                // Strip the punctuation only before a recognised heading, not references/doses.
+                result = Regex.Replace(result,
+                    @$"(?<!\d)({escapedNumber})\.(?=\s+{escapedHint})", "$1", RegexOptions.IgnoreCase);
+
                 result = Regex.Replace(
                     result,
                     @$"\s+(?={escapedNumber}\s+{escapedHint})",
@@ -301,6 +306,10 @@ public sealed class ChplSectionParser
 
     private static bool IsReferenceToSection(string text, Match match)
     {
+        var start = GetNumberStartIndex(match);
+        var lineStart = start == 0 ? 0 : text.LastIndexOf('\n', start - 1) + 1;
+        if (string.IsNullOrWhiteSpace(text[lineStart..start]) && LooksLikeRealSectionHeader(text, match))
+            return false;
         var sectionNumber = GetSectionNumber(match);
 
         var beforeStart = Math.Max(0, GetNumberStartIndex(match) - 90);

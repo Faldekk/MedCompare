@@ -15,12 +15,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Sqlite", "src\Me
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Snapshot", "tools\MedCompare.Snapshot\MedCompare.Snapshot.csproj", "{ACE10A00-8221-4412-9123-111111111104}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedCompare.Launcher", "tools\MedCompare.Launcher\MedCompare.Launcher.csproj", "{C7AB26B4-68E4-4670-B388-5744D495B9B0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C7AB26B4-68E4-4670-B388-5744D495B9B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7AB26B4-68E4-4670-B388-5744D495B9B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7AB26B4-68E4-4670-B388-5744D495B9B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7AB26B4-68E4-4670-B388-5744D495B9B0}.Release|Any CPU.Build.0 = Release|Any CPU
 		{ACE10A00-8221-4412-9123-111111111103}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{ACE10A00-8221-4412-9123-111111111103}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ACE10A00-8221-4412-9123-111111111103}.Release|Any CPU.ActiveCfg = Release|Any CPU

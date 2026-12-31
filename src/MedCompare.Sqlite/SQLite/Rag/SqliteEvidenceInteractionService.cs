@@ -11,13 +11,17 @@ public sealed class SqliteEvidenceInteractionService(SqliteConnectionFactory fac
 {
     public async Task<EvidenceInteractionAssessment> CheckAsync(string question, string firstMedication,
         string secondMedication, CancellationToken cancellationToken = default)
+        => await CheckConfirmedAsync(question, firstMedication, secondMedication, null, cancellationToken);
+
+    public async Task<EvidenceInteractionAssessment> CheckConfirmedAsync(string question, string firstMedication,
+        string secondMedication, string? chemicalFormConfirmationToken, CancellationToken cancellationToken = default)
     {
         var explicitPair = !string.IsNullOrWhiteSpace(firstMedication) || !string.IsNullOrWhiteSpace(secondMedication);
-        var pairLanguage = Regex.IsMatch(question, @"łącz|lacz|razem|połąc|polacz|together|combine|\+", RegexOptions.IgnoreCase);
+        var pairLanguage = Regex.IsMatch(question, @"łącz|lacz|razem|połąc|polacz|together|combin|porówn|porown|compar|między|miedzy|between|versus|\bvs\b|\+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         var requested = explicitPair || QueryIntentClassifier.Classify(question) == Application.Models.Rag.QueryIntent.Interaction
             || pairLanguage;
         if (explicitPair && (string.IsNullOrWhiteSpace(firstMedication) || string.IsNullOrWhiteSpace(secondMedication)))
-            return Unresolved("Uzupełnij oba pola leków albo zostaw oba puste, aby rozpoznać parę z pytania.");
+            return Unresolved(MedCompare.Localization.DiagnosticText.Get("Uzupełnij oba pola leków albo zostaw oba puste, aby rozpoznać parę z pytania."));
 
         var candidates = new List<Candidate>();
         await using var connection = factory.CreateConnection();
@@ -52,6 +56,62 @@ public sealed class SqliteEvidenceInteractionService(SqliteConnectionFactory fac
                     DDInterId = reader.IsDBNull(4) ? null : reader.GetString(4), Source = reader.IsDBNull(5) ? "SQLite" : reader.GetString(5)
                 }));
         }
+        // Base-substance lexical PL/EN names only; never strip salts or infer chemical parents.
+        var polishNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["amlodypina"]="amlodipine", ["amlodypinę"]="amlodipine", ["amlodypiną"]="amlodipine", ["amlodypiny"]="amlodipine", ["amlodypinie"]="amlodipine",
+            ["klarytromycyna"]="clarithromycin", ["klarytromycynę"]="clarithromycin", ["klarytromycyną"]="clarithromycin", ["klarytromycyny"]="clarithromycin", ["klarytromycynie"]="clarithromycin"
+        };
+        foreach (var (alias, canonical) in polishNames)
+        {
+            if (explicitPair ? !new[] { firstMedication.Trim(), secondMedication.Trim() }.Contains(alias, StringComparer.OrdinalIgnoreCase)
+                : !Regex.IsMatch(question, @"(?<![\p{L}\p{N}])" + Regex.Escape(alias) + @"(?![\p{L}\p{N}])", RegexOptions.IgnoreCase)) continue;
+            await using var lexical = connection.CreateCommand();
+            lexical.CommandText = "SELECT id,name,normalized_name,ddinter_id,source FROM active_substances WHERE LOWER(name)=$name";
+            lexical.Parameters.AddWithValue("$name", canonical);
+            await using var reader = await lexical.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken)) candidates.Add(new(alias, new ActiveSubstanceItem {
+                DatabaseId=reader.GetInt64(0), Name=reader.GetString(1), NormalizedName=reader.IsDBNull(2)?canonical:reader.GetString(2),
+                DDInterId=reader.IsDBNull(3)?null:reader.GetString(3), Source=reader.IsDBNull(4)?"SQLite":reader.GetString(4) }));
+        }
+        var previews = new List<RegistryMedicationResolution>();
+        await using (var registry = connection.CreateCommand())
+        {
+            registry.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='polish_drug_registry_items'";
+            if (Convert.ToInt64(await registry.ExecuteScalarAsync(cancellationToken)) > 0)
+            {
+                registry.CommandText = "SELECT id,product_name,active_substance_text FROM polish_drug_registry_items WHERE " +
+                    (explicitPair ? "LOWER(product_name) IN ($first,$second)" : "LENGTH(product_name)>=3 AND INSTR($question,LOWER(product_name))>0") + " ORDER BY id";
+                registry.Parameters.AddWithValue("$first", firstMedication.Trim().ToLowerInvariant());
+                registry.Parameters.AddWithValue("$second", secondMedication.Trim().ToLowerInvariant());
+                registry.Parameters.AddWithValue("$question", question.ToLowerInvariant());
+                var products = new List<(long Id, string Name, string Composition)>();
+                await using (var reader = await registry.ExecuteReaderAsync(cancellationToken))
+                    while (await reader.ReadAsync(cancellationToken))
+                        products.Add((reader.GetInt64(0), reader.GetString(1), reader.IsDBNull(2) ? "" : reader.GetString(2)));
+                foreach (var group in products.GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase).OrderByDescending(g => g.Key.Length))
+                {
+                    if (candidates.Any(c => c.Alias.Equals(group.Key, StringComparison.OrdinalIgnoreCase))) continue;
+                    if (!explicitPair && !Regex.IsMatch(question, @"(?<![\p{L}\p{N}])" + Regex.Escape(group.Key) + @"(?![\p{L}\p{N}])", RegexOptions.IgnoreCase)) continue;
+                    // A shorter brand must not override an already recognised full product variant.
+                    if (!explicitPair && candidates.Any(c => c.Alias.Length > group.Key.Length
+                        && c.Alias.Contains(group.Key, StringComparison.OrdinalIgnoreCase)
+                        && Regex.IsMatch(question, @"(?<![\p{L}\p{N}])" + Regex.Escape(c.Alias) + @"(?![\p{L}\p{N}])", RegexOptions.IgnoreCase))) continue;
+                    if (group.Select(p => p.Composition.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() != 1)
+                        return Unresolved(MedCompare.Localization.DiagnosticText.Get("UnresolvedCompositionSummary", group.Key));
+                    var resolution = await new SqliteRegistryMedicationResolver(factory).ResolveAsync(group.First().Id, cancellationToken: cancellationToken);
+                    if (!resolution.CanTransfer && !resolution.CanConfirmChemicalForms)
+                        return Unresolved(group.Key + ": " + resolution.Message);
+                    if (resolution.CanConfirmChemicalForms) previews.Add(resolution);
+                    foreach (var component in resolution.Components)
+                    {
+                        var identity = component.Candidates.First(c => c.LocalId == component.Substance.LocalSubstanceId);
+                        candidates.Add(new(group.Key, new ActiveSubstanceItem { DatabaseId = identity.LocalId, Name = identity.Name,
+                            NormalizedName = SubstanceIdentityRules.Normalize(identity.Name), DDInterId = identity.UpstreamId, Source = "RPL composition" }));
+                    }
+                }
+            }
+        }
         List<string> names;
         if (explicitPair)
         {
@@ -68,9 +128,8 @@ public sealed class SqliteEvidenceInteractionService(SqliteConnectionFactory fac
                     await using var reader = await suggest.ExecuteReaderAsync(cancellationToken);
                     while (await reader.ReadAsync(cancellationToken)) suggestions.Add(reader.GetString(0));
                 }
-                return Unresolved("Nie udało się jednoznacznie rozpoznać składu dla: " + string.Join(", ", missing) +
-                    ". Podaj substancję czynną lub pełną nazwę produktu z lokalnego słownika." +
-                    (suggestions.Count > 0 ? "\nDostępne pełne nazwy do wyboru: " + string.Join("; ", suggestions.Distinct()) : ""));
+                return Unresolved(MedCompare.Localization.DiagnosticText.Get("UnresolvedCompositionSummary", string.Join(", ", missing)) +
+                    (suggestions.Count > 0 ? "\n" + MedCompare.Localization.DiagnosticText.Get("AvailableFullNames", string.Join("; ", suggestions.Distinct())) : ""));
             }
         }
         else
@@ -84,25 +143,49 @@ public sealed class SqliteEvidenceInteractionService(SqliteConnectionFactory fac
             foreach (var match in matches)
                 if (!selected.Any(m => match.Start < m.Start + m.Length && m.Start < match.Start + match.Length)) selected.Add(match);
             names = selected.OrderBy(m => m.Start).Select(m => m.Alias).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            if (names.Count == 1)
+            {
+                // A named but unknown second medicine must not turn a pair question into a single-drug answer.
+                // Preserve genuine generic questions such as "interactions with other medicines".
+                var match = selected.First(m => m.Alias.Equals(names[0], StringComparison.OrdinalIgnoreCase));
+                var tail = question[(match.Start + match.Length)..];
+                var connector = Regex.Match(tail, @"^\s*(?:z|i|a|oraz|and|with)\s+(?<other>[\p{L}\p{N}].*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                if (connector.Success && !Regex.IsMatch(connector.Groups["other"].Value,
+                    @"^(?:inn\p{L}*\s+lek\p{L}*|pozostał\p{L}*\s+lek\p{L}*|other\s+(?:drugs|medicines|medications)|anything)(?:\b|[?.!])",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) pairLanguage = true;
+                var head = Regex.Match(question[..match.Start], @"(?<other>[\p{L}\p{N}-]+)\s+(?:z|i|a|oraz|and|with)\s*$",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                if (head.Success && !new[] { "interakcje", "interakcja", "interactions", "interaction", "lekami", "lek", "medicines", "drugs" }
+                    .Contains(head.Groups["other"].Value, StringComparer.OrdinalIgnoreCase)) pairLanguage = true;
+            }
             if (names.Count < 2 && !pairLanguage)
-                return new(false, false, requested ? "Pytanie o interakcje pojedynczego leku: wyszukuję ChPL. Aby sprawdzić parę w checkerze, podaj dwie nazwy." : "", [], []);
+                return new(false, false, requested ? MedCompare.Localization.DiagnosticText.Get("Pytanie o interakcje pojedynczego leku: wyszukuję ChPL. Aby sprawdzić parę w checkerze, podaj dwie nazwy.") : "", [], []);
             if (names.Count > 2 && !requested) return new(false, false, "", [], []);
-            if (names.Count != 2) return Unresolved($"Rozpoznane nazwy: {string.Join(", ", names)}. Wskaż dokładnie dwa leki w polach powyżej (nazwa handlowa lub substancja).");
+            if (names.Count != 2) return Unresolved(MedCompare.Localization.DiagnosticText.Get("Rozpoznane nazwy: {0}. Wskaż dokładnie dwa leki w polach powyżej (nazwa handlowa lub substancja).", string.Join(", ", names)));
+        }
+        var formMessage = string.Join("\n", previews.SelectMany(p => p.Components.Where(c => c.ChemicalForm is not null)
+            .Select(c => $"{p.Product!.ProductName}: {c.SourceName} → {c.ChemicalForm!.ParentName}; UNII {c.ChemicalForm.FormUnII}; {c.ChemicalForm.SourceUrl}")));
+        if (previews.Count > 0)
+        {
+            var fingerprint = question + "|" + firstMedication + "|" + secondMedication + "|" +
+                string.Join("|", previews.Select(p => p.DatasetId + ":" + p.Product!.ProductId));
+            var token = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(fingerprint)));
+            if (!string.Equals(token, chemicalFormConfirmationToken, StringComparison.Ordinal))
+                return new(true, false, formMessage + "\n" + previews[0].Message, [], []) { ChemicalFormConfirmationToken = token };
         }
         var substances = names.SelectMany(name => candidates.Where(c => c.Alias.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(c => c.Substance))
             .GroupBy(s => string.IsNullOrWhiteSpace(s.DDInterId) ? s.NormalizedName : s.DDInterId, StringComparer.OrdinalIgnoreCase)
             .Select(g => g.First()).ToArray();
         var mapping = string.Join("\n", names.Select(name => name + " → " + string.Join(", ", candidates.Where(c => c.Alias.Equals(name, StringComparison.OrdinalIgnoreCase))
             .Select(c => c.Substance.Name).Distinct(StringComparer.OrdinalIgnoreCase))));
-        if (substances.Length < 2) return Unresolved(mapping + "\nRozpoznano tę samą substancję w obu pozycjach. To możliwe dublowanie dawki, nie brak ryzyka; checker par nie ocenia takiego przypadku.");
+        if (substances.Length < 2) return Unresolved(MedCompare.Localization.DiagnosticText.Get("DuplicateSubstanceMessage", mapping));
         cancellationToken.ThrowIfCancellationRequested();
         var results = await checker.CheckInteractionsAsync(substances);
         cancellationToken.ThrowIfCancellationRequested();
         var details = results.Count == 0
-            ? "Brak rekordu tej pary w lokalnym checkerze. NIE oznacza to, że wolno łączyć te leki."
-            : string.Join("\n", results.Select(r => $"{r.SubstanceA} + {r.SubstanceB}: {r.Severity}. Źródło: {r.Source}."));
-        return new(true, true, "CHECKER INTERAKCJI — wynik bazy, nie odpowiedź Ollama\n" + mapping + "\n\n" + details +
-            "\nMajor/Moderate opisuje poziom interakcji, nie jest automatycznym rozstrzygnięciem przeciwwskazania. Interpretację należy porównać z ChPL.", substances, results);
+            ? MedCompare.Localization.DiagnosticText.Get("Brak rekordu tej pary w lokalnym checkerze. NIE oznacza to, że wolno łączyć te leki.")
+            : string.Join("\n", results.Select(r => MedCompare.Localization.DiagnosticText.Get("{0} + {1}: {2}. Źródło: {3}.", r.SubstanceA, r.SubstanceB, r.Severity, r.Source)));
+        return new(true, true, formMessage + (formMessage.Length > 0 ? "\n" : "") + MedCompare.Localization.DiagnosticText.Get("CheckerAssessment", mapping, details), substances, results);
     }
 
     private static EvidenceInteractionAssessment Unresolved(string message) => new(true, false, message, [], []);

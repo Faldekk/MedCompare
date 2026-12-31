@@ -14,7 +14,7 @@ public sealed partial class MainViewModel
     [ObservableProperty] private int chplBatchSize = 50;
     [ObservableProperty] private int chplImportCompleted;
     [ObservableProperty] private int chplImportTotal = 1;
-    [ObservableProperty] private string chplImportStatus = "Pobierz brakujące dokumenty ChPL z linków zapisanych w rejestrze.";
+    [ObservableProperty] private string chplImportStatus = MedCompare.Localization.DiagnosticText.Get("Pobierz brakujące dokumenty ChPL z linków zapisanych w rejestrze.");
     [ObservableProperty] private string chplImportBackupPath = "";
 
     [ObservableProperty]
@@ -38,7 +38,7 @@ public sealed partial class MainViewModel
     private void CancelChplImport()
     {
         _chplImportCancellation?.Cancel();
-        ChplImportStatus = "Anulowanie importu — już zapisane dokumenty pozostają w bazie.";
+        ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("Anulowanie importu — już zapisane dokumenty pozostają w bazie.");
     }
 
     private async Task RunChplImportAsync(bool retry)
@@ -49,14 +49,14 @@ public sealed partial class MainViewModel
         ChplImportCompleted = 0;
         ChplImportTotal = 1;
         ChplImportBackupPath = "";
-        ChplImportStatus = "Przygotowanie importu i kopii bazy...";
+        ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("Przygotowanie importu i kopii bazy...");
         using var cancellation = new CancellationTokenSource();
         _chplImportCancellation = cancellation;
         var progress = new Progress<ChplImportProgress>(p =>
         {
             ChplImportCompleted = p.Completed;
             ChplImportTotal = Math.Max(1, p.Total);
-            ChplImportStatus = $"{p.Completed}/{p.Total} • {p.ProductName} • zapisano: {p.Imported}, pominięto: {p.Skipped}, błędy: {p.Failed}";
+            ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("{0}/{1} • {2} • zapisano: {3}, pominięto: {4}, błędy: {5}", p.Completed, p.Total, p.ProductName, p.Imported, p.Skipped, p.Failed);
         });
         try
         {
@@ -76,20 +76,21 @@ public sealed partial class MainViewModel
                 ChplImportFailures.Add(failure);
             }
             ChplImportBackupPath = result.BackupPath ?? "";
-            ChplImportStatus = result.Cancelled ? "Import anulowany. " : "Import zakończony. ";
-            ChplImportStatus += $"Zapisano: {result.Imported}, pominięto: {result.Skipped}, błędy: {result.Failures.Count}.";
+            ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("ImportFinishedSummary",
+                result.Cancelled ? MedCompare.Localization.DiagnosticText.Get("Import anulowany. ") : MedCompare.Localization.DiagnosticText.Get("Import zakończony. "),
+                result.Imported, result.Skipped, result.Failures.Count);
             if (!result.Cancelled && result.Imported == 0 && result.Failures.Count == 0 && result.BackupPath is null)
-                ChplImportStatus = "Brak nowych dokumentów ChPL do pobrania.";
+                ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("Brak nowych dokumentów ChPL do pobrania.");
             await SafeAuditAsync("ChplBatchImported", new
             {
                 result.Imported, result.Skipped, result.Cancelled,
                 result.Failures, result.BackupPath
             });
             try { await LoadKnowledgeBaseStatsAsync(); }
-            catch (Exception ex) { ChplImportStatus += $" Nie udało się odświeżyć liczników: {ex.Message}"; }
+            catch (Exception ex) { ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("CounterRefreshFailedSummary", ChplImportStatus, ex.Message); }
         }
-        catch (OperationCanceledException) { ChplImportStatus = "Import anulowany."; }
-        catch (Exception ex) { ChplImportStatus = $"Import nie został ukończony: {ex.Message}"; }
+        catch (OperationCanceledException) { ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("Import anulowany."); }
+        catch (Exception ex) { ChplImportStatus = MedCompare.Localization.DiagnosticText.Get("Import nie został ukończony: {0}", ex.Message); }
         finally
         {
             _chplImportCancellation = null;

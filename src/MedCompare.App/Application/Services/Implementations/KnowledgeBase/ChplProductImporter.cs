@@ -14,10 +14,10 @@ public sealed class ChplProductImporter(ChplPdfDownloader downloader, IKnowledge
     {
         var pdf = await downloader.DownloadAsync(product.ChplUrl!, product.Id, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-        var sections = new ChplSectionParser().ParseSections(new PdfTextExtractor().ExtractText(pdf.LocalFilePath));
+        var sections = new ChplSectionParser().ParseSections(new PdfTextExtractor().ExtractText(pdf.LocalFilePath, cancellationToken));
         cancellationToken.ThrowIfCancellationRequested();
         if (sections.Count == 0)
-            throw new InvalidOperationException("Nie wykryto sekcji ChPL. Dokument może wymagać OCR lub ręcznego importu.");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Nie wykryto sekcji ChPL. Dokument może wymagać OCR lub ręcznego importu."));
         new ChplRuleTagger().TagSections(sections);
 
         await using var file = File.OpenRead(pdf.LocalFilePath);

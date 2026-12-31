@@ -10,6 +10,32 @@ namespace MedCompare.Tests;
 public class EvidenceAssistantFeedbackTests
 {
     [TestMethod]
+    public async Task ChemicalFormConsent_IsVisibleAndResetsWhenQuestionChanges()
+    {
+        var services = new Services();
+        var vm = new EvidenceAssistantViewModel(services, null!, services, services, evidenceInteractionService: new FormConfirmationService())
+            { Query = "Salt product + Beta" };
+        await vm.CheckMedicationPairCommand.ExecuteAsync(null);
+        Assert.IsTrue(vm.RequiresChemicalFormConfirmation); Assert.IsFalse(vm.ChemicalFormAcknowledged);
+        vm.ChemicalFormAcknowledged = true;
+        await vm.CheckMedicationPairCommand.ExecuteAsync(null);
+        StringAssert.Contains(vm.InteractionAssessment, "confirmed");
+        vm.Query = "Salt product + Gamma";
+        Assert.IsFalse(vm.ChemicalFormAcknowledged); Assert.IsFalse(vm.RequiresChemicalFormConfirmation);
+        Assert.AreEqual(0, services.Calls);
+    }
+
+    private sealed class FormConfirmationService : IEvidenceInteractionService
+    {
+        public Task<EvidenceInteractionAssessment> CheckAsync(string question, string firstMedication, string secondMedication, CancellationToken cancellationToken = default)
+            => CheckConfirmedAsync(question, firstMedication, secondMedication, null, cancellationToken);
+        public Task<EvidenceInteractionAssessment> CheckConfirmedAsync(string question, string firstMedication, string secondMedication, string? chemicalFormConfirmationToken, CancellationToken cancellationToken = default)
+            => Task.FromResult(chemicalFormConfirmationToken == question
+                ? new EvidenceInteractionAssessment(true, true, "confirmed", [], [])
+                : new EvidenceInteractionAssessment(true, false, "preview", [], []) { ChemicalFormConfirmationToken = question });
+    }
+
+    [TestMethod]
     public async Task WorkingPolicy_GeneratesFromNeedsReview_AndDisplaysWarning()
     {
         var config = new Microsoft.Extensions.Configuration.ConfigurationBuilder().AddInMemoryCollection(
@@ -38,13 +64,26 @@ public class EvidenceAssistantFeedbackTests
     public async Task UnreviewedSources_AreShownAsExcluded_NotSilentlyUsedByModel()
     {
         var services = new Services { NeedsReviewOnly = true };
-        var vm = new EvidenceAssistantViewModel(services, null!, services, services) { Query = "APAP" };
+        var strict = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?> { ["Rag:AllowNeedsReview"]="false" }).Build();
+        var vm = new EvidenceAssistantViewModel(services, null!, services, services, configuration: strict) { Query = "APAP" };
         await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
         Assert.AreEqual(1, vm.Results.Count);
         Assert.AreEqual("needs_review", vm.Results[0].ReviewStatus);
         StringAssert.Contains(vm.SourcesSummary, "Dopuszczone do odpowiedzi modelu: 0");
         StringAssert.Contains(vm.StatusMessage, "Znalezione źródła: 1");
         Assert.AreEqual(0, services.Calls);
+    }
+
+    [TestMethod]
+    public async Task DefaultPolicyUsesNeedsReviewWithoutManualApproval()
+    {
+        var services=new Services{NeedsReviewOnly=true,HasFindings=true};
+        var vm=new EvidenceAssistantViewModel(services,null!,services,services){Query="APAP"};
+        await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
+        Assert.IsTrue(vm.IncludeNeedsReview);
+        Assert.AreEqual(1,services.Calls);
+        Assert.AreEqual("needs_review",vm.Results.Single().ReviewStatus);
+        StringAssert.Contains(vm.GeneratedAnswer,"treść niezweryfikowana");
     }
 
     [TestMethod]

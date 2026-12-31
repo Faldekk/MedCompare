@@ -5,7 +5,7 @@ public sealed class DatabaseStatusResult
     public string DatabasePath { get; set; } = "";
     public string DataDirectory { get; set; } = "";
     public long DatabaseBytes { get; set; }
-    public string ManifestStatus { get; set; } = "Nie sprawdzono manifestu pochodzenia.";
+    public string ManifestStatus { get; set; } = MedCompare.Localization.DiagnosticText.Get("Nie sprawdzono manifestu pochodzenia.");
     public List<DatabaseTableStatus> Tables { get; set; } = [];
     public long DrugsCount { get; set; }
 
@@ -20,9 +20,9 @@ public sealed class DatabaseTableStatus
 {
     public string Table { get; set; } = "";
     public long? Rows { get; set; }
-    public string CountText => Rows?.ToString("N0") ?? "Brak tabeli";
-    public string Sources { get; set; } = "Brak zapisanej etykiety";
-    public string Versions { get; set; } = "Nie zapisano";
-    public string ImportRange { get; set; } = "Nie zapisano";
-    public string ProvenanceStatus => "Niepotwierdzony łańcuch upstream";
+    public string CountText => Rows?.ToString("N0") ?? MedCompare.Localization.DiagnosticText.Get("Brak tabeli");
+    public string Sources { get; set; } = MedCompare.Localization.DiagnosticText.Get("Brak zapisanej etykiety");
+    public string Versions { get; set; } = MedCompare.Localization.DiagnosticText.Get("Nie zapisano");
+    public string ImportRange { get; set; } = MedCompare.Localization.DiagnosticText.Get("Nie zapisano");
+    public string ProvenanceStatus => MedCompare.Localization.DiagnosticText.Get("Niepotwierdzony łańcuch upstream");
 }

@@ -17,7 +17,7 @@ public sealed class SqliteKnowledgeBaseReviewRepository : IKnowledgeBaseReviewRe
         try
         {
             var source = await GetSourceAsync(connection, transaction, chunkId, cancellationToken)
-                ?? throw new InvalidOperationException("Nie znaleziono źródła dla wybranego chunku.");
+                ?? throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Nie znaleziono źródła dla wybranego chunku."));
             var now = DateTime.UtcNow.ToString("O");
 
             await UpdateAsync(connection, transaction, "UPDATE chpl_documents SET review_status=@status, reviewed_at=@at, reviewed_by=@by, review_note=@note WHERE id=@id;", source.DocumentId, newStatus, reviewedBy, reviewNote, now, cancellationToken);

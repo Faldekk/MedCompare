@@ -3,12 +3,22 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MedCompare.Application.Models;
 using MedCompare.Application.Services.Contracts;
+using MedCompare.Presentation;
 
 namespace MedCompare.Features.IcdLooker;
 
 public sealed partial class IcdLookerViewModel : ObservableObject
 {
     private readonly IIcdCodeService _icdCodeService;
+    private long _languageGeneration;
+    public string[] Languages { get; } = ["pl","en"];
+    [ObservableProperty] private string selectedLanguage = "pl";
+    public string EditionNotice => SelectedLanguage=="pl" ? MedCompare.Localization.DiagnosticText.Get("ICD-11 2026-01 · PL PRERELEASE — tłumaczenie przed publikacją; nie traktuj jako zatwierdzonej wersji PL.") : MedCompare.Localization.DiagnosticText.Get("ICD-11 MMS 2026-01 · English (WHO). English tabulation does not include full definitions.");
+    partial void OnSelectedLanguageChanged(string value)
+    {
+        if(value is not ("pl" or "en")){SelectedLanguage="pl";return;}
+        _languageGeneration++;Results.Clear();SelectedResult=null;OnPropertyChanged(nameof(EditionNotice));_ = LoadCategoriesAsync();
+    }
 
     [ObservableProperty]
     private string searchText = string.Empty;
@@ -20,7 +30,7 @@ public sealed partial class IcdLookerViewModel : ObservableObject
     private IcdCodeItem? selectedResult;
 
     [ObservableProperty]
-    private string statusMessage = "Gotowe.";
+    private string statusMessage = MedCompare.Presentation.UiLanguage.Current["Gotowe."];
 
     [ObservableProperty]
     private bool isBusy;
@@ -45,6 +55,8 @@ public sealed partial class IcdLookerViewModel : ObservableObject
     public IcdLookerViewModel(IIcdCodeService icdCodeService)
     {
         _icdCodeService = icdCodeService;
+        selectedLanguage=UiLanguage.Current.Language;
+        StatusMessage=UiLanguage.Current["Gotowe."];
         _ = LoadCategoriesAsync();
     }
 
@@ -55,7 +67,8 @@ public sealed partial class IcdLookerViewModel : ObservableObject
         try
         {
             IsBusy = true;
-            StatusMessage = "Wyszukiwanie kodów ICD...";
+            var generation=_languageGeneration;var language=SelectedLanguage;
+            StatusMessage = UiLanguage.Current["Wyszukiwanie kodów ICD..."];
 
             Results.Clear();
             SelectedResult = null;
@@ -66,10 +79,12 @@ public sealed partial class IcdLookerViewModel : ObservableObject
                     ? null
                     : SelectedCategory;
 
-            var items = await _icdCodeService.SearchCodesAsync(
+            var items = await _icdCodeService.SearchLocalizedAsync(
                 SearchText,
                 chapterFilter,
+                language,
                 limit: 100);
+            if(generation!=_languageGeneration)return;
 
             foreach (var item in items)
             {
@@ -78,11 +93,11 @@ public sealed partial class IcdLookerViewModel : ObservableObject
 
             SelectedResult = Results.FirstOrDefault();
 
-            StatusMessage = Results.Count == 0 ? "Nie znaleziono kodów. Zmień zapytanie lub dział." : $"Znaleziono {Results.Count} kodów ICD.";
+            StatusMessage = Results.Count == 0 ? UiLanguage.Current["Nie znaleziono kodów. Zmień zapytanie lub dział."] : string.Format(UiLanguage.Current["FoundCodes"],Results.Count);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się wyszukać kodów ICD. Spróbuj ponownie. Szczegóły: {ex.Message}";
+            StatusMessage = UiLanguage.Current["SearchFailed"]+" "+ex.Message;
         }
         finally
         {
@@ -93,14 +108,16 @@ public sealed partial class IcdLookerViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadCategoriesAsync()
     {
+        var generation=_languageGeneration;var language=SelectedLanguage;
         try
         {
             IsLoadingCategories = true;
-            StatusMessage = "Ładowanie działów ICD...";
+            StatusMessage = UiLanguage.Current["Ładowanie działów ICD..."];
             Categories.Clear();
             Categories.Add("All");
 
-            var categories = await _icdCodeService.GetCategoriesAsync();
+            var categories = await _icdCodeService.GetLocalizedCategoriesAsync(language);
+            if(generation!=_languageGeneration)return;
 
             foreach (var category in categories)
             {
@@ -111,11 +128,11 @@ public sealed partial class IcdLookerViewModel : ObservableObject
             }
 
             SelectedCategory = "All";
-            StatusMessage = "Gotowe.";
+            StatusMessage = UiLanguage.Current["Gotowe."];
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się załadować działów ICD. Możesz wyszukać bez filtra. Szczegóły: {ex.Message}";
+            StatusMessage = UiLanguage.Current["ChaptersFailed"]+" "+ex.Message;
         }
         finally { IsLoadingCategories = false; }
     }
@@ -128,6 +145,6 @@ public sealed partial class IcdLookerViewModel : ObservableObject
         SelectedCategory = "All";
         Results.Clear();
         SelectedResult = null;
-        StatusMessage = "Wyczyszczono.";
+        StatusMessage = UiLanguage.Current["Wyczyszczono."];
     }
 }

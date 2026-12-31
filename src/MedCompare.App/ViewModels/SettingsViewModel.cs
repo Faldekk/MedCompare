@@ -12,7 +12,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private string endpoint;
     [ObservableProperty] private string model;
     [ObservableProperty] private string timeoutSeconds;
-    [ObservableProperty] private string status = "Zmiany zaczną działać po ponownym uruchomieniu aplikacji.";
+    [ObservableProperty] private string status = MedCompare.Localization.DiagnosticText.Get("Zmiany zaczną działać po ponownym uruchomieniu aplikacji.");
     public string SettingsPath => _store.FilePath;
 
     public SettingsViewModel(IConfiguration configuration, UserSettingsStore store)
@@ -30,12 +30,12 @@ public sealed partial class SettingsViewModel : ObservableObject
         try
         {
             if (!int.TryParse(TimeoutSeconds, out var timeout))
-                throw new ArgumentException("Limit czasu musi być liczbą całkowitą od 30 do 600.");
+                throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Limit czasu musi być liczbą całkowitą od 30 do 600."));
             await _store.SaveAsync(new(Enabled, Endpoint, Model, timeout));
-            Status = "Zapisano ustawienia. Uruchom aplikację ponownie, aby je zastosować.";
+            Status = MedCompare.Localization.DiagnosticText.Get("Zapisano ustawienia. Uruchom aplikację ponownie, aby je zastosować.");
         }
         catch (ArgumentException ex) { Status = ex.Message; }
         catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
-        { Status = "Nie udało się zapisać ustawień. Sprawdź dostęp do pliku i wolne miejsce. Poprzedni zapis nie został celowo usunięty."; }
+        { Status = MedCompare.Localization.DiagnosticText.Get("Nie udało się zapisać ustawień. Sprawdź dostęp do pliku i wolne miejsce. Poprzedni zapis nie został celowo usunięty."); }
     }
 }

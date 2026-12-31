@@ -1,4 +1,5 @@
 using MedCompare.Application.Models.Rag;
+using System.Text.RegularExpressions;
 
 namespace MedCompare.Application.Services.Implementations.Rag;
 
@@ -7,17 +8,19 @@ public static class QueryIntentClassifier
     public static QueryIntent Classify(string query)
     {
         var text = query.ToLowerInvariant();
-        if (Contains(text, "interakc", "interacje", "łączyć", "poląc", "polącz", "razem z")) return QueryIntent.Interaction;
-        if (Contains(text, "przeciwwskaz", "nie stosować", "zakaz")) return QueryIntent.Contraindication;
-        if (Contains(text, "ciąża", "ciaża", "karmien", "laktac", "płodno", "plodno")) return QueryIntent.PregnancyLactation;
-        if (Contains(text, "działani", "dzialani", "skutki uboczne", "niepożądan", "niepozadan")) return QueryIntent.AdverseReaction;
-        if (Contains(text, "dawk", "dawkowan", "ile", "stosować")) return QueryIntent.Posology;
-        if (Contains(text, "nerk", "renal")) return QueryIntent.RenalImpairment;
-        if (Contains(text, "wątrob", "watrob", "hepatic")) return QueryIntent.HepaticImpairment;
-        if (Contains(text, "farmakokin", "metabolizm", "eliminac")) return QueryIntent.Pharmacokinetics;
+        if (Contains(text, "interakc", "interacje", "łączyć", "poląc", "polącz", "razem z", "interact", "combine", "combining", "combination", "taken with", "take together")) return QueryIntent.Interaction;
+        if (Contains(text, "przeciwwskaz", "nie stosować", "zakaz", "contraindic", "do not take", "should not take")) return QueryIntent.Contraindication;
+        if (Contains(text, "ciąż", "ciaz", "karmien", "laktac", "płodno", "plodno", "pregnan", "breastfeed", "lactation", "fertility")) return QueryIntent.PregnancyLactation;
+        if (Contains(text, "działani", "dzialani", "skutki uboczne", "niepożądan", "niepozadan", "adverse", "side effect")) return QueryIntent.AdverseReaction;
+        // "Przedawkowanie" contains "dawk": recognise overdose before the general dose stem.
         if (Contains(text, "przedawk", "overdose")) return QueryIntent.Overdose;
-        if (Contains(text, "substancj", "laktoz", "barwnik", "alerg", "składnik", "skladnik")) return QueryIntent.Excipient;
-        if (Contains(text, "ostrzeż", "ostrzez", "uwaga")) return QueryIntent.Warning;
+        if (Contains(text, "dawk", "dawkowan", "stosować", "dosage", "dose", "dosing", "how much", "how many")
+            || Regex.IsMatch(text, @"\bile\b", RegexOptions.CultureInvariant)) return QueryIntent.Posology;
+        if (Contains(text, "nerk", "nerek", "renal", "kidney")) return QueryIntent.RenalImpairment;
+        if (Contains(text, "wątrob", "watrob", "hepatic", "liver")) return QueryIntent.HepaticImpairment;
+        if (Contains(text, "farmakokin", "metabolizm", "eliminac", "pharmacokinet", "metabolism", "elimination")) return QueryIntent.Pharmacokinetics;
+        if (Contains(text, "substancj", "laktoz", "barwnik", "alerg", "składnik", "skladnik", "excipient", "lactose", "ingredient", "colourant", "colorant")) return QueryIntent.Excipient;
+        if (Contains(text, "ostrzeż", "ostrzez", "uwaga", "warning", "precaution")) return QueryIntent.Warning;
         return QueryIntent.Unknown;
     }
 

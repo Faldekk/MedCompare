@@ -11,8 +11,11 @@ internal static class InteractionEvidencePolicy
         ["ibuprofen"] = ["ibuprofen"],
         ["ketorolac"] = ["ketorolac", "ketorolak"],
         ["diclofenac"] = ["diclofenac", "diklofenak", "diklofenac"],
-        ["amlodipine"] = ["amlodipine", "amlodypin"],
-        ["clarithromycin"] = ["clarithromycin", "klarytromycyn"]
+        ["amlodipine"] = ["amlodipine", "amlodipin", "amlodypin"],
+        ["clarithromycin"] = ["clarithromycin", "klarytromycyn"],
+        // Lexical PL/EN identity only: Dz.U. 2005 nr 72 poz. 642, annex item 203.
+        // This does not equate any salt/formulation with the parent substance.
+        ["warfarin"] = ["warfarin", "warfaryn"]
     };
 
     public static IReadOnlyList<string> SearchAliases(string term)
@@ -45,11 +48,11 @@ internal static class InteractionEvidencePolicy
         var listItem = Regex.IsMatch(text, @"^[-•–]\s*innymi\s+(?:lekami\s+z\s+grupy\s+)?" + nsaid + @"\s*:",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         if (!listItem && (!directOther || !Regex.IsMatch(text, @"jednoczesn|równoczesn|stosowani|podawani|unika", RegexOptions.IgnoreCase))) return null;
-        return "Reguła grupowa ChPL: " + string.Join(" + ", group.Select(e => $"{e.Substance} ({e.AtcCode})")) +
-            " → NLPZ (M01A). Dotyczy stosowania ogólnoustrojowego; potwierdź postać i drogę podania. Nie jest to bezpośrednio opisana para ani automatyczna ocena przeciwwskazania.";
+        return MedCompare.Localization.DiagnosticText.Get("AtcClassEvidenceBasis",
+            string.Join(" + ", group.Select(e => $"{e.Substance} ({e.AtcCode})")));
     }
 
-    private static bool ContainsSubstance(string text, string name)
+    internal static bool ContainsSubstance(string text, string name)
         => (Aliases.TryGetValue(name, out var aliases) ? aliases : new[] { name }).Any(alias =>
             Regex.IsMatch(text, @"(?<!\p{L})" + Regex.Escape(alias) + @"\p{L}{0,6}(?!\p{L})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant));
 }

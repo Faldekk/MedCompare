@@ -18,8 +18,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
     private string _drugNameInput = string.Empty;
     private string _manualSubstanceInput = string.Empty;
-    private string _resultSummaryMessage = "Nie wykonano jeszcze sprawdzenia interakcji.";
-    private string _statusMessage = "Gotowe.";
+    private string _resultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Nie wykonano jeszcze sprawdzenia interakcji.");
+    private string _statusMessage = MedCompare.Presentation.UiLanguage.Current["Gotowe."];
     private string _substanceMatchMessage = string.Empty;
     private bool _isBusy;
 
@@ -107,7 +107,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
     {
         InteractionResults.Clear();
         SelectedInteraction = null;
-        ResultSummaryMessage = "Zmieniono listę substancji. Sprawdź interakcje ponownie.";
+        ResultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Zmieniono listę substancji. Sprawdź interakcje ponownie.");
     }
 
     public ActiveSubstanceItem? SelectedDetectedSubstance
@@ -135,14 +135,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
     internal bool TryAddRegistryMedication(RegistryMedicationResolution resolution)
     {
-        if (!CanWork) { StatusMessage = "Checker jest zajęty. Spróbuj ponownie po zakończeniu operacji."; return false; }
+        if (!CanWork) { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Checker jest zajęty. Spróbuj ponownie po zakończeniu operacji."); return false; }
         if (!resolution.CanTransfer || resolution.Selection is null)
-        { StatusMessage = "Nie dodano niepełnego lub niejednoznacznego składu."; return false; }
+        { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie dodano niepełnego lub niejednoznacznego składu."); return false; }
         var selection = resolution.Selection;
         if (RegistryMedications.Any(item => item.DatasetId != resolution.DatasetId))
-        { StatusMessage = "Zmieniono katalog. Wyczyść przypadek i wybierz produkty ponownie."; return false; }
+        { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Zmieniono katalog. Wyczyść przypadek i wybierz produkty ponownie."); return false; }
         if (RegistryMedications.Any(item => item.Selection?.ProductId == selection.ProductId))
-        { StatusMessage = "Ten produkt jest już dodany. Nie powielono składu."; return false; }
+        { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Ten produkt jest już dodany. Nie powielono składu."); return false; }
         foreach (var substance in selection.Substances)
         {
             if (AcceptedSubstances.Any(item => item.DatabaseId == substance.LocalSubstanceId)) continue;
@@ -152,7 +152,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         }
         RegistryMedications.Add(resolution);
         InvalidateResults();
-        StatusMessage = $"Dodano skład: {selection.ProductName}. Sprawdź interakcje osobnym przyciskiem.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Dodano skład: {0}. Sprawdź interakcje osobnym przyciskiem.", selection.ProductName);
         return true;
     }
 
@@ -173,14 +173,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(DrugNameInput))
         {
-            StatusMessage = "Wpisz nazwę leku.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wpisz nazwę leku.");
             return;
         }
 
         var searchedDrugName = DrugNameInput.Trim();
 
         IsBusy = true;
-        StatusMessage = "Wyszukiwanie w lokalnym słowniku leków…";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wyszukiwanie w lokalnym słowniku leków…");
 
         try
         {
@@ -188,7 +188,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
             if (result is null || result.ActiveSubstances.Count == 0)
             {
-                StatusMessage = "Nie znaleziono leku w lokalnym słowniku. Dodaj substancję czynną ręcznie.";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie znaleziono leku w lokalnym słowniku. Dodaj substancję czynną ręcznie.");
 
                 await SafeAuditAsync("DrugSearched", new
                 {
@@ -207,7 +207,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             }
 
             StatusMessage =
-                $"Lek: {result.DrugName}. Znalezione substancje czynne: {result.ActiveSubstances.Count}.";
+                MedCompare.Localization.DiagnosticText.Get("Lek: {0}. Znalezione substancje czynne: {1}.", result.DrugName, result.ActiveSubstances.Count);
 
             await SafeAuditAsync("DrugSearched", new
             {
@@ -227,7 +227,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Błąd wyszukiwania leku: {ex.Message}. Spróbuj ponownie.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd wyszukiwania leku: {0}. Spróbuj ponownie.", ex.Message);
 
             await SafeAuditAsync("DrugSearchFailed", new
             {
@@ -247,12 +247,12 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         if (string.IsNullOrWhiteSpace(ManualSubstanceInput))
         {
-            StatusMessage = "Wpisz nazwę substancji czynnej.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wpisz nazwę substancji czynnej.");
             return;
         }
 
         IsBusy = true;
-        StatusMessage = "Wyszukiwanie substancji czynnej…";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wyszukiwanie substancji czynnej…");
         SubstanceMatchMessage = string.Empty;
 
         try
@@ -261,7 +261,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
             if (substance is null)
             {
-                StatusMessage = "Nie znaleziono substancji czynnej. Sprawdź nazwę.";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie znaleziono substancji czynnej. Sprawdź nazwę.");
                 return;
             }
 
@@ -271,7 +271,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Błąd dodawania substancji: {ex.Message}. Spróbuj ponownie.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd dodawania substancji: {0}. Spróbuj ponownie.", ex.Message);
         }
         finally
         {
@@ -284,7 +284,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         if (SelectedDetectedSubstance is null)
         {
-            StatusMessage = "Najpierw wybierz wykrytą substancję czynną.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Najpierw wybierz wykrytą substancję czynną.");
             return;
         }
 
@@ -302,7 +302,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         if (DetectedSubstances.Count == 0)
         {
-            StatusMessage = "Brak wykrytych substancji do dodania.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Brak wykrytych substancji do dodania.");
             return;
         }
 
@@ -317,7 +317,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         DetectedSubstances.Clear();
 
-        StatusMessage = $"Substancje do sprawdzenia: {AcceptedSubstances.Count}.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Substancje do sprawdzenia: {0}.", AcceptedSubstances.Count);
     }
 
     private void AddAcceptedSubstance(ActiveSubstanceItem substance)
@@ -330,7 +330,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         if (alreadyExists)
         {
-            StatusMessage = $"Substancja jest już na liście: {substance.Name}.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Substancja jest już na liście: {0}.", substance.Name);
 
             _ = SafeAuditAsync("SubstanceAcceptSkipped", new
             {
@@ -364,7 +364,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             Timestamp = DateTime.Now
         });
 
-        StatusMessage = $"Dodano: {substance.Name}.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Dodano: {0}.", substance.Name);
     }
 
     private void RemoveAcceptedSubstance()
@@ -372,14 +372,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         if (SelectedAcceptedSubstance is null)
         {
-            StatusMessage = "Wybierz substancję do usunięcia.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wybierz substancję do usunięcia.");
             return;
         }
 
         AcceptedSubstances.Remove(SelectedAcceptedSubstance);
         SelectedAcceptedSubstance = null;
 
-        StatusMessage = "Usunięto substancję czynną.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Usunięto substancję czynną.");
     }
 
     private async Task CheckInteractionsAsync()
@@ -393,14 +393,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         if (AcceptedSubstances.Count < 2)
         {
-            ResultSummaryMessage = "Do sprawdzenia interakcji wymagane są co najmniej dwie substancje czynne.";
+            ResultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Do sprawdzenia interakcji wymagane są co najmniej dwie substancje czynne.");
             StatusMessage = ResultSummaryMessage;
             return;
         }
 
         IsBusy = true;
-        StatusMessage = "Sprawdzanie interakcji substancji…";
-        ResultSummaryMessage = "Sprawdzanie interakcji…";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie interakcji substancji…");
+        ResultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie interakcji…");
 
         try
         {
@@ -427,7 +427,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             if (InteractionResults.Count == 0)
             {
                 ResultSummaryMessage =
-                    "Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, że połączenie jest bezpieczne.";
+                    MedCompare.Localization.DiagnosticText.Get("Nie znaleziono znanej interakcji w lokalnej bazie. Brak danych nie oznacza, że połączenie jest bezpieczne.");
             }
             else
             {
@@ -437,7 +437,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
                     .Severity;
 
                 ResultSummaryMessage =
-                    $"Znalezione interakcje: {InteractionResults.Count}. Najwyższe ryzyko: {highestSeverity}.";
+                    MedCompare.Localization.DiagnosticText.Get("Znalezione interakcje: {0}. Najwyższe ryzyko: {1}.", InteractionResults.Count, highestSeverity);
             }
 
             StatusMessage = ResultSummaryMessage;
@@ -445,14 +445,13 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             // A persistence failure must not turn a successful check into a failed check.
             try
             {
-                StatusMessage = "Zapisywanie sprawdzenia w historii…";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("Zapisywanie sprawdzenia w historii…");
                 await _interactionHistoryService.SaveInteractionCheckAsync(accepted, interactions);
-                StatusMessage = ResultSummaryMessage + " Zapisano w historii.";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("HistorySavedSummary", ResultSummaryMessage);
             }
             catch (Exception historyError)
             {
-                StatusMessage = ResultSummaryMessage +
-                    " Nie udało się zapisać historii. Wynik pozostaje dostępny; możesz wyeksportować raport.";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("HistoryFailedSummary", ResultSummaryMessage);
                 await SafeAuditAsync("InteractionHistorySaveFailed", new
                 {
                     Error = historyError.Message,
@@ -482,8 +481,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         {
             InteractionResults.Clear();
             SelectedInteraction = null;
-            ResultSummaryMessage = "Nie udało się sprawdzić interakcji. Wyniki nie są dostępne.";
-            StatusMessage = $"Błąd sprawdzania interakcji: {ex.Message}. Spróbuj ponownie.";
+            ResultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się sprawdzić interakcji. Wyniki nie są dostępne.");
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd sprawdzania interakcji: {0}. Spróbuj ponownie.", ex.Message);
         }
         finally
         {
@@ -507,8 +506,8 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         SelectedAcceptedSubstance = null;
         SelectedInteraction = null;
 
-        ResultSummaryMessage = "Nie wykonano jeszcze sprawdzenia interakcji.";
-        StatusMessage = "Przypadek wyczyszczony.";
+        ResultSummaryMessage = MedCompare.Localization.DiagnosticText.Get("Nie wykonano jeszcze sprawdzenia interakcji.");
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Przypadek wyczyszczony."];
     }
 
     private async Task ExportCurrentReportAsync()
@@ -516,14 +515,14 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!CanWork) return;
         if (AcceptedSubstances.Count == 0)
         {
-            StatusMessage = "Brak substancji do wyeksportowania.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Brak substancji do wyeksportowania."];
             return;
         }
 
         var dialog = new SaveFileDialog
         {
-            Title = "Eksport raportu interakcji",
-            Filter = "Plik tekstowy (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*",
+            Title = MedCompare.Localization.DiagnosticText.Get("Eksport raportu interakcji"),
+            Filter = MedCompare.Localization.DiagnosticText.Get("Plik tekstowy (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*"),
             FileName = $"medcompare-report-{DateTime.Now:yyyyMMdd-HHmm}.txt"
         };
 
@@ -533,10 +532,10 @@ public sealed class InteractionCheckerViewModel : ObservableObject
             if (dialog.ShowDialog() != true) return;
             var report = BuildCurrentReport();
 
-            StatusMessage = "Zapisywanie raportu…";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Zapisywanie raportu…"];
             await File.WriteAllTextAsync(dialog.FileName, report);
 
-            StatusMessage = $"Zapisano raport: {dialog.FileName}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Zapisano raport: {0}", dialog.FileName);
 
             await SafeAuditAsync("ReportExported", new
             {
@@ -554,7 +553,7 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Błąd eksportu raportu: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd eksportu raportu: {0}", ex.Message);
 
             await SafeAuditAsync("ReportExportFailed", new
             {
@@ -580,53 +579,53 @@ public sealed class InteractionCheckerViewModel : ObservableObject
 
         var report = new StringWriter();
 
-        report.WriteLine("MedCompare Interaction Report");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("MedCompare Interaction Report"));
         report.WriteLine("=============================");
         report.WriteLine();
-        report.WriteLine($"Generated at: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-        report.WriteLine($"Highest severity: {highestSeverity}");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Generated at: {0:yyyy-MM-dd HH:mm:ss}", DateTime.Now));
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Highest severity: {0}", highestSeverity));
         report.WriteLine();
 
-        report.WriteLine("Accepted active substances:");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Accepted active substances:"));
         report.WriteLine("---------------------------");
 
         foreach (var substance in AcceptedSubstances)
         {
             report.WriteLine($"- {substance.Name}");
-            report.WriteLine($"  Database ID: {substance.DatabaseId}");
-            report.WriteLine($"  DDInter ID: {substance.DDInterId}");
-            report.WriteLine($"  Source: {substance.Source}");
+            report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  Database ID: {0}", substance.DatabaseId));
+            report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  DDInter ID: {0}", substance.DDInterId));
+            report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  Source: {0}", substance.Source));
         }
 
         report.WriteLine();
 
-        report.WriteLine("Detected interactions:");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Detected interactions:"));
         report.WriteLine("----------------------");
 
         if (InteractionResults.Count == 0)
         {
             report.WriteLine(ResultSummaryMessage);
-            report.WriteLine("Missing interaction data does not mean that the combination is safe.");
+            report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Missing interaction data does not mean that the combination is safe."));
         }
         else
         {
             foreach (var interaction in InteractionResults)
             {
                 report.WriteLine($"- {interaction.SubstanceA} + {interaction.SubstanceB}");
-                report.WriteLine($"  Severity: {interaction.Severity}");
-                report.WriteLine($"  Message: {interaction.Message}");
-                report.WriteLine($"  Source: {interaction.Source}");
+                report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  Severity: {0}", interaction.Severity));
+                report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  Message: {0}", interaction.Message));
+                report.WriteLine(MedCompare.Localization.DiagnosticText.Get("  Source: {0}", interaction.Source));
                 report.WriteLine();
             }
         }
 
         report.WriteLine();
-        report.WriteLine("Medical disclaimer:");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Medical disclaimer:"));
         report.WriteLine("-------------------");
-        report.WriteLine("This application is an educational clinical decision-support prototype.");
-        report.WriteLine("It does not replace physician or pharmacist judgment.");
-        report.WriteLine("Missing interaction data does not mean that a combination is safe.");
-        report.WriteLine("Every result must be clinically verified by qualified medical personnel.");
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("This application is an educational clinical decision-support prototype."));
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("It does not replace physician or pharmacist judgment."));
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Missing interaction data does not mean that a combination is safe."));
+        report.WriteLine(MedCompare.Localization.DiagnosticText.Get("Every result must be clinically verified by qualified medical personnel."));
 
         return report.ToString();
     }
@@ -636,14 +635,12 @@ public sealed class InteractionCheckerViewModel : ObservableObject
         if (!substance.RequiresDisambiguation) return false;
         var reason = substance.MatchStatus switch
         {
-            SubstanceMatchStatus.ConflictingUpstreamIds => "rekordy o tej nazwie mają różne identyfikatory DDInter",
-            SubstanceMatchStatus.MissingUpstreamId => "wśród rekordów o tej nazwie brakuje identyfikatora DDInter potrzebnego do potwierdzenia tożsamości",
-            SubstanceMatchStatus.InvalidUpstreamId => "identyfikator DDInter wśród rekordów o tej nazwie ma nieprawidłowy format",
-            _ => "ten sam klucz wyszukiwania wskazuje różne nazwy substancji"
+            SubstanceMatchStatus.ConflictingUpstreamIds => MedCompare.Localization.DiagnosticText.Get("rekordy o tej nazwie mają różne identyfikatory DDInter"),
+            SubstanceMatchStatus.MissingUpstreamId => MedCompare.Localization.DiagnosticText.Get("wśród rekordów o tej nazwie brakuje identyfikatora DDInter potrzebnego do potwierdzenia tożsamości"),
+            SubstanceMatchStatus.InvalidUpstreamId => MedCompare.Localization.DiagnosticText.Get("identyfikator DDInter wśród rekordów o tej nazwie ma nieprawidłowy format"),
+            _ => MedCompare.Localization.DiagnosticText.Get("ten sam klucz wyszukiwania wskazuje różne nazwy substancji")
         };
-        SubstanceMatchMessage = $"Nie można jednoznacznie dopasować substancji „{substance.Name}”: {reason}. " +
-            "Nie wybieramy rekordu automatycznie. Wyszukaj konkretny preparat i wybierz wykrytą substancję z lokalnym ID albo zweryfikuj dane źródłowe. " +
-            "Brak dopasowania nie oznacza braku interakcji ani bezpieczeństwa połączenia.";
+        SubstanceMatchMessage = MedCompare.Localization.DiagnosticText.Get("AmbiguousSubstanceSummary", substance.Name, reason);
         InteractionResults.Clear();
         SelectedInteraction = null;
         ResultSummaryMessage = SubstanceMatchMessage;

@@ -30,7 +30,7 @@ public class SqliteConnectionFactory
     public SqliteConnectionFactory(IConfiguration configuration)
     {
         var rawConnectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? throw new InvalidOperationException("Missing DefaultConnection connection string.");
+            ?? throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Missing DefaultConnection connection string."));
 
         var builder = new SqliteConnectionStringBuilder(rawConnectionString);
 
@@ -50,9 +50,9 @@ public class SqliteConnectionFactory
                 if (!File.Exists(bundledDatabasePath))
                 {
                     throw new FileNotFoundException(
-                        $"Brakuje bazy startowej:\n{bundledDatabasePath}\n\n" +
-                        "Rozpakuj ponownie kompletną paczkę aplikacji, razem z katalogiem data i plikiem medcompare.db. " +
-                        "Nie twórz pustego pliku bazy.", bundledDatabasePath);
+                        MedCompare.Localization.DiagnosticText.Get("Brakuje bazy startowej:\n{0}\n\n", bundledDatabasePath) +
+                        MedCompare.Localization.DiagnosticText.Get("Rozpakuj ponownie kompletną paczkę aplikacji, razem z katalogiem data i plikiem medcompare.db. ") +
+                        MedCompare.Localization.DiagnosticText.Get("Nie twórz pustego pliku bazy."), bundledDatabasePath);
                 }
 
                 Directory.CreateDirectory(localDatabaseDirectory);
@@ -69,8 +69,8 @@ public class SqliteConnectionFactory
         if (string.IsNullOrWhiteSpace(builder.DataSource) || !File.Exists(builder.DataSource))
         {
             throw new FileNotFoundException(
-                $"Brakuje bazy danych:\n{builder.DataSource}\n\n" +
-                "Przywróć bazę z kopii zapasowej lub popraw ścieżkę DefaultConnection w appsettings.json. " +
+                MedCompare.Localization.DiagnosticText.Get("Brakuje bazy danych:\n{0}\n\n", builder.DataSource) +
+                MedCompare.Localization.DiagnosticText.Get("Przywróć bazę z kopii zapasowej lub popraw ścieżkę DefaultConnection w appsettings.json. ") +
                 "Nie twórz pustego pliku bazy.",
                 builder.DataSource);
         }

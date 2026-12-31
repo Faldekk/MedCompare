@@ -28,7 +28,7 @@ public sealed class KnowledgeBaseIngestionService : IKnowledgeBaseIngestionServi
     {
         if (document.Sections.Count == 0)
         {
-            throw new InvalidOperationException("Cannot ingest ChPL document without parsed sections.");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Cannot ingest ChPL document without parsed sections."));
         }
 
         var now = DateTime.UtcNow;
@@ -66,7 +66,7 @@ public sealed class KnowledgeBaseIngestionService : IKnowledgeBaseIngestionServi
 
         if (sectionRecords.Count == 0)
         {
-            throw new InvalidOperationException("Cannot ingest ChPL document without non-empty parsed sections.");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Cannot ingest ChPL document without non-empty parsed sections."));
         }
 
         return await _ingestionRepository.IngestAsync(documentRecord, sectionRecords, cancellationToken);

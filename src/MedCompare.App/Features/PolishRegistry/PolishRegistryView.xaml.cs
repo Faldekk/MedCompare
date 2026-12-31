@@ -36,8 +36,8 @@ public partial class PolishRegistryView : UserControl
         if (viewModel is null)
         {
             MessageBox.Show(
-                "Nie udało się zainicjować wyszukiwarki Polish Registry.",
-                "Błąd konfiguracji widoku",
+                MedCompare.Localization.DiagnosticText.Get("Nie udało się zainicjować wyszukiwarki Polish Registry."),
+                MedCompare.Localization.DiagnosticText.Get("Błąd konfiguracji widoku"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             return;

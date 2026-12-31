@@ -12,7 +12,7 @@ public partial class SqliteDatabaseStatusRepository
         var result = new DatabaseStatusResult
         {
             DatabasePath = path, DataDirectory = Path.GetDirectoryName(path)!, DatabaseBytes = new FileInfo(path).Length,
-            ManifestStatus = "Brak zweryfikowanego manifestu powiązanego z tą bazą. Etykiety poniżej pochodzą z rekordów; nie potwierdzają wydania ani praw do redystrybucji."
+            ManifestStatus = MedCompare.Localization.DiagnosticText.Get("Brak zweryfikowanego manifestu powiązanego z tą bazą. Etykiety poniżej pochodzą z rekordów; nie potwierdzają wydania ani praw do redystrybucji.")
         };
         // Status never creates a database, migrates it or changes journal mode.
         await using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
@@ -40,14 +40,14 @@ public partial class SqliteDatabaseStatusRepository
             }
             async Task<string> Labels(string column)
             {
-                if (!columns.Contains(column)) return "Nie zapisano";
+                if (!columns.Contains(column)) return MedCompare.Localization.DiagnosticText.Get("Nie zapisano");
                 await using var command = connection.CreateCommand();
                 // Identifiers come exclusively from the hard-coded table/column lists.
                 command.CommandText = $"SELECT \"{column}\",count(*) FROM \"{table}\" GROUP BY \"{column}\" ORDER BY count(*) DESC,\"{column}\" LIMIT 8";
                 var labels = new List<string>();
                 await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-                while (await reader.ReadAsync(cancellationToken)) labels.Add($"{(reader.IsDBNull(0) ? "(brak)" : reader.GetValue(0).ToString())}: {reader.GetInt64(1):N0}");
-                return labels.Count == 0 ? "Brak rekordów" : string.Join("; ", labels);
+                while (await reader.ReadAsync(cancellationToken)) labels.Add($"{(reader.IsDBNull(0) ? MedCompare.Localization.DiagnosticText.Get("(brak)") : reader.GetValue(0).ToString())}: {reader.GetInt64(1):N0}");
+                return labels.Count == 0 ? MedCompare.Localization.DiagnosticText.Get("Brak rekordów") : string.Join("; ", labels);
             }
             item.Sources = await Labels("source");
             item.Versions = await Labels("source_version");
@@ -57,7 +57,7 @@ public partial class SqliteDatabaseStatusRepository
                 dates.CommandText = $"SELECT min(imported_at),max(imported_at) FROM \"{table}\"";
                 await using var reader = await dates.ExecuteReaderAsync(cancellationToken);
                 if (await reader.ReadAsync(cancellationToken) && !reader.IsDBNull(0))
-                    item.ImportRange = $"{reader.GetValue(0)} → {reader.GetValue(1)} (surowy zakres leksykograficzny; nie data publikacji)";
+                    item.ImportRange = MedCompare.Localization.DiagnosticText.Get("{0} → {1} (surowy zakres leksykograficzny; nie data publikacji)", reader.GetValue(0), reader.GetValue(1));
             }
         }
         long Count(string table) => result.Tables.First(t => t.Table == table).Rows ?? 0;

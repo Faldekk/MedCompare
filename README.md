@@ -6,6 +6,8 @@ Built as an educational C#/.NET project, not a clinically validated decision-sup
 
 [Disclaimer / Ograniczenia](DISCLAIMER.md) · [Security / Bezpieczeństwo](SECURITY.md) · [Data rights review / Prawa do danych](docs/data/DATA_PROVENANCE.md)
 
+Optional offline scanned-PDF fallback / Opcjonalny lokalny OCR skanów PDF: [setup and limitations / konfiguracja i ograniczenia](docs/guides/OFFLINE_OCR.md). Requires local Poppler and Tesseract with PL/EN models; no automatic corpus reimport or approval.
+
 **Language / Język:** [English](#english) · [Polski](#polski)
 
 ---
@@ -16,13 +18,15 @@ Built as an educational C#/.NET project, not a clinically validated decision-sup
 
 - **Interaction Checker:** active-substance lookup, known interaction severity, case history and audit. DDInter results remain separate from model output.
 - **Polish Drug Registry:** autocomplete, registry details and document links. Full-composition preview and explicit confirmation can transfer a resolved product into Interaction Checker. Ambiguous/unmapped components block transfer; confirmation rechecks catalog identity. Interaction checks still require a separate click.
+- **Salt/hydrate preview:** [separate chemical-form relationships](docs/guides/RPL_CHEMICAL_FORMS.md), not ordinary aliases. On an isolated enriched copy, 22 names / 1,339 complete product previews require a dedicated acknowledgement and fresh fingerprint check before Checker handoff. Form, parent and source remain visible; no clinical equivalence or dosage claim.
 - **ICD Looker:** lookup against an imported local code dataset.
+- **PL/EN desktop UI:** language selection in Settings covers screens, dialogs and dynamic diagnostics. Existing status messages and application-owned RAG headings update without repeating database/model operations. ICD data language is independent; documents, quotations, source identifiers and model prose are not automatically translated. [Localization architecture](docs/architecture/LOCALIZATION.md).
 - **ChPL Navigator:** document text extraction, section/chunk ingestion and product context.
 - **Evidence Assistant:** FTS5 plus local embeddings, medication-name suggestions and optional Ollama generation.
 - **Cited summaries:** at most two complete source passages selected by the model, with local references such as [1], [2]. The source list below includes product, section, review status, verbatim quote and a document URL when available.
 - **Local operations:** settings, SQLite backup/restore and [Database Status](docs/development/DATABASE_STATUS.md): resolved path, twelve table counts, observed provenance labels and strictly offline vector-cache diagnostics. Import dates are not upstream release dates; cache coverage does not verify the currently installed model digest.
 
-Summaries are **extractive**, not unchecked medical paraphrases. They preserve complete source passages rather than trimming conditions to fit a short answer. Technical chunk IDs remain in a separate retrieved-fragment table. Unknown or unsupported medication pairs ask for clarification instead of implying safety. Working `needs_review` evidence requires explicit opt-in and remains visibly labelled.
+Summaries are **extractive**, not unchecked medical paraphrases. They preserve complete source passages rather than trimming conditions to fit a short answer. Technical chunk IDs remain in a separate retrieved-fragment table. Unknown or unsupported medication pairs ask for clarification instead of implying safety. `needs_review` evidence is included by default without manual chunk approval and remains visibly labelled; rejected evidence is excluded and citations are validated. An explicit `Rag:AllowNeedsReview=false` configuration opts into the stricter review-only mode.
 
 ### Architecture and names
 
@@ -31,13 +35,14 @@ Summaries are **extractive**, not unchecked medical paraphrases. They preserve c
 The stack is **.NET 10, WPF, MVVM, SQLite/FTS5 and local Ollama**. SQLite is the current application database; PostgreSQL belongs to the project's history and is not a supported runtime provider in the present code.
 
 ```text
-MedCompare.sln                         One solution, six projects
+MedCompare.sln                         One solution, seven projects
 src/
   MedCompare.App/                       Windows WPF client
   MedCompare.Core/                      Models, contracts and RAG services
   MedCompare.Sqlite/                    SQLite adapters and database/*.sql
   MedCompare.Host/                      Read-only HTTP API for a separate snapshot
 tools/MedCompare.Snapshot/              Consistent standalone snapshot exporter
+tools/MedCompare.Launcher/              VS Code / Explorer copy launcher (.NET, no PowerShell policy changes)
 tests/MedCompare.Tests/                 Deterministic and opt-in operational tests
 scripts/                               Launcher, build and verification scripts
 deploy/docker/                         Dockerfile and Compose files
@@ -51,7 +56,7 @@ docs/plans/, checkpoints/              Roadmaps and historical agent notes
 
 WPF remains a Windows process. Docker exposes a **separate read-only snapshot API**, not the WPF window or the full desktop RAG workflow. The desktop retains ownership of its own database writes. Do not mount its active database into an independent writer.
 
-Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **301 passed, 14 operational tests skipped**, with no build warnings/errors. These checks do not replace a current Docker build, Scout scan or visual desktop smoke test.
+Five offline [API contract tests](docs/architecture/BACKEND.md) exercise production routes through an in-memory transport and synthetic SQLite copies. The latest local Release regression has **384 passed / 0 failed**, with operational/live tests explicitly excluded, an earlier **48-test localization/retrieval subset repeated twice** and **5 Python vocabulary tests passed**. Build: no warnings/errors. [Verification scope and separate-copy RAG checks](docs/development/REGRESSION_AND_RAG.md). These checks do not replace a current Docker build, Scout scan, clinical review or visual desktop smoke test.
 
 **Ingredient mapping is incomplete:** a full audit found 83 of 22,785 RPL products fully resolvable in the baseline snapshot. The [ChEBI 258 exact-identity import](docs/guides/RPL_CHEBI_MAPPING.md) added 355 names / 691 alias rows on a **new copy**, increasing fully resolved products to 4,709, with 1,594 partial. The original source remains an unchanged backup; the active desktop profile was not replaced. Unreviewed, ambiguous and unsupported names remain explicit. Ingredient-identity coverage is separate from document/vector coverage. ChEBI attribution: EMBL-EBI, release 258, CC BY 4.0; [source metadata](docs/data/datasets/chebi-258.manifest.json).
 
@@ -133,13 +138,17 @@ Remaining work includes upstream artifact/import-chain evidence and rights clear
 
 ## Polski
 
+**Sole i hydraty:** [osobny podgląd postaci i powiązania z DDInter](docs/guides/RPL_CHEMICAL_FORMS.md), bez zwykłych aliasów. Na wzbogaconej kopii 22 nazwy / 1339 kompletnych produktów wymagają zaznaczenia potwierdzenia i ponownej kontroli fingerprintu przed przekazaniem do Checkera. Postać, rodzic i źródło pozostają widoczne. Nie oznacza to równoważności klinicznej ani dawki; aktywna baza nie jest automatycznie zmieniana.
+
 MedCompare to edukacyjny prototyp aplikacji Windows WPF na .NET 10. Umożliwia lokalne przeglądanie leków, RPL, kodów ICD, znanych interakcji i dokumentów ChPL. SQLite jest aktualną bazą aplikacji; PostgreSQL nie jest obecnie obsługiwanym trybem uruchomienia.
+
+**Interfejs PL/EN:** przełącznik w Ustawieniach obejmuje ekrany, dialogi i dynamiczne komunikaty diagnostyczne. Statusy oraz nagłówki odpowiedzi RAG odświeżają się bez ponawiania operacji bazy/modelu. Język danych ICD wybiera się osobno. Dokumenty, cytaty, identyfikatory źródeł i tekst modelu pozostają w języku oryginału. [Architektura lokalizacji](docs/architecture/LOCALIZATION.md).
 
 Do kompilacji wymagane jest stabilne **SDK .NET 10**. `global.json` obsługuje ignorowane `.dotnet/` i SDK hosta. Stary katalog `DrugCompare/` usunięto: kod jest w `src/`, skrypty w `scripts/`, Docker w `deploy/docker/`, a dokumentacja w `docs/`. Plany i notatki agentów są osobno w `docs/plans/` i `docs/checkpoints/`; lokalne dane, konfiguracja i archiwum pozostałości są w ignorowanym `.local/`. Nie zmieniono aktywnego profilu aplikacji.
 
-Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymalnie dwa kompletne fragmenty do krótkiego podsumowania z odnośnikami [1], [2]. Niżej znajdują się cytowane źródła z sekcją, statusem i linkiem. To podsumowanie ekstrakcyjne, nie swobodna interpretacja medyczna. DDInter pozostaje w osobnym panelu. Źródła `needs_review` wymagają jawnego trybu roboczego i zachowują ostrzeżenie.
+Evidence Assistant łączy FTS5 z lokalnymi embeddingami. Model wybiera maksymalnie dwa kompletne fragmenty do krótkiego podsumowania z odnośnikami [1], [2]. Niżej znajdują się cytowane źródła z sekcją, statusem i linkiem. To podsumowanie ekstrakcyjne, nie swobodna interpretacja medyczna. DDInter pozostaje w osobnym panelu. Źródła `needs_review` są domyślnie używane bez ręcznego zatwierdzania chunków; status i ostrzeżenie pozostają widoczne. `rejected` nadal są wykluczone, cytowania weryfikowane.
 
-**Nazwy:** MedCompare to repozytorium, solution, projekty, namespace i UI; klient to `MedCompare.App.exe`. ClinicDaddy pozostało w ścieżce profilu i zmiennych zgodności. Jedno [MedCompare.sln](MedCompare.sln) zawiera sześć projektów.
+**Nazwy:** MedCompare to repozytorium, solution, projekty, namespace i UI; klient to `MedCompare.App.exe`. ClinicDaddy pozostało w ścieżce profilu i zmiennych zgodności. Jedno [MedCompare.sln](MedCompare.sln) zawiera siedem projektów.
 
 **Mapowanie składu jest niekompletne:** cały katalog obejmuje 22 785 produktów. Po ChEBI i URPL/FDA kolejna **nowa kopia** z [PubChem/FDA](docs/guides/RPL_PUBCHEM_MAPPING.md) zyskała **183 nazwy / 353 aliasy**. Pełne rozpoznanie wzrosło z 6983 do **8695 produktów** (+1712); częściowe wynosi 1707. Zostało **3747 nazw składników**. Dokładne synonimy, globalne wyszukanie pełnej nazwy i pełny InChIKey muszą być zgodne; kwalifikowane postacie i wcześniejsze konflikty pozostają zablokowane. Bez OCR, modelu ani przebudowy wektorów. Integralność, FK i niezmienność backupu sprawdzone; aktywny profil bez zmian. Pokrycie substancji nie jest pokryciem dokumentów/wektorów ani walidacją kliniczną. Licencje poszczególnych źródeł nie uprawniają automatycznie do dystrybucji całej bazy.
 
@@ -155,7 +164,7 @@ Sprawdzono cztery lokalne CSV i zapisano ich [SHA-256 oraz liczniki](docs/data/d
 
 Program nie wykonuje indywidualnej oceny dawki, wieku, niewydolności nerek/wątroby ani pełnej analizy żywności i suplementów. Nie ma OCR. Brak wyniku nie oznacza bezpieczeństwa, severity nie jest automatycznie przeciwwskazaniem, a cytat nie jest walidacją kliniczną. Nie wpisuj danych pacjentów. [DISCLAIMER.md](DISCLAIMER.md) opisuje ograniczenia; [SECURITY.md](SECURITY.md) — granice systemu i zgłaszanie. Prywatne raportowanie GitHub było wyłączone podczas sprawdzenia; nie publikuj szczegółów podatności ani baz w issues. Nie zmieniano ustawień repozytorium.
 
-[Stan bazy](docs/development/DATABASE_STATUS.md) pokazuje rozstrzygniętą ścieżkę, 12 liczników tabel, etykiety pochodzenia i diagnostykę lokalnego indeksu bez Ollama. Brak tabeli nie jest zerem, data importu nie jest datą publikacji, a cache innej kopii nie jest pokryciem tej bazy. Nowa lokalna regresja: 198 zaliczonych, 12 operacyjnych pominiętych; hashe sprawdzonej kopii bazy i indeksu bez zmian.
+[Stan bazy](docs/development/DATABASE_STATUS.md) pokazuje rozstrzygniętą ścieżkę, 12 liczników tabel, etykiety pochodzenia i diagnostykę lokalnego indeksu bez Ollama. Brak tabeli nie jest zerem, data importu nie jest datą publikacji, a cache innej kopii nie jest pokryciem tej bazy. Historyczny odbiór tego modułu: 198 zaliczonych, 12 operacyjnych pominiętych; hashe sprawdzonej kopii bazy i indeksu bez zmian. Najnowsza [regresja offline](docs/development/REGRESSION_AND_RAG.md): **384/384**, wcześniejsze dwie powtórki zestawu **48/48** i Python **5/5**, build bez ostrzeżeń/błędów. Rzeczywiste próby Ollama są oddzielne od testów offline i odbywają się wyłącznie na kopiach.
 
 [Pierwszy hosted CI Windows/.NET 10](https://github.com/Faldekk/MedCompare/actions/runs/52165098144) dla `39bd1a1` przeszedł: **172 zaliczone, 12 operacyjnych pominiętych, build 0 błędów/ostrzeżeń**. Wcześniejszy audyt kopii: 627 553 unikalne pary lokalnych ID; równoważne ID DDInter są rozpoznawane bez scalania bazy, a 65 nazw z myślnikami przeszło próby. To historyczne wyniki konkretnej kopii, nie nowy audyt aktywnych danych ani walidacja kliniczna. W P0.3 nie otwierano baz, nie uruchamiano Ollama i nie pakowano aplikacji. [Schemat](docs/data/SCHEMA.md) · [architektura](docs/architecture/IMPLEMENTATION.md) · [plan](docs/plans/FINISHING_PLAN.md).
 

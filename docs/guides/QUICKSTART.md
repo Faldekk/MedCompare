@@ -2,6 +2,18 @@
 
 ## Polski
 
+### VS Code i dwuklik w Eksploratorze
+
+- `Start-MedCompare.cmd` w katalogu repo uruchamia kopię WPF.
+- `Start-Backend.cmd` uruchamia API Docker na kopii read-only.
+- W VS Code: **Terminal → Run Task** i zadania `MedCompare: ...`; **Ctrl+Shift+B** uruchamia WPF. Zadania „przebuduj i uruchom” wykonują build jawnie.
+
+Oba wejścia używają małego projektu `tools/MedCompare.Launcher` (.NET 10), **nie PowerShell**. Nie wymagają zmiany ExecutionPolicy ani obchodzenia zabezpieczeń. W repozytorium potrzebny jest SDK .NET 10 (launcher jest kompilowany przez `dotnet run`). Zwykły start backendu nie pobiera obrazów ani modeli.
+
+Jedna lokalna konfiguracja: `.local/launch.json` (ignorowana w Git). Przykład: [launch.example.json](../../scripts/launch.example.json). Ścieżki mogą być względne wobec repo. `DesktopProfile` zawiera `data/medcompare.db`, `DesktopBuild` wskazuje build WPF, `BackendSnapshot` to **osobny wyeksportowany plik**, nie działająca baza WPF. Brak danych powoduje czytelny błąd, nie utworzenie pustej bazy. Launcher odrzuca aktywny domyślny profil, junctiony i backendową kopię z WAL/SHM. Nie startuje drugiej instancji WPF, gdy MedCompare już działa; zamknij okno przed zmianą profilu/przebudową.
+
+Po zmianie nazw projektów lub przeniesieniu folderów użyj zadania **przebuduj i uruchom Docker backend**. Stary kontener może nadal pamiętać nieistniejącą ścieżkę mounta i dawny entrypoint; sam przycisk Start w Docker Desktop tego nie zmienia.
+
 W Visual Studio otwieraj [MedCompare.sln](../../MedCompare.sln). Wszystkie polecenia wykonuj z katalogu repozytorium, nie z `docs/`. Launcher: `scripts/Start-ClinicDaddy.ps1`; Compose: `deploy/docker/`.
 
 Przykłady można uruchamiać poleceniem `pwsh -File` w PowerShell 7 zamiast `powershell -File`. Nie zmieniaj polityki wykonywania skryptów; launcher jej nie obchodzi.

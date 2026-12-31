@@ -13,4 +13,8 @@ public sealed class IcdCodeItem
     public string Chapter { get; set; } = string.Empty;
 
     public string? ParentCode { get; set; }
+    public string Language { get; set; } = "legacy";
+    public string? Release { get; set; }
+    public bool IsPrerelease { get; set; }
+    public string EditionLabel => $"{Language.ToUpperInvariant()} · {Release ?? "legacy"}{(IsPrerelease ? " · PRERELEASE" : "")}";
 }

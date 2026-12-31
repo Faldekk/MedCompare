@@ -11,7 +11,19 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
 {
     private static readonly HashSet<string> StopWords = new(StringComparer.OrdinalIgnoreCase)
     { "jakie", "jaki", "jaka", "jak", "czy", "są", "sa", "jest", "dla", "dotyczą", "dotycza", "dotyczy", "stosowania", "leku", "lek", "ten", "tego", "można", "mozna", "ma",
-      "posiada", "posiadają", "posiadaja", "występują", "wystepuja", "lekowe", "lekowych", "lekami" };
+      "posiada", "posiadają", "posiadaja", "występują", "wystepuja", "lekowe", "lekowych", "lekami",
+      "what", "which", "how", "does", "do", "can", "could", "would", "should", "is", "are", "the", "an", "of", "for", "with", "when",
+      "this", "that", "medicine", "medicines", "drug", "drugs", "have", "has", "its", "and", "be", "taken", "take", "use" };
+    // Controlled topic vocabulary only. Product/substance names and stored documents are never translated.
+    private static readonly Dictionary<string, string[]> TopicPrefixes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["interaction"] = ["interakc", "interact"], ["interactions"] = ["interakc", "interact"],
+        ["contraindication"] = ["przeciwwskaz", "contraindic"], ["contraindications"] = ["przeciwwskaz", "contraindic"],
+        ["warning"] = ["ostrzeż", "ostrzez", "warning"], ["warnings"] = ["ostrzeż", "ostrzez", "warning"],
+        ["precaution"] = ["ostroż", "ostroz", "precaution"], ["precautions"] = ["ostroż", "ostroz", "precaution"],
+        ["dose"] = ["dawk", "dose"], ["dosage"] = ["dawk", "dosage"], ["dosing"] = ["dawk", "dosing"],
+        ["overdose"] = ["przedawk", "overdose"]
+    };
     private static readonly string[] MedicalPrefixes =
         ["ostrzeż", "ostrzez", "przeciwwskaz", "interakc", "dawk", "niewydoln", "wątrob", "watrob", "ciężk", "ciezk"];
     private readonly SqliteConnectionFactory _connectionFactory;
@@ -184,6 +196,8 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(term =>
             {
+                if (TopicPrefixes.TryGetValue(term, out var topic))
+                    return "(" + string.Join(" OR ", topic.Select(prefix => $"\"{prefix}\"*")) + ")";
                 var aliases = InteractionEvidencePolicy.SearchAliases(term);
                 if (aliases.Count > 0)
                     return "(" + string.Join(" OR ", aliases.Select(alias => $"\"{alias}\"*")) + ")";

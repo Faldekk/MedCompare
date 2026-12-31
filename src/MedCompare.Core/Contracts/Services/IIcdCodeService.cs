@@ -4,6 +4,9 @@ namespace MedCompare.Application.Services.Contracts;
 
 public interface IIcdCodeService
 {
+    Task<List<IcdCodeItem>> SearchLocalizedAsync(string query,string? chapterFilter,string language,int limit=100)
+        => SearchCodesAsync(query,chapterFilter,limit);
+    Task<List<string>> GetLocalizedCategoriesAsync(string language) => GetCategoriesAsync();
     Task<List<IcdCodeItem>> SearchAsync(
         string query,
         string? chapterFilter,

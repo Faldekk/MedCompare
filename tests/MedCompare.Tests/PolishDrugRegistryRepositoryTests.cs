@@ -114,12 +114,15 @@ public sealed class PolishDrugRegistryRepositoryTests
             var retriever = new SqliteFtsRagRetriever(CreateConnectionFactory(databasePath));
             var interaction = await retriever.RetrieveAsync("interakcje", new RagRetrievalOptions());
             var question = await retriever.RetrieveAsync("Jakie interakcje dotyczą stosowania Test?", new RagRetrievalOptions());
-            var hidden = await retriever.RetrieveAsync("ukryty", new RagRetrievalOptions());
+            var hidden = await retriever.RetrieveAsync("ukryty", new RagRetrievalOptions { IncludeNeedsReview = false });
+            var workingDefault = await retriever.RetrieveAsync("ukryty", new RagRetrievalOptions());
 
             Assert.AreEqual(2, interaction.Count);
             Assert.AreEqual(2, question.Count, "Natural-language filler and punctuation must not hide matching evidence.");
             Assert.AreEqual("4.5", interaction[0].SectionNumber);
             Assert.AreEqual(0, hidden.Count);
+            Assert.AreEqual(1, workingDefault.Count, "The working policy includes needs_review by default without changing its status.");
+            Assert.AreEqual("needs_review", workingDefault[0].ReviewStatus);
         }
         finally
         {
@@ -500,7 +503,10 @@ public sealed class PolishDrugRegistryRepositoryTests
             Assert.AreEqual(1, results.Count);
             Assert.AreEqual("APAP Forte", results[0].ProductName);
             Assert.AreEqual("needs_review", results[0].ReviewStatus);
-            Assert.AreEqual(0, (await retriever.RetrieveAsync(query, new RagRetrievalOptions())).Count);
+            Assert.AreEqual(1, (await retriever.RetrieveAsync(query, new RagRetrievalOptions())).Count,
+                "The default working policy includes the matching needs_review source.");
+            Assert.AreEqual(0, (await retriever.RetrieveAsync(query, new RagRetrievalOptions { IncludeNeedsReview = false })).Count,
+                "Strict review mode must still exclude needs_review without matching a different product.");
             Assert.AreEqual(QueryIntent.Interaction, QueryIntentClassifier.Classify(query));
         }
         finally { SqliteConnection.ClearAllPools(); if (File.Exists(path)) File.Delete(path); }

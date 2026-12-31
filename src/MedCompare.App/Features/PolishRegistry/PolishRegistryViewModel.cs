@@ -18,7 +18,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     private string searchText = string.Empty;
 
     public ObservableCollection<string> SearchSuggestions { get; } = [];
-    [ObservableProperty] private string suggestionStatus = "Wpisz co najmniej 2 znaki — podpowiedzi pochodzą z RPL.";
+    [ObservableProperty] private string suggestionStatus = MedCompare.Localization.DiagnosticText.Get("Wpisz co najmniej 2 znaki — podpowiedzi pochodzą z RPL.");
     private CancellationTokenSource? _suggestionCancellation;
     private bool _choosingSuggestion;
 
@@ -44,10 +44,10 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
                 .Where(name => !string.IsNullOrWhiteSpace(name) && name.Contains(value.Trim(), StringComparison.OrdinalIgnoreCase))
                 .Distinct(StringComparer.OrdinalIgnoreCase).Take(8);
             foreach (var name in names) SearchSuggestions.Add(name!);
-            SuggestionStatus = SearchSuggestions.Count == 0 ? "Brak podpowiedzi RPL. Spróbuj innego fragmentu nazwy." : "Wybierz produkt lub substancję z RPL, aby wyszukać.";
+            SuggestionStatus = SearchSuggestions.Count == 0 ? MedCompare.Localization.DiagnosticText.Get("Brak podpowiedzi RPL. Spróbuj innego fragmentu nazwy.") : MedCompare.Localization.DiagnosticText.Get("Wybierz produkt lub substancję z RPL, aby wyszukać.");
         }
         catch (OperationCanceledException) { }
-        catch (Exception) { if (!token.IsCancellationRequested) SuggestionStatus = "Nie udało się pobrać podpowiedzi RPL. Możesz wyszukać ręcznie."; }
+        catch (Exception) { if (!token.IsCancellationRequested) SuggestionStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się pobrać podpowiedzi RPL. Możesz wyszukać ręcznie."); }
     }
 
     [RelayCommand(CanExecute = nameof(CanWork))]
@@ -64,7 +64,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     private PolishDrugRegistryItem? selectedResult;
 
     [ObservableProperty]
-    private string statusMessage = "Gotowe.";
+    private string statusMessage = MedCompare.Presentation.UiLanguage.Current["Gotowe."];
 
     [ObservableProperty]
     private bool isBusy;
@@ -86,7 +86,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(url))
         {
-            StatusMessage = "Brak dostępnego linku.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Brak dostępnego linku.");
 
             return;
         }
@@ -97,7 +97,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się otworzyć linku: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się otworzyć linku: {0}", ex.Message);
         }
     }
 
@@ -139,12 +139,12 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
     {
         if (SelectedResult is null)
         {
-            StatusMessage = "Najpierw wybierz produkt z wyników.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Najpierw wybierz produkt z wyników.");
             return;
         }
 
         _chplNavigator.SetProductContext(SelectedResult);
-        StatusMessage = "Produkt przekazano do ChPL Navigator. Otwórz moduł ChPL Navigator i wybierz plik PDF.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Produkt przekazano do ChPL Navigator. Otwórz moduł ChPL Navigator i wybierz plik PDF.");
     }
 
     public async Task SearchAsync(string query)
@@ -156,7 +156,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
             _suggestionCancellation?.Cancel();
             SearchSuggestions.Clear();
             SearchText = query;
-            StatusMessage = "Wyszukiwanie w Polskim Rejestrze Produktów Leczniczych...";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wyszukiwanie w Polskim Rejestrze Produktów Leczniczych...");
 
             Results.Clear();
             SelectedResult = null;
@@ -164,7 +164,7 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
             var before = _medicationResolver is null ? null : await Task.Run(() => _medicationResolver.GetDatasetIdAsync());
             var items = await _polishDrugRegistryService.SearchAsync(query, limit: 100);
             var after = _medicationResolver is null ? null : await Task.Run(() => _medicationResolver.GetDatasetIdAsync());
-            if (before != after) { StatusMessage = "Katalog zmienił się podczas wyszukiwania. Wyszukaj produkt ponownie."; return; }
+            if (before != after) { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Katalog zmienił się podczas wyszukiwania. Wyszukaj produkt ponownie."); return; }
             _searchDatasetId = after;
 
             foreach (var item in items)
@@ -174,11 +174,11 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
 
             SelectedResult = Results.FirstOrDefault();
 
-            StatusMessage = Results.Count == 0 ? "Nie znaleziono produktów. Zmień nazwę lub użyj jej fragmentu." : $"Znaleziono {Results.Count} produktów.";
+            StatusMessage = Results.Count == 0 ? MedCompare.Localization.DiagnosticText.Get("Nie znaleziono produktów. Zmień nazwę lub użyj jej fragmentu.") : MedCompare.Localization.DiagnosticText.Get("Znaleziono {0} produktów.", Results.Count);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Błąd wyszukiwania w rejestrze: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd wyszukiwania w rejestrze: {0}", ex.Message);
         }
         finally
         {
@@ -193,6 +193,6 @@ public sealed partial class PolishDrugRegistryViewModel : ObservableObject
         SearchText = string.Empty;
         Results.Clear();
         SelectedResult = null;
-        StatusMessage = "Wyczyszczono.";
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wyczyszczono."];
     }
 }

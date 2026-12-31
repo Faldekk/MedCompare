@@ -43,6 +43,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         AllowsUnreviewed = RagSourcePolicy.AllowsUnreviewed(configuration);
         IncludeNeedsReview = AllowsUnreviewed;
         Results.CollectionChanged += (_, _) => OnPropertyChanged(nameof(SourcesSummary));
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(UiLanguage.Current, OnUiLanguageChanged, nameof(UiLanguage.Language));
     }
 
     [ObservableProperty]
@@ -59,8 +60,8 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
 
     public ObservableCollection<MedicationSuggestion> FirstMedicationSuggestions { get; } = [];
     public ObservableCollection<MedicationSuggestion> SecondMedicationSuggestions { get; } = [];
-    [ObservableProperty] private string suggestionStatus = "Wpisz co najmniej 2 znaki; podpowiedzi obejmują substancje i nazwy handlowe z rozpoznanym składem.";
-    [ObservableProperty] private string embeddingStatus = "Indeks wektorowy: zbuduj lub uaktualnij przed pierwszym użyciem.";
+    [ObservableProperty] private string suggestionStatus = MedCompare.Localization.DiagnosticText.Get("Wpisz co najmniej 2 znaki; podpowiedzi obejmują substancje i nazwy handlowe z rozpoznanym składem.");
+    [ObservableProperty] private string embeddingStatus = MedCompare.Localization.DiagnosticText.Get("Indeks wektorowy: zbuduj lub uaktualnij przed pierwszym użyciem.");
 
     private async Task RefreshMedicationSuggestionsAsync(string text, bool first)
     {
@@ -80,10 +81,10 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
             token.ThrowIfCancellationRequested();
             if (text != (first ? FirstMedication : SecondMedication)) return;
             foreach (var item in suggestions) list.Add(item);
-            SuggestionStatus = suggestions.Count == 0 ? "Brak podpowiedzi dla wpisanej nazwy. Nie oznacza to braku leku ani interakcji." : "Wybierz podpowiedź, aby wstawić dokładną nazwę z bazy.";
+            SuggestionStatus = suggestions.Count == 0 ? MedCompare.Localization.DiagnosticText.Get("Brak podpowiedzi dla wpisanej nazwy. Nie oznacza to braku leku ani interakcji.") : MedCompare.Localization.DiagnosticText.Get("Wybierz podpowiedź, aby wstawić dokładną nazwę z bazy.");
         }
         catch (OperationCanceledException) { }
-        catch (Exception) { SuggestionStatus = "Nie udało się pobrać podpowiedzi. Możesz wpisać pełną nazwę ręcznie."; }
+        catch (Exception) { SuggestionStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się pobrać podpowiedzi. Możesz wpisać pełną nazwę ręcznie."); }
     }
 
     [RelayCommand] private void ChooseFirstMedication(string name) => ChooseMedication(name, true);
@@ -102,10 +103,10 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     {
         if (_embeddingIndex is null || IsBusy) return;
         IsBusy = true;
-        EmbeddingStatus = "Sprawdzanie źródeł i zgodności indeksu z bazą oraz modelem…";
+        EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie źródeł i zgodności indeksu z bazą oraz modelem…");
         try { EmbeddingStatus = await Task.Run(() => _embeddingIndex.DiagnoseAsync(cancellationToken), cancellationToken); }
-        catch (OperationCanceledException) { EmbeddingStatus = "Sprawdzanie indeksu anulowane."; }
-        catch (Exception ex) { EmbeddingStatus = $"Nie udało się sprawdzić indeksu: {ex.Message}. Sprawdź model embeddingów i wskazaną bazę."; }
+        catch (OperationCanceledException) { EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie indeksu anulowane."); }
+        catch (Exception ex) { EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się sprawdzić indeksu: {0}. Sprawdź model embeddingów i wskazaną bazę.", ex.Message); }
         finally { IsBusy = false; }
     }
 
@@ -114,7 +115,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     {
         if (_embeddingIndex is null || IsBusy) return;
         IsBusy = true;
-        EmbeddingStatus = "Odczytywanie źródeł i szukanie brakujących wektorów. Duża baza może wymagać chwili; możesz anulować.";
+        EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Odczytywanie źródeł i szukanie brakujących wektorów. Duża baza może wymagać chwili; możesz anulować.");
         try
         {
             var progress = new Progress<EmbeddingIndexProgress>(p => EmbeddingStatus = p.Message);
@@ -122,14 +123,56 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
                 progress, cancellationToken), cancellationToken);
             EmbeddingStatus = _embeddingIndex.SearchStatus;
         }
-        catch (OperationCanceledException) { EmbeddingStatus = "Indeksowanie anulowane. Ukończone partie zachowano; można wznowić."; }
-        catch (Exception ex) { EmbeddingStatus = $"Nie udało się zbudować indeksu: {ex.Message}. FTS nadal dostępne."; }
+        catch (OperationCanceledException) { EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Indeksowanie anulowane. Ukończone partie zachowano; można wznowić."); }
+        catch (Exception ex) { EmbeddingStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się zbudować indeksu: {0}. FTS nadal dostępne.", ex.Message); }
         finally { IsBusy = false; }
     }
     private void InvalidatePairAnswer()
     {
+        _overviewData.Clear();
+        MedicationOverview = string.Empty;
+        _chemicalFormToken = null;
+        ChemicalFormAcknowledged = false;
+        OnPropertyChanged(nameof(RequiresChemicalFormConfirmation));
         InteractionAssessment = string.Empty;
         GeneratedAnswer = string.Empty;
+    }
+
+    [ObservableProperty] private string medicationOverview = string.Empty;
+    private readonly List<(string Name, IReadOnlyList<KnowledgeChunkResult> Sources)> _overviewData = [];
+    private void RenderMedicationOverview()
+        => MedicationOverview = _overviewData.Count == 0 ? "" : MedCompare.Localization.DiagnosticText.Get("OverviewNotice") + "\n\n" +
+            string.Join("\n\n", _overviewData.Select((row, i) => MedicationOverviewFormatter.Format(row.Name, row.Sources, AllowsUnreviewed, $"L{i + 1}.")));
+
+    private async Task LoadMedicationOverviewAsync(IReadOnlyList<string> substances, CancellationToken token)
+    {
+        _overviewData.Clear();
+        foreach (var name in substances.Distinct(StringComparer.OrdinalIgnoreCase).Take(4))
+        {
+            var sources = new List<KnowledgeChunkResult>();
+            foreach (var section in new[] { "4.1", "5.1" })
+                sources.AddRange(await _ragRetriever.RetrieveAsync(name, new RagRetrievalOptions { Limit = 8, SectionNumber = section,
+                    IncludeNeedsReview = IncludeNeedsReview, IncludeReviewed = true, IncludeVerified = true }, token));
+            _overviewData.Add((name, sources));
+        }
+        RenderMedicationOverview();
+    }
+
+    private string? _chemicalFormToken;
+    public bool RequiresChemicalFormConfirmation => _chemicalFormToken is not null;
+    [ObservableProperty] private bool chemicalFormAcknowledged;
+
+    private async Task<EvidenceInteractionAssessment> AssessPairAsync(CancellationToken token = default)
+    {
+        var result = await _evidenceInteractionService!.CheckConfirmedAsync(Query, FirstMedication, SecondMedication,
+            ChemicalFormAcknowledged ? _chemicalFormToken : null, token);
+        if (result.ChemicalFormConfirmationToken is { } pending)
+        {
+            if (_chemicalFormToken != pending) ChemicalFormAcknowledged = false;
+            _chemicalFormToken = pending;
+        }
+        OnPropertyChanged(nameof(RequiresChemicalFormConfirmation));
+        return result;
     }
 
     [ObservableProperty]
@@ -142,7 +185,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     private bool includeNeedsReview;
 
     [ObservableProperty]
-    private string statusMessage = "Gotowe.";
+    private string statusMessage = MedCompare.Presentation.UiLanguage.Current["Gotowe."];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanEdit))]
@@ -164,7 +207,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(CheckOllamaStatusCommand))]
     private bool isCheckingOllama;
 
-    [ObservableProperty] private string ollamaStatusText = "Połączenie z Ollama nie zostało jeszcze sprawdzone.";
+    [ObservableProperty] private string ollamaStatusText = MedCompare.Localization.DiagnosticText.Get("Połączenie z Ollama nie zostało jeszcze sprawdzone.");
     [ObservableProperty] private bool isGenerating;
     [ObservableProperty] private string ragActivity = "";
 
@@ -172,13 +215,13 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     private async Task CheckOllamaStatusAsync()
     {
         try { await UpdateOllamaStatusAsync(CancellationToken.None); }
-        catch (Exception ex) { OllamaStatusText = $"Nie udało się sprawdzić połączenia: {ex.Message}"; }
+        catch (Exception ex) { OllamaStatusText = MedCompare.Localization.DiagnosticText.Get("Nie udało się sprawdzić połączenia: {0}", ex.Message); }
     }
 
     private async Task<OllamaStatus> UpdateOllamaStatusAsync(CancellationToken cancellationToken)
     {
         IsCheckingOllama = true;
-        OllamaStatusText = "Sprawdzanie Ollama i dostępności modelu...";
+        OllamaStatusText = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie Ollama i dostępności modelu...");
         try
         {
             var status = await _ollamaStatusService.CheckAsync(cancellationToken);
@@ -187,7 +230,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            OllamaStatusText = "Sprawdzanie połączenia anulowane.";
+            OllamaStatusText = MedCompare.Localization.DiagnosticText.Get("Sprawdzanie połączenia anulowane.");
             throw;
         }
         finally { IsCheckingOllama = false; }
@@ -205,19 +248,53 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     [ObservableProperty]
     private string generatedAnswer = string.Empty;
 
+    private RagAnswer? _displayedAnswer;
+    private IReadOnlyList<KnowledgeChunkResult> _displayedSources = [];
+    private bool _renderingAnswer;
+
+    partial void OnGeneratedAnswerChanged(string value)
+    {
+        if (_renderingAnswer) return;
+        _displayedAnswer = null;
+        _displayedSources = [];
+    }
+
+    private void OnUiLanguageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        RenderMedicationOverview();
+        OnPropertyChanged(nameof(SourcePolicyNotice));
+        OnPropertyChanged(nameof(SourcesSummary));
+        if (_displayedAnswer is { } answer) DisplayAnswer(answer, _displayedSources);
+        else GeneratedAnswer = UiLanguage.Current.TranslateDiagnostic(GeneratedAnswer);
+    }
+
+    private void DisplayAnswer(RagAnswer answer, IReadOnlyList<KnowledgeChunkResult> sources)
+    {
+        var text = RagAnswerFormatter.Format(answer, sources);
+        if (string.IsNullOrWhiteSpace(text))
+            text = MedCompare.Localization.DiagnosticText.Get("Brak wystarczających dowodów dotyczących tej odpowiedzi w dostarczonych fragmentach. Sprawdź ręcznie sekcję 4.5 ChPL i wynik checkera. Brak dowodu nie oznacza bezpieczeństwa. To komunikat aplikacji, nie odpowiedź modelu.");
+        var cited = answer.Findings.SelectMany(finding => finding.SourceIds).ToHashSet();
+        if (sources.Any(source => cited.Contains(source.Id) && source.ReviewStatus == "needs_review"))
+            text = MedCompare.Localization.DiagnosticText.Get("UWAGA: odpowiedź oparta również na źródłach needs_review — treść niezweryfikowana.\n\n") + text;
+        _displayedAnswer = answer;
+        _displayedSources = sources;
+        _renderingAnswer = true;
+        try { GeneratedAnswer = text; }
+        finally { _renderingAnswer = false; }
+    }
+
     public ObservableCollection<KnowledgeChunkResult> Results { get; } = new();
     public bool AllowsUnreviewed { get; }
     public string SourcePolicyNotice => AllowsUnreviewed
-        ? "Tryb roboczy: needs_review są dopuszczone do RAG. Odpowiedzi mogą bazować na niezweryfikowanym odczycie dokumentów."
-        : "RAG używa tylko reviewed/verified. needs_review służą wyłącznie do przeglądu.";
+        ? MedCompare.Localization.DiagnosticText.Get("RAG korzysta także z needs_review — bez ręcznego zatwierdzania chunków. Status weryfikacji pozostaje widoczny przy źródłach.")
+        : MedCompare.Localization.DiagnosticText.Get("RAG używa tylko reviewed/verified. needs_review służą wyłącznie do przeglądu.");
     public string SourcesSummary
     {
         get
         {
             var approved = Results.Count(source => RagSourcePolicy.IsAllowed(source.ReviewStatus, AllowsUnreviewed));
-            return $"Widoczne: {Results.Count}. Dopuszczone do odpowiedzi modelu: {approved}. " +
-                $"Wykluczone z generowania: {Results.Count - approved}. " +
-                SourcePolicyNotice;
+            return MedCompare.Localization.DiagnosticText.Get("VisibleSourcesSummary",
+                Results.Count, approved, Results.Count - approved, SourcePolicyNotice);
         }
     }
 
@@ -231,14 +308,14 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(Query))
         {
-            StatusMessage = "Wpisz pytanie albo frazę do wyszukania.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wpisz pytanie albo frazę do wyszukania."];
             return;
         }
 
         try
         {
             IsBusy = true;
-            StatusMessage = "Wyszukiwanie źródeł w lokalnej bazie...";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wyszukiwanie źródeł w lokalnej bazie..."];
 
             var options = new RagRetrievalOptions
             {
@@ -260,15 +337,14 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
 
             StatusMessage = results.Count == 0
                 ? IncludeNeedsReview
-                    ? "Nie znaleziono źródeł pasujących do pytania i filtrów. Brak danych nie oznacza bezpieczeństwa."
-                    : "Nie znaleziono zatwierdzonych źródeł. Zaznacz opcję źródeł wymagających weryfikacji, aby sprawdzić także dokumenty needs_review."
-                : $"Znaleziono źródeł: {results.Count}.";
-            GeneratedAnswer = "Wykonano tylko wyszukiwanie źródeł — Ollama nie została wywołana. " +
-                "Aby wygenerować odpowiedź, użyj przycisku „Zapytaj Ollama (RAG)”.\n\n" + StatusMessage;
+                    ? MedCompare.Localization.DiagnosticText.Get("Nie znaleziono źródeł pasujących do pytania i filtrów. Brak danych nie oznacza bezpieczeństwa.")
+                    : MedCompare.Localization.DiagnosticText.Get("Nie znaleziono źródeł zgodnych z ręcznie zawężonym trybem reviewed/verified.")
+                : MedCompare.Localization.DiagnosticText.Get("Znaleziono źródeł: {0}.", results.Count);
+            GeneratedAnswer = MedCompare.Localization.DiagnosticText.Get("SourcesOnlyAnswer", StatusMessage);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Błąd wyszukiwania: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Błąd wyszukiwania: {0}", ex.Message);
         }
         finally
         {
@@ -287,7 +363,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         SectionNumber = string.Empty;
         Results.Clear();
         SelectedResult = null;
-        StatusMessage = "Wyczyszczono.";
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wyczyszczono."];
         GeneratedAnswer = string.Empty;
     }
 
@@ -296,7 +372,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     {
         if (SelectedResult is null)
         {
-            StatusMessage = "Wybierz źródło do weryfikacji.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wybierz źródło do weryfikacji."];
             return;
         }
 
@@ -304,12 +380,12 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         {
             IsBusy = true;
             await _reviewService.ReviewDocumentForChunkAsync(SelectedResult.Id, status ?? string.Empty, ReviewerName, ReviewNote);
-            StatusMessage = $"Dokument źródłowy oznaczono jako: {status}.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Dokument źródłowy oznaczono jako: {0}.", status);
             await SearchAsync();
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się zmienić statusu: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się zmienić statusu: {0}", ex.Message);
         }
         finally
         {
@@ -322,7 +398,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(SelectedResult?.SourceUrl))
         {
-            StatusMessage = "Wybrane źródło nie ma adresu URL.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wybrane źródło nie ma adresu URL."];
             return;
         }
 
@@ -332,7 +408,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się otworzyć źródła: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się otworzyć źródła: {0}", ex.Message);
         }
     }
 
@@ -342,12 +418,12 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         if (IsBusy) return;
         InteractionAssessment = string.Empty;
         if (string.IsNullOrWhiteSpace(Query) && !string.IsNullOrWhiteSpace(FirstMedication) && !string.IsNullOrWhiteSpace(SecondMedication))
-            Query = $"Czy można łączyć {FirstMedication} z {SecondMedication}?";
+            Query = MedCompare.Localization.DiagnosticText.Get("Czy można łączyć {0} z {1}?", FirstMedication, SecondMedication);
         WriteRagUiLog($"Generate requested. Existing results={Results.Count}.");
         if (string.IsNullOrWhiteSpace(Query))
         {
             GeneratedAnswer = string.Empty;
-            StatusMessage = "Wpisz pytanie przed uruchomieniem RAG.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wpisz pytanie przed uruchomieniem RAG."];
             return;
         }
 
@@ -359,16 +435,16 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
             EvidenceInteractionAssessment? assessment = null;
             if (_evidenceInteractionService is not null)
             {
-                StatusMessage = "Rozpoznawanie leków i sprawdzanie pary w lokalnej bazie interakcji…";
+                StatusMessage = MedCompare.Presentation.UiLanguage.Current["Rozpoznawanie leków i sprawdzanie pary w lokalnej bazie interakcji…"];
                 try
                 {
-                    assessment = await _evidenceInteractionService.CheckAsync(Query, FirstMedication, SecondMedication, cancellationToken);
+                    assessment = await AssessPairAsync(cancellationToken);
                     InteractionAssessment = assessment.Message;
                 }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception ex)
                 {
-                    InteractionAssessment = "Nie udało się sprawdzić pary w bazie interakcji. Nie interpretuj tego jako braku interakcji.";
+                    InteractionAssessment = MedCompare.Localization.DiagnosticText.Get("Nie udało się sprawdzić pary w bazie interakcji. Nie interpretuj tego jako braku interakcji.");
                     WriteRagUiLog("Interaction check failed.", ex);
                     throw;
                 }
@@ -376,12 +452,12 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
                 {
                     Results.Clear();
                     SelectedResult = null;
-                    StatusMessage = "Doprecyzuj parę leków. Nie wygenerowano odpowiedzi dla nierozpoznanego zestawu.";
+                    StatusMessage = MedCompare.Presentation.UiLanguage.Current["Doprecyzuj parę leków. Nie wygenerowano odpowiedzi dla nierozpoznanego zestawu."];
                     GeneratedAnswer = assessment.Message;
                     return;
                 }
             }
-            StatusMessage = "Przygotowywanie lokalnych źródeł dla RAG...";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Przygotowywanie lokalnych źródeł dla RAG..."];
 
             // Always retrieve for the current question and filters.
             Results.Clear();
@@ -414,64 +490,60 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
                     Results.Clear();
                     foreach (var source in diagnosticSources) Results.Add(source);
                 }
-                WriteRagUiLog("No reviewed or verified sources. Ollama call skipped.");
-                StatusMessage = $"Znalezione źródła: {Results.Count}; dopuszczone do RAG: 0. " +
-                    "Model nie został wywołany. Widoczne dokumenty wymagają weryfikacji albo zmiany filtrów.";
-                GeneratedAnswer = "Ollama nie została wywołana: brak źródeł dopuszczonych w bieżącym trybie, pasujących do pytania i filtrów. " +
-                    SourcePolicyNotice + " " +
-                    "Sprawdź filtry i dostępne dokumenty; zatwierdzenie wymaga rzeczywistego przeglądu treści. " +
-                    "To komunikat aplikacji, nie odpowiedź modelu.";
+                WriteRagUiLog("No allowed matching sources. Ollama call skipped.");
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("NoEligibleSourcesStatus", Results.Count);
+                GeneratedAnswer = MedCompare.Localization.DiagnosticText.Get("NoEligibleSourcesAnswer", SourcePolicyNotice);
                 return;
             }
 
             var connection = await UpdateOllamaStatusAsync(cancellationToken);
             if (!connection.IsReady)
             {
-                StatusMessage = connection.Message + " Możesz nadal przeglądać wyszukane źródła.";
-                GeneratedAnswer = "Nie uzyskano odpowiedzi modelu. " + connection.Message;
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("OllamaConnectionStatus", connection.Message);
+                GeneratedAnswer = MedCompare.Localization.DiagnosticText.Get("NoModelAnswer", connection.Message);
                 return;
             }
             cancellationToken.ThrowIfCancellationRequested();
             IsGenerating = true;
             var elapsed = Stopwatch.StartNew();
-            RagActivity = "Oczekiwanie na odpowiedź modelu • 0 s";
+            RagActivity = MedCompare.Localization.DiagnosticText.Get("Oczekiwanie na odpowiedź modelu • 0 s");
             timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-            timer.Tick += (_, _) => RagActivity = $"Oczekiwanie na odpowiedź modelu • {elapsed.Elapsed.TotalSeconds:0} s";
+            timer.Tick += (_, _) => RagActivity = MedCompare.Localization.DiagnosticText.Get("Oczekiwanie na odpowiedź modelu • {0:0} s", elapsed.Elapsed.TotalSeconds);
             timer.Start();
-            StatusMessage = "Redagowanie odpowiedzi przez Ollama na podstawie znalezionych źródeł...";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Redagowanie odpowiedzi przez Ollama na podstawie znalezionych źródeł..."];
             WriteRagUiLog($"Ollama call started. Approved sources={approvedSources.Count}.");
             var answer = await _ragAnswerService.GenerateAsync(Query, approvedSources, cancellationToken);
             WriteRagUiLog($"Ollama call completed. Findings={answer.Findings.Count}; insufficient={answer.InsufficientEvidence}.");
-            GeneratedAnswer = RagAnswerFormatter.Format(answer, approvedSources);
+            DisplayAnswer(answer, approvedSources);
+            try { await LoadMedicationOverviewAsync(answer.AnalyzedSubstances, cancellationToken); }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) { WriteRagUiLog("Medicine overview unavailable.", ex); MedicationOverview = MedCompare.Localization.DiagnosticText.Get("OverviewFailed"); }
             StatusMessage = answer.InsufficientEvidence
-                ? (answer.ModelWasCalled ? "Model zgłosił brak wystarczających źródeł." : "Brak dowodu odpowiadającego na pytanie. Ollama nie została wywołana.")
-                : "Sprawdzono identyfikatory i dosłowność cytatów. Zgodność znaczenia wniosków wymaga oceny człowieka.";
-            if (string.IsNullOrWhiteSpace(GeneratedAnswer))
-                GeneratedAnswer = "Brak wystarczających dowodów dotyczących tej odpowiedzi w dostarczonych fragmentach. Sprawdź ręcznie sekcję 4.5 ChPL i wynik checkera. Brak dowodu nie oznacza bezpieczeństwa. To komunikat aplikacji, nie odpowiedź modelu.";
+                ? (answer.ModelWasCalled ? MedCompare.Localization.DiagnosticText.Get("Model zgłosił brak wystarczających źródeł.") : MedCompare.Localization.DiagnosticText.Get("Brak dowodu odpowiadającego na pytanie. Ollama nie została wywołana."))
+                : MedCompare.Localization.DiagnosticText.Get("Sprawdzono identyfikatory i dosłowność cytatów. Zgodność znaczenia wniosków wymaga oceny człowieka.");
             var citedSourceIds = answer.Findings.SelectMany(finding => finding.SourceIds).ToHashSet();
             if (approvedSources.Any(source => citedSourceIds.Contains(source.Id) && source.ReviewStatus == "needs_review"))
             {
-                GeneratedAnswer = "UWAGA: odpowiedź oparta również na źródłach needs_review — treść niezweryfikowana.\n\n" + GeneratedAnswer;
-                StatusMessage = "Odpowiedź modelu ze źródeł roboczych. Cytaty sprawdzone technicznie; treść i interpretacja wymagają weryfikacji.";
+                StatusMessage = MedCompare.Presentation.UiLanguage.Current["Odpowiedź modelu ze źródeł roboczych. Cytaty sprawdzone technicznie; treść i interpretacja wymagają weryfikacji."];
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            StatusMessage = "Generowanie anulowane. Wyszukane źródła pozostają dostępne.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Generowanie anulowane. Wyszukane źródła pozostają dostępne."];
             GeneratedAnswer = StatusMessage;
         }
         catch (RagServiceException ex)
         {
             WriteRagUiLog("Generate failed.", ex);
             StatusMessage = ex.Message;
-            GeneratedAnswer = "Nie uzyskano odpowiedzi modelu. " + ex.Message;
+            GeneratedAnswer = MedCompare.Localization.DiagnosticText.Get("NoModelAnswer", ex.Message);
             if (ex.Kind is RagFailureKind.Connection or RagFailureKind.ModelMissing or RagFailureKind.Disabled)
                 OllamaStatusText = ex.Message;
         }
         catch (Exception ex)
         {
             WriteRagUiLog("Generate failed.", ex);
-            StatusMessage = $"Lokalny RAG nie jest dostępny: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Lokalny RAG nie jest dostępny: {0}", ex.Message);
             GeneratedAnswer = StatusMessage;
         }
         finally
@@ -492,21 +564,21 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         Results.Clear();
         SelectedResult = null;
         if (_evidenceInteractionService is null)
-        { StatusMessage = "Usługa sprawdzania par nie jest dostępna."; return; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Usługa sprawdzania par nie jest dostępna."]; return; }
         if (string.IsNullOrWhiteSpace(Query) && !string.IsNullOrWhiteSpace(FirstMedication) && !string.IsNullOrWhiteSpace(SecondMedication))
-            Query = $"Czy można łączyć {FirstMedication} z {SecondMedication}?";
+            Query = MedCompare.Localization.DiagnosticText.Get("Czy można łączyć {0} z {1}?", FirstMedication, SecondMedication);
         IsBusy = true;
         try
         {
-            var assessment = await _evidenceInteractionService.CheckAsync(Query, FirstMedication, SecondMedication);
-            InteractionAssessment = assessment.Requested ? assessment.Message : "Podaj parę leków w pytaniu lub dwóch polach doprecyzowania.";
-            StatusMessage = "Wykonano sprawdzenie lokalnego checkera. Ollama nie została wywołana.";
+            var assessment = await AssessPairAsync();
+            InteractionAssessment = assessment.Requested ? assessment.Message : MedCompare.Localization.DiagnosticText.Get("Podaj parę leków w pytaniu lub dwóch polach doprecyzowania.");
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wykonano sprawdzenie lokalnego checkera. Ollama nie została wywołana."];
         }
         catch (Exception ex)
         {
             WriteRagUiLog("Standalone pair check failed.", ex);
-            InteractionAssessment = "Nie udało się sprawdzić pary. Brak wyniku nie oznacza bezpieczeństwa.";
-            StatusMessage = "Błąd sprawdzania pary w bazie interakcji.";
+            InteractionAssessment = MedCompare.Localization.DiagnosticText.Get("Nie udało się sprawdzić pary. Brak wyniku nie oznacza bezpieczeństwa.");
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Błąd sprawdzania pary w bazie interakcji."];
         }
         finally { IsBusy = false; }
     }
@@ -543,6 +615,13 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         {
             var sources = await _ragRetriever.RetrieveAsync("interakcje " + substance.Name, interactionOptions, cancellationToken);
             if (sources.Count == 0) sources = await _ragRetriever.RetrieveAsync(substance.Name, interactionOptions, cancellationToken);
+            if (sources.Count == 0)
+            {
+                // Keep individual 4.5 documents visible even when none explicitly covers the pair.
+                // Pair qualification is retained for generation; this is not evidence of safety.
+                sources = await _ragRetriever.RetrieveAsync(substance.Name,new RagRetrievalOptions
+                { Limit=10,IncludeNeedsReview=options.IncludeNeedsReview,ProductName=options.ProductName,SectionNumber="4.5" },cancellationToken);
+            }
             groups.Add(sources);
         }
         var combined = new List<KnowledgeChunkResult>();

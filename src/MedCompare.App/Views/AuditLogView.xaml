@@ -1,6 +1,6 @@
 ﻿<UserControl x:Class="MedCompare.Views.AuditLogView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:ui="clr-namespace:MedCompare.Presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
@@ -13,11 +13,11 @@
 
         <DockPanel Grid.Row="0">
             <StackPanel DockPanel.Dock="Left">
-                <TextBlock Text="Dziennik zdarzeń"
+                <TextBlock Text="{ui:UiText 'Dziennik zdarzeń'}"
                            FontSize="20"
                            FontWeight="SemiBold"/>
 
-                <TextBlock Text="Lokalna historia aktywności aplikacji."
+                <TextBlock Text="{ui:UiText 'Lokalna historia aktywności aplikacji.'}"
                            TextWrapping="Wrap"
                            Margin="0,4,0,0"
                            Opacity="0.75"/>
@@ -33,12 +33,12 @@
                         </Style>
                     </ProgressBar.Style>
                 </ProgressBar>
-                <TextBlock Text="{Binding AuditLogStatus}" TextWrapping="Wrap"
+                <TextBlock Text="{ui:UiMessage 'AuditLogStatus'}" TextWrapping="Wrap"
                            Margin="0,6,12,0" Foreground="{StaticResource MutedBrush}"
                            AutomationProperties.LiveSetting="Polite"/>
             </StackPanel>
 
-            <Button Content="Odśwież"
+            <Button Content="{ui:UiText 'Odśwież'}"
                     DockPanel.Dock="Right"
                     Width="120"
                     Height="34"
@@ -57,15 +57,15 @@
                   SelectionMode="Single">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Czas"
+                <DataGridTextColumn Header="{ui:UiText 'Czas'}"
                                     Binding="{Binding CreatedAt, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}"
                                     Width="160"/>
 
-                <DataGridTextColumn Header="Zdarzenie"
+                <DataGridTextColumn Header="{ui:UiText 'Zdarzenie'}"
                                     Binding="{Binding EventType}"
                                     Width="190"/>
 
-                <DataGridTextColumn Header="Szczegóły"
+                <DataGridTextColumn Header="{ui:UiText 'Szczegóły'}"
                                     Binding="{Binding DetailsJson}"
                                     Width="*"/>
             </DataGrid.Columns>
@@ -86,7 +86,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0"
-                           Text="Szczegóły wybranego zdarzenia"
+                           Text="{ui:UiText 'Szczegóły wybranego zdarzenia'}"
                            FontSize="16"
                            FontWeight="SemiBold"/>
 

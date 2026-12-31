@@ -66,13 +66,18 @@ public static class RegistryMappingAudit
         if (before != after) throw new IOException("Snapshot changed during audit; report not created.");
         var report = new
         {
-            Schema = "rpl-mapping-audit-v1", SnapshotSha256 = before, SnapshotUnchanged = true,
+            Schema = "rpl-mapping-audit-v1",
+            SnapshotSha256 = before,
+            SnapshotUnchanged = true,
             DatasetId = results.FirstOrDefault()?.DatasetId,
-            Scope = "Read-only full-catalog identity audit, not clinical validation. No alias approval/import or chemical/salt inference.",
+            Scope = "Read-only full-catalog mapping audit, not clinical validation. Explicit chemical-form relationships remain conditional, not identity aliases or automatic transfer approval.",
             ProductCount = results.Count,
             ProductStatuses = results.GroupBy(result => result.Status).ToDictionary(group => group.Key.ToString(), group => group.Count()),
             UniqueParsedComponentNames = queue.Length,
             ResolvedComponentNames = queue.Count(row => row.ProductsBlockedByThisComponent == 0),
+            ConditionalChemicalFormNames = results.SelectMany(row => row.Components).Where(row => row.HasChemicalForm)
+                .Select(row => SubstanceIdentityRules.Normalize(row.SourceName)).Distinct().Count(),
+            ChemicalFormConfirmationRequiredProducts = results.Count(row => row.CanConfirmChemicalForms),
             UnresolvedComponentNames = queue.Count(row => row.ProductsBlockedByThisComponent > 0),
             NamesWithAdvisoryCandidates = queue.Count(row => row.ProposedCandidates.Length > 0),
             UnparseableProducts = results.Where(result => result.Status is RegistryMedicationStatus.InvalidComposition or RegistryMedicationStatus.MissingComposition)

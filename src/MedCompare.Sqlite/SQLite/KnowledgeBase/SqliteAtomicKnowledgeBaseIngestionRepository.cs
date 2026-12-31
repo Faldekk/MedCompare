@@ -69,6 +69,95 @@ public sealed class SqliteAtomicKnowledgeBaseIngestionRepository : IAtomicKnowle
         }
     }
 
+    /// <summary>Explicit additive repair: preserve existing sections, chunk IDs and vectors.</summary>
+    public async Task<KnowledgeBaseIngestionResult> SupplementMissingSectionsAsync(
+        ChplDocumentRecord document, IReadOnlyCollection<ChplSectionRecord> sections,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(document.FileHash)) throw new ArgumentException("Source PDF hash is required.");
+        await using var connection = _connectionFactory.CreateConnection();
+        await connection.OpenAsync(cancellationToken);
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
+        var existing = await GetByFileHashAsync(connection, transaction, document.FileHash, cancellationToken)
+            ?? throw new InvalidOperationException("Supplement requires an existing document with the same PDF hash.");
+        var saved = 0;
+        var chunks = 0;
+        foreach (var section in sections)
+        {
+            if (string.IsNullOrWhiteSpace(section.Text)) continue;
+            await using var check = connection.CreateCommand();
+            check.Transaction = transaction;
+            check.CommandText = "SELECT COUNT(*) FROM chpl_sections WHERE chpl_document_id=@id AND section_number=@number";
+            check.Parameters.AddWithValue("@id", existing.Id);
+            check.Parameters.AddWithValue("@number", section.SectionNumber);
+            if (Convert.ToInt64(await check.ExecuteScalarAsync(cancellationToken)) != 0) continue;
+            section.ReviewStatus = "needs_review";
+            var id = await InsertSectionAsync(connection, transaction, existing.Id, section, cancellationToken);
+            foreach (var chunk in CreateChunks(document, section, id))
+                chunks += await InsertChunkAsync(connection, transaction, chunk, cancellationToken);
+            saved++;
+        }
+        if (saved > 0)
+        {
+            await using var audit = connection.CreateCommand();
+            audit.Transaction = transaction;
+            audit.CommandText = "UPDATE chpl_documents SET review_note=COALESCE(review_note,'') || @note WHERE id=@id";
+            audit.Parameters.AddWithValue("@id", existing.Id);
+            audit.Parameters.AddWithValue("@note", $"\n{DateTime.UtcNow:O}: additive re-extraction (layout/header normalization); {saved} missing sections, {chunks} chunks; original PDF hash retained; new sections needs_review. Existing sections unchanged.");
+            await audit.ExecuteNonQueryAsync(cancellationToken);
+        }
+        await transaction.CommitAsync(cancellationToken);
+        return new KnowledgeBaseIngestionResult { ChplDocumentId = existing.Id, SectionsSaved = saved,
+            ChunksSaved = chunks, ReviewStatus = "needs_review", WasAlreadyImported = saved == 0 };
+    }
+
+    /// <summary>Explicit, optimistic-concurrency checked replacement. Old evidence remains archived, never deleted.</summary>
+    public async Task<KnowledgeBaseIngestionResult> ReplaceSectionRevisionAsync(
+        ChplDocumentRecord document, long sectionId, string expectedTextHash, ChplSectionRecord replacement,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(document.FileHash) || string.IsNullOrWhiteSpace(replacement.Text))
+            throw new ArgumentException("PDF hash and replacement text are required.");
+        await using var connection = _connectionFactory.CreateConnection();
+        await connection.OpenAsync(cancellationToken);
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
+        var existing = await GetByFileHashAsync(connection, transaction, document.FileHash, cancellationToken)
+            ?? throw new InvalidOperationException("Replacement requires the identical source PDF.");
+        await using var check = connection.CreateCommand();
+        check.Transaction = transaction;
+        check.CommandText = "SELECT text FROM chpl_sections WHERE id=@id AND chpl_document_id=@doc AND section_number=@number AND review_status <> 'rejected'";
+        check.Parameters.AddWithValue("@id", sectionId);
+        check.Parameters.AddWithValue("@doc", existing.Id);
+        check.Parameters.AddWithValue("@number", replacement.SectionNumber);
+        var oldText = await check.ExecuteScalarAsync(cancellationToken) as string;
+        if (oldText is null || !string.Equals(Sha256(oldText), expectedTextHash, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Section changed since comparison; replacement aborted.");
+        replacement.TextHash = Sha256(replacement.Text);
+        replacement.ReviewStatus = "needs_review";
+        var newId = await InsertSectionAsync(connection, transaction, existing.Id, replacement, cancellationToken);
+        var chunks = 0;
+        foreach (var chunk in CreateChunks(document, replacement, newId))
+        {
+            chunk.ChunkHash = Sha256(chunk.ChunkHash + "|section-revision|" + newId);
+            chunks += await InsertChunkAsync(connection, transaction, chunk, cancellationToken);
+        }
+        await using var archive = connection.CreateCommand();
+        archive.Transaction = transaction;
+        archive.CommandText = """
+            UPDATE chpl_sections SET review_status='rejected',review_note=COALESCE(review_note,'') || @note WHERE id=@old;
+            UPDATE knowledge_chunks SET review_status='rejected',review_note=COALESCE(review_note,'') || @note
+            WHERE parent_section_id=@old OR (source_type='ChPL' AND source_id=@old);
+            UPDATE chpl_documents SET review_status='needs_review',review_note=COALESCE(review_note,'') || @note WHERE id=@doc;
+            """;
+        archive.Parameters.AddWithValue("@old", sectionId);
+        archive.Parameters.AddWithValue("@doc", existing.Id);
+        archive.Parameters.AddWithValue("@note", $"\n{DateTime.UtcNow:O}: section {sectionId} superseded by {newId}; same PDF, layout/header re-extraction; old text and vectors retained for audit.");
+        await archive.ExecuteNonQueryAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return new KnowledgeBaseIngestionResult { ChplDocumentId = existing.Id, SectionsSaved = 1,
+            ChunksSaved = chunks, ReviewStatus = "needs_review" };
+    }
+
     private static async Task<ChplDocumentRecord?> GetByFileHashAsync(SqliteConnection connection, SqliteTransaction transaction, string? fileHash, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(fileHash)) return null;

@@ -80,7 +80,7 @@ public class HybridSearchTests
             var indexed = handler.EmbedCalls;
             await hybrid.BuildAsync(null);
             Assert.AreEqual(indexed, handler.EmbedCalls, "An unchanged index must be reused.");
-            var options = new RagRetrievalOptions { ProductName = "Alpha", SectionNumber = "4.5" };
+            var options = new RagRetrievalOptions { ProductName = "Alpha", SectionNumber = "4.5", IncludeNeedsReview = false };
             var results = await hybrid.RetrieveAsync("unmatched", options);
             CollectionAssert.AreEquivalent(new long[] { 1, 2 }, results.Select(s => s.Id).ToArray());
             StringAssert.Contains(hybrid.SearchStatus, "Hybrydowe");

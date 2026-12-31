@@ -1,4 +1,42 @@
 using MedCompare.Infrastructure.SQLite;
+using Microsoft.Extensions.Configuration;
+if(args.Length==5 && args[0]=="run-rag-pair")
+{
+    var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Rag:Ollama:Enabled"]="true",["Rag:AllowNeedsReview"]="true",["Rag:Ollama:Endpoint"]="http://127.0.0.1:11434/",["Rag:Ollama:Model"]="qwen3:8b"}).Build();
+    var retriever=new MedCompare.Infrastructure.SQLite.Rag.SqliteFtsRagRetriever(SqliteConnectionFactory.ForReadOnlySnapshot(args[1]));
+    var sources=new List<MedCompare.Application.Models.Rag.KnowledgeChunkResult>();
+    foreach(var name in new[]{args[2],args[3]})
+        foreach(var source in await retriever.RetrieveAsync(name,new MedCompare.Application.Models.Rag.RagRetrievalOptions{IncludeNeedsReview=true,SectionNumber="4.5",Limit=2}))
+        {source.RequiredInteractionSubstances=[args[2],args[3]];sources.Add(source);}
+    using var client=new HttpClient();
+    var service=new MedCompare.Application.Services.Implementations.Rag.OllamaRagAnswerService(client,config,new MedCompare.Application.Services.Implementations.Rag.RagAnswerValidator(config));
+    var answer=await service.GenerateAsync(args[4],sources);
+    Console.WriteLine($"ModelWasCalled={answer.ModelWasCalled}; sources={sources.Count}; insufficientEvidence={answer.InsufficientEvidence}");
+    Console.WriteLine(answer.Summary);return;
+}
+if(args.Length==4 && args[0]=="diagnose-rag-pair")
+{
+    var retriever=new MedCompare.Infrastructure.SQLite.Rag.SqliteFtsRagRetriever(SqliteConnectionFactory.ForReadOnlySnapshot(args[1]));
+    foreach(var name in new[]{args[2],args[3]})
+    {
+        foreach(var requirePair in new[]{false,true})
+        {
+            var results=await retriever.RetrieveAsync(name,new MedCompare.Application.Models.Rag.RagRetrievalOptions{IncludeNeedsReview=true,SectionNumber="4.5",Limit=5,RequiredInteractionSubstances=requirePair?[args[2],args[3]]:[]});
+            Console.WriteLine($"{name}; require-pair={requirePair}; results={results.Count}; statuses={string.Join(',',results.Select(row=>row.ReviewStatus))}");
+        }
+    }
+    return;
+}
+if(args.Length==6 && args[0]=="import-icd11-languages")
+{
+    await Icd11ReleaseImport.RunAsync(args[1],args[2],args[3],args[4],args[5]);
+    Console.WriteLine("PL prerelease + official EN ICD imported to a NEW copy; legacy table and source backup preserved.");return;
+}
+if (args.Length == 7 && args[0] == "stage-rpl-gsrs-forms")
+{
+    await GsrsChemicalFormEvidence.StageAsync(args[1], args[2], args[3], args[4], args[5], args[6]);
+    Console.WriteLine("Chemical forms staged on NEW copy; no aliases or interaction transfer approvals added."); return;
+}
 if (args.Length == 7 && args[0] == "map-rpl-pubchem")
 {
     await PubChemRegistryMapping.RunAsync(args[1], args[2], args[3], args[4], args[5], args[6]);

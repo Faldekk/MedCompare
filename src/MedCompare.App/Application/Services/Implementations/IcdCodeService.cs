@@ -6,6 +6,9 @@ namespace MedCompare.Application.Services.Implementations;
 
 public sealed class IcdCodeService : IIcdCodeService
 {
+    public Task<List<IcdCodeItem>> SearchLocalizedAsync(string query,string? chapterFilter,string language,int limit=100)
+        => _repository.SearchLocalizedAsync(query,chapterFilter,language,limit);
+    public Task<List<string>> GetLocalizedCategoriesAsync(string language) => _repository.GetLocalizedCategoriesAsync(language);
     private readonly IIcdCodeRepository _repository;
 
     public IcdCodeService(IIcdCodeRepository repository)

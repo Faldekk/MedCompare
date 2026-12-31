@@ -36,6 +36,7 @@ public partial class App : System.Windows.Application
 
         try
         {
+            MedCompare.Presentation.UiLanguage.Current.Initialize(Path.Combine(MedCompare.Application.Models.LocalDataPaths.Root,"ui-language.json"));
             var services = new ServiceCollection();
 
             var configuration = new ConfigurationBuilder()
@@ -67,8 +68,8 @@ public partial class App : System.Windows.Application
         {
             WriteStartupError(ex);
             System.Windows.MessageBox.Show(
-                $"Nie można uruchomić aplikacji. Szczegóły zapisano w startup-error.log.\n\n{ex.Message}",
-                "Błąd uruchamiania",
+                MedCompare.Localization.DiagnosticText.Get("Nie można uruchomić aplikacji. Szczegóły zapisano w startup-error.log.\n\n{0}", ex.Message),
+                MedCompare.Localization.DiagnosticText.Get("Błąd uruchamiania"),
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Error);
             Shutdown(-1);
@@ -80,8 +81,8 @@ public partial class App : System.Windows.Application
         WriteLifecycle($"Dispatcher exception: {e.Exception}");
         WriteStartupError(e.Exception);
         System.Windows.MessageBox.Show(
-            $"Nieobsłużony błąd aplikacji. Szczegóły zapisano w startup-error.log.\n\n{e.Exception.Message}",
-            "Błąd aplikacji",
+            MedCompare.Localization.DiagnosticText.Get("Nieobsłużony błąd aplikacji. Szczegóły zapisano w startup-error.log.\n\n{0}", e.Exception.Message),
+            MedCompare.Localization.DiagnosticText.Get("Błąd aplikacji"),
             System.Windows.MessageBoxButton.OK,
             System.Windows.MessageBoxImage.Error);
         e.Handled = true;

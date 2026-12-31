@@ -44,7 +44,7 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
     private ChplSection? selectedSection;
 
     [ObservableProperty]
-    private string statusMessage = "Gotowe.";
+    private string statusMessage = MedCompare.Presentation.UiLanguage.Current["Gotowe."];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanWork))]
@@ -77,8 +77,8 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         };
 
         StatusMessage = string.IsNullOrWhiteSpace(product.ChplUrl)
-            ? $"Wybrano produkt RPL: {product.ProductName}. Wybierz lokalny plik ChPL PDF."
-            : $"Wybrano produkt RPL: {product.ProductName}. Możesz pobrać ChPL z linku lub wybrać lokalny PDF.";
+            ? MedCompare.Localization.DiagnosticText.Get("Wybrano produkt RPL: {0}. Wybierz lokalny plik ChPL PDF.", product.ProductName)
+            : MedCompare.Localization.DiagnosticText.Get("Wybrano produkt RPL: {0}. Możesz pobrać ChPL z linku lub wybrać lokalny PDF.", product.ProductName);
     }
 
     [RelayCommand(CanExecute = nameof(CanWork))]
@@ -87,10 +87,10 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         if (IsBusy) return;
         var context = SelectedProductContext;
         if (context is null || string.IsNullOrWhiteSpace(context.ChplUrl))
-        { StatusMessage = "Wybierz produkt z linkiem ChPL lub otwórz lokalny PDF."; return; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Wybierz produkt z linkiem ChPL lub otwórz lokalny PDF."]; return; }
         await RunOperationAsync(async token =>
         {
-            StatusMessage = "Pobieranie ChPL PDF…";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Pobieranie ChPL PDF…"];
             var pdf = await _chplPdfDownloader.DownloadAsync(context.ChplUrl, context.RplProductId, token);
             SelectedPdfPath = pdf.LocalFilePath;
             await ExtractCoreAsync(token);
@@ -104,7 +104,7 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         if (IsBusy) return;
         if (string.IsNullOrWhiteSpace(RawText))
         {
-            StatusMessage = "Brak surowego tekstu do pokazania.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Brak surowego tekstu do pokazania."];
             return;
         }
 
@@ -122,8 +122,8 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         if (IsBusy) return;
         var dialog = new OpenFileDialog
         {
-            Title = "Wybierz plik ChPL PDF",
-            Filter = "PDF files (*.pdf)|*.pdf|All files (*.*)|*.*"
+            Title = MedCompare.Localization.DiagnosticText.Get("Wybierz plik ChPL PDF"),
+            Filter = MedCompare.Localization.DiagnosticText.Get("PDF files (*.pdf)|*.pdf|All files (*.*)|*.*")
         };
 
         if (dialog.ShowDialog() != true)
@@ -147,10 +147,10 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         Sections.Clear();
         SelectedSection = null;
         if (string.IsNullOrWhiteSpace(SelectedPdfPath))
-        { StatusMessage = "Nie wybrano pliku PDF."; return; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Nie wybrano pliku PDF."]; return; }
 
 
-        StatusMessage = "Odczytywanie PDF i parsowanie sekcji ChPL...";
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Odczytywanie PDF i parsowanie sekcji ChPL..."];
         ChplImportDiagnostics.Write($"PDF extraction started: {SelectedPdfPath}");
 
         var filePath = SelectedPdfPath;
@@ -197,8 +197,8 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         SelectedSection = Sections.FirstOrDefault();
 
         StatusMessage = Sections.Count == 0
-            ? "Nie wykryto sekcji ChPL. PDF może być skanem; aplikacja nie ma OCR. Sprawdź surowy tekst."
-            : $"Wykryto sekcje: {Sections.Count}. Liczba znaków: {RawText.Length:N0}.";
+            ? MedCompare.Localization.DiagnosticText.Get("Nie wykryto sekcji ChPL. PDF może być skanem; aplikacja nie ma OCR. Sprawdź surowy tekst.")
+            : MedCompare.Localization.DiagnosticText.Get("Wykryto sekcje: {0}. Liczba znaków: {1:N0}.", Sections.Count, RawText.Length);
     }
 
     [RelayCommand(CanExecute = nameof(CanWork))]
@@ -207,11 +207,11 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
     private async Task SaveCoreAsync(CancellationToken token)
     {
         if (_currentDocument is null || _currentDocument.Sections.Count == 0)
-        { StatusMessage = "Najpierw wybierz i poprawnie sparsuj PDF z sekcjami ChPL."; return; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Najpierw wybierz i poprawnie sparsuj PDF z sekcjami ChPL."]; return; }
         token.ThrowIfCancellationRequested();
 
 
-        StatusMessage = "Zapisywanie ChPL do Knowledge Base...";
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Zapisywanie ChPL do Knowledge Base..."];
         ChplImportDiagnostics.Write($"Knowledge Base save started. File hash: {_currentFileHash ?? "none"}; Sections: {_currentDocument.Sections.Count}");
 
         var result = await _knowledgeBaseIngestionService.IngestChplDocumentAsync(
@@ -223,14 +223,12 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         {
             ChplImportDiagnostics.Write($"Knowledge Base import skipped: document {result.ChplDocumentId} already exists.");
             StatusMessage =
-                $"Ten dokument jest już w Knowledge Base. ID dokumentu: {result.ChplDocumentId}.";
+                MedCompare.Localization.DiagnosticText.Get("Ten dokument jest już w Knowledge Base. ID dokumentu: {0}.", result.ChplDocumentId);
             return;
         }
 
-        StatusMessage =
-            $"Zapisano do Knowledge Base. Dokument ID: {result.ChplDocumentId}. " +
-            $"Sekcje: {result.SectionsSaved}. Chunks: {result.ChunksSaved}. " +
-            $"Status: {result.ReviewStatus}.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("ChplSavedSummary",
+            result.ChplDocumentId, result.SectionsSaved, result.ChunksSaved, result.ReviewStatus);
         ChplImportDiagnostics.Write($"Knowledge Base save completed. Document: {result.ChplDocumentId}; Sections: {result.SectionsSaved}; Chunks: {result.ChunksSaved}; Status: {result.ReviewStatus}");
     }
 
@@ -248,18 +246,18 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         IsBusy = true;
         try { await operation(cancellation.Token); }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-        { StatusMessage = "Anulowano operację ChPL. Zapis już zakończony nie jest cofany."; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Anulowano operację ChPL. Zapis już zakończony nie jest cofany."]; }
         catch (OperationCanceledException)
-        { StatusMessage = "Przekroczono czas pobierania ChPL. Sprawdź połączenie i spróbuj ponownie."; }
+        { StatusMessage = MedCompare.Presentation.UiLanguage.Current["Przekroczono czas pobierania ChPL. Sprawdź połączenie i spróbuj ponownie."]; }
         catch (Exception ex)
         {
             ChplImportDiagnostics.Write("ChPL operation failed.", ex);
             StatusMessage = ex switch
             {
-                FileNotFoundException => "Nie znaleziono pliku PDF. Wybierz istniejący plik.",
-                UnauthorizedAccessException => "Brak dostępu do pliku lub katalogu. Sprawdź uprawnienia.",
-                System.Net.Http.HttpRequestException => "Nie udało się pobrać ChPL. Sprawdź połączenie i adres dokumentu.",
-                _ => $"Nie udało się przetworzyć ChPL: {ex.Message}"
+                FileNotFoundException => MedCompare.Localization.DiagnosticText.Get("Nie znaleziono pliku PDF. Wybierz istniejący plik."),
+                UnauthorizedAccessException => MedCompare.Localization.DiagnosticText.Get("Brak dostępu do pliku lub katalogu. Sprawdź uprawnienia."),
+                System.Net.Http.HttpRequestException => MedCompare.Localization.DiagnosticText.Get("Nie udało się pobrać ChPL. Sprawdź połączenie i adres dokumentu."),
+                _ => MedCompare.Localization.DiagnosticText.Get("Nie udało się przetworzyć ChPL: {0}", ex.Message)
             };
         }
         finally { _operationCancellation = null; IsBusy = false; }
@@ -269,7 +267,7 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
     private void CancelOperation()
     {
         _operationCancellation?.Cancel();
-        StatusMessage = "Anulowanie… odczyt PDF zatrzyma się na najbliższej granicy strony.";
+        StatusMessage = MedCompare.Presentation.UiLanguage.Current["Anulowanie… odczyt PDF zatrzyma się na najbliższej granicy strony."];
     }
 
     [RelayCommand(CanExecute = nameof(CanWork))]
@@ -278,14 +276,14 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         if (IsBusy) return;
         if (_currentDocument is null)
         {
-            StatusMessage = "Najpierw wybierz i sparsuj PDF.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Najpierw wybierz i sparsuj PDF."];
             return;
         }
 
         var dialog = new SaveFileDialog
         {
-            Title = "Zapisz sekcje ChPL jako JSON",
-            Filter = "JSON files (*.json)|*.json",
+            Title = MedCompare.Localization.DiagnosticText.Get("Zapisz sekcje ChPL jako JSON"),
+            Filter = MedCompare.Localization.DiagnosticText.Get("JSON files (*.json)|*.json"),
             FileName = BuildOutputFileName(".json")
         };
 
@@ -299,14 +297,14 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
             await RunOperationAsync(async _ =>
             {
                 await _jsonExporter.ExportAsync(_currentDocument, dialog.FileName);
-                StatusMessage = $"Zapisano JSON: {dialog.FileName}";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("Zapisano JSON: {0}", dialog.FileName);
             }, cancellable: false);
         }
         catch (Exception ex)
         {
             ChplImportDiagnostics.Write("PDF extraction or parsing failed.", ex);
-            StatusMessage = $"Nie udało się zapisać JSON: {ex.Message}";
-            MessageBox.Show(StatusMessage, "Błąd eksportu", MessageBoxButton.OK, MessageBoxImage.Error);
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się zapisać JSON: {0}", ex.Message);
+            MessageBox.Show(StatusMessage, MedCompare.Localization.DiagnosticText.Get("Błąd eksportu"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -316,14 +314,14 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         if (IsBusy) return;
         if (_currentDocument is null)
         {
-            StatusMessage = "Najpierw wybierz i sparsuj PDF.";
+            StatusMessage = MedCompare.Presentation.UiLanguage.Current["Najpierw wybierz i sparsuj PDF."];
             return;
         }
 
         var dialog = new SaveFileDialog
         {
-            Title = "Zapisz sekcje ChPL jako CSV",
-            Filter = "CSV files (*.csv)|*.csv",
+            Title = MedCompare.Localization.DiagnosticText.Get("Zapisz sekcje ChPL jako CSV"),
+            Filter = MedCompare.Localization.DiagnosticText.Get("CSV files (*.csv)|*.csv"),
             FileName = BuildOutputFileName(".csv")
         };
 
@@ -337,13 +335,13 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
             await RunOperationAsync(async _ =>
             {
                 await _csvExporter.ExportAsync(_currentDocument, dialog.FileName);
-                StatusMessage = $"Zapisano CSV: {dialog.FileName}";
+                StatusMessage = MedCompare.Localization.DiagnosticText.Get("Zapisano CSV: {0}", dialog.FileName);
             }, cancellable: false);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Nie udało się zapisać CSV: {ex.Message}";
-            MessageBox.Show(StatusMessage, "Błąd eksportu", MessageBoxButton.OK, MessageBoxImage.Error);
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się zapisać CSV: {0}", ex.Message);
+            MessageBox.Show(StatusMessage, MedCompare.Localization.DiagnosticText.Get("Błąd eksportu"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -354,7 +352,7 @@ public sealed partial class ChPLNavigatorViewModel : ObservableObject
         SelectedPdfPath = null;
         RawText = string.Empty;
         SelectedSection = null;
-        StatusMessage = "Wyczyszczono dane ChPL.";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Wyczyszczono dane ChPL.");
 
         Sections.Clear();
 

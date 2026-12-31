@@ -28,15 +28,15 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ILocalDatabaseBackupService _databaseBackupService;
     private readonly IChplBatchImportService _chplBatchImportService;
 
-    private string _databaseStatusText = "Nie odczytano jeszcze stanu bazy. Użyj przycisku Odśwież stan.";
-    private string _emaImportSummary = "EMA import status not loaded.";
-    private string _ddinterImportSummary = "DDInter import status not loaded.";
-    private string _statusMessage = "Ready.";
+    private string _databaseStatusText = MedCompare.Localization.DiagnosticText.Get("Nie odczytano jeszcze stanu bazy. Użyj przycisku Odśwież stan.");
+    private string _emaImportSummary = MedCompare.Localization.DiagnosticText.Get("EMA import status not loaded.");
+    private string _ddinterImportSummary = MedCompare.Localization.DiagnosticText.Get("DDInter import status not loaded.");
+    private string _statusMessage = MedCompare.Localization.DiagnosticText.Get("Ready.");
     [ObservableProperty] private int selectedTabIndex;
     private bool _isBusy;
 
     private AuditLogItem? _selectedAuditLog;
-    private string _selectedAuditLogDetails = "Wybierz zdarzenie, aby zobaczyć szczegóły.";
+    private string _selectedAuditLogDetails = MedCompare.Localization.DiagnosticText.Get("Wybierz zdarzenie, aby zobaczyć szczegóły.");
 
     public MainViewModel(
     InteractionCheckerViewModel interactionChecker,
@@ -87,10 +87,10 @@ public sealed partial class MainViewModel : ObservableObject
     private bool isLoadingAuditLogs;
 
     [ObservableProperty]
-    private string historyStatus = "Historia nie została jeszcze wczytana.";
+    private string historyStatus = MedCompare.Localization.DiagnosticText.Get("Historia nie została jeszcze wczytana.");
 
     [ObservableProperty]
-    private string auditLogStatus = "Dziennik nie został jeszcze wczytany.";
+    private string auditLogStatus = MedCompare.Localization.DiagnosticText.Get("Dziennik nie został jeszcze wczytany.");
 
     [ObservableProperty]
     private int chplDocumentCount;
@@ -209,27 +209,24 @@ public sealed partial class MainViewModel : ObservableObject
     private async Task LoadDatabaseStatusAsync(CancellationToken cancellationToken)
     {
         IsBusy = true;
-        StatusMessage = "Odczytywanie stanu bazy (bez zmian danych)…";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Odczytywanie stanu bazy (bez zmian danych)…");
 
         try
         {
             var status = await Task.Run(() => _databaseStatusService.GetDatabaseStatusAsync(cancellationToken), cancellationToken);
             DatabaseStatusDetails = status;
 
-            DatabaseStatusText =
-                $"Leki: {status.DrugsCount:N0} | " +
-                $"Substancje: {status.ActiveSubstancesCount:N0} | " +
-                $"Powiązania: {status.DrugActiveSubstancesCount:N0} | " +
-                $"Interakcje: {status.SubstanceInteractionsCount:N0}";
+            DatabaseStatusText = MedCompare.Localization.DiagnosticText.Get("DatabaseCountsSummary",
+                status.DrugsCount, status.ActiveSubstancesCount, status.DrugActiveSubstancesCount, status.SubstanceInteractionsCount);
 
-            StatusMessage = "Stan bazy odczytany. Daty importu nie są datami publikacji źródeł.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Stan bazy odczytany. Daty importu nie są datami publikacji źródeł.");
         }
-        catch (OperationCanceledException) { StatusMessage = "Odczyt stanu bazy anulowany; poprzedni odczyt może być nieaktualny."; }
+        catch (OperationCanceledException) { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Odczyt stanu bazy anulowany; poprzedni odczyt może być nieaktualny."); }
         catch (Exception ex)
         {
-            DatabaseStatusText = "Stan bazy niedostępny — nie należy odczytywać tego jako pustej bazy.";
+            DatabaseStatusText = MedCompare.Localization.DiagnosticText.Get("Stan bazy niedostępny — nie należy odczytywać tego jako pustej bazy.");
             DatabaseStatusDetails = null;
-            StatusMessage = $"Nie udało się odczytać stanu bazy: {ex.Message}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Nie udało się odczytać stanu bazy: {0}", ex.Message);
         }
         finally
         {
@@ -240,7 +237,7 @@ public sealed partial class MainViewModel : ObservableObject
     private async Task LoadDataManagementAsync()
     {
         IsBusy = true;
-        StatusMessage = "Loading data management status...";
+        StatusMessage = MedCompare.Localization.DiagnosticText.Get("Loading data management status...");
 
         try
         {
@@ -256,13 +253,13 @@ public sealed partial class MainViewModel : ObservableObject
                 RecentDataImports.Add(item);
             }
 
-            StatusMessage = "Data management status loaded.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Data management status loaded.");
         }
         catch (Exception ex)
         {
-            EmaImportSummary = "EMA import status unavailable.";
-            DdinterImportSummary = "DDInter import status unavailable.";
-            StatusMessage = $"Data management loading failed: {ex.Message}";
+            EmaImportSummary = MedCompare.Localization.DiagnosticText.Get("EMA import status unavailable.");
+            DdinterImportSummary = MedCompare.Localization.DiagnosticText.Get("DDInter import status unavailable.");
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Data management loading failed: {0}", ex.Message);
         }
         finally
         {
@@ -273,33 +270,33 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task CreateDatabaseBackupAsync()
     {
-        var dialog = new SaveFileDialog { Title = "Zapisz kopię bazy SQLite", Filter = "SQLite database (*.db)|*.db", FileName = $"medcompare-backup-{DateTime.Now:yyyyMMdd-HHmm}.db" };
+        var dialog = new SaveFileDialog { Title = MedCompare.Localization.DiagnosticText.Get("Zapisz kopię bazy SQLite"), Filter = MedCompare.Localization.DiagnosticText.Get("SQLite database (*.db)|*.db"), FileName = $"medcompare-backup-{DateTime.Now:yyyyMMdd-HHmm}.db" };
         if (dialog.ShowDialog() != true) return;
         try
         {
             IsBusy = true;
             await _databaseBackupService.CreateBackupAsync(dialog.FileName);
-            StatusMessage = $"Utworzono kopię bazy: {dialog.FileName}";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Utworzono kopię bazy: {0}", dialog.FileName);
             await SafeAuditAsync("DatabaseBackupCreated", new { Path = dialog.FileName, Timestamp = DateTime.UtcNow });
         }
-        catch (Exception ex) { StatusMessage = $"Tworzenie kopii nie powiodło się: {ex.Message}"; }
+        catch (Exception ex) { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Tworzenie kopii nie powiodło się: {0}", ex.Message); }
         finally { IsBusy = false; }
     }
 
     [RelayCommand(CanExecute = nameof(CanImportChpl))]
     private async Task RestoreDatabaseBackupAsync()
     {
-        var dialog = new OpenFileDialog { Title = "Wybierz kopię SQLite do przywrócenia", Filter = "SQLite database (*.db)|*.db" };
+        var dialog = new OpenFileDialog { Title = MedCompare.Localization.DiagnosticText.Get("Wybierz kopię SQLite do przywrócenia"), Filter = MedCompare.Localization.DiagnosticText.Get("SQLite database (*.db)|*.db") };
         if (dialog.ShowDialog() != true) return;
-        var confirmation = MessageBox.Show("Aktualna baza zostanie zastąpiona. Przed podmianą aplikacja utworzy automatyczną kopię bezpieczeństwa. Kontynuować?", "Przywracanie bazy", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        var confirmation = MessageBox.Show(MedCompare.Localization.DiagnosticText.Get("Aktualna baza zostanie zastąpiona. Przed podmianą aplikacja utworzy automatyczną kopię bezpieczeństwa. Kontynuować?"), MedCompare.Localization.DiagnosticText.Get("Przywracanie bazy"), MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirmation != MessageBoxResult.Yes) return;
         try
         {
             IsBusy = true;
             var safetyCopy = await _databaseBackupService.RestoreAsync(dialog.FileName);
-            StatusMessage = $"Przywrócono bazę. Kopia sprzed przywrócenia: {safetyCopy}. Uruchom aplikację ponownie.";
+            StatusMessage = MedCompare.Localization.DiagnosticText.Get("Przywrócono bazę. Kopia sprzed przywrócenia: {0}. Uruchom aplikację ponownie.", safetyCopy);
         }
-        catch (Exception ex) { StatusMessage = $"Przywracanie nie powiodło się: {ex.Message}"; }
+        catch (Exception ex) { StatusMessage = MedCompare.Localization.DiagnosticText.Get("Przywracanie nie powiodło się: {0}", ex.Message); }
         finally { IsBusy = false; }
     }
     [RelayCommand]
@@ -309,7 +306,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(KnowledgeSearchQuery))
         {
-            KnowledgeSearchStatus = "Wpisz zapytanie.";
+            KnowledgeSearchStatus = MedCompare.Localization.DiagnosticText.Get("Wpisz zapytanie.");
             return;
         }
 
@@ -323,28 +320,25 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         KnowledgeSearchStatus = results.Count == 0
-            ? "Nie znaleziono wyników w Knowledge Base."
-            : $"Znaleziono wyników: {results.Count}.";
+            ? MedCompare.Localization.DiagnosticText.Get("Nie znaleziono wyników w Knowledge Base.")
+            : MedCompare.Localization.DiagnosticText.Get("Znaleziono wyników: {0}.", results.Count);
     }
     private static string BuildImportSummary(string sourceName, DataSourceVersionItem? item)
     {
         if (item is null)
         {
-            return $"{sourceName}: no import record found.";
+            return MedCompare.Localization.DiagnosticText.Get("{0}: no import record found.", sourceName);
         }
 
-        return
-            $"{sourceName}: {item.ImportStatus} | " +
-            $"File: {item.FileName} | " +
-            $"Records: {item.RecordsImported:N0} | " +
-            $"Imported: {item.ImportedAt:yyyy-MM-dd HH:mm}";
+        return MedCompare.Localization.DiagnosticText.Get("DataImportSummary", sourceName,
+            item.ImportStatus, item.FileName, item.RecordsImported, item.ImportedAt);
     }
 
     private async Task LoadHistoryAsync()
     {
         if (IsLoadingHistory) return;
         IsLoadingHistory = true;
-        HistoryStatus = "Wczytywanie historii interakcji…";
+        HistoryStatus = MedCompare.Localization.DiagnosticText.Get("Wczytywanie historii interakcji…");
 
         try
         {
@@ -358,12 +352,12 @@ public sealed partial class MainViewModel : ObservableObject
             }
 
             HistoryStatus = InteractionHistory.Count == 0
-                ? "Brak zapisanych sprawdzeń interakcji."
-                : $"Wczytane sprawdzenia: {InteractionHistory.Count}.";
+                ? MedCompare.Localization.DiagnosticText.Get("Brak zapisanych sprawdzeń interakcji.")
+                : MedCompare.Localization.DiagnosticText.Get("Wczytane sprawdzenia: {0}.", InteractionHistory.Count);
         }
         catch (Exception ex)
         {
-            HistoryStatus = $"Nie udało się odświeżyć historii: {ex.Message}. Poprzednia lista pozostaje bez zmian. Spróbuj ponownie.";
+            HistoryStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się odświeżyć historii: {0}. Poprzednia lista pozostaje bez zmian. Spróbuj ponownie.", ex.Message);
         }
         finally
         {
@@ -375,7 +369,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (IsLoadingAuditLogs) return;
         IsLoadingAuditLogs = true;
-        AuditLogStatus = "Wczytywanie dziennika zdarzeń…";
+        AuditLogStatus = MedCompare.Localization.DiagnosticText.Get("Wczytywanie dziennika zdarzeń…");
 
         try
         {
@@ -395,12 +389,12 @@ public sealed partial class MainViewModel : ObservableObject
                 ?? AuditLogs.FirstOrDefault();
 
             AuditLogStatus = AuditLogs.Count == 0
-                ? "Brak zapisanych zdarzeń."
-                : $"Wczytane zdarzenia: {AuditLogs.Count}.";
+                ? MedCompare.Localization.DiagnosticText.Get("Brak zapisanych zdarzeń.")
+                : MedCompare.Localization.DiagnosticText.Get("Wczytane zdarzenia: {0}.", AuditLogs.Count);
         }
         catch (Exception ex)
         {
-            AuditLogStatus = $"Nie udało się odświeżyć dziennika: {ex.Message}. Poprzednia lista pozostaje bez zmian. Spróbuj ponownie.";
+            AuditLogStatus = MedCompare.Localization.DiagnosticText.Get("Nie udało się odświeżyć dziennika: {0}. Poprzednia lista pozostaje bez zmian. Spróbuj ponownie.", ex.Message);
         }
         finally
         {
@@ -412,7 +406,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(detailsJson))
         {
-            return "Brak szczegółów.";
+            return MedCompare.Localization.DiagnosticText.Get("Brak szczegółów.");
         }
 
         try

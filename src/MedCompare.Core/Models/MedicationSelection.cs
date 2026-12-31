@@ -29,7 +29,7 @@ public sealed class MedicationSelection
         if (productId <= 0) throw new ArgumentOutOfRangeException(nameof(productId));
         var snapshot = substances.ToArray();
         if (snapshot.Any(item => item is null || string.IsNullOrWhiteSpace(item.Name)))
-            throw new ArgumentException("Each component must have a source name.", nameof(substances));
+            throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Each component must have a source name."), nameof(substances));
         DatasetId = datasetId;
         ProductId = productId;
         ProductName = productName;

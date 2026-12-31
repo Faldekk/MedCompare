@@ -17,9 +17,9 @@ public sealed class SqliteChplBatchImportService(
     public async Task<ChplBatchImportResult> ImportAsync(int limit, IProgress<ChplImportProgress>? progress,
         CancellationToken cancellationToken, IReadOnlyCollection<long>? retryProductIds = null)
     {
-        if (limit is < 1 or > 500) throw new ArgumentOutOfRangeException(nameof(limit), "Partia musi liczyć od 1 do 500 produktów.");
+        if (limit is < 1 or > 500) throw new ArgumentOutOfRangeException(nameof(limit), MedCompare.Localization.DiagnosticText.Get("Partia musi liczyć od 1 do 500 produktów."));
         if (!await _gate.WaitAsync(0, cancellationToken))
-            throw new InvalidOperationException("Import ChPL jest już uruchomiony.");
+            throw new InvalidOperationException(MedCompare.Localization.DiagnosticText.Get("Import ChPL jest już uruchomiony."));
 
         var imported = 0;
         var skipped = 0;

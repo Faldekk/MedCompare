@@ -269,6 +269,79 @@ public class EvidenceInteractionTests
         });
     }
 
+    [TestMethod]
+    [DataRow("UnknownDrug i BrandOne")]
+    [DataRow("BrandOne i UnknownDrug")]
+    [DataRow("Jakie interakcje między BrandOne i UnknownDrug?")]
+    [DataRow("Jakie interakcje ma BrandOne z UnknownDrug?")]
+    [DataRow("Compare BrandOne with UnknownDrug")]
+    public async Task PartiallyRecognisedPairNeverFallsBackToSingleMedicine(string question)
+    {
+        await WithDatabase(async factory =>
+        {
+            var service = new SqliteEvidenceInteractionService(factory, new Checker());
+            var assessment = await service.CheckAsync(question, "", "");
+            Assert.IsTrue(assessment.Requested);
+            Assert.IsFalse(assessment.Resolved);
+            var rag = new Rag { WithSources = true };
+            var vm = new EvidenceAssistantViewModel(rag, null!, rag, rag, evidenceInteractionService: service) { Query = question };
+            await vm.GenerateRagAnswerCommand.ExecuteAsync(null);
+            Assert.AreEqual(0, rag.ModelCalls);
+            Assert.AreEqual(0, rag.Queries.Count);
+        });
+    }
+
+    [TestMethod]
+    [DataRow("Jakie interakcje ma BrandOne?")]
+    [DataRow("Jakie interakcje ma BrandOne z innymi lekami?")]
+    [DataRow("What interactions does BrandOne have with other medicines?")]
+    public async Task GenericSingleMedicineQuestionDoesNotInventASecondMedicine(string question)
+    {
+        await WithDatabase(async factory => Assert.IsFalse((await new SqliteEvidenceInteractionService(factory, new Checker())
+            .CheckAsync(question, "", "")).Requested));
+    }
+
+    [TestMethod]
+    public async Task ConfirmedPolishAndLatinAliasesResolveBothParticipants()
+    {
+        await WithDatabase(async factory =>
+        {
+            await using (var connection = factory.CreateConnection())
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = """
+                    INSERT INTO active_substances VALUES (3,'Warfarin','warfarin','DDInter1951','fixture');
+                    INSERT INTO active_substance_synonyms VALUES (3,'warfaryna'),(1,'ibuprofenum');
+                    """;
+                await command.ExecuteNonQueryAsync();
+            }
+            var assessment = await new SqliteEvidenceInteractionService(factory, new Checker())
+                .CheckAsync("warfaryna i ibuprofenum", "", "");
+            Assert.IsTrue(assessment.Resolved);
+            CollectionAssert.AreEquivalent(new[] { "Warfarin", "Ibuprofen" }, assessment.Substances.Select(s => s.Name).ToArray());
+        });
+    }
+
+    [DataTestMethod]
+    [DataRow("Amlodypina + klarytromycyna")]
+    [DataRow("Czy można łączyć amlodypinę z klarytromycyną?")]
+    public async Task PolishBaseNamesResolveWithoutSaltInference(string question)
+    {
+        await WithDatabase(async factory =>
+        {
+            await using var connection = factory.CreateConnection(); await connection.OpenAsync();
+            await using var command = connection.CreateCommand();
+            command.CommandText = "INSERT INTO active_substances VALUES(3,'Amlodipine','amlodipine','D3','fixture'),(4,'Clarithromycin','clarithromycin','D4','fixture')";
+            await command.ExecuteNonQueryAsync();
+            var service = new SqliteEvidenceInteractionService(factory, new Checker());
+            var result = await service.CheckAsync(question, "", "");
+            Assert.IsTrue(result.Resolved);
+            CollectionAssert.AreEquivalent(new[] { "Amlodipine", "Clarithromycin" }, result.Substances.Select(s => s.Name).ToArray());
+            Assert.IsFalse((await service.CheckAsync("", "amlodypina besylan", "klarytromycyna")).Resolved);
+        });
+    }
+
     private static async Task WithDatabase(Func<SqliteConnectionFactory, Task> action)
     {
         var path = Path.Combine(Path.GetTempPath(), $"evidence-pair-{Guid.NewGuid():N}.db");

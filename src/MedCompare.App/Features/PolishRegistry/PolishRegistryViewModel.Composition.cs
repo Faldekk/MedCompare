@@ -15,19 +15,23 @@ public sealed partial class PolishDrugRegistryViewModel
     private long _compositionGeneration;
     [ObservableProperty] private RegistryMedicationResolution? compositionPreview;
     [ObservableProperty] private bool isResolvingComposition;
-    [ObservableProperty] private string compositionMessage = "Wybierz produkt i sprawdź jego pełny skład przed dodaniem do Checkera.";
+    [ObservableProperty] private bool chemicalFormAcknowledged;
+    [ObservableProperty] private string compositionMessage = MedCompare.Localization.DiagnosticText.Get("Wybierz produkt i sprawdź jego pełny skład przed dodaniem do Checkera.");
     public bool HasCompositionPreview => CompositionPreview is not null;
     public bool CanPreviewComposition => CanWork && SelectedResult is not null && _searchDatasetId is not null && _medicationResolver is not null;
-    public bool CanConfirmComposition => CanWork && CompositionPreview?.CanTransfer == true && _interactionChecker?.CanWork == true;
+    public bool RequiresChemicalFormConfirmation => CompositionPreview?.HasChemicalFormMappings == true;
+    public bool CanConfirmComposition => CanWork && _interactionChecker?.CanWork == true
+        && (CompositionPreview?.CanTransfer == true || (CompositionPreview?.CanConfirmChemicalForms == true && ChemicalFormAcknowledged));
     public event Action? InteractionCheckerRequested;
 
     partial void OnSelectedResultChanged(PolishDrugRegistryItem? value)
     {
         InvalidateComposition();
-        CompositionMessage = value is null ? "Wybierz produkt do podglądu składu." : "Wybrano inny produkt. Otwórz podgląd jego składu przed dodaniem.";
+        CompositionMessage = value is null ? MedCompare.Presentation.UiLanguage.Current["Wybierz produkt do podglądu składu."] : MedCompare.Presentation.UiLanguage.Current["Wybrano inny produkt. Otwórz podgląd jego składu przed dodaniem."];
     }
     partial void OnCompositionPreviewChanged(RegistryMedicationResolution? value)
-    { OnPropertyChanged(nameof(HasCompositionPreview)); NotifyCompositionCommands(); }
+    { ChemicalFormAcknowledged = false; OnPropertyChanged(nameof(HasCompositionPreview)); OnPropertyChanged(nameof(RequiresChemicalFormConfirmation)); NotifyCompositionCommands(); }
+    partial void OnChemicalFormAcknowledgedChanged(bool value) => NotifyCompositionCommands();
     partial void OnIsResolvingCompositionChanged(bool value)
     {
         OnPropertyChanged(nameof(CanWork)); OnPropertyChanged(nameof(IsWorking));
@@ -48,7 +52,7 @@ public sealed partial class PolishDrugRegistryViewModel
     }
     [RelayCommand]
     private void CancelComposition()
-    { InvalidateComposition(); CompositionMessage = "Podgląd anulowany. Nie dodano żadnych substancji."; }
+    { InvalidateComposition(); CompositionMessage = MedCompare.Presentation.UiLanguage.Current["Podgląd anulowany. Nie dodano żadnych substancji."]; }
 
     [RelayCommand(CanExecute = nameof(CanPreviewComposition))]
     private async Task PreviewCompositionAsync() => await ResolveCompositionAsync(confirm: false);
@@ -61,12 +65,13 @@ public sealed partial class PolishDrugRegistryViewModel
         if (confirm ? !CanConfirmComposition : !CanPreviewComposition) return;
         var product = SelectedResult!;
         var preview = CompositionPreview;
+        var formsAcknowledged = confirm && ChemicalFormAcknowledged;
         var generation = ++_compositionGeneration;
         _compositionCancellation?.Dispose();
         using var cancellation = _compositionCancellation = new CancellationTokenSource();
         var token = cancellation.Token;
         IsResolvingComposition = true;
-        CompositionMessage = confirm ? "Ponowna weryfikacja wersji katalogu przed dodaniem…" : "Rozpoznawanie pełnego składu…";
+        CompositionMessage = confirm ? MedCompare.Presentation.UiLanguage.Current["Ponowna weryfikacja wersji katalogu przed dodaniem…"] : MedCompare.Presentation.UiLanguage.Current["Rozpoznawanie pełnego składu…"];
         try
         {
             var result = await Task.Run(() => _medicationResolver!.ResolveAsync(product.Id,
@@ -75,16 +80,18 @@ public sealed partial class PolishDrugRegistryViewModel
             if (generation != _compositionGeneration || SelectedResult != product) return;
             CompositionPreview = result;
             CompositionMessage = result.Message;
+            if (confirm && result.CanConfirmChemicalForms && formsAcknowledged)
+                result = result.ConfirmChemicalFormTransfer();
             if (!confirm || !result.CanTransfer) return;
             if (!_interactionChecker!.TryAddRegistryMedication(result))
             { CompositionMessage = _interactionChecker.StatusMessage; return; }
             InvalidateComposition();
-            CompositionMessage = "Dodano potwierdzony skład do Checkera. Sprawdzenie interakcji uruchom osobno.";
+            CompositionMessage = MedCompare.Presentation.UiLanguage.Current["Dodano potwierdzony skład do Checkera. Sprawdzenie interakcji uruchom osobno."];
             InteractionCheckerRequested?.Invoke();
         }
-        catch (OperationCanceledException) { if (generation == _compositionGeneration) CompositionMessage = "Operację anulowano; niczego nie dodano."; }
+        catch (OperationCanceledException) { if (generation == _compositionGeneration) CompositionMessage = MedCompare.Presentation.UiLanguage.Current["Operację anulowano; niczego nie dodano."]; }
         catch (Exception)
-        { if (generation == _compositionGeneration) { CompositionPreview = null; CompositionMessage = "Nie udało się odczytać składu. Spróbuj ponownie; niczego nie dodano."; } }
+        { if (generation == _compositionGeneration) { CompositionPreview = null; CompositionMessage = MedCompare.Presentation.UiLanguage.Current["Nie udało się odczytać składu. Spróbuj ponownie; niczego nie dodano."]; } }
         finally { _compositionCancellation = null; IsResolvingComposition = false; }
     }
 }

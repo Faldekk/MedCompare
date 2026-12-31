@@ -1,6 +1,6 @@
 ﻿<UserControl x:Class="MedCompare.Views.DatabaseStatusView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:ui="clr-namespace:MedCompare.Presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <Border Background="White"
@@ -26,11 +26,11 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel>
-                    <TextBlock Text="Stan bazy danych"
+                    <TextBlock Text="{ui:UiText 'Stan bazy danych'}"
                                FontSize="18"
                                FontWeight="Bold"/>
 
-                    <TextBlock Text="Dane lokalne używane przez aplikację. Źródła ChPL, ich weryfikacja i indeks wektorowy to oddzielne warstwy."
+                    <TextBlock Text="{ui:UiText 'Dane lokalne używane przez aplikację. Źródła ChPL, ich weryfikacja i indeks wektorowy to oddzielne warstwy.'}"
                                TextWrapping="Wrap"
                                FontSize="12"
                                Foreground="{StaticResource MutedBrush}"
@@ -39,19 +39,19 @@
 
                 <WrapPanel Grid.Column="1">
                 <Button
-                        Content="Odśwież stan"
+                        Content="{ui:UiText 'Odśwież stan'}"
                         Command="{Binding LoadDatabaseStatusCommand}"
                         Width="140"
                         Height="34"/>
-                <Button Content="Anuluj" Command="{Binding CancelDatabaseStatusCommand}" IsEnabled="{Binding LoadDatabaseStatusCommand.IsRunning}" Margin="8,0,0,0" Height="34"/>
+                <Button Content="{ui:UiText 'Anuluj'}" Command="{Binding CancelDatabaseStatusCommand}" IsEnabled="{Binding LoadDatabaseStatusCommand.IsRunning}" Margin="8,0,0,0" Height="34"/>
                 </WrapPanel>
             </Grid>
 
             <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                <TextBlock Text="Wybrana baza — rzeczywista ścieżka po rozstrzygnięciu profilu" FontWeight="SemiBold"/>
-                <TextBox x:Name="DatabasePathTextBox" Text="{Binding DatabaseStatusDetails.DatabasePath, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Margin="0,6,0,4" AutomationProperties.Name="Ścieżka wybranej bazy"/>
+                <TextBlock Text="{ui:UiText 'Wybrana baza — rzeczywista ścieżka po rozstrzygnięciu profilu'}" FontWeight="SemiBold"/>
+                <TextBox x:Name="DatabasePathTextBox" Text="{Binding DatabaseStatusDetails.DatabasePath, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Margin="0,6,0,4" AutomationProperties.Name="{ui:UiText 'Ścieżka wybranej bazy'}"/>
                 <TextBlock Text="{Binding DatabaseStatusDetails.DataDirectory}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
-                <TextBlock Text="{Binding DatabaseStatusDetails.DatabaseBytes, StringFormat=Rozmiar pliku głównego: {0:N0} B (bez WAL/SHM)}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                <TextBlock Text="{ui:UiMessage 'DatabaseStatusDetails.DatabaseBytes', Format='Rozmiar pliku głównego: {0:N0} B (bez WAL/SHM)'}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
             </StackPanel>
 
             <Border Grid.Row="2"
@@ -61,37 +61,37 @@
                     CornerRadius="0"
                     Padding="14"
                     Margin="0,0,0,16">
-                <TextBlock Text="{Binding DatabaseStatusText}"
+                <TextBlock Text="{ui:UiMessage 'DatabaseStatusText'}"
                            FontSize="14"
                            FontWeight="SemiBold"
                            TextWrapping="Wrap"/>
             </Border>
 
             <StackPanel Grid.Row="3" Margin="0,0,0,20">
-                <TextBlock Text="Tabele i zaobserwowane pochodzenie danych" FontWeight="SemiBold" FontSize="16"/>
-                <TextBlock Text="{Binding DatabaseStatusDetails.ManifestStatus}" TextWrapping="Wrap" Margin="0,6,0,8"/>
-                <TextBlock Text="Etykiety source/version i surowe zakresy imported_at nie są zweryfikowanym wydaniem upstream. Maksymalnie 8 etykiet na tabelę. Brak tabeli nie jest zerowym licznikiem." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
-                <DataGrid x:Name="DatabaseTablesGrid" ItemsSource="{Binding DatabaseStatusDetails.Tables}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" MaxHeight="380" AutomationProperties.Name="Liczniki tabel i pochodzenie danych">
+                <TextBlock Text="{ui:UiText 'Tabele i zaobserwowane pochodzenie danych'}" FontWeight="SemiBold" FontSize="16"/>
+                <TextBlock Text="{ui:UiMessage 'DatabaseStatusDetails.ManifestStatus'}" TextWrapping="Wrap" Margin="0,6,0,8"/>
+                <TextBlock Text="{ui:UiText 'Etykiety source/version i surowe zakresy imported_at nie są zweryfikowanym wydaniem upstream. Maksymalnie 8 etykiet na tabelę. Brak tabeli nie jest zerowym licznikiem.'}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
+                <DataGrid x:Name="DatabaseTablesGrid" ItemsSource="{Binding DatabaseStatusDetails.Tables}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" MaxHeight="380" AutomationProperties.Name="{ui:UiText 'Liczniki tabel i pochodzenie danych'}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Tabela" Binding="{Binding Table}" Width="180"/>
-                        <DataGridTextColumn Header="Rekordy" Binding="{Binding CountText}" Width="100"/>
-                        <DataGridTextColumn Header="Etykiety źródeł" Binding="{Binding Sources}" Width="240"/>
-                        <DataGridTextColumn Header="Etykiety wersji" Binding="{Binding Versions}" Width="180"/>
-                        <DataGridTextColumn Header="Zapisany import — nie publikacja" Binding="{Binding ImportRange}" Width="360"/>
-                        <DataGridTextColumn Header="Pochodzenie" Binding="{Binding ProvenanceStatus}" Width="220"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Tabela'}" Binding="{Binding Table}" Width="180"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Rekordy'}" Binding="{ui:UiMessage 'CountText'}" Width="100"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Etykiety źródeł'}" Binding="{ui:UiMessage 'Sources'}" Width="240"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Etykiety wersji'}" Binding="{ui:UiMessage 'Versions'}" Width="180"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Zapisany import — nie publikacja'}" Binding="{ui:UiMessage 'ImportRange'}" Width="360"/>
+                        <DataGridTextColumn Header="{ui:UiText 'Pochodzenie'}" Binding="{ui:UiMessage 'ProvenanceStatus'}" Width="220"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </StackPanel>
             <StackPanel Grid.Row="4">
-            <TextBlock Text="Źródła i indeks RAG" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
+            <TextBlock Text="{ui:UiText 'Źródła i indeks RAG'}" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
             <WrapPanel Margin="0,0,0,10">
-                <Button Content="Sprawdź indeks offline (bez Ollama)" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCommand}" Margin="0,0,8,6"/>
-                <Button Content="Anuluj" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCancelCommand}" Margin="0,0,0,6"/>
+                <Button Content="{ui:UiText 'Sprawdź indeks offline (bez Ollama)'}" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCommand}" Margin="0,0,8,6"/>
+                <Button Content="{ui:UiText 'Anuluj'}" Command="{Binding EvidenceAssistant.DiagnoseEmbeddingIndexCancelCommand}" Margin="0,0,0,6"/>
             </WrapPanel>
-            <TextBox Text="{Binding EvidenceAssistant.EmbeddingStatus, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="180"
-                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,12" AutomationProperties.Name="Diagnostyka źródeł i indeksu RAG"/>
+            <TextBox Text="{ui:UiMessage 'EvidenceAssistant.EmbeddingStatus'}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="180"
+                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,12" AutomationProperties.Name="{ui:UiText 'Diagnostyka źródeł i indeksu RAG'}"/>
             <TextBlock
-                       Text="Diagnostyka odczytuje wyłącznie lokalne pliki: nie tworzy indeksu i nie łączy się z Ollama. Pokazuje cache tej ścieżki bazy i zgodność hashów tekstu. Zgodność digestu z aktualnie zainstalowanym modelem wymaga osobnego sprawdzenia online — nie jest deklarowana tutaj. Brak wektorów nie wyłącza FTS."
+                       Text="{ui:UiText 'Diagnostyka odczytuje wyłącznie lokalne pliki: nie tworzy indeksu i nie łączy się z Ollama. Pokazuje cache tej ścieżki bazy i zgodność hashów tekstu. Zgodność digestu z aktualnie zainstalowanym modelem wymaga osobnego sprawdzenia online — nie jest deklarowana tutaj. Brak wektorów nie wyłącza FTS.'}"
                        Foreground="{StaticResource MutedBrush}"
                        FontSize="12"
                        TextWrapping="Wrap"/>

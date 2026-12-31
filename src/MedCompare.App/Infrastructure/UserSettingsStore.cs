@@ -11,11 +11,11 @@ public sealed record OllamaUserSettings(bool Enabled, string Endpoint, string Mo
             uri.Scheme is not ("http" or "https") || string.IsNullOrEmpty(uri.Host) ||
             !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) ||
             !string.IsNullOrEmpty(uri.Fragment) || Endpoint.Any(char.IsControl))
-            throw new ArgumentException("Podaj adres HTTP(S) Ollama bez hasła, parametrów ani fragmentu.");
+            throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Podaj adres HTTP(S) Ollama bez hasła, parametrów ani fragmentu."));
         if (string.IsNullOrWhiteSpace(Model) || Model.Length > 200 || Model.Any(char.IsWhiteSpace) || Model.Any(char.IsControl))
-            throw new ArgumentException("Podaj nazwę modelu bez spacji, np. qwen3:8b (maksymalnie 200 znaków).");
+            throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Podaj nazwę modelu bez spacji, np. qwen3:8b (maksymalnie 200 znaków)."));
         if (TimeoutSeconds is < 30 or > 600)
-            throw new ArgumentException("Limit czasu musi wynosić od 30 do 600 sekund.");
+            throw new ArgumentException(MedCompare.Localization.DiagnosticText.Get("Limit czasu musi wynosić od 30 do 600 sekund."));
         return this with { Endpoint = uri.AbsoluteUri.TrimEnd('/') + "/", Model = Model.Trim() };
     }
 }

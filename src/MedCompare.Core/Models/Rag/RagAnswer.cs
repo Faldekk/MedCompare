@@ -10,6 +10,9 @@ public sealed class RagAnswer
     [JsonIgnore] public bool ExtractiveEvidence { get; set; }
     [JsonIgnore] public bool ModelWasCalled { get; set; }
     [JsonIgnore] public string EvidenceContextNote { get; set; } = "";
+    [JsonIgnore] public string ModelLimitationSummary { get; set; } = "";
+    [JsonIgnore] public IReadOnlyList<KnowledgeChunkResult> ContextSources { get; set; } = [];
+    [JsonIgnore] public IReadOnlyList<string> AnalyzedSubstances { get; set; } = [];
 }
 
 public sealed class RagFinding
