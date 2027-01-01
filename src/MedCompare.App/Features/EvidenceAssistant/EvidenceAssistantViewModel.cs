@@ -151,7 +151,7 @@ public sealed partial class EvidenceAssistantViewModel : ObservableObject
         {
             var sources = new List<KnowledgeChunkResult>();
             foreach (var section in new[] { "4.1", "5.1" })
-                sources.AddRange(await _ragRetriever.RetrieveAsync(name, new RagRetrievalOptions { Limit = 8, SectionNumber = section,
+                sources.AddRange(await _ragRetriever.RetrieveAsync(name, new RagRetrievalOptions { Limit = 50, SectionNumber = section, SingleIngredientOnly = true,
                     IncludeNeedsReview = IncludeNeedsReview, IncludeReviewed = true, IncludeVerified = true }, token));
             _overviewData.Add((name, sources));
         }

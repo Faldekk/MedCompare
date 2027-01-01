@@ -8,6 +8,14 @@ namespace MedCompare.Tests;
 public sealed class MedicationOverviewTests
 {
     [TestMethod]
+    public void SkipsContinuationAndTruncatedTailAndTriesNextSource()
+    {
+        var a=new KnowledgeChunkResult{ActiveSubstance="Alpha",SectionNumber="4.1",ReviewStatus="verified",ChunkText="z urwanym początkiem. Niedokończona końcówka bez kropki"};
+        var b=new KnowledgeChunkResult{ActiveSubstance="Alpha",SectionNumber="4.1",ReviewStatus="verified",ChunkText="Pełne zdanie opisujące zastosowanie leku."};
+        var text=MedicationOverviewFormatter.Format("Alpha",[a,b],false);
+        StringAssert.Contains(text,b.ChunkText); Assert.IsFalse(text.Contains("urwanym")); Assert.IsFalse(text.Contains("Niedokończona"));
+    }
+    [TestMethod]
     public void OverviewHasLiteralExcerptAndItsOwnSourceNotPairEvidence()
     {
         var source = new KnowledgeChunkResult { Id=5,ActiveSubstance="Alpha",ProductName="Example",SectionNumber="4.1",ReviewStatus="needs_review",

@@ -137,6 +137,8 @@ public sealed class SqliteFtsRagRetriever : IRagRetriever
             allowedStatuses.Select((_, index) => $"@status{index}"));
 
         builder.AppendLine($"AND k.review_status IN ({statusPlaceholders})");
+        if (options.SingleIngredientOnly)
+            builder.AppendLine("AND LENGTH(TRIM(COALESCE(k.active_substance,''))) > 0 AND INSTR(k.active_substance,';')=0");
 
         if (!string.IsNullOrWhiteSpace(options.ProductName))
         {

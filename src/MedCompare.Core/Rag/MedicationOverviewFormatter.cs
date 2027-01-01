@@ -18,12 +18,10 @@ public static class MedicationOverviewFormatter
         var references = new List<KnowledgeChunkResult>();
         foreach (var section in new[] { "4.1", "5.1" })
         {
-            var source = selected.Where(s => s.SectionNumber == section).OrderBy(s => s.ChunkIndex).FirstOrDefault();
-            if (source is null) continue;
-            var sentences = Regex.Split(source.ChunkText.Trim(), @"(?<=[.!?])\s+(?=[\p{Lu}])");
-            var excerpt = section == "4.1" && source.ChunkText.Trim().Length is >= 15 and <= 420 ? source.ChunkText.Trim()
-                : sentences.FirstOrDefault(s => s.Length is >= 30 and <= 420 && Regex.IsMatch(s.Trim(), @"^\p{Lu}")
-                    && (section != "5.1" || Regex.IsMatch(s, @"hamuj|antagonist|blokuj|inhibit|agonist|wiąż|wiąz|nasila|działa\s|receptor|kanał|podjednost|syntez", RegexOptions.IgnoreCase)));
+            var candidate = selected.Where(s => s.SectionNumber == section).OrderBy(s => s.ChunkIndex)
+                .Select(s => (Source:s, Excerpt:CompleteExcerpt(s.ChunkText, section))).FirstOrDefault(s => s.Excerpt is not null);
+            var source = candidate.Source;
+            var excerpt = candidate.Excerpt;
             if (excerpt is null) continue;
             references.Add(source);
             text.AppendLine(DiagnosticText.Get(section == "4.1" ? "OverviewIndications" : "OverviewAction") + " „" + excerpt + $"” [{referencePrefix}{references.Count}]");
@@ -40,5 +38,16 @@ public static class MedicationOverviewFormatter
             }
         }
         return text.ToString().Trim();
+    }
+
+    private static string? CompleteExcerpt(string text, string section)
+    {
+        // Match inside a chunk, but require a complete start and terminal punctuation.
+        // A lowercase continuation or an unterminated chunk tail is never a summary.
+        return Regex.Matches(text.Trim(), @"(?:^|(?<=[.!?])\s+)(?<sentence>\p{Lu}[^.!?]*(?:\d\.\d[^.!?]*)*[.!?])")
+            .Select(m => m.Groups["sentence"].Value.Trim())
+            .FirstOrDefault(s => s.Length is >= 15 and <= 420
+                && !Regex.IsMatch(s, @"wytyczn|należy uwzględnić|należy zapoznać", RegexOptions.IgnoreCase)
+                && (section != "5.1" || Regex.IsMatch(s, @"\b(?:hamuj\p{L}*|antagonist\p{L}*|blokuj\p{L}*|inhibit\p{L}*|agonist\p{L}*|wiąże|wiążą|nasila|działa)\b|\breceptor\p{L}*|\bkanał\p{L}*|\bpodjednost\p{L}*|\bsyntez\p{L}*", RegexOptions.IgnoreCase)));
     }
 }
