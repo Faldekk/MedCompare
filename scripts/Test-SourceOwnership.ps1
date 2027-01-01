@@ -6,6 +6,7 @@ $repositoryRoot = $applicationRoot
 $projects = @('src/MedCompare.App/MedCompare.App.csproj',
     'src/MedCompare.Core/MedCompare.Core.csproj', 'src/MedCompare.Sqlite/MedCompare.Sqlite.csproj',
     'src/MedCompare.Host/MedCompare.Host.csproj', 'tools/MedCompare.Snapshot/MedCompare.Snapshot.csproj',
+    'tools/MedCompare.Launcher/MedCompare.Launcher.csproj',
     'tests/MedCompare.Tests/MedCompare.Tests.csproj')
 $solution = Get-Content -LiteralPath (Join-Path $repositoryRoot 'MedCompare.sln') -Raw
 $sdkConfig = Get-Content -LiteralPath (Join-Path $repositoryRoot 'global.json') -Raw | ConvertFrom-Json
@@ -26,7 +27,9 @@ foreach ($project in $projects) {
         if (!(Test-Path -LiteralPath $referencePath -PathType Leaf)) { throw "Broken project reference: $project -> $($reference.Include)" }
     }
 }
-if ([regex]::Matches($solution, '(?m)^Project\(').Count -ne 6) { throw 'Expected exactly six solution projects, without obsolete wrapper folders.' }
+if ([regex]::Matches($solution, '(?m)^Project\(').Count -ne $projects.Count) {
+    throw "Expected exactly $($projects.Count) solution projects, without obsolete wrapper folders."
+}
 if (@(Get-ChildItem -LiteralPath $repositoryRoot -Filter '*.sln' -File).Count -ne 1) {
     throw 'Keep exactly one root solution: MedCompare.sln.'
 }
